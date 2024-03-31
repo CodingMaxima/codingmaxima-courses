@@ -15,19 +15,8 @@ export class GroupHeaderComponent implements OnInit {
   @Output() loadChaptersEvent: EventEmitter<string> = new EventEmitter();
   ngOnInit() {
     this.courseNames = this.getRegisteredCourseNames([
-      "java",
-      "my_sql",
-      "hibernate",
-      "web_development",
-      "low_level_design",
-      "spring_boot",
-      "python",
-      "react",
-      "angular",
       "free_version",
-      "java_script",
-      "ds_algo",
-      "git"
+      "ds_algo"
     ]);
   }
   getRegisteredCourseNames(list:string[]):string[]{
