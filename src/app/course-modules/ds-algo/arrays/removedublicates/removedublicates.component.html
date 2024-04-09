@@ -1,6 +1,5 @@
-<p>removedublicates works!</p>
 <div class="card card-body">
-  <h3 class="global-component-heading">Remove duplicate elements from sorted Array  </h3>
+  <h3 class="global-component-heading">Remove Duplicate Elements From Sorted Array</h3>
   <div class="global-tab-title global-tab-slide-effect">
     <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
       data-hover="Problem Statement">Problem Statement</span>
@@ -19,85 +18,91 @@
       <div class="card border-warning" style="border: 2px solid;">
         <div class="card" style="margin: 5px;">
           <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Remove duplicate elements from sorted Array  </h1>
-            <p>Company Tags
-              Given a sorted array A[] of size N, delete all the duplicated elements from A[]. Modify the array such that if there are X distinct elements in it then the first X positions of the array should be filled with them in increasing order and return the number of distinct elements in the array.
-
-            Note:
-            1. Don't use set or HashMap to solve the problem.
-            2. You must return the number of distinct elements(X) in the array, the generated output will print all the elements of the modified array from index 0 to X-1.
-
-              </p>
-            
-            <div class="example">
-              <h2>Example 1</h2>
-              <p><strong>Input:</strong> N = 5, Arr[] = {{ '{' }}2, 2, 2, 2, 2{{ '}' }}</p>
-              <p><strong>Output:</strong> 1</p>
-              <p>Explanation: After removing all the duplicates 
-                only one instance of 2 will remain . 
-                
-                  </p>
+            <h1>Remove Duplicate Elements From Sorted Array</h1>
+            <div>
+              <span class="company-tag">IBM</span>
+              <span class="company-tag">Cisco</span>
+              <span class="company-tag">Oracle</span>
+              <span class="company-tag">SAP</span>
+              <span class="company-tag">Nvidia</span>
+              <span class="company-tag">Airbnb</span>
+              <span class="company-tag">Salesforce</span>
+              <span class="company-tag">Dropbox</span>
             </div>
-            
+            <br>
+            <p>The problem involves modifying a sorted array in-place to remove any duplicate elements, ensuring that
+              each element appears only once in the resulting array. The goal is to achieve this without using
+              additional data structures and with the modified array retaining its sorted order.
+            </p>
+            <hr />
             <div class="example">
-              <h2>Example 2</h2>
-              <p><strong>Input:</strong> N = 3, Arr[] = {{ '{' }}1, 2, 2{{ '}' }}</p>
-              <p><strong>Output:</strong> 2</p>
-              <p>
-                After removing all duplicates modify array will be {{ '{' }}1, 2{{ '}' }} and lenght is 2
-
-
-                  
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong>nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]<br>
+                <strong>Output : </strong>[0, 1, 2, 3, 4]<br>
+                <strong>Explanation : </strong>In the given array, the duplicate elements are '0', '1', '2', and '3', each appearing twice. After removing duplicates, the modified array becomes [0, 1, 2, 3, 4], containing each element only once.
               </p>
             </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong>nums = [1, 2, 3]<br>
+                <strong>Output : </strong>[1,2,3]<br>
+                <strong>Explanation : </strong>In this scenario, there are no duplicate elements in the array. The modified array remains the same as the original sorted array.
+              </p>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>The algorithm should aim for an efficient time complexity, preferably O(n) or better.</li>
+              <li>The solution should handle edge cases nicely, such as when the input array is empty or contains no duplicates.</li>
+              <li>The length of the resulting array after removing duplicates may be less than or equal to the length of the original array.</li>
+            </ul>
+
+
           </div>
         </div>
 
         <!-- Starting of examples-->
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text"> Enter  number of element<br>
-                        Enter array element <br>
-                        n=5
-                        Arr[] = {{ '{' }}2, 2, 2, 2, 2{{ '}' }}
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array element :<br>
+                nums = [1, 1, 2]
               </p>
 
               <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">1</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1,2]</p>
             </div>
           </div>
 
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">Enter  number of element<br>
-                Enter array element <br>
-                N = 3 <br>
-                Arr[] = {{ '{' }}1, 2, 2{{ '}' }}
-
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array element :<br>
+                nums = [-1, 0, 0, 0, 0, 3, 3]
               </p>
+
               <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">2</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[-1, 0, 3]</p>
             </div>
           </div>
 
           <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center"><b>Example - 3</b></div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">Enter a number</p>
-              <p style="margin-top: -20px;" class="card-text">85</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">85 is odd number.</p>
-            </div>
-          </div> -->
-        </div> 
+                  <div class="card-header text-center"><b>Example - 3</b></div>
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                    <p class="card-text">Enter a number</p>
+                    <p style="margin-top: -20px;" class="card-text">85</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                    <p class="card-text">85 is odd number.</p>
+                  </div>
+                </div> -->
+        </div>
       </div>
     </div><!-- Ending of problem statement card body-->
   </div>
@@ -119,30 +124,30 @@
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 1</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">22</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Even</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">nums = [1, 1, 1, 1, 1]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[1]</p>
           </div>
         </div>
 
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 2</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">11</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Odd</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">nums = []</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[]</p>
           </div>
         </div>
 
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 3</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">85</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Odd</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">nums = [1, 2, 2, 2, 3, 3, 4, 4, 4, 4]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[1,2,3,4]</p>
           </div>
         </div>
       </div> <!-- Ending of test cases -->
