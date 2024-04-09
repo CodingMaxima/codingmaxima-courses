@@ -1,92 +1,101 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Container With Most Water</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
-  
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Container With Most Water</h1>
-              <p>Given N non-negative integers a1,a2,....an where each represents a point at coordinate (i, ai). N vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i,0). Find two lines, which together with x-axis forms a container, such that it contains the most water.
-                Note : In Case of single verticle line it will not be able to hold water.<br>
-                Write a function maxContainerArea that takes in two arguments:
+  <h3 class="global-component-heading">Container With Most Water</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+      data-hover="Practice">Practice</span>
+  </div>
 
-                An integer N representing the number of points/lines (2 ≤ N ≤ 10^5).
-                An array a[] of size N representing the heights of the vertical lines (1 ≤ ai ≤ 10^4).
-                The function should return an integer representing the maximum amount of water that the container can hold.
-                </p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> N = 4, Arr[] = {{ '{' }}1,5,4,3{{ '}' }}</p>
-                <p><strong>Output:</strong> 6</p>
-                <p>Explanation: 5 and 3 are distance 2 apart.
-                    So the size of the base = 2. Height of
-                    container = min(5, 3) = 3. So total area
-                    = 3 * 2 = 6.
-                </p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> N = 5, Arr[] = {{ '{' }}3,1,2,4,5{{ '}' }}</p>
-                <p><strong>Output:</strong> 12</p>
-                <p>Explanation: 5 and 3 are distance 4 apart.
-                    So the size of the base = 4. Height of
-                    container = min(5, 3) = 3. So total area
-                    = 4 * 3 = 12.
-                    </p>
-              </div>
+  <div *ngIf="elementId=='one'">
+    <div class="card-body">
+      <div class="card border-warning" style="border: 2px solid;">
+        <div class="card" style="margin: 5px;">
+          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
+            <h1>Container With Most Water</h1>
+            <div>
+              <span class="company-tag">Netflix</span>
+              <span class="company-tag">Salesforce</span>
+              <span class="company-tag">Tesla</span>
+              <span class="company-tag">Twitter</span>
+              <span class="company-tag">Square</span>
+              <span class="company-tag">LinkedIn</span>
+              <span class="company-tag">PayPal</span>
+              <span class="company-tag">Snap Inc.</span>
+              <span class="company-tag">Pinterest</span>
+              <span class="company-tag">Dropbox</span>
+            </div>
+            <br>
+            <p>Given an array of non-negative integers representing the heights of vertical lines at each position, your
+              task is to find two lines that, together with the x-axis, form a container such that it contains the
+              maximum amount of water. The container's width is determined by the difference in indices of the selected
+              lines, while its height is determined by the minimum height of the two lines.</p>
+            <hr />
+            <div class="example">
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong>Height = [1, 8, 6, 2, 5, 4, 8, 3, 7]<br>
+                <strong>Output : </strong>49<br>
+                <strong>Explanation : </strong>Maximum area is achieved by selecting lines at positions 1 and 8. Width =
+                8 - 1 = 7, Min Height = 7. Maximum area = 7 * 7 = 49.
+              </p>
+            </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong> Height = [4, 3, 2, 1, 4]<br>
+                <strong>Output : </strong>16<br>
+                <strong>Explanation : </strong>Maximum area is achieved by selecting lines at positions 1 and 5. Width =
+                5 - 1 = 4, Min Height = 4. Maximum area = 4 * 4 = 16.
+              </p>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>An integer N representing the number of points/lines (2 ≤ N ≤ 10^5).</li>
+              <li>An array a[] of size N representing the heights of the vertical lines (1 ≤ ai ≤ 10^4).</li>
+            </ul>
+
+
+          </div>
+        </div>
+
+        <!-- Starting of examples-->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 3</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array element :<br>
+                Height = [1, 1, 1, 1, 1]
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">4</p>
             </div>
           </div>
 
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter number of element<br>
-                          Enter array element <br>
-                          n=4
-                          Arr[] = {{ '{' }}1,5,4,3{{ '}' }}
-                </p>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 4</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array element :<br>
+                Height = [1, 2, 1]
+              </p>
 
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">6</p>
-              </div>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">2</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter number of element<br>
-                  Enter array element <br>
-                  N = 5 <br>
-                  Arr[] = {{ '{' }}3,1,2,4,5{{ '}' }}
+          </div>
 
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">12</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
               <div class="card-header text-center"><b>Example - 3</b></div>
               <div class="card-body">
                 <h6 class="card-subtitle mb-2 text-muted">Input</h6>
@@ -96,62 +105,62 @@
                 <p class="card-text">85 is odd number.</p>
               </div>
             </div> -->
-          </div> 
         </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
       </div>
-    </div>
-    <div *ngIf="elementId=='three'">
-      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
-        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
-      </div>
-    </div>
-    <div *ngIf="elementId=='four'">
-      <div class="card-body">
-  
-        <!-- Starting of test cases -->
-        <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">22</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Even</p>
-            </div>
-          </div>
-  
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">11</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Odd</p>
-            </div>
-          </div>
-  
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">85</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Odd</p>
-            </div>
-          </div>
-        </div> <!-- Ending of test cases -->
-  
-      </div>
-    </div>
-    <div *ngIf="elementId=='five'">
-      <div class="card-body">
-        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
-  
-      </div>
+    </div><!-- Ending of problem statement card body-->
+  </div>
+  <div *ngIf="elementId=='two'">
+    <div class="card-body border border-warning">
+      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
     </div>
   </div>
+  <div *ngIf="elementId=='three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+      <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+    </div>
+  </div>
+  <div *ngIf="elementId=='four'">
+    <div class="card-body">
+
+      <!-- Starting of test cases -->
+      <div class="card-group">
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Height = [3, 1, 2, 4, 5, 2]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">12</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Height = [7, 6, 4, 3, 1, 5]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">25</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Height = [1, 1, 1, 1, 1]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">4</p>
+          </div>
+        </div>
+      </div> <!-- Ending of test cases -->
+
+    </div>
+  </div>
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
+</div>
