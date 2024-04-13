@@ -1,156 +1,163 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Anagram.</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
-  
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Anagram.</h1>
-              <p>Company Tags
-                Flipkart  Directi Adobe  Google  Nagarro Medianet
-                Topic Tags
-                  Strings Sorting  Data Structures Algorithms
+  <h3 class="global-component-heading">Anagram</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+      data-hover="Practice">Practice</span>
+  </div>
 
-                  Given two strings a and b consisting of lowercase characters. The task is to check whether two given strings are an anagram of each other or not. An anagram of a string is another string that contains the same characters, only the order of characters can be different. For example, act and tac are an anagram of each other.
-                  Note:-
-                  •	If the strings are anagrams you have to return True or else return False
-                  •	|s| represents the length of string s.
-                    
-                
-                </p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong>a = codingmaxima, b = maximacoding</p>
-                <p><strong>Output:</strong> YES</p>
-                <p>Explanation: Both the string have same characters with
-                  same frequency. So, both are anagrams
-          
-                    </p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong>a = allergy, b = allergic</p>
-                <p><strong>Output:</strong> NO</p>
-                <p>Explanation: Characters in both the strings are 
-                  not same, so they are not anagrams.
-          
-                    
-                </p>
-              </div>
+  <div *ngIf="elementId=='one'">
+    <div class="card-body">
+      <div class="card border-warning" style="border: 2px solid;">
+        <div class="card" style="margin: 5px;">
+          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
+            <h1>Anagram</h1>
+            <div>
+              <span class="company-tag">Flipkart</span>
+              <span class="company-tag">Netflix</span>
+              <span class="company-tag">Adobe</span>
+              <span class="company-tag">Cisco</span>
+              <span class="company-tag">Salesforce</span>
+              <span class="company-tag">Twitter</span>
+              <span class="company-tag">Nagarro</span>
             </div>
+            <br>
+            <p>In this problem, you're given two strings, each made up of lowercase letters. Your task is to determine
+              whether these two strings are anagrams of each other or not. An anagram of a string is another string that
+              contains the same characters, just arranged in a different order.</p>
+            <hr />
+            <div class="example">
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong>str1 = "hello", str2 = "world"<br>
+                <strong>Output : </strong>False<br>
+                <strong>Explanation : </strong>These strings have different letters and lengths, so they cannot be
+                anagrams of each other.
+              </p>
+            </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong>str1 = "listen", str2 = "silent"<br>
+                <strong>Output : </strong>True<br>
+                <strong>Explanation : </strong>Both strings contain the same letters ('l', 'i', 's', 't', 'e', 'n'),
+                just in different orders. Therefore, they are anagrams of each other.
+              </p>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>Input strings are composed of lowercase English letters.</li>
+              <li>The algorithm should have efficient time complexity, ideally O(nlogn) or better.</li>
+              <li>The output should be a boolean indicating whether the strings are anagrams or not.</li>
+            </ul>
+
+
           </div>
-
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter  number of element<br>
-                  a = allergy, b = allergic
-                </p>
-
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">NO</p>
-              </div>
-            </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter  number of element<br>
-                  a = codingmaxima, b = maximacoding
-
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">YES</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
-          </div> 
         </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
-      </div>
-    </div>
-    <div *ngIf="elementId=='three'">
-      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
-        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
-      </div>
-    </div>
-    <div *ngIf="elementId=='four'">
-      <div class="card-body">
-  
-        <!-- Starting of test cases -->
+
+        <!-- Starting of examples-->
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">22</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Even</p>
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array element :<br>
+                str1 = "debit card", str2 = "bad credit"
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">True</p>
             </div>
           </div>
-  
+
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">11</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Odd</p>
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array element :<br>
+                str1 = "listen", str2 = "silentt"
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">False</p>
             </div>
           </div>
-  
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">85</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Odd</p>
-            </div>
-          </div>
-        </div> <!-- Ending of test cases -->
-  
+
+          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                  <div class="card-header text-center"><b>Example - 3</b></div>
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                    <p class="card-text">Enter a number</p>
+                    <p style="margin-top: -20px;" class="card-text">85</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                    <p class="card-text">85 is odd number.</p>
+                  </div>
+                </div> -->
+        </div>
       </div>
-    </div>
-    <div *ngIf="elementId=='five'">
-      <div class="card-body">
-        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
-  
-      </div>
+    </div><!-- Ending of problem statement card body-->
+  </div>
+  <div *ngIf="elementId=='two'">
+    <div class="card-body border border-warning">
+      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
     </div>
   </div>
+  <div *ngIf="elementId=='three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+      <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+    </div>
+  </div>
+  <div *ngIf="elementId=='four'">
+    <div class="card-body">
+
+      <!-- Starting of test cases -->
+      <div class="card-group">
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">str1 = "tea", str2 = "ate"</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">True</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">str1 = "rail", str2 = "liar"</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">True</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">str1 = "abd", str2 = "abc"</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">False</p>
+          </div>
+        </div>
+      </div> <!-- Ending of test cases -->
+
+    </div>
+  </div>
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
+</div>
