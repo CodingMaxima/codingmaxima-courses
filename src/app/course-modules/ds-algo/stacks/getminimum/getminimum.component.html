@@ -1,5 +1,5 @@
 <div class="card card-body">
-  <h3 class="global-component-heading">Get minimum element from stack</h3>
+  <h3 class="global-component-heading">Get Minimum Element From Stack</h3>
   <div class="global-tab-title global-tab-slide-effect">
     <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
       data-hover="Problem Statement">Problem Statement</span>
@@ -18,104 +18,117 @@
       <div class="card border-warning" style="border: 2px solid;">
         <div class="card" style="margin: 5px;">
           <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Get minimum element from stack</h1>
-            <b>Company Tags</b>
-              Flipkart Amazon Microsoft Snapdeal D-E-Shaw FactSet Walmart Goldman Sachs SAP Labs Sapient One9 7Grey Orange Kuliza
-            <p>
-              You are given N elements and your task is to Implement a Stack in which you can get a minimum element in O(1) time
-
+            <h1>Get Minimum Element From Stack</h1>
+            <div>
+              <span class="company-tag">Amazon</span>
+              <span class="company-tag">Microsoft</span>
+              <span class="company-tag">Walmart</span>
+              <span class="company-tag">SAP Labs</span>
+              <span class="company-tag">Goldman Sachs</span>
+              <span class="company-tag">Snapdeal</span>
+              <span class="company-tag">Flipkart</span>
+              <span class="company-tag">D. E. Shaw &amp; Co.</span>
+            </div>
+            <br>
+            <p>"Get Minimum Element From Stack" is a variation of the classic stack data structure that allows
+              constant-time retrieval of the
+              minimum element present in the stack.
+              You are tasked with implementing a stack data structure that supports the following operations:
             </p>
-
+            <ol>
+              <li><b>Push:</b> Adds an element onto the stack.</li>
+              <li><b>Pop:</b> Removes the top element from the stack.</li>
+              <li><b>Top:</b> Retrieves the top element of the stack without removing it.</li>
+              <li><b>GetMin:</b> Retrieves the minimum element in the stack without removing it.</li>
+            </ol>
+            <hr />
             <div class="example">
-              <h2>Example 1</h2>
-              <p><strong>Input:</strong>
-                push(2)
-                push(3)
-                pop()
-                getMin()
-                push(1)
-                getMin()
-
-       
-                </p>
-              <p><strong>Output:</strong> 2 1</p>
-              <p>
-                Explanation: In the first test case for
-                query 
-                push(2)  Insert 2 into the stack.
-                        The stack will be 2
-                push(3)  Insert 3 into the stack.
-                        The stack will be 2 3
-                pop()    Remove top element from stack 
-                        Poped element will be 3 the
-                        stack will be 2
-                getMin() Return the minimum element
-                        min element will be 2 
-                push(1)  Insert 1 into the stack.
-                        The stack will be 2 1
-                getMin() Return the minimum element
-                        min element will be 1
-                
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong>Push(5);
+                Push(3);
+                Push(7);
+                Push(2);
+                GetMin();<br>
+                <strong>Output : </strong>2<br>
+                <strong>Explanation : </strong>We push elements 5, 3, 7, and 2 onto the stack.
+                The minimum element in the stack is 2.
+                Therefore, the output of getMin() would be 2.
               </p>
             </div>
-
+            <hr />
             <div class="example">
-              <h2>Example 2</h2>
-              <p><strong>Input:</strong> N =  2 <br>
-             
-
-                  
-              </p>
-              <p><strong>Output:</strong> -1</p>
-              <p>Explanation:
-                The two people at the party both
-                know each other. None of them is a celebrity
-                
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong>Push(10);
+                Push(8);
+                Push(15);
+                Push(12);
+                Pop();
+                GetMin();<br>
+                <strong>Output : </strong>8<br>
+                <strong>Explanation : </strong>We push elements 10, 8, 15, and 12 onto the stack.
+                Then, we pop one element from the stack.
+                The minimum element remaining in the stack is 8.
+                Therefore, the output of getMin() would be 8.
               </p>
             </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>All these operations should execute in O(1) time complexity.</li>
+              <li>The elements of the stack can be integers or any comparable data type.</li>
+              <li>If there are multiple occurrences of the minimum element, getMin() should return any one of them.</li>
+            </ul>
           </div>
         </div>
 
         <!-- Starting of examples-->
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text"> Enter input <br>
-               
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">Stack :<br>
+                Push(3);
+                Push(3);
+                Push(3);
+                Push(3);
+                GetMin();
               </p>
 
               <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">  </p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">3</p>
             </div>
           </div>
 
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">Enter input<br>
-                
-
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">Stack :<br>
+                Push(5);
+                Push(2);
+                Push(7);
+                Pop();
+                GetMin();
               </p>
+
               <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text"></p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">2</p>
             </div>
           </div>
 
           <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
+                  <div class="card-header text-center"><b>Example - 3</b></div>
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                    <p class="card-text">Enter a number</p>
+                    <p style="margin-top: -20px;" class="card-text">85</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                    <p class="card-text">85 is odd number.</p>
+                  </div>
+                </div> -->
         </div>
       </div>
     </div><!-- Ending of problem statement card body-->
@@ -130,7 +143,6 @@
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
     </div>
   </div>
-  
   <div *ngIf="elementId=='four'">
     <div class="card-body">
 
@@ -139,40 +151,51 @@
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 1</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">22</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Even</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Push(4);
+              Push(1);
+              Push(2);
+              Push(2);
+              Push(3);
+              Pop();
+              GetMin();</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">1</p>
           </div>
         </div>
 
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 2</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">11</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Odd</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Push(9);
+              Push(8);
+              Pop();
+              Push(7);
+              GetMin();</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">7</p>
           </div>
         </div>
 
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 3</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">85</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Odd</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Push(6);
+              GetMin();</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">6</p>
           </div>
         </div>
       </div> <!-- Ending of test cases -->
 
     </div>
   </div>
-  <!-- <div *ngIf="elementId=='five'">
-      <div class="card-body">
-        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
-  
-      </div>
-    </div> -->
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
 </div>

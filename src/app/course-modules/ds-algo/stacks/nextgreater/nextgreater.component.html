@@ -19,81 +19,93 @@
         <div class="card" style="margin: 5px;">
           <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
             <h1>Next Greater Element</h1>
-            <p>Given an array arr[ ] of size N having elements, the task is to find the next greater element for each element of the array in order of their appearance in the array.
-              Next greater element of an element in the array is the nearest element on the right which is greater than the current element.
-              If there does not exist next greater of current element, then next greater element for current element is -1. For example, next greater of the last element is always -1.
-              </p>
-
-            <div class="example">
-              <h2>Example 1</h2>
-              <p><strong>Input:</strong> N  4,<br> 
-                Arr[] = {{ '{' }}1 3 2 4{{ '}' }}</p>
-              <p><strong>Output:</strong>3 4 4 -1</p>
-              <p>Explanation:
-                In the array, the next larger element 
-                to 1 is 3 , 3 is 4 , 2 is 4 and for 4 ? 
-                since it doesn't exist, it is -1.
-                </p>
+            <div>
+              <span class="company-tag">Google</span>
+              <span class="company-tag">Facebook</span>
+              <span class="company-tag">Amazon</span>
+              <span class="company-tag">Microsoft</span>
+              <span class="company-tag">Adobe</span>
+              <span class="company-tag">Uber</span>
+              <span class="company-tag">LinkedIn</span>
             </div>
-
+            <br>
+            <p>Given an array of integers, the Next Greater Element (NGE) of each element is the first element to the
+              right that is greater than the current element. If there is no such element, the output should be -1. The
+              task is to find the Next Greater Element for each element in the array and return the result as an array.
+            </p>
+            <hr />
             <div class="example">
-              <h2>Example 2</h2>
-              <p><strong>Input:</strong> N = 5<br>
-                Arr[] = {{ '{' }}6 8 0 1 3{{ '}' }}</p>
-              <p><strong>Output:</strong> 8 -1 1 3 -1</p>
-              <p>Explanation:
-                In the array, the next larger element to 
-                6 is 8, for 8 there is no larger elements 
-                hence it is -1, for 0 it is 1 , for 1 it 
-                is 3 and then for 3 there is no larger 
-                element on right and hence -1.
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong>nums = [13, 7, 6, 12]<br>
+                <strong>Output : </strong>[-1, 12, 12, -1]<br>
+                <strong>Explanation : </strong>For the element 13, the next greater element to its right is -1.
+                For the element 7, the next greater element to its right is 12.
+                For the element 6, the next greater element to its right is 12.
+                For the element 12, there is no greater element to its right.
               </p>
             </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong> nums = [4, 5, 2, 25]<br>
+                <strong>Output : </strong>[5, 25, 25, -1]<br>
+                <strong>Explanation : </strong>For the element 4, the next greater element to its right is 5.
+                For the element 5, the next greater element to its right is 25.
+                For the element 2, the next greater element to its right is 25.
+                For the element 25, there is no greater element to its right.
+              </p>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>The input array can contain both positive and negative integers.</li>
+              <li>If there is no greater element to the right of an element, the corresponding element in the output
+                array should be -1.</li>
+              <li>The time complexity should be optimized for efficiency, typically O(n) or better.</li>
+            </ul>
           </div>
         </div>
 
         <!-- Starting of examples-->
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text"> Enter input <br>
-                N = 4
-                Arr[] = {{ '{' }}1 3 2 4{{ '}' }}
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array element :<br>
+                nums = [4, 3, 2, 1]
               </p>
 
               <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">3 4 4 -1</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[-1, -1, -1, -1]</p>
             </div>
           </div>
 
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">Enter input<br>
-                N = 5<br>
-                Arr[] = {{ '{' }}6 8 0 1 3{{ '}' }}
-
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array element :<br>
+                nums = [1, 3, 2, 4]
               </p>
+
               <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">8 -1 1 3 -1</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[3, 4, 4, -1]</p>
             </div>
           </div>
 
           <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
+                  <div class="card-header text-center"><b>Example - 3</b></div>
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                    <p class="card-text">Enter a number</p>
+                    <p style="margin-top: -20px;" class="card-text">85</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                    <p class="card-text">85 is odd number.</p>
+                  </div>
+                </div> -->
         </div>
       </div>
     </div><!-- Ending of problem statement card body-->
@@ -108,7 +120,6 @@
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
     </div>
   </div>
-  
   <div *ngIf="elementId=='four'">
     <div class="card-body">
 
@@ -117,40 +128,40 @@
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 1</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">22</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Even</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">nums = [2, 3, 10, 6, 4, 8, 1]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[3, 10, -1, 8, 8, -1, -1]</p>
           </div>
         </div>
 
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 2</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">11</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Odd</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">nums = [5, 4, 3, 2, 1]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[-1, -1, -1, -1, -1]</p>
           </div>
         </div>
 
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 3</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">85</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Odd</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">nums = [1, 2, 3, 4, 5]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[2, 3, 4, 5, -1]</p>
           </div>
         </div>
       </div> <!-- Ending of test cases -->
 
     </div>
   </div>
-  <!-- <div *ngIf="elementId=='five'">
-      <div class="card-body">
-        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
-  
-      </div>
-    </div> -->
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
 </div>
