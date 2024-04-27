@@ -1,5 +1,5 @@
 <div class="card card-body">
-  <h3 class="global-component-heading">Max rectangle</h3>
+  <h3 class="global-component-heading">Max Rectangle</h3>
   <div class="global-tab-title global-tab-slide-effect">
     <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
       data-hover="Problem Statement">Problem Statement</span>
@@ -18,91 +18,106 @@
       <div class="card border-warning" style="border: 2px solid;">
         <div class="card" style="margin: 5px;">
           <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Max rectangle</h1>
-            <b>Company Tags</b>
-              Paytm Amazon Microsoft OYO Rooms Samsung BankBazaar
-            <p>Given a binary matrix M of size n X m. Find the maximum area of a rectangle formed only of 1s in the given matrix
-
-            </p>
-
-            <div class="example">
-              <h2>Example 1</h2>
-              <p><strong>Input:</strong> n=4  m=4  <br>
-                   M[][] = {{"{{"}}0 1 1 0{{"}"}},
-                          {{"{"}}1 1 1 1{{"}"}}, 
-                          {{"{"}}1 1 1 1{{"}"}},
-                          {{"{"}}1 1 0 0{{"}}"}}
-                  </p>
-              <p><strong>Output:</strong> 8</p>
-              <p>Explanation: For the above test case the
-                matrix will look like
-                0 1 1 0
-                1 1 1 1
-                1 1 1 1
-                1 1 0 0
-                the max size rectangle is 
-                1 1 1 1
-                1 1 1 1
-                and area is 4 *2 = 8.
-                </p>
+            <h1>Max Rectangle</h1>
+            <div>
+              <span class="company-tag">Paytm</span>
+              <span class="company-tag">Amazon</span>
+              <span class="company-tag">Microsoft</span>
+              <span class="company-tag">OYO Rooms</span>
+              <span class="company-tag">Samsung</span>
+              <span class="company-tag">BankBazaar</span>
             </div>
-
-            <!-- <div class="example">
-              <h2>Example 2</h2>
-              <p><strong>Input:</strong>  <br>
-                 
-                  
-                  </p>
-              <p><strong>Output:</strong> 3</p>
-              <p>Explanation:
-                  There are more than one LIS in this array.  One such Longest increasing subsequence is {{"{"}}5,7,9{{"}"}}.
-                  </p>
-            </div> -->
+            <br>
+            <p>The "Max Rectangle" problem typically involves finding the largest area rectangle within a given matrix.
+              Given a 2D matrix filled with 0's and 1's, where 1 represents a land area and 0 represents water, the task
+              is to find the largest rectangular area consisting only of 1's. The rectangle can be formed by connecting
+              adjacent 1's horizontally or vertically.</p>
+            <hr />
+            <div class="example">
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong>matrix =
+                [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]
+                <br>
+                <strong>Output : </strong>6<br>
+                <strong>Explanation : </strong>The largest rectangle consisting only of 1's in this matrix is formed by
+                the darker 1's a rectangle with an area of 6.
+              </p>
+              <pre>
+                1 0 1 0 0
+                1 0 <b>1 1 1</b>
+                1 1 <b>1 1 1</b>
+                1 0 0 1 0
+                </pre>
+            </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong>matrix =
+                [["0","1","0","1","0"],["1","1","1","1","1"],["1","1","1","1","1"],["1","1","1","1","0"]]
+                <br>
+                <strong>Output : </strong>12<br>
+                <strong>Explanation : </strong>The largest rectangle consisting only of 1's in this matrix is formed by
+                the darker 1's a rectangle with an area of 12.
+              </p>
+              <pre>
+                0 1 0 1 0
+                <b>1 1 1 1</b> 1
+                <b>1 1 1 1</b> 1
+                <b>1 1 1 1</b> 0
+                </pre>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>The matrix consists of only 0's and 1's.</li>
+              <li>The algorithm should have efficient time complexity, ideally O(m * n) where m is the number of rows
+                and n is the number of columns in the matrix.</li>
+              <li>The rectangle must be formed by connecting adjacent 1's horizontally or vertically; diagonal
+                connections are not allowed.</li>
+            </ul>
           </div>
         </div>
 
         <!-- Starting of examples-->
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text"> Enter input <br>
-                n=4 , m=4
-                M[][] = {{"{{"}}0 1 1 0{{"}"}},
-                          {{"{"}}1 1 1 1{{"}"}}, 
-                          {{"{"}}1 1 1 1{{"}"}},
-                          {{"{"}}1 1 0 0{{"}}"}}
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Matrix element :<br>
+                matrix = [["1","0","1","0","1"],["0","1","0","1","0"],["1","0","1","0","1"],["0","1","0","1","0"]]
               </p>
 
               <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">3</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">1</p>
             </div>
           </div>
 
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">Enter input<br>
-               </p>
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Matrix element :<br>
+                matrix = [["0","0","0","0","0"],["1","1","1","1","1"],["0","0","0","0","0"],["1","1","1","1","1"],["0","0","0","0","0"]]
+              </p>
+
               <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">6</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">5</p>
             </div>
           </div>
 
           <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
+                  <div class="card-header text-center"><b>Example - 3</b></div>
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                    <p class="card-text">Enter a number</p>
+                    <p style="margin-top: -20px;" class="card-text">85</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                    <p class="card-text">85 is odd number.</p>
+                  </div>
+                </div> -->
         </div>
       </div>
     </div><!-- Ending of problem statement card body-->
@@ -117,7 +132,6 @@
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
     </div>
   </div>
-  
   <div *ngIf="elementId=='four'">
     <div class="card-body">
 
@@ -126,40 +140,40 @@
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 1</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">22</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Even</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">matrix = [["1","1","1"],["1","1","1"],["1","1","1"]]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">9</p>
           </div>
         </div>
 
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 2</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">11</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Odd</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">matrix = [["0","1","0","1","0"],["1","0","1","0","1"],["0","1","0","1","0"],["1","0","1","0","1"]]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">1</p>
           </div>
         </div>
 
         <div class="card border-primary" style="border: 2px solid; margin: 10px;">
           <div class="card-header text-center font-weight-bold">TestCase - 3</div>
           <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-            <p class="card-text">85</p>
-            <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-            <p class="card-text">Odd</p>
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">matrix = [["1","1","0","0","0"],["1","1","1","1","0"],["0","0","0","0","0"],["0","0","0","0","0"]]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">4</p>
           </div>
         </div>
       </div> <!-- Ending of test cases -->
 
     </div>
   </div>
-  <!-- <div *ngIf="elementId=='five'">
-      <div class="card-body">
-        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
-  
-      </div>
-    </div> -->
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
 </div>
