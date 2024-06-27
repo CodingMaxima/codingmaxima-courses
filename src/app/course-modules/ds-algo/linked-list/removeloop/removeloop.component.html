@@ -1,1 +1,184 @@
-<p>removeloop works!</p>
+<div class="card card-body">
+  <h3 class="global-component-heading">Remove Loop in Linked-List</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+      data-hover="Practice">Practice</span>
+  </div>
+
+  <div *ngIf="elementId=='one'">
+    <div class="card-body">
+      <div class="card border-warning" style="border: 2px solid;">
+        <div class="card" style="margin: 5px;">
+          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
+            <h1>Remove Loop in Linked List</h1>
+            <div>
+              <span class="company-tag">Cisco</span>
+              <span class="company-tag">Palantir</span>
+              <span class="company-tag">Dropbox</span>
+              <span class="company-tag">Quora</span>
+              <span class="company-tag">Reddit</span>
+              <span class="company-tag">Snap Inc.</span>
+              <span class="company-tag">PayPal</span>
+              <span class="company-tag">Lyft</span>
+            </div>            
+            <br>
+            <p>You are given a linked list that may potentially contain a loop. Your task is to write a function that
+              detects the presence of a loop and then removes it if found. A loop in a linked list occurs when a node's
+              next pointer points back to a previous node, creating a cycle. The function should ensure that after the
+              removal of the loop, the linked list remains a valid singly linked list without any cycles, and it should
+              return the head of the modified list.
+            </p>
+            <hr />
+            <div class="example">
+              <h4>Example 1 :-</h4>
+              <pre>
+                8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2
+                                    ^         |
+                                    |_________|
+              </pre>
+              <p><strong>Input : </strong>list = [8, 7, 6, 5, 4, 3, 2], pos = 5<br>
+                <strong>Output : </strong>[8, 7, 6, 5, 4, 3, 2]<br>
+                <strong>Explanation : </strong>Linked List: 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 6 (points back to node 6
+                from ending node 2). For the procedure detect the loop, adjust pointers to remove the loop. After
+                removal, the list should become 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2.
+              </p>
+            </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <pre>
+                4 -> 3 -> 2 -> 1
+                ^              |
+                |______________|
+              </pre>
+              <p><strong>Input : </strong>list = [4, 3, 2, 1], pos = 1<br>
+                <strong>Output : </strong>[4, 3, 2, 1]<br>
+                <strong>Explanation : </strong>Linked List: 4 -> 3 -> 2 -> 1 -> 4 (points back to node 4 from ending
+                node 1), For this the procedure is to detect the loop, adjust pointers to remove the loop. and give back
+                the head of the linked list without any loop if there any. After removal, the list should become 4 -> 3
+                -> 2 -> 1.
+              </p>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>The number of nodes in each linked list is in the range [0, 10^4].</li>
+              <li>Each node contains a single digit: -10^5 ≤ Node.val ≤ 10^5</li>
+              <li>It should handle the edge case like no loop is present.</li>
+              <li>The solution should aim to detect and remove the loop in linear time O(n) and use constant space O(1).
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Starting of examples-->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 3</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"><br>
+                list = [1, 2, 3, 4, 5, 6, 7], pos = 4
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5, 6, 7]
+              </p>
+            </div>
+          </div>
+
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 4</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"><br>
+                list = [10, 20, 30, 40, 50], pos = 4
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[10, 20, 30, 40, 50]</p>
+            </div>
+          </div>
+
+          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                      <div class="card-header text-center"><b>Example - 3</b></div>
+                      <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                        <p class="card-text">Enter a number</p>
+                        <p style="margin-top: -20px;" class="card-text">85</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                        <p class="card-text">85 is odd number.</p>
+                      </div>
+                    </div> -->
+        </div>
+      </div>
+    </div><!-- Ending of problem statement card body-->
+  </div>
+  <div *ngIf="elementId=='two'">
+    <div class="card-body border border-warning">
+      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    </div>
+  </div>
+  <div *ngIf="elementId=='three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+      <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+    </div>
+  </div>
+  <div *ngIf="elementId=='four'">
+    <div class="card-body">
+
+      <!-- Starting of test cases -->
+      <div class="card-group">
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">list = [5, 4, 3, 2, 1], pos = 3
+            </p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[5, 4, 3, 2, 1]</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">list = [9, 8, 7, 6, 5, 4, 3, 2, 1], pos = 6
+            </p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[9, 8, 7, 6, 5, 4, 3, 2, 1]</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">list = [1, 2, 3, 4, 5], pos = -1
+            </p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[1, 2, 3, 4, 5]</p>
+          </div>
+        </div>
+      </div> <!-- Ending of test cases -->
+
+    </div>
+  </div>
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
+</div>
