@@ -31,3 +31,4 @@ function beforeEach(arg0: () => Promise<void>) {
 function expect(component: IspalidromeComponent) {
   throw new Error('Function not implemented.');
 }
+ 

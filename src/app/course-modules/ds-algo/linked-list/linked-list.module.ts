@@ -13,7 +13,7 @@ import { RemoveloopComponent } from './removeloop/removeloop.component';
 import { ReverselistComponent } from './reverselist/reverselist.component';
 import { Reverselist2Component } from './reverselist2/reverselist2.component';
 
-
+ 
 
 @NgModule({
   declarations: [

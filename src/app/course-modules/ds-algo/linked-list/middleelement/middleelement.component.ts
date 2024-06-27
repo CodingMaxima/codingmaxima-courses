@@ -20,4 +20,4 @@ export class MiddleelementComponent implements OnInit{
     video.playbackRate = speed;
   }
 
-}
+} 

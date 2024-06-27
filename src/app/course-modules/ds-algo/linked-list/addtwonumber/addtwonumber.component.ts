@@ -19,4 +19,4 @@ export class AddtwonumberComponent implements OnInit{
     var video = <HTMLMediaElement>document.getElementById('play');
     video.playbackRate = speed;
   }
-}
+} 

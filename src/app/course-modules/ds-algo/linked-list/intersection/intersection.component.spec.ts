@@ -30,4 +30,4 @@ function beforeEach(arg0: () => Promise<void>) {
 
 function expect(component: IntersectionComponent) {
   throw new Error('Function not implemented.');
-}
+} 

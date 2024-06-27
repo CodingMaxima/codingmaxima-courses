@@ -20,3 +20,4 @@ export class Reverselist2Component implements OnInit{
     video.playbackRate = speed;
   }
 }
+ 

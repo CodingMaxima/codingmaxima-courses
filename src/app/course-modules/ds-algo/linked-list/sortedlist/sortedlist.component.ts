@@ -20,3 +20,4 @@ export class SortedlistComponent implements OnInit{
     video.playbackRate = speed;
   }
 }
+ 

@@ -19,4 +19,4 @@ export class DetectloopComponent implements OnInit{
     var video = <HTMLMediaElement>document.getElementById('play');
     video.playbackRate = speed;
   }
-}
+} 

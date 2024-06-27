@@ -20,3 +20,4 @@ export class EndofnodeComponent implements OnInit{
     video.playbackRate = speed;
   }
 }
+ 
