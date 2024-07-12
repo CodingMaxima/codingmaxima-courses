@@ -1,1 +1,171 @@
-<p>reverselist2 works!</p>
+<div class="card card-body">
+  <h3 class="global-component-heading">Reverse a Linked-List</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+      data-hover="Practice">Practice</span>
+  </div> 
+
+  <div *ngIf="elementId=='one'">
+    <div class="card-body">
+      <div class="card border-warning" style="border: 2px solid;">
+        <div class="card" style="margin: 5px;">
+          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
+            <h1>Reverse a Linked-List</h1>
+            <div>
+              <span class="company-tag">Netflix</span>
+              <span class="company-tag">Intel</span>
+              <span class="company-tag">Salesforce</span>
+              <span class="company-tag">Oracle</span>
+              <span class="company-tag">Square</span>
+              <span class="company-tag">VMware</span>
+              <span class="company-tag">Palantir</span>
+              <span class="company-tag">Twitter</span>
+            </div>            
+            <br>
+            <p>Given a singly linked list, reverse the nodes of the list such that the current head becomes the tail and
+              each node points to its previous node instead of the next one. For example, if the linked list is 1 -> 2
+              -> 3 -> 4 , after reversing it should become 4 -> 3 -> 2 -> 1 .
+            </p>
+            <hr />
+            <div class="example">
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong>list = [1, 2, 3, 4, 5]<br>
+                <strong>Output : </strong>[5, 4, 3, 2, 1]<br>
+                <strong>Explanation : </strong>In this example, the input linked list has nodes containing integers from
+                1 to 5. After reversing the list, the last node (5) becomes the head of the list, and each node points
+                to its previous node instead of the next one.
+              </p>
+            </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong>list = []<br>
+                <strong>Output : </strong>null<br>
+                <strong>Explanation : </strong>An empty list remains empty (NULL) after attempting to reverse it, as
+                there are no nodes to reorder.
+              </p>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>The number of nodes in each linked list is in the range [1, 100].</li>
+              <li>Each node contains a single digit: 0 ≤ Node.val ≤ 9</li>
+              <li>The linked lists do not contain any leading zero, except for the number 0 itself.</li>
+              <li>If the list is empty (null), simply return 'null'</li>
+            </ul>
+
+
+          </div>
+        </div>
+
+        <!-- Starting of examples-->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 3</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"><br>
+                list = [4, 5, 6, 7]
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[7, 6, 5, 4]
+              </p>
+            </div>
+          </div>
+
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 4</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"><br>
+                list = [1, 2]
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[2, 1]</p>
+            </div>
+          </div>
+
+          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                      <div class="card-header text-center"><b>Example - 3</b></div>
+                      <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                        <p class="card-text">Enter a number</p>
+                        <p style="margin-top: -20px;" class="card-text">85</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                        <p class="card-text">85 is odd number.</p>
+                      </div>
+                    </div> -->
+        </div>
+      </div>
+    </div><!-- Ending of problem statement card body-->
+  </div>
+  <div *ngIf="elementId=='two'">
+    <div class="card-body border border-warning">
+      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    </div>
+  </div>
+  <div *ngIf="elementId=='three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+      <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+    </div>
+  </div>
+  <div *ngIf="elementId=='four'">
+    <div class="card-body">
+
+      <!-- Starting of test cases -->
+      <div class="card-group">
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">list =[3, 8, 2, 5, 1, 4, 7]
+            </p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[7, 4, 1, 5, 2, 8, 3]</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">list = [1, 2, 3, 4, 5, 6, 7, 8]
+            </p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[8, 7, 6, 5, 4, 3, 2, 1]</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">list = [10, 20, 30, 40, 50]
+            </p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[50, 40, 30, 20, 10]</p>
+          </div>
+        </div>
+      </div> <!-- Ending of test cases -->
+
+    </div>
+  </div>
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
+</div>
