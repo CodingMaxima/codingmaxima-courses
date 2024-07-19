@@ -1,150 +1,192 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Maximun Sub Array Sum</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
-  
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Maximun Sub Array Sum</h1>
-              <p>we can find maximum sub array sum by using <b>Kadane's algorithm</b> </p>
-              <p><b>Kadane's algorithm</b> is a brilliant technique in computer science 
-                used to find the maximum sum subarray within a given array of numbers. 
-                This efficient algorithm scans through the array in a single pass, 
-                dynamically tracking the maximum subarray sum ending at each position.
-                By cleverly considering the local and global maximums, Kadane's algorithm elegantly solves the
-                'maximum subarray problem' with a time complexity of O(n), 
-                making it a go-to solution for optimizing a wide range of applications,
-                from financial analysis to image processing.</p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> N = 5, Arr[] = {{ '{' }}1, 2, 3, -2, 5{{ '}' }}</p>
-                <p><strong>Output:</strong> 9</p>
-                <p>Explanation: The maximum subarray sum is 9, which corresponds to the elements (1, 2, 3, -2, 5) forming a contiguous subarray.</p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> N = 4, Arr[] = {{ '{' }}-1, -2, -3, -4{{ '}' }}</p>
-                <p><strong>Output:</strong> -1</p>
-                <p>Explanation: The maximum subarray sum is -1, which is obtained from the element -1 itself.</p>
-              </div>
+  <h3 class="global-component-heading">Operations on PriorityQueue</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+      data-hover="Practice">Practice</span>
+  </div>
+
+  <div *ngIf="elementId=='one'">
+    <div class="card-body">
+      <div class="card border-warning" style="border: 2px solid;">
+        <div class="card" style="margin: 5px;">
+          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
+            <h1>Operations on PriorityQueue</h1>
+            <div>
+              <span class="company-tag">Cisco</span>
+              <span class="company-tag">Intel</span>
+              <span class="company-tag">Oracle</span>
+              <span class="company-tag">IBM</span>
+              <span class="company-tag">Salesforce</span>
+              <span class="company-tag">VMware</span>
+              <span class="company-tag">Square</span>
+              <span class="company-tag">Goldman Sachs</span>
             </div>
+            <br>
+            <p>A PriorityQueue is a special type of queue where each element is associated with a priority, and elements are served based on their priority. In a typical PriorityQueue, the element with the highest priority is served before the elements with lower priority.
+              <br><br>
+              The operations that can be performed on a PriorityQueue include:
+              <br><br>
+              <li><b>Insertion (enqueue)</b>: Add an element with a priority to the queue.</li>
+              <li><b>Extraction (dequeue)</b>: Remove the element with the highest priority from the queue.</li>
+              <li><b>Peek</b>: View the element with the highest priority without removing it from the queue.</li>
+              <li><b>Change Priority</b>: Update the priority of an element in the queue.</li>
+              <li><b>Size</b>: Get the number of elements in the queue.</li>
+              <li><b>IsEmpty</b>: Check if the queue is empty.</li>
+            </p>
+            <hr />
+            <div class="example">
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong>Insert (5, 10), Insert (3, 15), Insert (7, 5), ExtractMax, ExtractMax, ExtractMax<br>
+                <strong>Output : </strong>(3, 5), (5, 10), (7, 5)<br>
+                <strong>Explanation : </strong><br>Insert elements (5, 10), (3, 15), and (7, 5) with their respective priorities.
+                <br>The element with the highest priority is (3, 15).
+                <br>The next element with the highest priority is (5, 10).
+                <br>The next element is (7, 5).
+
+              </p>
+            </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong>Insert (8, 20), Insert (6, 25), Peek, Insert (10, 15), Peek<br>
+                <strong>Output : </strong>(6, 25), (6, 25)<br>
+                <strong>Explanation : </strong><br>Insert elements (8, 20) and (6, 25).
+                <br>Peek shows (6, 25) as it has the highest priority.
+                <br>Insert (10, 15).
+                <br>Peek still shows (6, 25) as it has the highest priority.
+              </p>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>The priority queue can handle up to 10^5 operations.</li>
+            </ul>
           </div>
-
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter a number of element<br>
-                          Enter array element <br>
-                          n=5
-                          Arr[] = {{ '{' }}1,2,3,-2,5{{ '}' }}
-                </p>
-
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">9</p>
-              </div>
-            </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number of element<br>
-                  Enter array element <br>
-                  N = 4 <br>
-                  Arr[] = {{ '{' }}-1,-2,-3,-4{{ '}' }}
-
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">-1</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
-          </div> 
         </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
-      </div>
-    </div>
-    <div *ngIf="elementId=='three'">
-      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
-        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
-      </div>
-    </div>
-    <div *ngIf="elementId=='four'">
-      <div class="card-body">
-  
-        <!-- Starting of test cases -->
+
+        <!-- Starting of examples-->
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">22</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Even</p>
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"><br>
+                Insert (1, 5), Insert (2, 10), Insert (3, 15), ChangePriority (1, 20), ExtractMax, ExtractMax
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">(1, 20), (3, 15)</p>
             </div>
           </div>
-  
+
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">11</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Odd</p>
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"><br>
+                Insert (9, 30), Insert (4, 40), Size, IsEmpty, ExtractMax, Size, ExtractMax, IsEmpty
+              </p>
+
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">2, false, (4, 40), 1, (9, 30), true</p>
             </div>
           </div>
-  
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">85</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Odd</p>
-            </div>
-          </div>
-        </div> <!-- Ending of test cases -->
-  
+
+          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                  <div class="card-header text-center"><b>Example - 3</b></div>
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                    <p class="card-text">Enter a number</p>
+                    <p style="margin-top: -20px;" class="card-text">85</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                    <p class="card-text">85 is odd number.</p>
+                  </div>
+                </div> -->
+        </div>
       </div>
-    </div>
-    <div *ngIf="elementId=='five'">
-      <div class="card-body">
-        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
-  
-      </div>
+    </div><!-- Ending of problem statement card body-->
+  </div>
+  <div *ngIf="elementId=='two'">
+    <div class="card-body border border-warning">
+      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
     </div>
   </div>
+  <div *ngIf="elementId=='three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+      <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+    </div>
+  </div>
+  <div *ngIf="elementId=='four'">
+    <div class="card-body">
+
+      <!-- Starting of test cases -->
+      <div class="card-group">
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Insert (2, 10)
+              , Insert (1, 20)
+              , Insert (5, 5)
+              , ExtractMax
+              , ChangePriority (5, 25)
+              , ExtractMax
+              , ExtractMax</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">(1, 20), (5, 25), (2, 10)</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Insert (7, 12)
+              , Insert (3, 18)
+              , Insert (9, 10)
+              , Peek
+              , Size
+              , Peek
+              , Size</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">(3, 18), 3, (3, 18), 3</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Insert (4, 50)
+              , Insert (2, 60)
+              , Insert (6, 40)
+              , Peek
+              , ChangePriority (6, 70)
+              , ExtractMax
+              , Size
+              , IsEmpty</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">(2, 60), (6, 70), 2, false</p>
+          </div>
+        </div>
+      </div> <!-- Ending of test cases -->
+
+    </div>
+  </div>
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
+</div>

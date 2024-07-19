@@ -1,150 +1,218 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Maximun Sub Array Sum</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
-  
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Maximun Sub Array Sum</h1>
-              <p>we can find maximum sub array sum by using <b>Kadane's algorithm</b> </p>
-              <p><b>Kadane's algorithm</b> is a brilliant technique in computer science 
-                used to find the maximum sum subarray within a given array of numbers. 
-                This efficient algorithm scans through the array in a single pass, 
-                dynamically tracking the maximum subarray sum ending at each position.
-                By cleverly considering the local and global maximums, Kadane's algorithm elegantly solves the
-                'maximum subarray problem' with a time complexity of O(n), 
-                making it a go-to solution for optimizing a wide range of applications,
-                from financial analysis to image processing.</p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> N = 5, Arr[] = {{ '{' }}1, 2, 3, -2, 5{{ '}' }}</p>
-                <p><strong>Output:</strong> 9</p>
-                <p>Explanation: The maximum subarray sum is 9, which corresponds to the elements (1, 2, 3, -2, 5) forming a contiguous subarray.</p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> N = 4, Arr[] = {{ '{' }}-1, -2, -3, -4{{ '}' }}</p>
-                <p><strong>Output:</strong> -1</p>
-                <p>Explanation: The maximum subarray sum is -1, which is obtained from the element -1 itself.</p>
-              </div>
+  <h3 class="global-component-heading">Print Binary Tree Levels in Sorted Order</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+      data-hover="Practice">Practice</span>
+  </div>
+
+  <div *ngIf="elementId=='one'">
+    <div class="card-body">
+      <div class="card border-warning" style="border: 2px solid;">
+        <div class="card" style="margin: 5px;">
+          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
+            <h1>Print Binary Tree Levels in Sorted Order</h1>
+            <div>
+              <span class="company-tag">Netflix</span>
+              <span class="company-tag">Adobe</span>
+              <span class="company-tag">LinkedIn</span>
+              <span class="company-tag">Twitter</span>
+              <span class="company-tag">Uber</span>
+              <span class="company-tag">Salesforce</span>
+              <span class="company-tag">Snapchat</span>
+              <span class="company-tag">Airbnb</span>
             </div>
+            <br>
+            <p>Given a binary tree, print the nodes at each level in sorted order. The levels of the binary tree should
+              be processed from top to bottom. The Output should be a list of lists, where each inner list contains the
+              nodes at a particular level sorted in ascending order.
+            </p>
+            <hr />
+            <div class="example">
+              <h4>Example 1 :-</h4>
+              <p><strong>Input : </strong></p>
+              <pre>
+                4
+               / \
+              2   6
+             / \ / \
+            1  3 5  7
+              </pre>
+              <p><strong>Output : </strong>[[4], [2, 6], [1, 3, 5, 7]]</p>
+              <p><strong>Explanation : </strong><br>
+                The binary tree has 3 levels:
+                <li>Level 1: [4]</li>
+                <li>Level 2: [2, 6]</li>
+                <li>Level 3: [1, 3, 5, 7]</li>
+                The nodes at each level are already in ascending order.
+              </p>
+            </div>
+            <hr />
+            <div class="example">
+              <h4>Example 2 :-</h4>
+              <p><strong>Input : </strong></p>
+              <pre>
+               1
+                \
+                 2
+                  \
+                   3
+                    \
+                     4
+              </pre>
+              <p><strong>Output : </strong>[[1], [2], [3], [4]]</p>
+              <p><strong>Explanation : </strong><br>The binary tree has nodes only on the right side, forming a straight
+                line.
+                Each level contains a single node: 1, 2, 3, and 4, respectively. The algorithm processes each level,
+                sorts the nodes (though they're already sorted), and outputs: [[1], [2], [3], [4]].</p>
+            </div>
+            <hr>
+            <h4>Constraints :-</h4>
+            <ul>
+              <li>The number of nodes in the tree is between 1 and 10^4</li>
+              <li>Each node value is between -10^5 and 10^5.</li>
+              <li>Should aim for the time complexity O(nlogn) and space complexity O(n)</li>
+            </ul>
           </div>
-
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter a number of element<br>
-                          Enter array element <br>
-                          n=5
-                          Arr[] = {{ '{' }}1,2,3,-2,5{{ '}' }}
-                </p>
-
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">9</p>
-              </div>
-            </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number of element<br>
-                  Enter array element <br>
-                  N = 4 <br>
-                  Arr[] = {{ '{' }}-1,-2,-3,-4{{ '}' }}
-
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">-1</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
-          </div> 
         </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
-      </div>
-    </div>
-    <div *ngIf="elementId=='three'">
-      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
-        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
-      </div>
-    </div>
-    <div *ngIf="elementId=='four'">
-      <div class="card-body">
-  
-        <!-- Starting of test cases -->
+
+        <!-- Starting of examples-->
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">22</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Even</p>
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <br>
+                <pre>
+                   10
+                  /  \
+                 6    15
+                / \     \
+               3   8    20
+                </pre>
+              
+
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[[10], [6, 15], [3, 8, 20]]</p>
             </div>
           </div>
-  
+
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">11</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Odd</p>
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <br>
+                <pre>
+                 5
+                  \
+                   8
+                  / \
+                 7   12
+                </pre>
+              
+
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[[5], [8], [7, 12]]</p>
             </div>
           </div>
-  
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-              <p class="card-text">85</p>
-              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-              <p class="card-text">Odd</p>
-            </div>
-          </div>
-        </div> <!-- Ending of test cases -->
-  
+
+          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                  <div class="card-header text-center"><b>Example - 3</b></div>
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                    <p class="card-text">Enter a number</p>
+                    <p style="margin-top: -20px;" class="card-text">85</p>
+                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                    <p class="card-text">85 is odd number.</p>
+                  </div>
+                </div> -->
+        </div>
       </div>
-    </div>
-    <div *ngIf="elementId=='five'">
-      <div class="card-body">
-        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
-  
-      </div>
+    </div><!-- Ending of problem statement card body-->
+  </div>
+  <div *ngIf="elementId=='two'">
+    <div class="card-body border border-warning">
+      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
     </div>
   </div>
+  <div *ngIf="elementId=='three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+      <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+    </div>
+  </div>
+  <div *ngIf="elementId=='four'">
+    <div class="card-body">
+
+      <!-- Starting of test cases -->
+      <div class="card-group">
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <pre>
+               20
+              /  \
+             10  30
+            /      \
+           5       35
+                    /
+                   32
+            </pre>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[[20], [10, 30], [5, 35], [32]]</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <pre>
+              8
+             / \
+            4   12
+          / |   |  \
+        2   6   10  14
+            </pre>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[[8], [4, 12], [2, 6, 10, 14]]</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <pre>
+               25
+              /  \
+            15    50
+           / \    / \
+          10 22  35  70
+            /  \     / \
+           18  24   60  80
+            </pre>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[[25], [15, 50], [10, 22, 35, 70], [18, 24, 60, 80]]</p>
+          </div>
+        </div>
+      </div> <!-- Ending of test cases -->
+
+    </div>
+  </div>
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
+</div>
