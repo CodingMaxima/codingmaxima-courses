@@ -1,10 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-kthsmallest',
   templateUrl: './kthsmallest.component.html',
   styleUrls: ['./kthsmallest.component.scss']
 })
-export class KthsmallestComponent {
+export class KthsmallestComponent implements OnInit{
+  elementId:string;
+  constructor() { this.elementId = "one"; }
+  tabChange(event:Event){
+    this.elementId = (event.target as Element).id;
+  }
 
+  ngOnInit(): void {
+  }
+
+  setVideoSpeed(speed: number){
+    var video = <HTMLMediaElement>document.getElementById('play');
+    video.playbackRate = speed;
+  }
 }
