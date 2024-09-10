@@ -1,10 +1,22 @@
-import { Component } from '@angular/core';
+import { Component , OnInit} from '@angular/core';
 
 @Component({
   selector: 'app-checkforbst',
   templateUrl: './checkforbst.component.html',
   styleUrls: ['./checkforbst.component.scss']
 })
-export class CheckforbstComponent {
+export class CheckforbstComponent implements OnInit {
+  elementId:string;
+  constructor() { this.elementId = "one"; }
+  tabChange(event:Event){
+    this.elementId = (event.target as Element).id;
+  }
 
+  ngOnInit(): void {
+  }
+
+  setVideoSpeed(speed: number){
+    var video = <HTMLMediaElement>document.getElementById('play');
+    video.playbackRate = speed;
+  }
 }

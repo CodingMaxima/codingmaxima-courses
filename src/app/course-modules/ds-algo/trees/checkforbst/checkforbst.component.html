@@ -1,1 +1,178 @@
-<p>checkforbst works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Check For BST</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card-body">
+        <div class="card border-warning" style="border: 2px solid;">
+          <div class="card" style="margin: 5px;">
+            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
+              <h1>Check For BST</h1>
+              <div>
+                <span class="company-tag">Oracle</span>
+                <span class="company-tag">Intel</span>
+                <span class="company-tag">Facebook</span>
+                <span class="company-tag">Apple</span>
+                <span class="company-tag">IBM</span>
+                <span class="company-tag">Square</span>
+                <span class="company-tag">Salesforce</span>
+              </div>
+              <br>
+              <p>Given the root of a binary tree, determine if it is a valid binary search tree (BST).
+                <br><br>
+                <b>A binary search tree (BST) is defined as a binary tree in which for each node:</b>
+
+	<li>The left subtree contains only nodes with values less than the node's value.</li>
+	<li>The right subtree contains only nodes with values greater than the node's value.</li>
+	<li>Both the left and right subtrees must also be binary search trees.</li>
+              </p>
+              <hr />
+              <div class="example">
+                <h4>Example 1 :-</h4>
+                <pre>
+                    2
+                   / \
+                  1   3
+                </pre>
+                <p><strong>Input : </strong>root = [2, 1, 3]<br>
+                  <strong>Output : </strong>true<br>
+                  <strong>Explanation : </strong>The root is 2, its left child is 1, and its right child is 3. As, 1 < 2 and 2 < 3, satisfying the BST properties.
+                </p>
+              </div>
+              <hr />
+              <div class="example">
+                <h4>Example 2 :-</h4>
+                <pre>
+                    5
+                   / \
+                  1   4
+                     / \
+                    3   6
+                </pre>
+                <p><strong>Input : </strong>root = [5, 1, 4, None, None, 3, 6]<br>
+                  <strong>Output : </strong>false<br>
+                  <strong>Explanation : </strong>The root is 5, with left child 1 and right child 4. However, the left subtree of 4 (which is 3) violates the BST property since 3 < 4 but 3 is in the right subtree of 5 and 3 < 5.
+                </p>
+              </div>
+              <hr>
+              <h4>Constraints :-</h4>
+              <ul>
+                <li>The number of nodes in a tree can range from 1 to 10^4</li>
+                <li>Each node can have value ranging from -2^31 <= Node.val <= 2^31 - 1</li>
+                <li>Should aim for the time complexity O(n) and space complexity O(height of tree)</li>
+              </ul>
+  
+  
+            </div>
+          </div>
+  
+          <!-- Starting of examples-->
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                    root = [4, 2, 6, 1, 3, 5, 7]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">true</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                    root = [10, 5, 15, None, None, 6, 20]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">false</p>
+              </div>
+            </div>
+  
+            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                    <div class="card-header text-center"><b>Example - 3</b></div>
+                    <div class="card-body">
+                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+                      <p class="card-text">Enter a number</p>
+                      <p style="margin-top: -20px;" class="card-text">85</p>
+                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+                      <p class="card-text">85 is odd number.</p>
+                    </div>
+                  </div> -->
+          </div>
+        </div>
+      </div><!-- Ending of problem statement card body-->
+    </div>
+    <div *ngIf="elementId=='two'">
+      <div class="card-body border border-warning">
+        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+      </div>
+    </div>
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">root = [2, 2, 2]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">false</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">root = [3, 1, 4, None, None, 2]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">false</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">root = [8, 3, 10, 1, 6, None, 14, None, None, 4, 7]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">true</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
