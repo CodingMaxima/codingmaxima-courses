@@ -1,24 +1,24 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Next Greater Element</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Next Greater Element</h1>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Next Greater Element</h1>
             <div>
               <span class="company-tag">Google</span>
               <span class="company-tag">Facebook</span>
@@ -27,48 +27,52 @@
               <span class="company-tag">Adobe</span>
               <span class="company-tag">Uber</span>
               <span class="company-tag">LinkedIn</span>
-            </div>
+            </div><!--close of company-tags-->
             <br>
-            <p>Given an array of integers, the Next Greater Element (NGE) of each element is the first element to the
-              right that is greater than the current element. If there is no such element, the output should be -1. The
-              task is to find the Next Greater Element for each element in the array and return the result as an array.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [13, 7, 6, 12]<br>
-                <strong>Output : </strong>[-1, 12, 12, -1]<br>
-                <strong>Explanation : </strong>For the element 13, the next greater element to its right is -1.
-                For the element 7, the next greater element to its right is 12.
-                For the element 6, the next greater element to its right is 12.
-                For the element 12, there is no greater element to its right.
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>
+                Design and implement a solution to find the Next Greater Element (NGE) for each element in a given array of integers. The Next Greater Element for an element is defined as the first element to the right of it that is larger than the current element. If no such element exists, the result for that element should be -1.
+                The task requires you to efficiently determine the Next Greater Element for all elements in the array and return the results as a new array.
               </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong> nums = [4, 5, 2, 25]<br>
-                <strong>Output : </strong>[5, 25, 25, -1]<br>
-                <strong>Explanation : </strong>For the element 4, the next greater element to its right is 5.
-                For the element 5, the next greater element to its right is 25.
-                For the element 2, the next greater element to its right is 25.
-                For the element 25, there is no greater element to its right.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The input array can contain both positive and negative integers.</li>
-              <li>If there is no greater element to the right of an element, the corresponding element in the output
-                array should be -1.</li>
-              <li>The time complexity should be optimized for efficiency, typically O(n) or better.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Starting of examples-->
-        <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            </section><!--closing of content-section-->
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                  <li>The input array can contain both positive and negative integers.</li>
+                  <li>If there is no greater element to the right of an element, the corresponding element in the output array should be -1.
+                  </li>
+                  <li>The time complexity should be optimized for efficiency, typically O(n) or better</li>
+              </ul>
+            </section><!--closing of constraints-section-->
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>nums = [13, 7, 6, 12]<br>
+                  <strong>Output : </strong>[-1, 12, 12, -1]<br>
+                  <br>
+                  <strong>Explanation : </strong><br>For the element 13, the next greater element to its right is -1.<br>
+                  For the element 7, the next greater element to its right is 12.<br>
+                  For the element 6, the next greater element to its right is 12.<br>
+                  For the element 12, there is no greater element to its right.
+                </p>
+              </div>
+             
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>nums = [4, 5, 2, 25]<br>
+                  <strong>Output : </strong>[5, 25, 25, -1]<br>
+                  <br>
+                  <strong>Explanation : </strong><br>For the element 4, the next greater element to its right is 5.<br>
+                  For the element 5, the next greater element to its right is 25.<br>
+                  For the element 2, the next greater element to its right is 25.<br>
+                  For the element 25, there is no greater element to its right
+                </p>
+              </div>
+            </section><!--examples-->     
+            <!-- Starting of examples-->
+            <div class="card-group">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
@@ -82,7 +86,7 @@
             </div>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
@@ -95,24 +99,345 @@
               <p class="card-text">[3, 4, 4, -1]</p>
             </div>
           </div>
+            </div><!-- Ending of problem statement card body-->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
+  </div><!--closing of one-->
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="approach1">Approach1</span>
+        <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="approach2">Approach2</span>
+    </div>
+
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    <!-- Approach 1 Content -->
+    <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4>Algorithm: Find the Next Greater Element(BruteForce Approach)</h4>
+          <ol>
+              <li>Loop through each element <code>i</code> in the array.</li>
+              <li>Initialize <code>next</code> as <code>-1</code> to store the next greater element.</li>
+              <li>Loop through the subsequent elements <code>j</code> in the array starting from <code>i + 1</code>.</li>
+              <li>Check if <code>arr[j]</code> is greater than <code>arr[i]</code>.</li>
+              <li>If true, set <code>next</code> to <code>arr[j]</code> and exit the inner loop.</li>
+              <li>Print the value of <code>next</code>.</li>
+          </ol>
+        </div><!--closing of algorithm div-->
+
+    <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+        </button>
+
+<pre *ngIf="selectedLanguage === 'java'">
+  <pre>
+    <code>
+    <span class="keyword">import</span> java.util.Arrays;
+    
+    <span class="keyword">public class</span> NextGreaterElement &lbrace;
+        <span class="keyword">public static void</span> printNGE(int[] arr) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; arr.length; i++) &lbrace;
+                <span class="keyword">int</span> next = -1;
+                <span class="keyword">for</span> (<span class="keyword">int</span> j = i + 1; j &lt; arr.length; j++) &lbrace;
+                    <span class="keyword">if</span> (arr[j] &gt; arr[i]) &lbrace;
+                        next = arr[j];
+                        <span class="keyword">break</span>;
+                    &rbrace;
+                &rbrace;
+                System.out.println(next);
+            &rbrace;
+        &rbrace;
+    
+        <span class="keyword">public static void</span> main(String[] args) &lbrace;
+            <span class="keyword">int</span>[] arr = &lbrace;1, 3, 2, 4&rbrace;;
+            printNGE(arr);
+        &rbrace;
+    &rbrace;
+
+    <span class="output">output:</span>[3, 4, 4, -1]
+    </code>
+    </pre>
+    
+</pre>
+<pre *ngIf="selectedLanguage === 'python'">
+  <span class="variable">def</span> <span style="color: #005cc5;">printNGE</span>(arr):
+  <span class="variable">for</span> i <span class="variable">in</span> <span style="color: #aa0d91;">range</span>(<span style="color: #aa0d91;">len</span>(arr)):
+      next = -1
+      <span class="variable">for</span> j <span class="variable">in</span> <span style="color: #aa0d91;">range</span>(i+1, <span style="color: #aa0d91;">len</span>(arr)):
+          <span class="variable">if</span> arr[j] > arr[i]:
+              next = arr[j]
+              <span class="variable">break</span>
+      <span style="color: #aa0d91;">print</span>(next)
+
+# Example usage
+<span class="variable">if</span> __name__ == "<span style="color: #005cc5;">__main__</span>":
+  arr = [1, 3, 2, 4]
+  <span style="color: #005cc5;">printNGE</span>(arr)
+
+<span class="output">output:</span>[3, 4, 4, -1]
+</pre>
+    </div><!--closing of code div-->
+    <div class="analysis">
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n^2)</span><br>
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(1)</span>
+    </div><!--closing of analysis div-->
+    </div><!--closing of approach1 div-->
+
+    <!-- Approach 2 Content -->
+    <div *ngIf="elementId2 == 'approach2'">
+    <div class="algorithm">
+      <h4>Algorithm Steps for Next Greater Element</h4>
+      <ol>
+          <li class="step">Create a list <strong>nge</strong> of size <strong>n</strong> (where <strong>n</strong> is the length of <strong>arr</strong>), initialized with -1.</li>
+          <li class="step">Create an empty stack to hold indices of the array.</li>
+          <li class="step">Loop through each element of the array using index <strong>i</strong>.</li>
+          <li class="step">While stack is not empty and the current element is greater than the element at the index stored at the top of the stack:</li>
+          <ul>
+              <li>Pop the index from the stack.</li>
+              <li>Set <strong>nge[pop index]</strong> to the current element (i.e., <strong>arr[i]</strong>).</li>
+          </ul>
+          <li class="step">Push the current index <strong>i</strong> onto the stack.</li>
+          <li class="step">Return the <strong>nge</strong> array, which now contains the next greater element for each position in the input array.</li>
+      </ol>
+    </div><!--closing of algorithm div-->
+        
+    <div class="code">
+        <!-- Language Tabs for Approach 2 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+        </button>
+
+        <pre *ngIf="selectedLanguage === 'java'">
+          <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
+              
+              <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+              <span class="keyword">private int</span> <span class="variable">capacity</span>;
+              <span class="keyword">private int</span> <span class="variable">top</span>;
+      
+              <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+                  <span class="keyword">this</span>.<span class="variable">capacity</span> = <span class="variable">capacity</span>;
+                  <span class="keyword">this</span>.<span class="variable">top</span> = -1;
+                  <span class="keyword">this</span>.<span class="variable">stack</span> = (<span class="keyword">T</span>[]) <span class="keyword">new</span> <span class="keyword">Object</span>[<span class="variable">capacity</span>];
+              &rbrace;
+      
+              <span class="keyword">public boolean</span> isFull() &lbrace;
+                  <span class="keyword">return</span> <span class="variable">top</span> == <span class="variable">capacity</span> - 1;
+              &rbrace;
+      
+              <span class="keyword">public boolean</span> isEmpty() &lbrace;
+                  <span class="keyword">return</span> <span class="variable">top</span> == -1;
+              &rbrace;
+      
+              <span class="keyword">public int</span> size() &lbrace;
+                  <span class="keyword">return</span> <span class="variable">top</span> + 1;
+              &rbrace;
+      
+              <span class="keyword">public void</span> push(<span class="keyword">T</span> <span class="variable">x</span>) &lbrace;
+                  <span class="keyword">if</span> (isFull()) &lbrace;
+                      System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                  &rbrace;
+                  <span class="variable">stack</span>[++<span class="variable">top</span>] = <span class="variable">x</span>;
+              &rbrace;
+          
+              <span class="keyword">public</span> <span class="keyword">T</span> pop() &lbrace;
+                  <span class="keyword">if</span> (isEmpty()) &lbrace;
+                      System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Empty"</span>);
+                      <span class="keyword">return</span> <span class="keyword">null</span>;
+                  &rbrace;
+                  <span class="keyword">T</span> <span class="variable">ele</span> = <span class="variable">stack</span>[<span class="variable">top</span>];
+                  <span class="variable">stack</span>[<span class="variable">top</span>--] = <span class="keyword">null</span>;
+                  <span class="keyword">return</span> <span class="variable">ele</span>;
+              &rbrace;
+      
+              <span class="keyword">public</span> <span class="keyword">T</span> peek() &lbrace;
+                  <span class="keyword">if</span> (isEmpty()) &lbrace;
+                      System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                  &rbrace;
+                  <span class="keyword">return</span> <span class="variable">stack</span>[<span class="variable">top</span>];
+              &rbrace;
+          &rbrace;
+      
+          <span class="keyword">public</span> <span class="keyword">class</span> NextGreaterElement &lbrace;
+              
+              <span class="keyword">public static int</span>[] nextGreaterElement(<span class="keyword">int</span>[] <span class="variable">arr</span>) &lbrace;
+                  <span class="keyword">int</span> n = <span class="variable">arr</span>.<span class="keyword">length</span>;
+                  <span class="keyword">int</span>[] <span class="variable">nge</span> = <span class="keyword">new</span> <span class="keyword">int</span>[n];
+                  Arrays.<span class="keyword">fill</span>(<span class="variable">nge</span>, -1); 
+                  Stack&lt;<span class="keyword">Integer</span>&gt; <span class="variable">stack</span> = <span class="keyword">new</span> Stack&lt;&lt;<span class="keyword">Integer</span>&gt;(10);
+      
+                  <span class="keyword">for</span>(<span class="keyword">int</span> <span class="variable">i</span> = 0; <span class="variable">i</span> &lt; n; <span class="variable">i</span>++) &lbrace;
+                      <span class="keyword">while</span>(!<span class="variable">stack</span>.isEmpty() && <span class="variable">arr</span>[<span class="variable">i</span>] &gt; <span class="variable">arr</span>[<span class="variable">stack</span>.peek()]) &lbrace;
+                          <span class="variable">nge</span>[<span class="variable">stack</span>.pop()] = <span class="variable">arr</span>[<span class="variable">i</span>];
+                      &rbrace;
+                      <span class="variable">stack</span>.push(<span class="variable">i</span>);
+                  &rbrace;
+                  <span class="keyword">return</span> <span class="variable">nge</span>;
+              &rbrace;
+      
+              <span class="keyword">public static void</span> <span class="variable">main</span>(<span class="keyword">String</span>[] <span class="variable">args</span>) &lbrace;
+                  <span class="keyword">int</span>[] <span class="variable">arr</span> = &lbrace;1, 3, 2, 4&rbrace;;
+                  System.<span class="keyword2">out</span>.println(Arrays.<span class="keyword">toString</span>(nextGreaterElement(<span class="variable">arr</span>)));
+              &rbrace;
+          &rbrace;
+      
+          <span class="output">output:</span> [3, 4, 4, -1]
+        </pre>
+      
+        <pre *ngIf="selectedLanguage === 'python'">
+    <span class="variable">class</span> <span style="color: #005cc5;">Stack</span>:
+    <span class="variable">def</span> <span style="color: #005cc5;">__init__</span>(self,capacity):
+        self.capacity = capacity
+        self.stack = [<span class="literal">None</span>] * capacity
+        self.top = -<span class="literal">1</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">is_full</span>(self):
+        <span class="variable">return</span> <span class="variable">self</span>.<span class="variable">top</span> == self.capacity - <span class="literal">1</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">is_empty</span>(self):
+        <span class="variable">return</span> self.<span class="variable">top</span> == -<span class="literal">1</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">size</span>(self):
+        <span class="variable">return</span> self.<span class="variable">top</span> + <span class="literal">1</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">push</span>(self,x):
+        <span class="variable">if</span> self.<span class="variable">is_full</span>():
+            <span class="variable">print</span>(<span class="literal">"Stack is Full"</span>)
+            self.<span class="variable">top</span> += <span class="literal">1</span>
+            self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="variable">x</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">pop</span>(self):
+        <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+            <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+            <span class="variable">return</span> <span class="literal">None</span>
+        <span class="variable">ele</span> = self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+        self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="literal">None</span>
+        self.<span class="variable">top</span> -= <span class="literal">1</span>
+        <span class="variable">return</span> <span class="variable">ele</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">peek</span>(<span class="variable">self</span>):
+        <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+            <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+        <span class="variable">return</span> self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+
+<span class="variable">def</span> <span style="color: #005cc5;">nextGreaterElement</span>(<span class="variable">arr</span>):
+    <span class="variable">n</span> = <span class="variable">len</span>(<span class="variable">arr</span>)
+    <span class="variable">nge</span> = [-<span class="literal">1</span>] * <span class="variable">n</span>
+    <span class="variable">stack</span> = <span class="variable">Stack</span>(<span class="literal">10</span>)
+
+    <span class="variable">for</span> <span class="variable">i</span> <span class="variable">in</span> <span class="variable">range</span>(<span class="variable">n</span>):
+        <span class="variable">while</span> <span class="variable">not</span> <span class="variable">stack</span>.is_empty() <span class="variable">and</span> arr[i] &gt; arr[stack.peek()]:
+            index = stack.pop()
+            nge[index] = arr[i]
+            stack.push(i)
+
+    <span class="variable">return</span> <span class="variable">nge</span>
+
+<span class="variable"># Example usage</span>
+<span class="variable">arr</span> = [<span class="literal">1</span>, <span class="literal">3</span>, <span class="literal">2</span>, <span class="literal">4</span>]
+<span style="color: #aa0d91;">print</span>(<span class="variable">nextGreaterElement</span>(<span class="variable">arr</span>))
+
+    <span class="output">output:</span>[3, 4, 4, -1]
+        </pre>
+    </div><!--clsoing of code div-->
+    <div class="analysis">
+        <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n)</span><br>
+        <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(n)</span>
+    </div><!--closing of analysis div-->
+    </div>
+    </div>
   </div>
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    <pre *ngIf="selectedLanguage === 'java'">
+      <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
+          
+          <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+          <span class="keyword">private int</span> <span class="variable">capacity</span>;
+          <span class="keyword">private int</span> <span class="variable">top</span>;
+  
+          <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+              <span class="keyword">this</span>.<span class="variable">capacity</span> = <span class="variable">capacity</span>;
+              <span class="keyword">this</span>.<span class="variable">top</span> = -1;
+              <span class="keyword">this</span>.<span class="variable">stack</span> = (<span class="keyword">T</span>[]) <span class="keyword">new</span> <span class="keyword">Object</span>[<span class="variable">capacity</span>];
+          &rbrace;
+  
+          <span class="keyword">public boolean</span> isFull() &lbrace;
+              <span class="keyword">return</span> <span class="variable">top</span> == <span class="variable">capacity</span> - 1;
+          &rbrace;
+  
+          <span class="keyword">public boolean</span> isEmpty() &lbrace;
+              <span class="keyword">return</span> <span class="variable">top</span> == -1;
+          &rbrace;
+  
+          <span class="keyword">public int</span> size() &lbrace;
+              <span class="keyword">return</span> <span class="variable">top</span> + 1;
+          &rbrace;
+  
+          <span class="keyword">public void</span> push(<span class="keyword">T</span> <span class="variable">x</span>) &lbrace;
+              <span class="keyword">if</span> (isFull()) &lbrace;
+                  System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+              &rbrace;
+              <span class="variable">stack</span>[++<span class="variable">top</span>] = <span class="variable">x</span>;
+          &rbrace;
+      
+          <span class="keyword">public</span> <span class="keyword">T</span> pop() &lbrace;
+              <span class="keyword">if</span> (isEmpty()) &lbrace;
+                  System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Empty"</span>);
+                  <span class="keyword">return</span> <span class="keyword">null</span>;
+              &rbrace;
+              <span class="keyword">T</span> <span class="variable">ele</span> = <span class="variable">stack</span>[<span class="variable">top</span>];
+              <span class="variable">stack</span>[<span class="variable">top</span>--] = <span class="keyword">null</span>;
+              <span class="keyword">return</span> <span class="variable">ele</span>;
+          &rbrace;
+  
+          <span class="keyword">public</span> <span class="keyword">T</span> peek() &lbrace;
+              <span class="keyword">if</span> (isEmpty()) &lbrace;
+                  System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+              &rbrace;
+              <span class="keyword">return</span> <span class="variable">stack</span>[<span class="variable">top</span>];
+          &rbrace;
+      &rbrace;
+  
+      <span class="keyword">public</span> <span class="keyword">class</span> NextGreaterElement &lbrace;
+          
+          <span class="keyword">public static int</span>[] nextGreaterElement(<span class="keyword">int</span>[] <span class="variable">arr</span>) &lbrace;
+              <span class="keyword">int</span> n = <span class="variable">arr</span>.<span class="keyword">length</span>;
+              <span class="keyword">int</span>[] <span class="variable">nge</span> = <span class="keyword">new</span> <span class="keyword">int</span>[n];
+              Arrays.<span class="keyword">fill</span>(<span class="variable">nge</span>, -1); 
+              Stack&lt;<span class="keyword">Integer</span>&gt; <span class="variable">stack</span> = <span class="keyword">new</span> Stack&lt;&lt;<span class="keyword">Integer</span>&gt;(10);
+  
+              <span class="keyword">for</span>(<span class="keyword">int</span> <span class="variable">i</span> = 0; <span class="variable">i</span> &lt; n; <span class="variable">i</span>++) &lbrace;
+                  <span class="keyword">while</span>(!<span class="variable">stack</span>.isEmpty() && <span class="variable">arr</span>[<span class="variable">i</span>] &gt; <span class="variable">arr</span>[<span class="variable">stack</span>.peek()]) &lbrace;
+                      <span class="variable">nge</span>[<span class="variable">stack</span>.pop()] = <span class="variable">arr</span>[<span class="variable">i</span>];
+                  &rbrace;
+                  <span class="variable">stack</span>.push(<span class="variable">i</span>);
+              &rbrace;
+              <span class="keyword">return</span> <span class="variable">nge</span>;
+          &rbrace;
+  
+          <span class="keyword">public static void</span> <span class="variable">main</span>(<span class="keyword">String</span>[] <span class="variable">args</span>) &lbrace;
+              <span class="keyword">int</span>[] <span class="variable">arr</span> = &lbrace;1, 3, 2, 4&rbrace;;
+              System.<span class="keyword2">out</span>.println(Arrays.<span class="keyword">toString</span>(nextGreaterElement(<span class="variable">arr</span>)));
+          &rbrace;
+      &rbrace;
+  
+      <span class="output">output:</span> [3, 4, 4, -1]
+    </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">
