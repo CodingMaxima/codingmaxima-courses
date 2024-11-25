@@ -1,0 +1,303 @@
+<div class="card card-body">
+  <h3 class="global-component-heading">Stack Implementation</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+      data-hover="Practice">Practice</span>
+  </div>
+
+  <div *ngIf="elementId=='one'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Implement Stack Using Array</h1>
+            <div>
+              <span class="company-tag">Amazon</span>
+              <span class="company-tag">Microsoft</span>
+              <span class="company-tag">Walmart</span>
+              <span class="company-tag">SAP Labs</span>
+              <span class="company-tag">Goldman Sachs</span>
+              <span class="company-tag">Snapdeal</span>
+              <span class="company-tag">Flipkart</span>
+              <span class="company-tag">D. E. Shaw &amp; Co.</span>
+            </div><!--company tags div-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>
+                  Design and implement a <strong>Stack</strong> data structure using arrays that strictly adheres to the <strong>Last-In-First-Out (LIFO)</strong> principle. The stack should efficiently support a comprehensive set of standard operations, including insertion,deletion, and inspection of elements. This implementation is intended for use in scenarios requiring reversible workflows or temporary storage, such as expression evaluation, backtracking algorithms, and undo mechanisms.
+              </p>
+            </section><!--problem statement section-->
+            <section class="content-section">
+            <h5><strong>Operations</strong></h5>
+            <ul>
+                <li><strong>Push(x):</strong> Insert an element <code>x</code> onto the top of the stack. Ensure 
+                that this operation is handled efficiently, with proper checks to prevent overflow.</li>
+                <li><strong>Pop():</strong> Remove and return the element at the top of the stack. If the stack is empty, 
+                handle the underflow condition gracefully, returning an appropriate message or exception.</li>
+                <li><strong>Peek():</strong> Retrieve the topmost element without removing it. This operation should return 
+                a clear indication if the stack is empty.</li>
+                <li><strong>isEmpty():</strong> Check if the stack contains any elements. Return a boolean indicating 
+                whether the stack is empty.</li>
+                <li><strong>isFull():</strong> Determine if the stack has reached its maximum storage capacity and return 
+                a boolean result.</li>
+            </ul>
+            </section><!--operations section-->
+            <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+              <li>The stack is to be implemented using a fixed-size array with a predefined capacity.</li>
+              <li>Boundary conditions, such as pushing to a full stack or popping from an empty stack, 
+              must be handled robustly with clear error reporting or exceptions.</li>
+              <li>All these operations should execute in O(1) time complexity.</li>
+              <li>The elements of the stack can be integers or any comparable data type.</li>
+          </ul>
+            </section><!--constraints section-->
+            <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>Push(5);
+                Push(3);
+                Push(7);
+                Push(2);
+                Pop();
+                Peek();
+                <br>
+                <strong>Output Explanation : </strong><br>We pushed elements 5, 3, 7, and 2 onto the stack.Now the stack is [5,3,7,2].
+                Then called the Pop(), so 2 will be removed , Then called Peek() which return the top element i.e 7 but it is not removed.
+              </p>
+            </div>
+           
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>
+                isEmpty();
+                Push(15);
+                Push(32);
+                Push(67);
+                Push(24);
+                isFull();
+                Pop();
+                Pop();
+                <br>
+                <strong>Output Explanation : </strong><br>The isEmpty() method return true as stack is empty then We pushed elements 15, 32, 67, and 24 onto the stack.Then isFull() will return true/false based on size of the stack.Then called Pop() two times,so 24 and 67 will be removed from the stack and the final stack contains [15,32].
+              </p>
+            </div>
+            </section><!--examples-->
+        </div><!--end of card-body-->
+    </div><!--end of card-->
+  </div><!--end of one-->   
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="code">
+            <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+            </button>
+            <pre *ngIf="selectedLanguage === 'java'">
+              <p id="program-heading"><strong>This is a simple Java implementation of a generic Stack class using Array</strong></p>
+        
+        <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
+          
+            <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+            <span class="keyword">private int</span> <span class="variable">capacity</span>;
+            <span class="keyword">private int</span> <span class="variable">top</span>;
+          
+            <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+                <span class="keyword">this</span>.capacity = capacity;
+               <span class="keyword"> this</span>.top = -1;
+                <span class="keyword">this</span>.stack = (T[]) <span class="keyword">new</span> Object[capacity];
+            &rbrace;
+          
+            <span class="keyword">public boolean</span> isFull() &lbrace;
+                <span class="keyword">return</span> top == capacity - 1;
+            &rbrace;
+          
+            <span class="keyword">public boolean</span> isEmpty() &lbrace;
+                <span class="keyword">return</span> top == -1;
+            &rbrace;
+          
+            <span class="keyword">public int</span> size() &lbrace;
+                <span class="keyword">return</span> top + 1;
+            &rbrace;
+          
+            <span class="keyword">public void</span> push(T x) &lbrace;
+                <span class="keyword">if</span> (isFull()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                stack[++top] = x;
+            &rbrace;
+        
+            <span class="keyword">public</span> T pop() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.out.println(<span class="keyword2">"Stack is Empty"</span>);
+                    <span class="keyword">return</span> null;
+                &rbrace;
+                T ele = stack[top];
+                stack[top--] = null;
+                <span class="keyword">return</span> ele;
+            &rbrace;
+          
+            <span class="keyword">public</span> T peek() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.out.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                <span class="keyword">return</span> stack[top];
+            &rbrace;
+          
+            <span class="keyword">public void</span> displayStack() &lbrace;
+                <span class="keyword">for</span> (T t : stack) &lbrace;
+                   <span class="keyword"> if </span>(t != <span class="keyword">null</span>)
+                        System.<span class="keyword2">out</span>.print(t + " ");
+                &rbrace;
+                System.<span class="keyword2">out</span>.println();
+            &rbrace;
+          
+            <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                Stack&lt;Integer&gt; st = <span class="keyword">new</span> Stack&lt;&gt;(10);
+                st.push(10);
+                st.push(20);
+                st.push(15);
+                st.displayStack();
+                System.<span class="keyword2">out</span>.println(st.pop());
+                System.<span class="keyword2">out</span>.println(st.peek());
+                System.<span class="keyword2">out</span>.println(st.isEmpty());
+                System.<span class="keyword2">out</span>.println(st.isFull());
+                System.<span class="keyword2">out</span>.println(st.size());
+            &rbrace;
+        
+        &rbrace;
+
+        <span class="output">Output:</span>
+          10 20 15 
+          15
+          20
+          false
+          false
+          2
+         
+        
+            </pre><!--closing of java-->
+            <pre *ngIf="selectedLanguage === 'python'">
+              <span class="variable">from</span> typing <span class="variable">import</span> Generic, TypeVar, List
+          
+              <span class="comments"># Define a type variable to make the Stack generic</span>
+          
+              T = TypeVar('T')
+          
+              <span class="variable">class</span> Stack(Generic[T]):
+                  <span class="variable">def</span> <span class="keyword1">__init__</span>(self):
+                      self._stack: List[T] = []  <span class="comments"># Internal list to store stack elements</span>
+          
+                  <span class="variable">def</span> <span class="variable">push</span>(self, item: T) -> <span class="variable">None</span>:
+                      <span class="comments">"""Push an item onto the stack."""</span>
+                      self._stack.append(item)
+          
+                  <span class="variable">def</span> <span class="keyword1">pop</span>(self) -> T:
+                      <span class="comments">"""Remove and return the top item from the stack. Raise IndexError if the stack is empty."""</span>
+                      <span class="variable">if</span> self.is_empty():
+                          <span class="variable">raise</span> <span class="keyword">IndexError</span>(<span class="comments">"pop from empty stack"</span>)
+                      <span class="variable">return</span> self._stack.pop()
+          
+                  <span class="variable">def</span> <span class="keyword1">peek</span>(self) -> T:
+                      <span class="comments">"""Return the top item from the stack without removing it. Raise IndexError if the stack is empty."""</span>
+                      <span class="variable">if</span> self.is_empty():
+                          <span class="variable">raise</span> <span class="keyword">IndexError</span>(<span class="comments">"peek from empty stack"</span>)
+                      <span class="variable">return</span> self._stack[-1]
+          
+                  <span class="variable">def</span> <span class="keyword1">is_empty</span>(self) -> <span class="keyword">bool</span>:
+                      <span class="comments">"""Return True if the stack is empty, otherwise False."""</span>
+                      <span class="variable">return</span> <span class="keyword">len</span>(self._stack) == 0
+          
+                  <span class="variable">def</span> <span class="variable">size</span>(self) -> <span class="keyword">int</span>:
+                      <span class="comments">"""Return the number of items in the stack."""</span>
+                      <span class="variable">return</span> <span class="keyword">len</span>(self._stack)
+          
+              <span class="comments"># Example usage</span>
+              <span class="variable">if</span> __name__ == <span class="comments">"__main__"</span>:
+                  stack = Stack[<span class="keyword">int</span>]()  <span class="comments"># Create a stack for integers</span>
+                  stack.push(10)
+                  stack.push(20)
+                  <span class="keyword">print</span>(<span class="comments">"Top element:"</span>, stack.peek())  <span class="comments"># Output: Top element: 20</span>
+                  <span class="keyword">print</span>(<span class="comments">"Stack size:"</span>, stack.size())  <span class="comments"># Output: Stack size: 2</span>
+                  <span class="keyword">print</span>(<span class="comments">"Popped element:"</span>, stack.pop())  <span class="comments"># Output: Popped element: 20</span>
+                  <span class="keyword">print</span>(<span class="comments">"Is stack empty?"</span>, stack.is_empty())  <span class="comments"># Output: Is stack empty? False</span>
+          </pre>
+          <!--closing of python-->
+      </div><!--closing of code-->
+    </div>
+  </div><!-- end of two-->
+
+  <div *ngIf="elementId=='three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+      <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+    </div>
+  </div><!--end of three-->
+  <div *ngIf="elementId=='four'">
+    <div class="card-body">
+
+      <!-- Starting of test cases -->
+      <div class="card-group">
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Push(4);
+              Push(1);
+              Push(2);
+              Push(2);
+              Push(3);
+              Pop();
+              GetMin();</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">1</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Push(9);
+              Push(8);
+              Pop();
+              Push(7);
+              GetMin();</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">7</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">Push(6);
+              GetMin();</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">6</p>
+          </div>
+        </div>
+      </div> <!-- Ending of test cases -->
+
+    </div>
+  </div><!-- end of four-->
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div><!--end of five-->
+
+</div><!-- Ending of problem statement card body-->

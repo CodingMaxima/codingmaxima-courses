@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { GetminimumComponent } from './getminimum/getminimum.component';
+import { StackimplementationComponent } from './stackimplementation/stackimplementation.component';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from 'src/app/shared-module/shared.module';
 import { SpirallevelorderComponent } from './spirallevelorder/spirallevelorder.component';
@@ -18,7 +18,7 @@ import { CelebratyproComponent } from './celebratypro/celebratypro.component';
 
 @NgModule({
   declarations: [
-    GetminimumComponent,
+    StackimplementationComponent,
     SpirallevelorderComponent,
     MaxrectangleComponent,
     NextgreaterComponent,
@@ -34,7 +34,7 @@ import { CelebratyproComponent } from './celebratypro/celebratypro.component';
     CommonModule,
     SharedModule,
     RouterModule.forRoot([
-      {path:"ds-algo/stacks/getminimum", component:GetminimumComponent},
+      {path:"ds-algo/stacks/stackimplementation", component:StackimplementationComponent},
       {path:"ds-algo/stacks/spirallevelorder", component:SpirallevelorderComponent},
       {path:"ds-algo/stacks/maxrectangle", component:MaxrectangleComponent},
       {path:"ds-algo/stacks/nextgreater", component:NextgreaterComponent},

@@ -1,0 +1,102 @@
+#questionheading{
+    color: #004080;
+    font-weight: bold;
+}
+
+#program-heading{
+    color: #222222;
+    padding: 15px;
+    margin: 20px 0;
+    font-size: 18px;
+    text-align: center;
+}
+
+.content-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-left: 4px solid #0056b3;
+    background-color: #fefefe;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.content-section h2, .content-section h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.content-section ul {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.content-section ul li {
+    margin-bottom: 5px;
+}
+
+.content-section p {
+    margin: 10px 0;
+}
+
+.example{
+    background-color: #f4f4f4;//#e6f2ff;
+    border-left: 2px solid #004080;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.keyword {
+    color: #aa0d91;
+    font-weight: bold;
+}
+
+.keyword1 {
+    color: #5c2699;
+}
+
+.comments {
+    color: #007400;
+    font-style: italic;
+    font-size: small;
+}
+
+.comment {
+    color: #007400;
+    font-style: italic;
+    font-size: small;
+}
+
+.variable {
+    color: rgb(238, 80, 23);
+}
+
+.output {
+    color: #056adc;
+}
+
+.language-button {
+    display: inline-block;
+    padding: 4px 10px;
+    margin: 0 5px;
+    font-size: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f1f1f1;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Active button styling */
+.language-button.active {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Optional hover effect for buttons */
+.language-button:hover {
+    background-color: #e0e0e0;
+}  
+  
+  
+  
+  

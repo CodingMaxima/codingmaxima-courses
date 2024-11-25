@@ -68,7 +68,7 @@ export class DsAlgoMapData {
     {
       name: "Stacks",
       lessons: [
-        { name: "Get minimum element from stack", url: "ds-algo/stacks/getminimum" },
+        { name: "Implement Stack using Array", url: "ds-algo/stacks/stackimplementation" },
         { name: "Level order traversal in spiral form", url: "ds-algo/stacks/spirallevelorder" },
         { name: "Max rectangle(hard)", url: "ds-algo/stacks/maxrectangle" },
         { name: "Next Greater Element", url: "ds-algo/stacks/nextgreater" },
