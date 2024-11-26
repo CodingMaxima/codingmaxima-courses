@@ -1,24 +1,24 @@
 <div class="card card-body">
   <h3 class="global-component-heading">The Celebrity Problem</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>The Celebrity Problem</h1>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">The Celebrity Problem</h1>
             <div>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Microsoft</span>
@@ -27,54 +27,66 @@
               <span class="company-tag">Yahoo</span>
               <span class="company-tag">IBM</span>
               <span class="company-tag">Kuliza</span>
-            </div>            
+            </div><!--close of company-tags-->
             <br>
-            <p>In the Celebrity Problem, imagine you're at a party with a group of people, and there may be one person
-              who is widely known by everyone but doesn't know anyone themselves. This person is the "celebrity". You're
-              given a group of people represented by a matrix or array, where each person is labeled with an index or
-              ID. The matrix indicates who knows whom: a value of 1 means person A knows person B, while 0 means they
-              don't. our output should be the index or ID of the celebrity, if one exists. If there's no celebrity,
-              you'll return a special value like -1.
-            </p>
-            <pre>
-                 0 1 2 3 4
-                 | | | | |
-            0 -- 0 1 0 <b>1</b> 1
-            1 -- 0 0 0 <b>1</b> 1
-            2 -- 0 1 0 <b>1</b> 0
-            <b>3</b> -- 0 0 0 0 0
-            4 -- 1 0 1 <b>1</b> 0
-            </pre>
-            <p>As in the above matrix '3' is known by every one but '3' does not know anyone in the party.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>matrix = [[0, 1, 0], [0, 0, 0], [1, 1, 0]]<br>
-                <strong>Output : </strong>1<br>
-                <strong>Explanation : </strong>Person id=2 knows Person id=1 and Person id=0 also knows Person id=1, but Person id=1 does not know anybody. Hence, Person 1 is the celebrity.
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>
+                Design and implement an algorithm to identify the "celebrity" in a group of people at a party. A celebrity is defined as a person who is known by everyone but does not know anyone themselves.<br>
+                You are given a matrix M of size N x N, where each entry M[i][j] is either 1 or 0:
               </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>matrix = [[0, 1, 0], [1, 0, 1], [0, 0, 0]]<br>
-                <strong>Output : </strong>-1<br>
-                <strong>Explanation : </strong>There is no person who is known by everyone without knowing anyone.
+                <ul>
+                <li>M[i][j] = 1 means that person i knows person j.</li>
+                <li>M[i][j] = 0 means that person i does not know person j.</li>
+                </ul>
+              <p>
+                The task is to determine the index or ID of the celebrity, if one exists. If there's no celebrity,you'll return a special value like -1.  
               </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Each person in the group is unique, and there's at most one celebrity.</li>
-              <li>The space complexity should be typically O(n) or better.</li>
-              <li>The time complexity should be optimized for efficiency, typically O(n) or better.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Starting of examples-->
-        <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            </section><!--closing of content-section-->
+            <section class="">
+              <pre>
+                0 1 2 3 4
+                | | | | |
+           0 -- 0 1 0 <b>1</b> 1
+           1 -- 0 0 0 <b>1</b> 1
+           2 -- 0 1 0 <b>1</b> 0
+           <b>3</b> -- 0 0 0 0 0
+           4 -- 1 0 1 <b>1</b> 0
+           </pre>
+           <p>As in the above matrix '3' is known by every one but '3' does not know anyone in the party.</p>
+            </section><!--closing of diagram section-->
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                  <li>Each person in the group is unique, and there's at most one celebrity.</li>
+                  <li>The matrix M satisfies M[i][i] = 0 for all i (a person does not know themselves).</li>
+                  <li>The space complexity should be typically O(n) or better.
+                  </li>
+                  <li>The time complexity should be optimized for efficiency, typically O(n) or better.</li>
+              </ul>
+            </section><!--closing of constraints-section-->
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>matrix = [[0, 1, 0], [0, 0, 0], [1, 1, 0]]<br>
+                  <strong>Output : </strong>1<br>
+                  <br>
+                  <strong>Explanation : </strong><br>Person id=2 knows Person id=1 and Person id=0 also knows Person id=1, but Person id=1 does not know anybody. Hence, Person 1 is the celebrity.
+                </p>
+              </div>
+             
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>matrix = [[0, 1, 0], [1, 0, 1], [0, 0, 0]]<br>
+                  <strong>Output : </strong>-1<br>
+                  <br>
+                  <strong>Explanation : </strong><br>There is no person who is known by everyone without knowing anyone.
+                </p>
+              </div>
+            </section><!--examples-->     
+            <!-- Starting of examples-->
+            <div class="card-group">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
@@ -88,7 +100,7 @@
             </div>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
@@ -101,31 +113,498 @@
               <p class="card-text">1</p>
             </div>
           </div>
+            </div><!-- Ending of problem statement card body-->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
+  </div><!--closing of one-->
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
-  </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+        <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
     </div>
-  </div>
+
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    <!-- Approach 1 Content -->
+    <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4>Algorithm: Steps to Identify the Celebrity(Efficient Approach)</h4>
+          <ol>
+            <li>Create a stack and push the IDs of all individuals into it.</li>
+            <li>Repeat the following steps while the stack contains more than one element:
+            <ul>
+              <li>Remove the top two elements from the stack, labeling them as <strong>A</strong> and <strong>B</strong>.</li>
+              <li>If <strong>A</strong> knows <strong>B</strong>, <strong>A</strong> cannot be the celebrity. Push <strong>B</strong> back into the stack.</li>
+              <li>If <strong>A</strong> does not know <strong>B</strong>, <strong>B</strong> cannot be the celebrity. Push <strong>A</strong> back into the stack.</li>
+            </ul>
+            </li>
+            <li>After the loop ends, the last remaining element in the stack is the potential celebrity.</li>
+            <li>Verify the potential celebrity by:
+            <ul>
+              <li>Counting the number of people who know the potential celebrity.</li>
+              <li>Counting the number of people the potential celebrity knows.</li>
+            </ul>
+          </li>
+        <li>If the number of people who know the celebrity is <code>n-1</code> and the celebrity knows no one, return the celebrity's ID. Otherwise, return <code>-1</code>.</li>
+        </ol>
+        <p><strong>Hint:</strong><br>
+          If A knows B, then A can’t be a celebrity. Discard A, and B may be celebrity.<br>
+          If A doesn’t know B, then B can’t be a celebrity. Discard B, and A may be celebrity.
+        </p>
+        </div><!--closing of algorithm div-->
+
+    <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+        </button>
+
+        <pre *ngIf="selectedLanguage === 'java'">
+          <pre>
+            <code>
+          <span class="keyword">class</span> Stack&lt;T&gt; &lbrace;
+                <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+                <span class="keyword">private int</span> <span class="variable">capacity</span>;
+                <span class="keyword">private int</span> <span class="variable">top</span>;
+              
+                <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+                  <span class="keyword">this</span>.capacity = capacity;
+                  <span class="keyword">this</span>.top = -1;
+                  <span class="keyword">this</span>.stack = (T[]) <span class="keyword">new</span> Object[capacity];
+                &rbrace;
+              
+                <span class="keyword">public boolean</span> isFull() &lbrace;
+                  <span class="keyword">return</span> top == capacity - 1;
+                &rbrace;
+              
+                <span class="keyword">public boolean</span> isEmpty() &lbrace;
+                  <span class="keyword">return</span> top == -1;
+                &rbrace;
+              
+                <span class="keyword">public int</span> size() &lbrace;
+                  <span class="keyword">return</span> top + 1;
+                &rbrace;
+              
+                <span class="keyword">public void</span> push(T x) &lbrace;
+                  <span class="keyword">if</span> (isFull()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                  &rbrace;
+                  stack[++top] = x;
+                &rbrace;
+            
+                <span class="keyword">public</span> T pop() &lbrace;
+                  <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.out.println(<span class="keyword2">"Stack is Empty"</span>);
+                    <span class="keyword">return</span> null;
+                  &rbrace;
+                  T ele = stack[top];
+                  stack[top--] = null;
+                  <span class="keyword">return</span> ele;
+                &rbrace;
+              
+                <span class="keyword">public</span> T peek() &lbrace;
+                  <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.out.println(<span class="keyword2">"Stack is Empty"</span>);
+                  &rbrace;
+                  <span class="keyword">return</span> stack[top];
+                &rbrace;
+              &rbrace;
+        
+          <span class="keyword">public class</span> CelebrityProblem &lbrace;
+                <span class="keyword">public static boolean</span> knows(int a, int b, int[][] matrix) &lbrace;
+                  <span class="keyword">return</span> matrix[a][b] == 1;
+                &rbrace;
+        
+                <span class="keyword">public static int</span> findCelebrity(int n, int[][] matrix) &lbrace;
+                  Stack&lt;Integer&gt; stack = <span class="keyword">new</span> Stack&lt;&gt;(10);
+                  <span class="keyword">int</span> C;
+        
+                  <span class="keyword">for</span> (int i = 0; i &lt; n; i++) &lbrace;
+                    stack.push(i);
+                  &rbrace;
+        
+                  <span class="keyword">while</span> (stack.size() &gt; 1) &lbrace;
+                    <span class="keyword">int</span> A = stack.pop();
+                    <span class="keyword">int</span> B = stack.pop();
+                    <span class="keyword">if</span> (knows(A, B, matrix)) &lbrace;
+                      stack.push(B);
+                    &rbrace;
+                    <span class="keyword">else</span> &lbrace;
+                      stack.push(A);
+                    &rbrace;
+                  &rbrace;
+        
+                  C = stack.pop();
+        
+                  <span class="keyword">for</span> (int i = 0; i &lt; n; i++) &lbrace;
+                    <span class="keyword">if</span> ((C != i) && (knows(C, i, matrix) || !knows(i, C, matrix))) &lbrace;
+                      <span class="keyword">return</span> -1;
+                    &rbrace;
+                  &rbrace;
+        
+                  <span class="keyword">return</span> C;
+                &rbrace;
+        
+            <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                  <span class="keyword">int</span> n = 4;
+                  <span class="keyword">int</span>[][] matrix = &lbrace;
+                    &lbrace; 0, 0, 1, 0 &rbrace;,
+                    &lbrace; 0, 0, 1, 0 &rbrace;,
+                    &lbrace; 0, 1, 0, 0 &rbrace;,
+                    &lbrace; 0, 0, 1, 0 &rbrace;
+                  &rbrace;;
+        
+                  <span class="keyword">int</span> id = findCelebrity(n, matrix);
+                  <span class="keyword">if</span> (id == -1) 
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"No celebrity"</span>);
+                  <span class="keyword">else</span>
+                    System.<span class="keyword2">out</span>.println(id + <span class="keyword2">" : is a celebrity"</span>);
+                &rbrace;
+              &rbrace;
+        
+              <span class="output">output:</span> No celebrity
+            </code>
+          </pre>
+        </pre><!--closing of java-->
+        <pre *ngIf="selectedLanguage === 'python'">
+        <span class="variable">class</span> <span style="color: #005cc5;">Stack</span>:
+              <span class="variable">def</span> <span style="color: #005cc5;">__init__</span>(self,capacity):
+                  self.capacity = capacity
+                  self.stack = [<span class="literal">None</span>] * capacity
+                  self.top = -<span class="literal">1</span>
+          
+              <span class="variable">def</span> <span style="color: #005cc5;">is_full</span>(self):
+                  <span class="variable">return</span> <span class="variable">self</span>.<span class="variable">top</span> == self.capacity - <span class="literal">1</span>
+          
+              <span class="variable">def</span> <span style="color: #005cc5;">is_empty</span>(self):
+                  <span class="variable">return</span> self.<span class="variable">top</span> == -<span class="literal">1</span>
+          
+              <span class="variable">def</span> <span style="color: #005cc5;">size</span>(self):
+                  <span class="variable">return</span> self.<span class="variable">top</span> + <span class="literal">1</span>
+          
+              <span class="variable">def</span> <span style="color: #005cc5;">push</span>(self,x):
+                  <span class="variable">if</span> self.<span class="variable">is_full</span>():
+                      <span class="variable">print</span>(<span class="literal">"Stack is Full"</span>)
+                      self.<span class="variable">top</span> += <span class="literal">1</span>
+                      self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="variable">x</span>
+          
+              <span class="variable">def</span> <span style="color: #005cc5;">pop</span>(self):
+                  <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+                      <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+                      <span class="variable">return</span> <span class="literal">None</span>
+                  <span class="variable">ele</span> = self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+                  self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="literal">None</span>
+                  self.<span class="variable">top</span> -= <span class="literal">1</span>
+                  <span class="variable">return</span> <span class="variable">ele</span>
+          
+              <span class="variable">def</span> <span style="color: #005cc5;">peek</span>(<span class="variable">self</span>):
+                  <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+                      <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+                  <span class="variable">return</span> self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+          
+           
+        <span class="variable">def</span> knows(a, b, matrix):
+              <span class="variable">return</span>matrix[a][b] == 1
+          
+        <span class="variable">def</span> find_celebrity(n, matrix):
+              stack = Stack(n)
+              
+              <span class="variable">for</span> i <span class="variable">in</span> range(n):
+                  stack.push(i)
+              
+              <span class="variable">while</span> stack.size() > 1:
+                  A = stack.pop()
+                  B = stack.pop()
+                  <span class="variable">if</span> knows(A, B, matrix):
+                      stack.push(B)
+                  <span class="variable">else</span>:
+                      stack.push(A)
+              
+              C = stack.pop()
+              
+              <span class="variable">for</span>i <span class="variable">in</span> range(n):
+                  <span class="variable">if</span> C != i <span class="variable">and</span>(knows(C, i, matrix) <span class="variable">or not</span> knows(i, C, matrix)):
+                      <span class="variable">return</span> -1
+              
+              <span class="variable">return</span> C
+          
+          matrix = [
+              [0, 0, 1, 0],
+              [0, 0, 1, 0],
+              [0, 1, 0, 0],
+              [0, 0, 1, 0]
+          ]
+          
+          n = 4
+          id = find_celebrity(n, matrix)
+          <span class="variable">if</span> id == -1:
+              <span class="keyword">print</span>("No celebrity")
+          <span class="variable">else</span>:
+              <span class="keyword">print</span>(f"&lbrace;id&rbrace; : is a celebrity")
+          
+      <span class="output">output:</span>No celebrity
+        </pre><!--closing of python-->
+    </div><!--closing of code div-->
+    <div class="analysis">
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n)</span><br>
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(n)</span>
+    </div><!--closing of analysis div-->
+    </div><!--closing of approach1 div-->
+
+    <!-- Approach 2 Content -->
+    <div *ngIf="elementId2 == 'approach2'">
+    <div class="algorithm">
+      <h4>Algorithm Steps to Identify the Celebrity Using Two Indices</h4>
+<ol>
+    <li>Initialize two pointers: <code>i</code> to <code>0</code> and <code>j</code> to <code>n-1</code>.</li>
+    <li>Run a loop while <code>i</code> is less than <code>j</code>:
+        <ul>
+            <li>If <code>i</code> knows <code>j</code>, then <code>i</code> cannot be the celebrity. Increment <code>i</code> by 1.</li>
+            <li>If <code>i</code> does not know <code>j</code>, then <code>j</code> cannot be the celebrity. Decrement <code>j</code> by 1.</li>
+        </ul>
+    </li>
+    <li>After the loop, assign <code>i</code> as the potential celebrity candidate.</li>
+    <li>Verify the candidate by:
+        <ul>
+            <li>Running a loop from <code>0</code> to <code>n-1</code>.</li>
+            <li>Checking if the candidate knows anyone or if there is someone who does not know the candidate.</li>
+        </ul>
+    </li>
+    <li>If either condition fails during verification, return <code>-1</code>.</li>
+    <li>If the loop completes successfully, the candidate is confirmed to be the celebrity. Return their ID.</li>
+</ol>
+    </div><!--closing of algorithm div-->
+        
+    <div class="code">
+        <!-- Language Tabs for Approach 2 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+        </button>
+
+        <pre *ngIf="selectedLanguage === 'java'">
+          <pre>
+            <code>
+              <span class="keyword">public</span> <span class="keyword">class</span> CelebrityProblem &lbrace;
+          
+                <span class="keyword">static int</span> celebrity(<span class="keyword">int</span>[][] matrix, <span class="keyword">int</span> n) &lbrace;
+                  <span class="keyword">int</span> i = 0, j = n - 1;
+                  <span class="keyword">while</span> (i &lt; j) &lbrace;
+                    <span class="keyword">if</span> (matrix[j][i] == 1) 
+                      j--;
+                    <span class="keyword">else</span> 
+                      i++;
+                  &rbrace;
+          
+                  <span class="keyword">int</span> candidate = i;
+          
+                  <span class="keyword">for</span> (i = 0; i &lt; n; i++) &lbrace;
+                    <span class="keyword">if</span> (i != candidate) &lbrace;
+                      <span class="keyword">if</span> (matrix[i][candidate] == 0 || matrix[candidate][i] == 1)
+                        <span class="keyword">return</span> -1;
+                    &rbrace;
+                  &rbrace;
+          
+                  <span class="keyword">return</span> candidate;
+                &rbrace;
+          
+                <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                  <span class="keyword">int</span> n = 4;
+                  <span class="keyword">int</span>[][] matrix = &lbrace; 
+                    &lbrace; 0, 0, 1, 0 &rbrace;, 
+                    &lbrace; 0, 0, 1, 0 &rbrace;, 
+                    &lbrace; 0, 0, 0, 0 &rbrace;, 
+                    &lbrace; 0, 0, 1, 0 &rbrace; 
+                  &rbrace;;
+          
+                  <span class="keyword">int</span> celebId = celebrity(matrix, n);
+          
+                  <span class="keyword">if</span> (celebId == -1)
+                    System.out.println(<span class="keyword2">"No celebrity"</span>);
+                  <span class="keyword">else</span> 
+                    System.out.println(<span class="keyword2">"celebrity ID "</span> + celebId);
+                &rbrace;
+              &rbrace;
+            </code>
+          </pre>
+          
+        <span class="output">output:</span> celebrity Id 2
+        </pre>
+      
+        <pre *ngIf="selectedLanguage === 'python'">
+
+              <span class="variable">def</span> celebrityProblem(matrix, n):
+                  i, j = 0, n - 1
+                  <span class="variable">while</span> i &lt; j:
+                      <span class="variable">if</span> matrix[j][i] == 1:
+                          j -= 1
+                      <span class="variable">else</span>:
+                          i += 1          
+                  candidate = i
+                  <span class="variable">for</span> i <span class="variable">in</span> <span class="variable">range</span>(n):
+                      <span class="variable">if</span> i != candidate:
+                          <span class="variable">if</span> matrix[i][candidate] == 0 <span class="variable">or</span> matrix[candidate][i] == 1:
+                              <span class="variable">return</span> -1
+          
+                  <span class="variable">return</span> candidate
+             
+              <span class="variable">def</span> <span class="variable">main</span>():
+                  n = 4
+                  matrix = [
+                      [0, 0, 1, 0],
+                      [0, 0, 1, 0],
+                      [0, 0, 0, 0],
+                      [0, 0, 1, 0]
+                  ]
+          
+                  celeb_idx = celebrityProblem(matrix, n)
+          
+                  <span class="variable">if</span> celeb_idx == -1:
+                      <span class="variable">print</span>("No Celebrity")
+                  <span class="variable">else</span>:
+                      <span class="variable">print</span>(f"Celebrity ID &lbrace;celeb_idx&rbrace;")
+          
+              <span class="variable">if</span> __name__ == "__main__":
+                  <span class="variable">main</span>()
+           
+        </pre>
+        
+    </div><!--clsoing of code div-->
+    <div class="analysis">
+        <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n)</span><br>
+        <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(1)</span>
+    </div><!--closing of analysis div-->
+    </div>
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+        <span class="keyword">class</span> Stack&lt;T&gt; &lbrace;
+              <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+              <span class="keyword">private int</span> <span class="variable">capacity</span>;
+              <span class="keyword">private int</span> <span class="variable">top</span>;
+            
+              <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+                <span class="keyword">this</span>.capacity = capacity;
+                <span class="keyword">this</span>.top = -1;
+                <span class="keyword">this</span>.stack = (T[]) <span class="keyword">new</span> Object[capacity];
+              &rbrace;
+            
+              <span class="keyword">public boolean</span> isFull() &lbrace;
+                <span class="keyword">return</span> top == capacity - 1;
+              &rbrace;
+            
+              <span class="keyword">public boolean</span> isEmpty() &lbrace;
+                <span class="keyword">return</span> top == -1;
+              &rbrace;
+            
+              <span class="keyword">public int</span> size() &lbrace;
+                <span class="keyword">return</span> top + 1;
+              &rbrace;
+            
+              <span class="keyword">public void</span> push(T x) &lbrace;
+                <span class="keyword">if</span> (isFull()) &lbrace;
+                  System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                stack[++top] = x;
+              &rbrace;
+          
+              <span class="keyword">public</span> T pop() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                  System.out.println(<span class="keyword2">"Stack is Empty"</span>);
+                  <span class="keyword">return</span> null;
+                &rbrace;
+                T ele = stack[top];
+                stack[top--] = null;
+                <span class="keyword">return</span> ele;
+              &rbrace;
+            
+              <span class="keyword">public</span> T peek() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                  System.out.println(<span class="keyword2">"Stack is Empty"</span>);
+                &rbrace;
+                <span class="keyword">return</span> stack[top];
+              &rbrace;
+            &rbrace;
+      
+        <span class="keyword">public class</span> CelebrityProblem &lbrace;
+              <span class="keyword">public static boolean</span> knows(int a, int b, int[][] matrix) &lbrace;
+                <span class="keyword">return</span> matrix[a][b] == 1;
+              &rbrace;
+      
+              <span class="keyword">public static int</span> findCelebrity(int n, int[][] matrix) &lbrace;
+                Stack&lt;Integer&gt; stack = <span class="keyword">new</span> Stack&lt;&gt;(10);
+                <span class="keyword">int</span> C;
+      
+                <span class="keyword">for</span> (int i = 0; i &lt; n; i++) &lbrace;
+                  stack.push(i);
+                &rbrace;
+      
+                <span class="keyword">while</span> (stack.size() &gt; 1) &lbrace;
+                  <span class="keyword">int</span> A = stack.pop();
+                  <span class="keyword">int</span> B = stack.pop();
+                  <span class="keyword">if</span> (knows(A, B, matrix)) &lbrace;
+                    stack.push(B);
+                  &rbrace;
+                  <span class="keyword">else</span> &lbrace;
+                    stack.push(A);
+                  &rbrace;
+                &rbrace;
+      
+                C = stack.pop();
+      
+                <span class="keyword">for</span> (int i = 0; i &lt; n; i++) &lbrace;
+                  <span class="keyword">if</span> ((C != i) && (knows(C, i, matrix) || !knows(i, C, matrix))) &lbrace;
+                    <span class="keyword">return</span> -1;
+                  &rbrace;
+                &rbrace;
+      
+                <span class="keyword">return</span> C;
+              &rbrace;
+      
+          <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                <span class="keyword">int</span> n = 4;
+                <span class="keyword">int</span>[][] matrix = &lbrace;
+                  &lbrace; 0, 0, 1, 0 &rbrace;,
+                  &lbrace; 0, 0, 1, 0 &rbrace;,
+                  &lbrace; 0, 1, 0, 0 &rbrace;,
+                  &lbrace; 0, 0, 1, 0 &rbrace;
+                &rbrace;;
+      
+                <span class="keyword">int</span> id = findCelebrity(n, matrix);
+                <span class="keyword">if</span> (id == -1) 
+                  System.<span class="keyword2">out</span>.println(<span class="keyword2">"No celebrity"</span>);
+                <span class="keyword">else</span>
+                  System.<span class="keyword2">out</span>.println(id + <span class="keyword2">" : is a celebrity"</span>);
+              &rbrace;
+            &rbrace;
+      
+            <span class="output">output:</span> No celebrity
+          </code>
+      </pre>
+    </div>
+  </div><!--closing of two-->
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
     </div>
   </div>
+
   <div *ngIf="elementId=='four'">
     <div class="card-body">
 
@@ -164,6 +643,7 @@
 
     </div>
   </div>
+
   <div *ngIf="elementId=='five'">
     <div class="card-body">
       <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
