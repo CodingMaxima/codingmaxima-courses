@@ -1,24 +1,24 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Parenthesis Checker</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Parenthesis Checker</h1>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Valid Parenthesis Checker</h1>
             <div>
               <span class="company-tag">Flipkart</span>
               <span class="company-tag">Amazon</span>
@@ -30,51 +30,53 @@
               <span class="company-tag">Adobe</span>
               <span class="company-tag">Google</span>
               <span class="company-tag">Yatra.com</span>
-            </div>
+            </div><!--close of company-tags-->
             <br>
-            <p>
-              <!-- how to print curly braces in angular '{{'{'}}' -->
-              The Parenthesis Checker problem involves determining whether a given string containing various types of
-              parentheses such as '()', '{{'{'}}{{'}'}}', '[]' is balanced or not. A balanced string has every opening
-              parenthesis character '(', '{{'{'}}', '[' closed by a corresponding closing parenthesis character ')',
-              '{{'}'}}', ']' in the correct order.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>s = "()"<br>
-                <strong>Output : </strong>True<br>
-                <strong>Explanation : </strong>The string contains only one pair of parentheses: '()'.
-                The parentheses are balanced, with the opening parenthesis '(' matching the closing parenthesis ')'.
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>
+                Design and implement a solution to determine whether a given string of parentheses is balanced or not.
+                The string may contain various types of parentheses, including '()', '&lbrace;&rbrace;', and '[]'. A string is considered balanced if every opening parenthesis character ('(', '&lbrace;', '[') has a corresponding and correctly ordered closing parenthesis character (')', '&rbrace;', ']'). The task requires you to evaluate the string and return whether it is balanced. The solution should be efficient and handle various cases, such as nested and sequential parentheses.
               </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>s = "(())"<br>
-                <strong>Output : </strong>True<br>
-                <strong>Explanation : </strong>The string contains two pairs of parentheses: '()' and '()'.
-                Each opening parenthesis '(' is matched with a corresponding closing parenthesis ')'.
-                The parentheses are balanced.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Parentheses characters include '(', ')', '{{'{'}}', '{{'}'}}', '[', ']'.</li>
-              <li>The string may be empty.</li>
-              <li>The time complexity should be optimized for efficiency, typically O(n) or better.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Starting of examples-->
-        <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            </section><!--closing of content-section-->
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                  <li>Parentheses characters include '(', ')', '{{'{'}}', '{{'}'}}', '[', ']'.</li>
+                  <li>The string may be empty.
+                  </li>
+                  <li>The time complexity should be optimized for efficiency, typically O(n) or better.</li>
+              </ul>
+            </section><!--closing of constraints-section-->
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>s = "()"<br>
+                  <strong>Output : </strong>True<br>
+                  <br>
+                  <strong>Explanation : </strong><br>The string contains only one pair of parentheses: '()'.<br>
+                  The parentheses are balanced, with the opening parenthesis '(' matching the closing parenthesis ')'.
+                </p>
+              </div>
+             
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>s = "(())"<br>
+                  <strong>Output : </strong>True<br>
+                  <br>
+                  <strong>Explanation : </strong><br>The string contains two pairs of parentheses: '()' and '()'.<br>
+                  Each opening parenthesis '(' is matched with a corresponding closing parenthesis ')'.<br>
+                  The parentheses are balanced.
+                </p>
+              </div>
+            </section><!--examples-->     
+            <!-- Starting of examples-->
+            <div class="card-group">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"> String element :<br>
+              <p class="card-text"> String element:<br>
                 s = "()()"
               </p>
 
@@ -84,7 +86,7 @@
             </div>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
@@ -97,31 +99,299 @@
               <p class="card-text">False</p>
             </div>
           </div>
+            </div><!-- Ending of problem statement card body-->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
+  </div><!--closing of one-->
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
-  </div>
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    </div><!--closing of buttons-->
+
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+       <!-- Approach 1 Content -->
+    <div *ngIf="elementId2 == 'approach1'">
+      <div class="algorithm">
+        <h4>Algorithm: Check for Valid Parenthesis using Stack</h4>
+        <ol>
+          <li>Create an empty character stack (e.g., <code>temp</code>).</li>
+          <li>Iterate through each character in the given string.</li>
+          <li>If the character is an opening bracket (<code>(</code>, <code>&lbrace;</code>, or <code>[</code>), push it onto the stack.</li>
+          <li>If the character is a closing bracket (<code>)</code>, <code>&rbrace;</code>, or <code>]</code>):
+            <ul>
+              <li>Check the stack. If it is empty or the top element of the stack is not the corresponding opening bracket, the expression is unbalanced.</li>
+              <li>Otherwise, pop the top element from the stack.</li>
+            </ul>
+          </li>
+          <li>Once the traversal is complete:
+            <ul>
+              <li>If the stack is empty, the string is balanced.</li>
+              <li>If the stack contains any remaining elements, the string is unbalanced.</li>
+            </ul>
+          </li>
+        </ol>
+        
+      </div><!--closing of algorithm div-->
+
+  <div class="code">
+      <!-- Language Tabs for Approach 1 -->
+      <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+      </button>
+      <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+      </button>
+
+      <pre *ngIf="selectedLanguage === 'java'">
+        <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
+            
+            <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+            <span class="keyword">private int</span> <span class="variable">capacity</span>;
+            <span class="keyword">private int</span> <span class="variable">top</span>;
+    
+            <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+                <span class="keyword">this</span>.<span class="variable">capacity</span> = <span class="variable">capacity</span>;
+                <span class="keyword">this</span>.<span class="variable">top</span> = -1;
+                <span class="keyword">this</span>.<span class="variable">stack</span> = (<span class="keyword">T</span>[]) <span class="keyword">new</span> <span class="keyword">Object</span>[<span class="variable">capacity</span>];
+            &rbrace;
+    
+            <span class="keyword">public boolean</span> isFull() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> == <span class="variable">capacity</span> - 1;
+            &rbrace;
+    
+            <span class="keyword">public boolean</span> isEmpty() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> == -1;
+            &rbrace;
+    
+            <span class="keyword">public int</span> size() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> + 1;
+            &rbrace;
+    
+            <span class="keyword">public void</span> push(<span class="keyword">T</span> <span class="variable">x</span>) &lbrace;
+                <span class="keyword">if</span> (isFull()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                <span class="variable">stack</span>[++<span class="variable">top</span>] = <span class="variable">x</span>;
+            &rbrace;
+        
+            <span class="keyword">public</span> <span class="keyword">T</span> pop() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Empty"</span>);
+                    <span class="keyword">return</span> <span class="keyword">null</span>;
+                &rbrace;
+                <span class="keyword">T</span> <span class="variable">ele</span> = <span class="variable">stack</span>[<span class="variable">top</span>];
+                <span class="variable">stack</span>[<span class="variable">top</span>--] = <span class="keyword">null</span>;
+                <span class="keyword">return</span> <span class="variable">ele</span>;
+            &rbrace;
+    
+            <span class="keyword">public</span> <span class="keyword">T</span> peek() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                <span class="keyword">return</span> <span class="variable">stack</span>[<span class="variable">top</span>];
+            &rbrace;
+        &rbrace;
+    
+        <span class="keyword">public</span> <span class="keyword">class</span> ParenthesisChecker &lbrace;
+            
+            <span class="keyword">public static boolean</span> isValidParenthesis(String parenthesis) &lbrace;
+              Stack&lt;Character&gt; stack=<span class="keyword">new</span> Stack&lt;&gt;(10);
+              <span class="keyword">for</span>(int i=0;i&lt;parenthesis.length();i++) &lbrace;
+                <span class="keyword">char</span>ch=parenthesis.charAt(i);
+                <span class="keyword">if</span>(ch=='('||ch=='&lbrace;'||ch=='[') &lbrace;
+                stack.push(ch);
+              &rbrace;
+              <span class="keyword">else</span>&lbrace;
+                <span class="keyword">if</span>(!stack.isEmpty() && 
+                  (
+                    (stack.peek()=='(' && ch==')') || 
+                    (stack.peek()=='&lbrace;' && ch=='&rbrace;') || 
+                    (stack.peek()=='[' && ch==']'))
+                  )
+              &lbrace;
+                stack.pop();
+              &rbrace;
+              <span class="keyword">else</span>
+                <span class="keyword">return false</span>;
+            &rbrace;
+          &rbrace;
+          <span class="keyword">return</span>stack.isEmpty();	
+      &rbrace;
+    
+      <span class="keyword">public static void</span> <span class="variable">main</span>(<span class="keyword">String</span>[] <span class="output">args</span>) &lbrace;
+          String parenthesis=<span class="keyword2">"[(])"</span>;
+          System.<span class="keyword2">out</span>.println(isValidParenthesis(parenthesis));
+        &rbrace;
+      &rbrace;
+    
+  <span class="output">output:</span> false
+      </pre><!--closing of java-->
+      <pre *ngIf="selectedLanguage === 'python'">
+  <span class="variable">class</span> <span style="color: #005cc5;">Stack</span>:
+      <span class="variable">def</span> <span style="color: #005cc5;">__init__</span>(self,capacity):
+          self.capacity = capacity
+          self.stack = [<span class="literal">None</span>] * capacity
+          self.top = -<span class="literal">1</span>
+  
+      <span class="variable">def</span> <span style="color: #005cc5;">is_full</span>(self):
+          <span class="variable">return</span> <span class="variable">self</span>.<span class="variable">top</span> == self.capacity - <span class="literal">1</span>
+  
+      <span class="variable">def</span> <span style="color: #005cc5;">is_empty</span>(self):
+          <span class="variable">return</span> self.<span class="variable">top</span> == -<span class="literal">1</span>
+  
+      <span class="variable">def</span> <span style="color: #005cc5;">size</span>(self):
+          <span class="variable">return</span> self.<span class="variable">top</span> + <span class="literal">1</span>
+  
+      <span class="variable">def</span> <span style="color: #005cc5;">push</span>(self,x):
+          <span class="variable">if</span> self.<span class="variable">is_full</span>():
+              <span class="variable">print</span>(<span class="literal">"Stack is Full"</span>)
+              self.<span class="variable">top</span> += <span class="literal">1</span>
+              self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="variable">x</span>
+  
+      <span class="variable">def</span> <span style="color: #005cc5;">pop</span>(self):
+          <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+              <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+              <span class="variable">return</span> <span class="literal">None</span>
+          <span class="variable">ele</span> = self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+          self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="literal">None</span>
+          self.<span class="variable">top</span> -= <span class="literal">1</span>
+          <span class="variable">return</span> <span class="variable">ele</span>
+  
+      <span class="variable">def</span> <span style="color: #005cc5;">peek</span>(<span class="variable">self</span>):
+          <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+              <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+          <span class="variable">return</span> self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+  
+   
+  <span class="variable">def</span> isValidParenthesis(s: <span class="keyword">str</span>) -&gt;  <span class="keyword">bool</span>:
+      matching_parentheses = &lbrace;')': '(', '&rbrace;': '&lbrace;', ']': '['&rbrace;
+      stack = Stack(len(s))  
+  
+      <span class="variable">for</span> char in s:
+          <span class="variable">if</span> char <span class="variable">in</span> matching_parentheses.values():  
+              stack.push(char)
+          <span class="variable">elif</span>char <span class="variable">in</span> matching_parentheses.keys():  
+              <span class="variable">if</span>stack.is_empty() <span class="variable">or</span> stack.pop() != matching_parentheses[char]:
+                  <span class="variable">return</span> False  
+          
+  
+      <span class="variable">return</span> stack.is_empty()  
+  
+  
+  test_string = "&lbrace;[()()]&rbrace;"
+  print(isValidParenthesis(test_string))  
+  
+<span class="output">output:</span>true
+      </pre><!--closing of python-->
+
+  </div><!--closing of code div-->
+  <div class="analysis">
+          <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n)</span><br>
+          <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(n)</span>
+  </div><!--closing of analysis div-->
+  </div><!--closing of approach1 div-->
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
+            
+            <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+            <span class="keyword">private int</span> <span class="variable">capacity</span>;
+            <span class="keyword">private int</span> <span class="variable">top</span>;
+    
+            <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+                <span class="keyword">this</span>.<span class="variable">capacity</span> = <span class="variable">capacity</span>;
+                <span class="keyword">this</span>.<span class="variable">top</span> = -1;
+                <span class="keyword">this</span>.<span class="variable">stack</span> = (<span class="keyword">T</span>[]) <span class="keyword">new</span> <span class="keyword">Object</span>[<span class="variable">capacity</span>];
+            &rbrace;
+    
+            <span class="keyword">public boolean</span> isFull() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> == <span class="variable">capacity</span> - 1;
+            &rbrace;
+    
+            <span class="keyword">public boolean</span> isEmpty() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> == -1;
+            &rbrace;
+    
+            <span class="keyword">public int</span> size() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> + 1;
+            &rbrace;
+    
+            <span class="keyword">public void</span> push(<span class="keyword">T</span> <span class="variable">x</span>) &lbrace;
+                <span class="keyword">if</span> (isFull()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                <span class="variable">stack</span>[++<span class="variable">top</span>] = <span class="variable">x</span>;
+            &rbrace;
+        
+            <span class="keyword">public</span> <span class="keyword">T</span> pop() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Empty"</span>);
+                    <span class="keyword">return</span> <span class="keyword">null</span>;
+                &rbrace;
+                <span class="keyword">T</span> <span class="variable">ele</span> = <span class="variable">stack</span>[<span class="variable">top</span>];
+                <span class="variable">stack</span>[<span class="variable">top</span>--] = <span class="keyword">null</span>;
+                <span class="keyword">return</span> <span class="variable">ele</span>;
+            &rbrace;
+    
+            <span class="keyword">public</span> <span class="keyword">T</span> peek() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                <span class="keyword">return</span> <span class="variable">stack</span>[<span class="variable">top</span>];
+            &rbrace;
+        &rbrace;
+    
+        <span class="keyword">public</span> <span class="keyword">class</span> ParenthesisChecker &lbrace;
+            
+            <span class="keyword">public static boolean</span> isValidParenthesis(String parenthesis) &lbrace;
+              Stack&lt;Character&gt; stack=<span class="keyword">new</span> Stack&lt;&gt;(10);
+              <span class="keyword">for</span>(int i=0;i&lt;parenthesis.length();i++) &lbrace;
+                <span class="keyword">char</span>ch=parenthesis.charAt(i);
+                <span class="keyword">if</span>(ch=='('||ch=='&lbrace;'||ch=='[') &lbrace;
+                stack.push(ch);
+              &rbrace;
+              <span class="keyword">else</span>&lbrace;
+                <span class="keyword">if</span>(!stack.isEmpty() && 
+                  (
+                    (stack.peek()=='(' && ch==')') || 
+                    (stack.peek()=='&lbrace;' && ch=='&rbrace;') || 
+                    (stack.peek()=='[' && ch==']'))
+                  )
+              &lbrace;
+                stack.pop();
+              &rbrace;
+              <span class="keyword">else</span>
+                <span class="keyword">return false</span>;
+            &rbrace;
+          &rbrace;
+          <span class="keyword">return</span>stack.isEmpty();	
+      &rbrace;
+    
+      <span class="keyword">public static void</span> <span class="variable">main</span>(<span class="keyword">String</span>[] <span class="output">args</span>) &lbrace;
+          String parenthesis=<span class="keyword2">"[(])"</span>;
+          System.<span class="keyword2">out</span>.println(isValidParenthesis(parenthesis));
+        &rbrace;
+      &rbrace;
+    
+  <span class="output">output:</span> false
+      </pre><!--closing of java-->
     </div>
-  </div>
+  </div><!--closing of two-->
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
     </div>
   </div>
+
   <div *ngIf="elementId=='four'">
     <div class="card-body">
 
@@ -160,6 +430,7 @@
 
     </div>
   </div>
+
   <div *ngIf="elementId=='five'">
     <div class="card-body">
       <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>

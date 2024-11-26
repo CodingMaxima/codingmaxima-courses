@@ -107,9 +107,9 @@
   <div *ngIf="elementId == 'six'">
     <div class="tab-title tab-slide-effect">
         <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
-            (click)="tabChange($event)" data-hover="approach1">Approach1</span>
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
         <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
-            (click)="tabChange($event)" data-hover="approach2">Approach2</span>
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
     </div>
 
     <div class="card" style="border:2px solid rgb(151, 151, 238)">
@@ -359,11 +359,11 @@
     </div><!--closing of analysis div-->
     </div>
     </div>
-  </div>
+  </div><!--closing of six-->
 
   <div *ngIf="elementId=='two'">
     <div class="card" style="border:2px solid rgb(151, 151, 238)">
-    <pre *ngIf="selectedLanguage === 'java'">
+    <pre>
       <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
           
           <span class="keyword">private</span> T[] <span class="variable">stack</span>;
@@ -439,7 +439,7 @@
       <span class="output">output:</span> [3, 4, 4, -1]
     </pre>
     </div>
-  </div>
+  </div><!--closing of two-->
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

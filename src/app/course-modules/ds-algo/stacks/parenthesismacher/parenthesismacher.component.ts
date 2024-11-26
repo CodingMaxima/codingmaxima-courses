@@ -7,11 +7,30 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ParenthesismacherComponent implements OnInit {
   elementId:string;
-  constructor() { this.elementId = "one"; }
+  elementId2:string;
+  constructor() { this.elementId = "one"; 
+    this.elementId2="apprach1";
+  }
   tabChange(event:Event){
-    this.elementId = (event.target as Element).id;
+    this.elementId2 = (event.target as Element).id;
   }
 
+  mainTab(event:Event){
+    this.elementId=(event.target as Element).id;
+    this.elementId2="approach1";
+  }
+
+  selectedApproach: string = 'approach1'; // Default to Approach 1
+  selectedLanguage: string = 'java'; // Default to Java
+  
+  selectApproach(approach: string) {
+    this.selectedApproach = approach;
+    this.selectedLanguage = 'java'; // Reset to default language tab
+  }
+
+  selectLanguage(language: string) {
+    this.selectedLanguage = language;
+  }
   ngOnInit(): void {
   }
 
