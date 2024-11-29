@@ -117,7 +117,7 @@
     <div *ngIf="elementId2 == 'approach1'">
         <div class="algorithm">
           <h4>Algorithm: Find the Next Greater Element(BruteForce Approach)</h4>
-          <ol>
+          <ol style="line-height: 1.8;">
               <li>Loop through each element <code>i</code> in the array.</li>
               <li>Initialize <code>next</code> as <code>-1</code> to store the next greater element.</li>
               <li>Loop through the subsequent elements <code>j</code> in the array starting from <code>i + 1</code>.</li>
@@ -137,7 +137,7 @@
             [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
             Python
         </button>
-
+        <div class="code-container">
 <pre *ngIf="selectedLanguage === 'java'">
   <pre>
     <code>
@@ -168,6 +168,8 @@
     </pre>
     
 </pre>
+        </div>
+        <div class="code-container">
 <pre *ngIf="selectedLanguage === 'python'">
   <span class="variable">def</span> <span style="color: #005cc5;">printNGE</span>(arr):
   <span class="variable">for</span> i <span class="variable">in</span> <span style="color: #aa0d91;">range</span>(<span style="color: #aa0d91;">len</span>(arr)):
@@ -185,6 +187,7 @@
 
 <span class="output">output:</span>[3, 4, 4, -1]
 </pre>
+</div>
     </div><!--closing of code div-->
     <div class="analysis">
             <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n^2)</span><br>
@@ -196,7 +199,7 @@
     <div *ngIf="elementId2 == 'approach2'">
     <div class="algorithm">
       <h4>Algorithm Steps for Next Greater Element</h4>
-      <ol>
+      <ol style="line-height: 1.8;">
           <li class="step">Create a list <strong>nge</strong> of size <strong>n</strong> (where <strong>n</strong> is the length of <strong>arr</strong>), initialized with -1.</li>
           <li class="step">Create an empty stack to hold indices of the array.</li>
           <li class="step">Loop through each element of the array using index <strong>i</strong>.</li>
@@ -220,7 +223,7 @@
             [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
             Python
         </button>
-
+        <div class="code-container">
         <pre *ngIf="selectedLanguage === 'java'">
           <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
               
@@ -296,7 +299,8 @@
       
           <span class="output">output:</span> [3, 4, 4, -1]
         </pre>
-      
+        </div>
+        <div class="code-container">
         <pre *ngIf="selectedLanguage === 'python'">
     <span class="variable">class</span> <span style="color: #005cc5;">Stack</span>:
     <span class="variable">def</span> <span style="color: #005cc5;">__init__</span>(self,capacity):
@@ -352,6 +356,7 @@
 
     <span class="output">output:</span>[3, 4, 4, -1]
         </pre>
+        </div>
     </div><!--clsoing of code div-->
     <div class="analysis">
         <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n)</span><br>

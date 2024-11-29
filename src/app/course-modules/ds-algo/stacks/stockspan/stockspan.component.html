@@ -1,24 +1,24 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Stock Span Problem</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Stock Span Problem</h1>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Find the Stock Spans</h1>
             <div>
               <span class="company-tag">Flipkart</span>
               <span class="company-tag">Amazon</span>
@@ -26,52 +26,55 @@
               <span class="company-tag">Microsoft</span>
               <span class="company-tag">Samsung</span>
               <span class="company-tag">Adobe</span>
-            </div>
+            </div><!--close of company-tags-->
             <br>
-            <p>The stock span problem is a financial problem where we have a series of daily price quotes for a stock.
-              The span of the stock's price on a given day is defined as the maximum number of consecutive days
-              (including the current day) prior to the given day for which the stock price was less than or equal to the
-              price on the given day.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>s = [100, 80, 60, 70, 60, 75, 85]<br>
-                <strong>Output : </strong>[1, 1, 1, 2, 1, 4, 6]<br>
-                <strong>Explanation : </strong>For the first day, the span is 1 because it's the first day.
-                For the second day, the span is 1 because the previous day's price is less than today's price.
-                For the third day, the span is 1 because the previous day's price is less than today's price.
-                For the fourth day, the span is 2 because the previous two days' prices are less than today's price.
-                For the fifth day, the span is 1 because the previous day's price is less than today's price.
-                For the sixth day, the span is 4 because the previous four days' prices are less than today's price.
-                For the seventh day, the span is 6 because all the previous days' prices are less than today's price.
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>
+                Design and implement a solution to calculate the stock span for a series of N daily stock price quotes. The stock span for a given day is defined as the maximum number of consecutive days, including the current day, where the stock price is less than or equal to the price on that day. The goal is to efficiently compute the stock span for all N days and return the results as an array.
               </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>s = [10, 20, 15, 25, 18]<br>
-                <strong>Output : </strong>[1, 2, 1, 4, 1]<br>
-                <strong>Explanation : </strong>For the first day, the span is 1 because it's the first day.
-                For the second day, the span is 2 because the previous day's price is less than today's price.
-                For the third day, the span is 1 because the previous day's price is greater than today's price.
-                For the fourth day, the span is 4 because the previous three days' prices are less than today's price.
-                For the fifth day, the span is 1 because the previous day's price is greater than today's price.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The solution should be efficient enough to handle large datasets of stock prices.</li>
-              <li>The space complexity should be typically O(n) or better.</li>
-              <li>The time complexity should be optimized for efficiency, typically O(n) or better.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Starting of examples-->
-        <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            </section><!--closing of content-section-->
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                  <li>The solution should be efficient enough to handle large datasets of stock prices.</li>
+                  <li>The space complexity should be typically O(n) or better.
+                  </li>
+                  <li>The time complexity should be optimized for efficiency, typically O(n) or better.</li>
+              </ul>
+            </section><!--closing of constraints-section-->
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>s = [100, 80, 60, 70, 60, 75, 85]<br>
+                  <strong>Output : </strong>[1, 1, 1, 2, 1, 4, 6]<br>
+                  <br>
+                  <strong>Explanation : </strong><br>For the first day, the span is 1 because it's the first day.<br>
+                  For the second day, the span is 1 because the previous day's price is less than today's price.<br>
+                  For the third day, the span is 1 because the previous day's price is less than today's price.<br>
+                  For the fourth day, the span is 2 because the previous two days' prices are less than today's price.<br>
+                  For the fifth day, the span is 1 because the previous day's price is less than today's price.<br>
+                  For the sixth day, the span is 4 because the previous four days' prices are less than today's price.<br>
+                  For the seventh day, the span is 6 because all the previous days' prices are less than today's price.
+                </p>
+              </div>
+             
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>s = [10, 20, 15, 25, 18]<br>
+                  <strong>Output : </strong>[1, 2, 1, 4, 1]<br>
+                  <br>
+                  <strong>Explanation : </strong><br>For the first day, the span is 1 because it's the first day.<br>
+                  For the second day, the span is 2 because the previous day's price is less than today's price.<br>
+                  For the third day, the span is 1 because the previous day's price is greater than today's price.<br>
+                  For the fourth day, the span is 4 because the previous three days' prices are less than today's price.<br>
+                  For the fifth day, the span is 1 because the previous day's price is greater than today's price.
+                </p>
+              </div>
+            </section><!--examples-->     
+            <!-- Starting of examples-->
+            <div class="card-group">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
@@ -85,7 +88,7 @@
             </div>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
@@ -98,24 +101,347 @@
               <p class="card-text">[1, 2, 3, 4, 5]</p>
             </div>
           </div>
+            </div><!-- Ending of problem statement card body-->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
+  </div><!--closing of one-->
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
-  </div>
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+        <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    </div>
+
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    <!-- Approach 1 Content -->
+    <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4>Algorithm: Find the span of Each Stock(BruteForce Approach)</h4>
+          <ol style="line-height: 1.8;">
+            <li>Initialize a <code>spans</code> array with the same length as <code>stocks</code> and set the first value to <code>1</code>.</li>
+            <li>Loop through each stock price starting from the second day.</li>
+            <li>Set the initial span for the current day to <code>1</code>.</li>
+            <li>Traverse backward from the previous day and increment the span if the current price is greater than or equal to the previous day's price; stop otherwise.</li>
+            <li>Return the <code>spans</code> array after processing all days.</li>
+          </ol>          
+        </div><!--closing of algorithm div-->
+
+    <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+        </button>
+
+      <pre *ngIf="selectedLanguage === 'java'">
+  <pre>
+    <code>
+<span class="keyword">public class</span> StockSpan &lbrace; 
+	<span class="keyword">public static int</span>[] StockSpan(int[] stocks) &lbrace;
+	<span class="keyword">int</span>[] spans=new <span class="keyword">int</span>[stocks.length];
+	spans[0]=1;
+	<span class="keyword">for</span>(<span class="keyword">int</span> i=1;i&lt;stocks.length;i++) &lbrace;
+		spans[i]=1;
+		<span class="keyword">for</span>(<span class="keyword">int</span> j=i-1;j&gt;=0;j--) &lbrace;
+			<span class="keyword">if</span>(stocks[i]&gt;=stocks[j])
+				spans[i]++;
+			<span class="keyword">else</span>
+				<span class="keyword">break</span>;
+		&rbrace;
+	&rbrace;
+        <span class="keyword">return</span> spans;
+  &rbrace;
+	
+<span class="keyword">public static void</span> main(String[] args) &lbrace;
+	<span class="keyword">int</span>[] stocks= &lbrace;100, 80, 60, 70, 60, 75, 85&rbrace;;
+	System.<span class="keyword2">out</span>.println(Arrays.toString(StockSpan(stocks)));		
+  &rbrace;
+&rbrace;
+
+<span class="output">output:</span>[1, 1, 1, 2, 1, 4, 6]
+    </code>
+    </pre>
+    
+      </pre>
+      <pre *ngIf="selectedLanguage === 'python'">
+<span class="variable">def</span> stock_span(stocks):
+  spans = [0] * len(stocks)
+  spans[0] = 1
+  <span class="variable">for</span> i in <span class="variable">range</span>(1, <span class="variable">len</span>(stocks)):
+      spans[i] = 1
+      j = i - 1
+      <span class="variable">while</span> j &gt;= 0:
+          <span class="variable">if</span> stocks[i] &gt;= stocks[j]:
+              spans[i] += 1
+              j -= 1
+          <span class="variable">else</span>:
+              <span class="variable">break</span>
+  <span class="variable">return</span> spans
+
+stocks = [100, 80, 60, 70, 60, 75, 85]
+result = stock_span(stocks)
+<span class="keyword">print</span>(result)
+<span class="output">output:</span>[1, 1, 1, 2, 1, 4, 6]
+      </pre>
+    </div><!--closing of code div-->
+    <div class="analysis">
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n^2)</span><br>
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(n)</span>
+    </div><!--closing of analysis div-->
+    </div><!--closing of approach1 div-->
+
+    <!-- Approach 2 Content -->
+    <div *ngIf="elementId2 == 'approach2'">
+    <div class="algorithm">
+      <h4>Algorithm Steps for finding the span of each stock(Efficient Method)</h4>
+      <ol style="line-height: 1.8;">
+        <li>Create a stack of integers and initialize it with the value <code>0</code>.</li>
+        <li>Set the result for the first day to <code>1</code> and iterate through the days using a <code>for</code> loop.</li>
+        <li>While the stack is not empty and the price corresponding to the top of the stack is less than or equal to the price of the current day, remove the top element from the stack.</li>
+        <li>If the stack becomes empty, assign <code>i + 1</code> to the current day's result; otherwise, assign <code>i - st.top</code>.</li>
+        <li>Push the current day index onto the stack.</li>
+        <li>Output the results using the answer array.</li>
+      </ol>      
+    </div><!--closing of algorithm div-->
+        
+    <div class="code">
+        <!-- Language Tabs for Approach 2 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+        </button>
+
+        <pre *ngIf="selectedLanguage === 'java'">
+          <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
+      
+              <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+              <span class="keyword">private int</span> <span class="variable">capacity</span>;
+              <span class="keyword">private int</span> <span class="variable">top</span>;
+      
+              <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+                  <span class="keyword">this</span>.<span class="variable">capacity</span> = <span class="variable">capacity</span>;
+                  <span class="keyword">this</span>.<span class="variable">top</span> = -1;
+                  <span class="keyword">this</span>.<span class="variable">stack</span> = (<span class="keyword">T</span>[]) <span class="keyword">new</span> <span class="keyword">Object</span>[<span class="variable">capacity</span>];
+              &rbrace;
+      
+              <span class="keyword">public boolean</span> isFull() &lbrace;
+                  <span class="keyword">return</span> <span class="variable">top</span> == <span class="variable">capacity</span> - 1;
+              &rbrace;
+      
+              <span class="keyword">public boolean</span> isEmpty() &lbrace;
+                  <span class="keyword">return</span> <span class="variable">top</span> == -1;
+              &rbrace;
+      
+              <span class="keyword">public int</span> size() &lbrace;
+                  <span class="keyword">return</span> <span class="variable">top</span> + 1;
+              &rbrace;
+      
+              <span class="keyword">public void</span> push(<span class="keyword">T</span> <span class="variable">x</span>) &lbrace;
+                  <span class="keyword">if</span> (isFull()) &lbrace;
+                      System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                  &rbrace;
+                  <span class="variable">stack</span>[++<span class="variable">top</span>] = <span class="variable">x</span>;
+              &rbrace;
+      
+              <span class="keyword">public</span> <span class="keyword">T</span> pop() &lbrace;
+                  <span class="keyword">if</span> (isEmpty()) &lbrace;
+                      System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Empty"</span>);
+                      <span class="keyword">return</span> <span class="keyword">null</span>;
+                  &rbrace;
+                  <span class="keyword">T</span> <span class="variable">ele</span> = <span class="variable">stack</span>[<span class="variable">top</span>];
+                  <span class="variable">stack</span>[<span class="variable">top</span>--] = <span class="keyword">null</span>;
+                  <span class="keyword">return</span> <span class="variable">ele</span>;
+              &rbrace;
+      
+              <span class="keyword">public</span> <span class="keyword">T</span> peek() &lbrace;
+                  <span class="keyword">if</span> (isEmpty()) &lbrace;
+                      System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                  &rbrace;
+                  <span class="keyword">return</span> <span class="variable">stack</span>[<span class="variable">top</span>];
+              &rbrace;
+          &rbrace;
+      
+          <span class="keyword">public class</span> StockSpan &lbrace;
+      
+              <span class="keyword">public static int</span>[] StockSpanUsingStack(<span class="keyword">int</span>[] stocks) &lbrace;
+                  Stack&lt;Integer&gt; stack = <span class="keyword">new</span> Stack&lt;&gt;();
+                  <span class="keyword">int</span>[] spans = <span class="keyword">new int</span>[stocks.length];
+                  spans[0] = 1;
+                  stack.push(0);
+      
+                  <span class="keyword">for</span>(<span class="keyword">int</span> i = 1; i &lt; stocks.length; i++) &lbrace;
+                      <span class="keyword">while</span>(!stack.isEmpty() && stocks[stack.peek()] &lt;= stocks[i]) &lbrace;
+                          stack.pop();
+                      &rbrace;
+                      spans[i] = (stack.isEmpty()) ? (i + 1) : (i - stack.peek());
+                      stack.push(i);
+                  &rbrace;
+      
+                  <span class="keyword">return</span> spans;
+              &rbrace;
+      
+              <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                  <span class="keyword">int</span>[] stocks = &lbrace;100, 80, 60, 70, 60, 75, 85&rbrace;;
+                  System.<span class="keyword2">out</span>.println(Arrays.toString(StockSpanUsingStack(stocks)));    
+              &rbrace;
+          &rbrace;
+      
+          <span class="output">output:</span> [1, 1, 1, 2, 1, 4, 6]
+        </pre><!--closing of java-->
+        <pre *ngIf="selectedLanguage === 'python'">
+<span class="variable">class</span> <span style="color: #005cc5;">Stack</span>:
+    <span class="variable">def</span> <span style="color: #005cc5;">__init__</span>(self,capacity):
+        self.capacity = capacity
+        self.stack = [<span class="literal">None</span>] * capacity
+        self.top = -<span class="literal">1</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">is_full</span>(self):
+        <span class="variable">return</span> <span class="variable">self</span>.<span class="variable">top</span> == self.capacity - <span class="literal">1</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">is_empty</span>(self):
+        <span class="variable">return</span> self.<span class="variable">top</span> == -<span class="literal">1</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">size</span>(self):
+        <span class="variable">return</span> self.<span class="variable">top</span> + <span class="literal">1</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">push</span>(self,x):
+        <span class="variable">if</span> self.<span class="variable">is_full</span>():
+            <span class="variable">print</span>(<span class="literal">"Stack is Full"</span>)
+            self.<span class="variable">top</span> += <span class="literal">1</span>
+            self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="variable">x</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">pop</span>(self):
+        <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+            <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+            <span class="variable">return</span> <span class="literal">None</span>
+        <span class="variable">ele</span> = self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+        self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="literal">None</span>
+        self.<span class="variable">top</span> -= <span class="literal">1</span>
+        <span class="variable">return</span> <span class="variable">ele</span>
+
+    <span class="variable">def</span> <span style="color: #005cc5;">peek</span>(<span class="variable">self</span>):
+        <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+            <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+        <span class="variable">return</span> self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+
+<span class="variable">def</span> stock_span_using_stack(stocks):
+      stack = Stack()
+      spans = [0] * len(stocks)
+      spans[0] = 1
+      stack.push(0)
+    
+      <span class="variable">for</span> i in <span class="variable">range</span>(1, <span class="variable">len</span>(stocks)):
+          <span class="variable">while</span> (not stack.is_empty() and stocks[stack.peek()] <= stocks[i]):
+              stack.pop()
+          spans[i] = (i + 1) <span class="variable">if</span> stack.is_empty() <span class="variable">else</span> (i - stack.peek())
+          stack.push(i)
+    
+      <span class="variable">return</span> spans
+    
+stocks = [100, 80, 60, 70, 60, 75, 85]
+result = stock_span_using_stack(stocks)
+<span class="keyword">print</span>(result)
+    
+<span class="output">output:</span>[1, 1, 1, 2, 1, 4, 6]
+        </pre><!--closing of python-->
+    </div><!--clsoing of code div-->
+    <div class="analysis">
+        <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n)</span><br>
+        <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(n)</span>
+    </div><!--closing of analysis div-->
+    </div>
+    </div>
+  </div><!--closing of six-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <span class="keyword">public class</span> Stack&lt;T&gt; &lbrace;
+    
+            <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+            <span class="keyword">private int</span> <span class="variable">capacity</span>;
+            <span class="keyword">private int</span> <span class="variable">top</span>;
+    
+            <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+                <span class="keyword">this</span>.<span class="variable">capacity</span> = <span class="variable">capacity</span>;
+                <span class="keyword">this</span>.<span class="variable">top</span> = -1;
+                <span class="keyword">this</span>.<span class="variable">stack</span> = (<span class="keyword">T</span>[]) <span class="keyword">new</span> <span class="keyword">Object</span>[<span class="variable">capacity</span>];
+            &rbrace;
+    
+            <span class="keyword">public boolean</span> isFull() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> == <span class="variable">capacity</span> - 1;
+            &rbrace;
+    
+            <span class="keyword">public boolean</span> isEmpty() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> == -1;
+            &rbrace;
+    
+            <span class="keyword">public int</span> size() &lbrace;
+                <span class="keyword">return</span> <span class="variable">top</span> + 1;
+            &rbrace;
+    
+            <span class="keyword">public void</span> push(<span class="keyword">T</span> <span class="variable">x</span>) &lbrace;
+                <span class="keyword">if</span> (isFull()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                <span class="variable">stack</span>[++<span class="variable">top</span>] = <span class="variable">x</span>;
+            &rbrace;
+    
+            <span class="keyword">public</span> <span class="keyword">T</span> pop() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Empty"</span>);
+                    <span class="keyword">return</span> <span class="keyword">null</span>;
+                &rbrace;
+                <span class="keyword">T</span> <span class="variable">ele</span> = <span class="variable">stack</span>[<span class="variable">top</span>];
+                <span class="variable">stack</span>[<span class="variable">top</span>--] = <span class="keyword">null</span>;
+                <span class="keyword">return</span> <span class="variable">ele</span>;
+            &rbrace;
+    
+            <span class="keyword">public</span> <span class="keyword">T</span> peek() &lbrace;
+                <span class="keyword">if</span> (isEmpty()) &lbrace;
+                    System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+                &rbrace;
+                <span class="keyword">return</span> <span class="variable">stack</span>[<span class="variable">top</span>];
+            &rbrace;
+        &rbrace;
+    
+        <span class="keyword">public class</span> StockSpan &lbrace;
+    
+            <span class="keyword">public static int</span>[] StockSpanUsingStack(<span class="keyword">int</span>[] stocks) &lbrace;
+                Stack&lt;Integer&gt; stack = <span class="keyword">new</span> Stack&lt;&gt;();
+                <span class="keyword">int</span>[] spans = <span class="keyword">new int</span>[stocks.length];
+                spans[0] = 1;
+                stack.push(0);
+    
+                <span class="keyword">for</span>(<span class="keyword">int</span> i = 1; i &lt; stocks.length; i++) &lbrace;
+                    <span class="keyword">while</span>(!stack.isEmpty() && stocks[stack.peek()] &lt;= stocks[i]) &lbrace;
+                        stack.pop();
+                    &rbrace;
+                    spans[i] = (stack.isEmpty()) ? (i + 1) : (i - stack.peek());
+                    stack.push(i);
+                &rbrace;
+    
+                <span class="keyword">return</span> spans;
+            &rbrace;
+    
+            <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                <span class="keyword">int</span>[] stocks = &lbrace;100, 80, 60, 70, 60, 75, 85&rbrace;;
+                System.<span class="keyword2">out</span>.println(Arrays.toString(StockSpanUsingStack(stocks)));    
+            &rbrace;
+        &rbrace;
+    
+        <span class="output">output:</span> [1, 1, 1, 2, 1, 4, 6]
+      </pre><!--closing of java-->
     </div>
   </div>
   <div *ngIf="elementId=='three'">

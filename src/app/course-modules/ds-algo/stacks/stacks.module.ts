@@ -9,7 +9,7 @@ import { NextgreaterComponent } from './nextgreater/nextgreater.component';
 import { ParenthesismacherComponent } from './parenthesismacher/parenthesismacher.component';
 import { QueuetwostackComponent } from './queuetwostack/queuetwostack.component';
 import { SortastackComponent } from './sortastack/sortastack.component';
-import { SpecialstackComponent } from './specialstack/specialstack.component';
+import { LargestAreaOfHistogramComponent } from './largestareaofhistogram/largestareaofhistogram.component';
 import { StackusingqueueComponent } from './stackusingqueue/stackusingqueue.component';
 import { StockspanComponent } from './stockspan/stockspan.component';
 import { CelebratyproComponent } from './celebratypro/celebratypro.component';
@@ -25,7 +25,7 @@ import { CelebratyproComponent } from './celebratypro/celebratypro.component';
     ParenthesismacherComponent,
     QueuetwostackComponent,
     SortastackComponent,
-    SpecialstackComponent,
+    LargestAreaOfHistogramComponent,
     StackusingqueueComponent,
     StockspanComponent,
     CelebratyproComponent
@@ -41,7 +41,7 @@ import { CelebratyproComponent } from './celebratypro/celebratypro.component';
       {path:"ds-algo/stacks/parenthesismacher", component:ParenthesismacherComponent},
       {path:"ds-algo/stacks/queuetwostack", component:QueuetwostackComponent},
       {path:"ds-algo/stacks/sortastack", component:SortastackComponent},
-      {path:"ds-algo/stacks/specialstack", component:SpecialstackComponent},
+      {path:"ds-algo/stacks/largestareaofhistogram", component:LargestAreaOfHistogramComponent},
       {path:"ds-algo/stacks/stackusingqueue", component:StackusingqueueComponent},
       {path:"ds-algo/stacks/stockspan", component:StockspanComponent},
       {path:"ds-algo/stacks/celebratypro", component:CelebratyproComponent},

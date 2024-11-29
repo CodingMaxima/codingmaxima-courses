@@ -70,15 +70,15 @@ export class DsAlgoMapData {
       lessons: [
         { name: "Implement Stack using Array", url: "ds-algo/stacks/stackimplementation" },
         { name: "Level order traversal in spiral form", url: "ds-algo/stacks/spirallevelorder" },
-        { name: "Max rectangle(hard)", url: "ds-algo/stacks/maxrectangle" },
         { name: "Next Greater Element", url: "ds-algo/stacks/nextgreater" },
         { name: "Parenthesis Checker", url: "ds-algo/stacks/parenthesismacher" },
-        { name: "Queue using two Stacks", url: "ds-algo/stacks/queuetwostack" },
         { name: "Sort a stack", url: "ds-algo/stacks/sortastack" },
-        { name: "Special Stack", url: "ds-algo/stacks/specialstack" },
+        { name: "Queue using two Stacks", url: "ds-algo/stacks/queuetwostack" },
+        { name: "Largest Rectangle in Histogram", url: "ds-algo/stacks/largestareaofhistogram" },
         { name: "Stack using two queues", url: "ds-algo/stacks/stackusingqueue" },
         { name: "Stock span problem", url: "ds-algo/stacks/stockspan" },
         { name: "The Celebrity Problem", url: "ds-algo/stacks/celebratypro" },
+        { name: "Max rectangle(hard)", url: "ds-algo/stacks/maxrectangle" }
       ],
     },
 

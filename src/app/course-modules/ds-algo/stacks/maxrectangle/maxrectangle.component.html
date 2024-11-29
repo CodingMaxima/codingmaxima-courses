@@ -1,130 +1,482 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Max Rectangle</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Max Rectangle</h1>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Max Rectangle</h1>
             <div>
-              <span class="company-tag">Paytm</span>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">OYO Rooms</span>
-              <span class="company-tag">Samsung</span>
-              <span class="company-tag">BankBazaar</span>
-            </div>
+                <span class="company-tag">Paytm</span>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Microsoft</span>
+                <span class="company-tag">OYO Rooms</span>
+                <span class="company-tag">Samsung</span>
+                <span class="company-tag">BankBazaar</span>
+            </div><!--close of company-tags-->
             <br>
-            <p>The "Max Rectangle" problem typically involves finding the largest area rectangle within a given matrix.
-              Given a 2D matrix filled with 0's and 1's, where 1 represents a land area and 0 represents water, the task
-              is to find the largest rectangular area consisting only of 1's. The rectangle can be formed by connecting
-              adjacent 1's horizontally or vertically.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>matrix =
-                [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]
-                <br>
-                <strong>Output : </strong>6<br>
-                <strong>Explanation : </strong>The largest rectangle consisting only of 1's in this matrix is formed by
-                the darker 1's a rectangle with an area of 6.
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>
+                Develop and implement an algorithm to determine the largest rectangular area of 1's within a given binary matrix. The matrix is represented as a 2D grid of 0's and 1's, where 1's indicate land and 0's represent water. The objective is to identify the maximum area of a rectangle composed entirely of 1's, where the rectangle can be formed by connecting adjacent 1's either horizontally or vertically. The solution should efficiently compute the largest rectangle area and return the result.
               </p>
-              <pre>
-                1 0 1 0 0
-                1 0 <b>1 1 1</b>
-                1 1 <b>1 1 1</b>
-                1 0 0 1 0
+            </section><!--closing of content-section-->
+            <section class="content-section">
+              <h5><strong>Pre-requisite:</strong></h5>
+              <P>Area of Largest Rectangle in Histogram</P>
+            </section>
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                  <li>The matrix consists of only 0's and 1's.</li>
+                  <li>The algorithm should have efficient time complexity, ideally O(m * n) where m is the number of rows and n is the number of columns in the matrix.
+                  </li>
+                  <li>The rectangle must be formed by connecting adjacent 1's horizontally or vertically; diagonal connections are not allowed.</li>
+              </ul>
+            </section><!--closing of constraints-section-->
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>matrix =
+                  [[1,0,1,0,0],[1,0,1,1,1],[1,1,1,1,1],[1,0,0,1,0]]<br>
+                  <strong>Output : </strong>6<br>
+                  <br>
+                  <strong>Explanation : </strong><br>The largest rectangle consisting only of 1's in this matrix is formed by the darker 1's a rectangle with an area of 6.
+                </p>
+                <pre>
+                  1 0 1 0 0
+                  1 0 <b>1 1 1</b>
+                  1 1 <b>1 1 1</b>
+                  1 0 0 1 0
                 </pre>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>matrix =
-                [["0","1","0","1","0"],["1","1","1","1","1"],["1","1","1","1","1"],["1","1","1","1","0"]]
-                <br>
-                <strong>Output : </strong>12<br>
-                <strong>Explanation : </strong>The largest rectangle consisting only of 1's in this matrix is formed by
-                the darker 1's a rectangle with an area of 12.
-              </p>
-              <pre>
-                0 1 0 1 0
-                <b>1 1 1 1</b> 1
-                <b>1 1 1 1</b> 1
-                <b>1 1 1 1</b> 0
-                </pre>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The matrix consists of only 0's and 1's.</li>
-              <li>The algorithm should have efficient time complexity, ideally O(m * n) where m is the number of rows
-                and n is the number of columns in the matrix.</li>
-              <li>The rectangle must be formed by connecting adjacent 1's horizontally or vertically; diagonal
-                connections are not allowed.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Starting of examples-->
-        <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              </div>
+             
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>matrix =
+                  [[0,1,0,1,0],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,0]]<br>
+                  <strong>Output : </strong>12<br>
+                  <br>
+                  <strong>Explanation : </strong><br>The largest rectangle consisting only of 1's in this matrix is formed by the darker 1's a rectangle with an area of 12.
+                </p>
+                  <pre>
+                  0 1 0 1 0
+                  <b>1 1 1 1</b> 1
+                  <b>1 1 1 1</b> 1
+                  <b>1 1 1 1</b> 0
+                  </pre>
+              </div>
+            </section><!--examples-->     
+            <!-- Starting of examples-->
+            <div class="card-group">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"> Matrix element :<br>
-                matrix = [["1","0","1","0","1"],["0","1","0","1","0"],["1","0","1","0","1"],["0","1","0","1","0"]]
+              <p class="card-text"> Matrix elements :<br>
+                matrix = [[1,0,1,0,1],[0,1,0,1,0],[1,0,1,0,1],[0,1,0,1,0]]
               </p>
 
-              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
               <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
               <p class="card-text">1</p>
             </div>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
             <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"> Matrix element :<br>
-                matrix = [["0","0","0","0","0"],["1","1","1","1","1"],["0","0","0","0","0"],["1","1","1","1","1"],["0","0","0","0","0"]]
+              <p class="card-text"> Matrix elements :<br>
+                matrix = [[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0]]
               </p>
 
-              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
               <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
               <p class="card-text">5</p>
             </div>
           </div>
+            </div><!-- Ending of problem statement card body-->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
+  </div><!--closing of one-->
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
-  </div>
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    </div>
+
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    <!-- Approach 1 Content -->
+    <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4>Algorithm: Find the Area of Max Rectangle(using stack)</h4>
+          <ol style="line-height: 1.8;">
+            <li>Initialize a height array of size <code>m</code>, where <code>m</code> is the number of columns in the matrix.</li>
+            <li>Iterate through each row of the matrix using a loop.</li>
+            <li>For every row, iterate over its columns:</li>
+            <ul>
+              <li>If the current cell contains a 1, increment the corresponding column index in the height array by 1.</li>
+              <li>If the current cell contains a 0, reset the corresponding column index in the height array to 0.</li>
+            </ul>
+            <li>After processing a row, pass the updated height array (representing a histogram) to the <code>largestAreaOfHistogram()</code> function to compute the maximum rectangular area for that row.</li>
+            <li>Track the largest rectangular area among all rows to determine the final maximum area.</li>
+          </ol>          
+        </div><!--closing of algorithm div-->
+
+    <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+        </button>
+
+<pre *ngIf="selectedLanguage === 'java'">
+  <pre><code>
+<span class="keyword">import</span> java.util.Scanner;
+
+<span class="keyword">class</span> Stack&lt;T&gt; &lbrace;
+          
+    <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+    <span class="keyword">private int</span> <span class="variable">capacity</span>;
+    <span class="keyword">private int</span> <span class="variable">top</span>;
+          
+    <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+        <span class="keyword">this</span>.capacity = capacity;
+        <span class="keyword"> this</span>.top = -1;
+        <span class="keyword">this</span>.stack = (T[]) <span class="keyword">new</span> Object[capacity];
+    &rbrace;
+          
+    <span class="keyword">public boolean</span> isFull() &lbrace;
+        <span class="keyword">return</span> top == capacity - 1;
+    &rbrace;
+          
+    <span class="keyword">public boolean</span> isEmpty() &lbrace;
+        <span class="keyword">return</span> top == -1;
+    &rbrace;
+          
+    <span class="keyword">public int</span> size() &lbrace;
+        <span class="keyword">return</span> top + 1;
+    &rbrace;
+          
+    <span class="keyword">public void</span> push(T x) &lbrace;
+        <span class="keyword">if</span> (isFull()) &lbrace;
+            System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+        &rbrace;
+        stack[++top] = x;
+    &rbrace;
+        
+    <span class="keyword">public</span> T pop() &lbrace;
+        <span class="keyword">if</span> (isEmpty()) &lbrace;
+            System.out.println(<span class="keyword2">"Stack is Empty"</span>);
+            <span class="keyword">return</span> null;
+        &rbrace;
+        T ele = stack[top];
+        stack[top--] = null;
+        <span class="keyword">return</span> ele;
+    &rbrace;
+          
+    <span class="keyword">public</span> T peek() &lbrace;
+        <span class="keyword">if</span> (isEmpty()) &lbrace;
+            System.out.println(<span class="keyword2">"Stack is Full"</span>);
+        &rbrace;
+        <span class="keyword">return</span> stack[top];
+    &rbrace;
+
+&rbrace;
+
+<span class="keyword">public class</span> MaxRectangle &lbrace;
+	
+      <span class="keyword">public static int</span> LargestAreaOfHistogram(int[] heights) &lbrace;
+        <span class="keyword">int</span> maxArea=0;
+		Stack&lt;Integer&gt; stack=new Stack&lt;&gt;(10);
+		<span class="keyword">int</span> n=heights.length;
+		<span class="keyword">for</span>(<span class="keyword">int</span> i=0;i<=n;i++) &lbrace;
+			<span class="keyword">while</span>(!stack.isEmpty() && (i==n || (heights[i]&lt;=heights[stack.peek()]))) &lbrace;
+				<span class="keyword">int</span> height=heights[stack.peek()];
+				stack.pop();
+				<span class="keyword">int</span> width=stack.isEmpty()?i:i-stack.peek()-1;
+				maxArea=Math.max(maxArea, width*height);
+			&rbrace;
+			stack.push(i);
+		&rbrace;
+		<span class="keyword">return</span> maxArea;
+	&rbrace;
+	
+	<span class="keyword">public static int</span> maxAreaOfSubMatrix(int[][] matrix,int n,int m) &lbrace;
+		<span class="keyword">int</span> maxArea=0;
+		<span class="keyword">int</span>[] height=new <span class="keyword">int</span>[m];
+		<span class="keyword">for</span>(<span class="keyword">int</span> i=0;i&lt;n;i++) &lbrace;
+			for(int j=0;j&lt;m;j++) &lbrace;
+				if(matrix[i][j]==1) height[j]++;
+				else height[j]=0;
+			&rbrace;
+			<span class="keyword">int</span> area=LargestAreaOfHistogram(height);
+			maxArea=Math.max(maxArea, area);
+		&rbrace;
+		<span class="keyword">return</span> maxArea;
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+		  <span class="keyword">int</span> n,m;
+		  Scanner sc=<span class="keyword">new</span> Scanner(System.in);
+		  System.out.println(<span class="output">"enter no of rows:"</span>);
+		  n=sc.nextInt();
+		  System.out.println(<span class="output">"enter no of columns:"</span>);
+		  m=sc.nextInt();
+		  <span class="keyword">int</span>[][] mat = new <span class="keyword">int</span>[n][m];
+	        System.out.println(<span class="output">"Enter the matrix elements row by row (only 0s and 1s): "</span>);
+	        <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; n; i++) &lbrace;
+	            <span class="keyword">int</span> (<span class="keyword">int</span> j = 0; j &lt; m; j++) &lbrace;
+	                mat[i][j] = sc.nextInt();
+	            &rbrace;
+	        &rbrace;
+	      System.out.println(<span class="output">"Max Rectangle:"t</span>+maxAreaOfSubMatrix(mat,n,m));
+	&rbrace;
+&rbrace;
+
+<span class="output">output:</span>
+enter no of rows:
+4
+enter no of columns:
+5
+Enter the matrix elements row by row (only 0s and 1s): 
+0 1 0 1 0
+1 1 1 1 1
+1 1 1 1 1
+1 1 1 1 0
+Max Rectangle Area:12
+  </code></pre>  
+</pre>
+<pre *ngIf="selectedLanguage === 'python'">
+<span class="variable">class</span> <span style="color: #005cc5;">Stack</span>:
+  <span class="variable">def</span> <span style="color: #005cc5;">__init__</span>(self,capacity):
+      self.capacity = capacity
+      self.stack = [<span class="literal">None</span>] * capacity
+      self.top = -<span class="literal">1</span>
+
+  <span class="variable">def</span> <span style="color: #005cc5;">is_full</span>(self):
+      <span class="variable">return</span> <span class="variable">self</span>.<span class="variable">top</span> == self.capacity - <span class="literal">1</span>
+
+  <span class="variable">def</span> <span style="color: #005cc5;">is_empty</span>(self):
+      <span class="variable">return</span> self.<span class="variable">top</span> == -<span class="literal">1</span>
+
+  <span class="variable">def</span> <span style="color: #005cc5;">size</span>(self):
+      <span class="variable">return</span> self.<span class="variable">top</span> + <span class="literal">1</span>
+
+  <span class="variable">def</span> <span style="color: #005cc5;">push</span>(self,x):
+      <span class="variable">if</span> self.<span class="variable">is_full</span>():
+          <span class="variable">print</span>(<span class="literal">"Stack is Full"</span>)
+          self.<span class="variable">top</span> += <span class="literal">1</span>
+          self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="variable">x</span>
+
+  <span class="variable">def</span> <span style="color: #005cc5;">pop</span>(self):
+      <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+          <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+          <span class="variable">return</span> <span class="literal">None</span>
+      <span class="variable">ele</span> = self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+      self.<span class="variable">stack</span>[self.<span class="variable">top</span>] = <span class="literal">None</span>
+      self.<span class="variable">top</span> -= <span class="literal">1</span>
+      <span class="variable">return</span> <span class="variable">ele</span>
+
+  <span class="variable">def</span> <span style="color: #005cc5;">peek</span>(<span class="variable">self</span>):
+      <span class="variable">if</span> self.<span class="variable">is_empty</span>():
+          <span class="variable">print</span>(<span class="literal">"Stack is Empty"</span>)
+      <span class="variable">return</span> self.<span class="variable">stack</span>[self.<span class="variable">top</span>]
+
+
+<span class="variable">def</span> <span class="output">largest_area_of_histogram</span>(heights):
+  max_area = 0
+  stack = Stack()
+  n = len(heights)
+
+  <span class="variable">for</span> i <span class="variable">in</span> range(n + 1):
+      <span class="variable">while</span> not stack.is_empty() <span class="variable">and</span> (i == n or heights[i] &lt;= heights[stack.peek()]):
+          height = heights[stack.pop()]
+          width = i <span class="variable">if</span> stack.is_empty() <span class="variable">else</span> i - stack.peek() - 1
+          max_area = max(max_area, width * height)
+      stack.push(i)
+
+  <span class="variable">return</span> max_area
+
+
+<span class="variable">def</span> <span class="output">max_area_of_submatrix</span>(matrix, rows, cols):
+  max_area = 0
+  height = [0] * cols
+
+  <span class="variable">for</span> i <span class="variable">in</span> range(rows):
+      <span class="variable">for</span> j <span class="variable">in</span> range(cols):
+          <span class="variable">if</span> matrix[i][j] == 1:
+              height[j] += 1
+          <span class="variable">else</span>:
+              height[j] = 0
+
+      area = largest_area_of_histogram(height)
+      max_area = max(max_area, area)
+
+  <span class="variable">return</span> max_area
+
+
+<span class="variable">def</span> main():
+  rows = int(input(<span class="output">"Enter the number of rows: "</span>))
+  cols = int(input(<span class="output">"Enter the number of columns: "</span>))
+
+  print(<span class="output">"Enter the matrix elements row by row (only 0s and 1s):"</span>)
+  matrix = []
+  <span class="variable">for</span> i <span class="variable">in</span> range(rows):
+      matrix.append(list(map(int, input().split())))
+
+  result = max_area_of_submatrix(matrix, rows, cols)
+  print(f"Max Rectangle: &lbrace;result&rbrace;")
+
+
+<span class="variable">if</span> __name__ == <span class="comment">"__main__"</span>:
+  main()
+</pre>
+    </div><!--closing of code div-->
+    <div class="analysis">
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY: O(N * (M+M)), where N = total no. of rows and M = total no. of columns.</span><br>
+            <strong>Reason</strong>: O(N) for running a loop to check all rows. Now, inside that loop, O(M) is for visiting all the columns, and another O(M) is for the function we are using. The function takes linear time complexity. Here, the size of the height array is M, so it will take O(M).<br>
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(M), where M = total no. of columns.</span><br>
+            <strong>Reason</strong>:We are using a height array and a stack of size M.
+    </div><!--closing of analysis div-->
+    </div><!--closing of approach1 div-->
+    </div>
+  </div><!--closing of six-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre><code>
+      <span class="keyword">import</span> java.util.Scanner;
+      
+      <span class="keyword">class</span> Stack&lt;T&gt; &lbrace;
+                
+          <span class="keyword">private</span> T[] <span class="variable">stack</span>;
+          <span class="keyword">private int</span> <span class="variable">capacity</span>;
+          <span class="keyword">private int</span> <span class="variable">top</span>;
+                
+          <span class="keyword">public</span> Stack(<span class="keyword">int</span> capacity) &lbrace;
+              <span class="keyword">this</span>.capacity = capacity;
+              <span class="keyword"> this</span>.top = -1;
+              <span class="keyword">this</span>.stack = (T[]) <span class="keyword">new</span> Object[capacity];
+          &rbrace;
+                
+          <span class="keyword">public boolean</span> isFull() &lbrace;
+              <span class="keyword">return</span> top == capacity - 1;
+          &rbrace;
+                
+          <span class="keyword">public boolean</span> isEmpty() &lbrace;
+              <span class="keyword">return</span> top == -1;
+          &rbrace;
+                
+          <span class="keyword">public int</span> size() &lbrace;
+              <span class="keyword">return</span> top + 1;
+          &rbrace;
+                
+          <span class="keyword">public void</span> push(T x) &lbrace;
+              <span class="keyword">if</span> (isFull()) &lbrace;
+                  System.<span class="keyword2">out</span>.println(<span class="keyword2">"Stack is Full"</span>);
+              &rbrace;
+              stack[++top] = x;
+          &rbrace;
+              
+          <span class="keyword">public</span> T pop() &lbrace;
+              <span class="keyword">if</span> (isEmpty()) &lbrace;
+                  System.out.println(<span class="keyword2">"Stack is Empty"</span>);
+                  <span class="keyword">return</span> null;
+              &rbrace;
+              T ele = stack[top];
+              stack[top--] = null;
+              <span class="keyword">return</span> ele;
+          &rbrace;
+                
+          <span class="keyword">public</span> T peek() &lbrace;
+              <span class="keyword">if</span> (isEmpty()) &lbrace;
+                  System.out.println(<span class="keyword2">"Stack is Full"</span>);
+              &rbrace;
+              <span class="keyword">return</span> stack[top];
+          &rbrace;
+      
+      &rbrace;
+      
+      <span class="keyword">public class</span> MaxRectangle &lbrace;
+        
+            <span class="keyword">public static int</span> LargestAreaOfHistogram(int[] heights) &lbrace;
+              <span class="keyword">int</span> maxArea=0;
+          Stack&lt;Integer&gt; stack=new Stack&lt;&gt;();
+          <span class="keyword">int</span> n=heights.length;
+          <span class="keyword">for</span>(<span class="keyword">int</span> i=0;i<=n;i++) &lbrace;
+            <span class="keyword">while</span>(!stack.isEmpty() && (i==n || (heights[i]&lt;=heights[stack.peek()]))) &lbrace;
+              <span class="keyword">int</span> height=heights[stack.peek()];
+              stack.pop();
+              <span class="keyword">int</span> width=stack.isEmpty()?i:i-stack.peek()-1;
+              maxArea=Math.max(maxArea, width*height);
+            &rbrace;
+            stack.push(i);
+          &rbrace;
+          <span class="keyword">return</span> maxArea;
+        &rbrace;
+        
+        <span class="keyword">public static int</span> maxAreaOfSubMatrix(int[][] matrix,int n,int m) &lbrace;
+          <span class="keyword">int</span> maxArea=0;
+          <span class="keyword">int</span>[] height=new <span class="keyword">int</span>[m];
+          <span class="keyword">for</span>(<span class="keyword">int</span> i=0;i&lt;n;i++) &lbrace;
+            for(int j=0;j&lt;m;j++) &lbrace;
+              if(matrix[i][j]==1) height[j]++;
+              else height[j]=0;
+            &rbrace;
+            <span class="keyword">int</span> area=LargestAreaOfHistogram(height);
+            maxArea=Math.max(maxArea, area);
+          &rbrace;
+          <span class="keyword">return</span> maxArea;
+        &rbrace;
+      
+        <span class="keyword">public static void</span> main(String[] args) &lbrace;
+            <span class="keyword">int</span> n,m;
+            Scanner sc=<span class="keyword">new</span> Scanner(System.in);
+            System.out.println(<span class="output">"enter no of rows:"</span>);
+            n=sc.nextInt();
+            System.out.println(<span class="output">"enter no of columns:"</span>);
+            m=sc.nextInt();
+            <span class="keyword">int</span>[][] mat = new <span class="keyword">int</span>[n][m];
+                System.out.println(<span class="output">"Enter the matrix elements row by row (only 0s and 1s): "</span>);
+                <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; n; i++) &lbrace;
+                    <span class="keyword">int</span> (<span class="keyword">int</span> j = 0; j &lt; m; j++) &lbrace;
+                        mat[i][j] = sc.nextInt();
+                    &rbrace;
+                &rbrace;
+              System.out.println(<span class="output">"Max Rectangle:"t</span>+maxAreaOfSubMatrix(mat,n,m));
+        &rbrace;
+      &rbrace;
+      
+      <span class="output">output:</span>
+      enter no of rows:
+      4
+      enter no of columns:
+      5
+      Enter the matrix elements row by row (only 0s and 1s): 
+      0 1 0 1 0
+      1 1 1 1 1
+      1 1 1 1 1
+      1 1 1 1 0
+      Max Rectangle Area:12
+        </code></pre>  
     </div>
   </div>
   <div *ngIf="elementId=='three'">

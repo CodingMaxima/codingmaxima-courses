@@ -1,0 +1,561 @@
+<div class="card card-body">
+  <h3 class="global-component-heading">Largest Rectangle in Histogram</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)" data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
+
+  <div *ngIf="elementId=='one'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Area of Largest Rectangle in Histogram</h1>
+            <div>
+                <span class="company-tag">Goldman Sachs</span>
+                <span class="company-tag">Tata 1mg</span>
+                <span class="company-tag">facebook</span>
+                <span class="company-tag">Zomato</span>
+                <span class="company-tag">IBM</span>
+                <span class="company-tag">Infosys</span>
+            </div><!--close of company-tags-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>
+                Design and implement an algorithm to determine the largest rectangular area that can be formed within a given histogram. The histogram is represented as an array of integers, where each element specifies the height of a bar, and all bars have a uniform width of 1 unit. The objective is to efficiently calculate the maximum area of a rectangle that can be formed using a contiguous sequence of bars and return this area as the result.
+              </p>
+            </section><!--closing of content-section-->
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                <ul>
+                  <li>1 &le; heights.length &le; 10<sup>5</sup></li>
+                  <li>0 &le; heights[i] &le; 10<sup>4</sup></li>
+                </ul>
+                <li>where heights is the array of heights</li>
+              </ul>
+            </section><!--closing of constraints-section-->
+            <section class="content-section">
+              <div class="example">
+                <div>
+                  <h5><strong>Example 1</strong></h5>
+                  <p><strong>Input : </strong>heights = [2,1,5,6,2,3]<br>
+                    <strong>Output : </strong>10<br><br>
+                    <strong>Explanation : </strong><br>The area of the largest rectangle possible in the given histogram is 10.
+                  </p>
+                </div>
+                <img src="assets/img/dsa/stacks/hist1.png" alt="histogram1">
+              </div>
+             
+              <div class="example">
+                <div>
+                  <h5><strong>Example 1</strong></h5>
+                  <p><strong>Input : </strong>heights = [3,2,4,6,5,1]<br>
+                    <strong>Output : </strong>12<br><br>
+                    <strong>Explanation : </strong><br>The area of the largest rectangle possible in the given histogram is 12.
+                  </p>
+                </div>
+                <img src="assets/img/dsa/stacks/hist2.png" alt="histogram2">
+              </div>
+            </section><!--examples-->     
+            <!-- Starting of examples-->
+            <div class="card-group">
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
+            <div class="card-header text-center"><b>Example - 3</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array elements :<br>
+                [3,2,10,11,5,10,6,3]
+              </p>
+
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">25</p>
+            </div>
+          </div>
+
+          <div class="card" style="border:2px solid rgb(151, 151, 238); margin: 10px;">
+            <div class="card-header text-center "><b>Example - 4</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text"> Array elements :<br>
+                matrix = [3,6,8,2,5]
+              </p>
+
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">12</p>
+            </div>
+          </div>
+            </div><!-- Ending of problem statement card body-->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
+  </div><!--closing of one-->
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+    </div><!--closing of approach buttons-->
+
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm:Maximum Area of Rectangle in Histogram</strong>(BruteForce Approach)</h4>
+          <ol class="line-height: 1.8;">
+            <li><strong>Initialize maxArea to 0:</strong> This variable will store the maximum area found during the computation.</li>
+            <li><strong>Outer Loop (i = 0 to n-1):</strong> Loop through each element of the array starting from index 0. This will be the starting point of the rectangle.</li>
+            <li><strong>Initialize minHeight to Integer.MAX_VALUE:</strong> This variable will track the minimum height of the bars in the current rectangle from index i to j.</li>
+            <li><strong>Inner Loop (j = i to n-1):</strong> Loop through the array from the starting index i to the end of the array. This will be the ending point of the rectangle.</li>
+            <li><strong>Update minHeight: </strong>Update minHeight with the smaller value between the current minHeight and arr[j]. This ensures that minHeight always holds the height of the smallest bar in the current rectangle.</li>
+            <li><strong>Calculate the area of the rectangle:</strong> Compute the area by multiplying the minHeight with the width of the rectangle (j - i + 1). The width is the distance between the start and end points i and j.</li>
+            <li><strong>Update maxArea: </strong>If the area computed in the previous step is larger than the current maxArea, update maxArea with the new value.</li>
+            <li><strong>End Inner Loop:</strong> Repeat the process for the next value of j.</li>
+            <li><strong>End Outer Loop:</strong> Repeat the process for the next value of i.</li>
+            <li><strong>Return maxArea: </strong>After completing both loops, return the value of maxArea, which holds the largest area found during the iteration.</li>
+        </ol>        
+        </div><!--closing of algorithm-->
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+          </button>
+          <div class="code-container">
+          <pre *ngIf="selectedLanguage=='java'">
+              <code>
+                <span class="keyword">public class </span>LargestRectangleHistogram &lbrace;
+	
+                  <span class="keyword">public static int</span> largestAreaBruteForce(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n) &lbrace;
+                      <span class="keyword">int</span> maxArea = 0;
+                      <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; n; i++) &lbrace;
+                          <span class="keyword">int</span> minHeight = Integer.<span class="output">MAX_VALUE</span>;
+                          <span class="keyword">for</span>(<span class="keyword">int</span> j = i; j &lt; n; j++) &lbrace;
+                              minHeight = Math.min(minHeight, arr[j]);
+                              maxArea = Math.max(maxArea, minHeight * (j - i + 1));
+                          &rbrace;
+                      &rbrace;
+                      <span class="keyword">return</span> maxArea;
+                  &rbrace;
+
+                  <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                    <span class="keyword">int</span>[] heights= &lbrace;3,2,4,6,5,1&rbrace;;
+                    System.<span class="keyword1">out</span>.println(<span class="output">"Max Area Histogram is: "</span>+largestAreaBruteForce(heights,heights.length));
+                  &rbrace;
+
+                &rbrace;
+
+                <span class="output">output: </span>Max Area Histogram is: 12
+              </code>
+          </pre><!--closing of java-->
+          </div><!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='python'">
+              <code>
+            <span class="variable">def</span> largest_area_brute_force(arr, n):
+              max_area = 0
+              <span class="variable">for</span> i <span class="variable">in</span> <span class="variable">range</span>(n):
+                  min_height = float(<span class="variable">"inf"</span>)
+                  <span class="variable">for</span> j <span class="variable">in</span> <span class="variable">range</span>(i, n):
+                      min_height = <span class="keyword">min</span>(min_height,arr[j])
+                      max_area = <span class="keyword">max</span>(max_area, min_height* (j - i + 1))
+              <span class="variable">return</span> max_area
+          
+            <span class="variable">if</span> __name__ == <span class="comment">"__main__"</span>:
+              heights = [3, 2, 4, 6, 5, 1]
+              <span class="variable">print</span>(<span class="output">"Max Area Histogram is:"</span>, largest_area_brute_force(heights, len(heights))) 
+
+              <span class="output">output: </span>Max Area Histogram is: 12
+            </code>         
+            </pre>
+          </div><!--closing of python-->
+
+          <div class="analysis">
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(n^2)</span><br>
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(1)</span>
+          </div><!--closing of analysis div-->
+        <!--closing of analysis div-->
+
+        </div><!--closing of code-->
+      </div><!--closing of approach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm:Maximum Area of Rectangle in Histogram</strong>(using two passes)</h4>
+          <ol class="line-height=1.8">
+            <li>Initialize variables and data structures:
+                <ul>
+                    <li>Get the length of the array (<strong>n</strong>).</li>
+                    <li>Create a stack to keep track of indices.</li>
+                    <li>Create two arrays, <strong>leftSmall</strong> and <strong>rightSmall</strong>, to store the boundaries of smaller elements on the left and right for each bar.</li>
+                </ul>
+            </li>
+            <li>Compute the <strong>leftSmall</strong> array:
+                <ul>
+                    <li>Iterate through the array from left to right.</li>
+                    <li>For each index <strong>i</strong>, pop elements from the stack until the current element is greater than the element at the stack's top.</li>
+                    <li>If the stack is empty, set <strong>leftSmall[i]</strong> to 0. Otherwise, set it to the index of the top of the stack + 1.</li>
+                    <li>Push the current index onto the stack.</li>
+                </ul>
+            </li>
+            <li>Compute the <strong>rightSmall</strong> array:
+                <ul>
+                    <li>Clear the stack.</li>
+                    <li>Iterate through the array from right to left.</li>
+                    <li>For each index <strong>i</strong>, pop elements from the stack until the current element is greater than the element at the stack's top.</li>
+                    <li>If the stack is empty, set <strong>rightSmall[i]</strong> to <strong>n-1</strong>. Otherwise, set it to the index of the top of the stack - 1.</li>
+                    <li>Push the current index onto the stack.</li>
+                </ul>
+            </li>
+            <li>Calculate the maximum area:
+                <ul>
+                    <li>Iterate through the array and calculate the area for each index using the formula: 
+                        <br>
+                        <strong>Area = (rightSmall[i] - leftSmall[i] + 1) * arr[i]</strong>
+                    </li>
+                    <li>Update the maximum area if the current area is larger.</li>
+                </ul>
+            </li>
+            <li>Return the maximum area.</li>
+          </ol>   
+        </div><!--closing of algorithm-->
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+          </button>
+          <div class="code-container">
+          <pre *ngIf="selectedLanguage=='java'">
+            <code>
+              <span class="keyword">public class</span> LargestHistogram &lbrace;
+            
+                <span class="keyword">public static int</span> largestAreaUsingTwoPasses(<span class="keyword">int</span>[] arr) &lbrace;
+                    <span class="keyword">int</span> n = arr.length;
+                    Stack&lt;Integer&gt; stack = <span class="keyword">new</span> Stack&lt;&gt;();
+                    <span class="keyword">int</span>[] leftSmall = <span class="keyword">new</span> int[arr.length];
+                    <span class="keyword">int</span>[] rightSmall = <span class="keyword">new</span> int[arr.length];
+                    
+                    <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; n; i++) &lbrace;
+                        <span class="keyword">while</span> (!stack.isEmpty() && arr[stack.peek()] &gt; arr[i]) &lbrace;
+                            stack.pop();
+                        &rbrace;
+                        <span class="keyword">if</span> (stack.isEmpty()) &lbrace;
+                            leftSmall[i] = 0;
+                        &rbrace;
+                        <span class="keyword">else</span> &lbrace;
+                            leftSmall[i] = stack.peek() + 1;
+                        &rbrace;
+                        stack.push(i);
+                    &rbrace;
+            
+                    stack.clear();
+            
+                    <span class="keyword">for</span> (<span class="keyword">int</span> i = n - 1; i &gt;= 0; i--) &lbrace;
+                        <span class="keyword">while</span> (!stack.isEmpty() && arr[stack.peek()] &gt; arr[i]) &lbrace;
+                            stack.pop();
+                        &rbrace;
+                        <span class="keyword">if</span> (stack.isEmpty()) &lbrace;
+                            rightSmall[i] = n - 1;
+                        &rbrace;
+                        <span class="keyword">else</span> &lbrace;
+                            rightSmall[i] = stack.peek() - 1;
+                        &rbrace;
+                        stack.push(i);
+                    &rbrace;
+            
+                    <span class="keyword">int</span> maxArea = 0;
+            
+                    <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; n; i++) &lbrace;
+                        maxArea = Math.max(maxArea, (rightSmall[i] - leftSmall[i] + 1) * arr[i]);	
+                    &rbrace;
+            
+                    <span class="keyword">return</span> maxArea;
+                &rbrace;
+            
+                <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                    <span class="keyword">int</span>[] heights = &lbrace;3, 2, 4, 6, 5, 1&rbrace;;
+                    System.<span class="keyword2">out</span>.println(<span class="output">"Max Area Histogram is: "</span> + largestAreaUsingTwoPasses(heights));
+                &rbrace;
+            
+              &rbrace;
+            
+              <span class="output">output: </span>Max Area Histogram is: 12
+            </code>
+            
+          </pre><!--closing of java-->
+          </div><!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='python'">
+          <code>
+          <span class="variable">def</span> largest_area_using_two_passes(arr):
+              n = len(arr)
+              stack = []
+              left_small = [0] * n
+              right_small = [0] * n
+          
+              <span class="variable">for</span> i <span class="variable">in</span> range(n):
+                  <span class="variable">while</span> stack and arr[stack[-1]] &gt; arr[i]:
+                      stack.pop()
+                  <span class="variable">if</span> not stack:
+                      left_small[i] = 0
+                  <span class="variable">else</span>:
+                      left_small[i] = stack[-1] + 1
+                  stack.append(i)
+          
+              <span class="comment"># Clear the stack for reuse</span>
+              stack.clear()
+          
+             
+              <span class="variable">for</span> i in range(n - 1, -1, -1):
+                  <span class="variable">while</span> stack and arr[stack[-1]] &gt; arr[i]:
+                      stack.pop()
+                  <span class="variable">if</span> not stack:
+                      right_small[i] = n - 1
+                  <span class="variable">else</span>:
+                      right_small[i] = stack[-1] - 1
+                  stack.append(i)
+          
+              
+              max_area = 0
+              <span class="variable">for</span> i in range(n):
+                  max_area = max(max_area, (right_small[i] - left_small[i] + 1) * arr[i])
+          
+              <span class="variable">return</span> max_area
+          
+          
+          heights = [3, 2, 4, 6, 5, 1]
+          <span class="variable">print</span>(<span class="output">"Max Area Histogram is:"</span>, largest_area_using_two_passes(heights, len(heights)))
+
+          <span class="output">output: </span>Max Area Histogram is: 12
+            </code> 
+            </pre>
+          </div><!--closing of python-->
+
+          <div class="analysis">
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(N)</span><br>
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(N)</span>
+          </div><!--closing of analysis div-->
+        <!--closing of analysis div-->
+
+        </div><!--closing of code-->
+      </div><!--closing of approach2-->
+
+      <div *ngIf="elementId2=='approach3'">
+        <div class="algorithm">
+          <h4><strong>Algorithm:Maximum Area of Rectangle in Histogram</strong>(using one pass)</h4>
+          <ol class="line-height=1.8">
+            <li>Initialize an empty stack.</li>
+            <li>Traverse the histogram bar array:
+              <ol>
+                <li>While the stack is not empty and the current bar is shorter than the bar represented by the index at the top of the stack, pop the stack and calculate the area for the popped bar.</li>
+                <li>Push the current index onto the stack.</li>
+              </ol>
+            </li>
+            <li>After finishing the traversal, process any remaining indices in the stack to calculate the area for the remaining bars.</li>
+            <li>Return the maximum area found.</li>
+          </ol>
+            
+        </div><!--closing of algorithm-->
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+          </button>
+          <div class="code-container">
+          <pre *ngIf="selectedLanguage=='java'">
+            <code>
+            <span class="keyword">public class</span> LargestHistogram &lbrace;
+            
+                <span class="keyword">public static int</span> largestAreaUsingOnePass(int[] arr) &lbrace;
+                    <span class="keyword">int</span> maxArea=0;
+                    <span class="keyword">int</span> n=arr.length;
+                    Stack&lt;Integer&gt; stack=<span class="keyword">new</span> Stack&lt;Integer&gt;();
+                    <span class="keyword">for</span>(<span class="keyword">int</span> i=0;i&lt;=n;i++) &lbrace;
+                        <span class="keyword">while</span>(!stack.isEmpty() && (i==n || (arr[i]&lt;=arr[stack.peek()]))) &lbrace;
+                          <span class="keyword">int</span> height=arr[stack.peek()];
+                          stack.pop();
+                          <span class="keyword">int</span> width;
+                          <span class="keyword">if</span>(stack.isEmpty()) &lbrace;
+                              width=i;
+                          &rbrace;
+                          <span class="keyword">else</span>&lbrace;
+                              width=i-stack.peek()-1;
+                          &rbrace;
+                          maxArea=Math.max(maxArea, width*height);
+                        &rbrace;
+                        stack.push(i);
+                    &rbrace;
+                  
+                    <span class="keyword">return</span> maxArea;
+                  &rbrace;
+                
+                <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                    <span class="keyword">int</span>[] heights= &lbrace;3,2,4,6,5,1&rbrace;;
+                    System.<span class="keyword2">out</span>.println(<span class="output">"Max Area Histogram is: "</span>+largestAreaUsingOnePass(heights));
+                  &rbrace;
+                &rbrace;
+            
+              <span class="output">output: </span>Max Area Histogram is: 12
+            </code>
+            
+          </pre><!--closing of java-->
+          </div><!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="variable">def</span> largest_area_using_one_pass(arr):
+    max_area = 0
+    n = len(arr)
+    stack = []
+    
+    <span class="variable">for</span> i  <span class="variable">in</span>  <span class="variable">range</span>(n + 1):
+         <span class="variable">while</span> stack and (i == n or arr[i] &lt;= arr[stack[-1]]):
+            height = arr[stack.pop()]
+            width = i  <span class="variable">if not</span>  stack <span class="variable">else</span> i - stack[-1] - 1
+            max_area = max(max_area, width * height)
+        stack.append(i)
+    
+     <span class="variable">return</span> max_area
+
+<span class="variable">def</span> main():
+    heights = [3, 2, 4, 6, 5, 1]
+    print(f"Max Area Histogram is: &lbrace;largest_area_using_one_pass(heights)&rbrace;")
+
+if __name__ == <span class="comment">"__main__"</span>:
+    main()
+
+<span class="output">output: </span>Max Area Histogram is: 12
+            </code>
+            </pre>
+          </div><!--closing of python-->
+
+          <div class="analysis">
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">TIME COMPLEXITY:  O(N)</span><br>
+            <span style="font-size: medium; font-weight: bold; color: rgb(94, 93, 93);">SPACE COMPLEXITY: O(N)</span>
+          </div><!--closing of analysis div-->
+        <!--closing of analysis div-->
+
+        </div><!--closing of code-->
+      </div><!--closing of approach3-->
+    
+    </div><!--closing of card class-->
+  </div>
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+        <span class="keyword">public class</span> LargestHistogram &lbrace;
+        
+            <span class="keyword">public static int</span> largestAreaUsingOnePass(int[] arr) &lbrace;
+                <span class="keyword">int</span> maxArea=0;
+                <span class="keyword">int</span> n=arr.length;
+                Stack&lt;Integer&gt; stack=<span class="keyword">new</span> Stack&lt;Integer&gt;();
+                <span class="keyword">for</span>(<span class="keyword">int</span> i=0;i&lt;=n;i++) &lbrace;
+                    <span class="keyword">while</span>(!stack.isEmpty() && (i==n || (arr[i]&lt;=arr[stack.peek()]))) &lbrace;
+                      <span class="keyword">int</span> height=arr[stack.peek()];
+                      stack.pop();
+                      <span class="keyword">int</span> width;
+                      <span class="keyword">if</span>(stack.isEmpty()) &lbrace;
+                          width=i;
+                      &rbrace;
+                      <span class="keyword">else</span>&lbrace;
+                          width=i-stack.peek()-1;
+                      &rbrace;
+                      maxArea=Math.max(maxArea, width*height);
+                    &rbrace;
+                    stack.push(i);
+                &rbrace;
+              
+                <span class="keyword">return</span> maxArea;
+              &rbrace;
+            
+            <span class="keyword">public static void</span> main(String[] args) &lbrace;
+                <span class="keyword">int</span>[] heights= &lbrace;3,2,4,6,5,1&rbrace;;
+                System.<span class="keyword2">out</span>.println(<span class="output">"Max Area Histogram is: "</span>+largestAreaUsingOnePass(heights));
+            &rbrace;
+        &rbrace;
+        
+          <span class="output">output: </span>Max Area Histogram is: 12
+        </code>
+        
+      </pre>
+    </div>
+  </div><!--closing the two-->
+
+
+  <div *ngIf="elementId=='three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+      <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+    </div>
+  </div>
+  <div *ngIf="elementId=='four'">
+    <div class="card-body">
+
+      <!-- Starting of test cases -->
+      <div class="card-group">
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">["SpecialStack", "push(5)", "getMin", "pop", "getMin", "pop", "isEmpty"]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[null, null, 5, 5, null, null, true]</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">["SpecialStack", "push(2)", "getMin", "pop", "top", "isEmpty"]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[null, null, 2, null, null, true]</p>
+          </div>
+        </div>
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text">["SpecialStack", "push(5)", "push(2)", "push(8)", "push(1)", "pop", "isEmpty"]</p>
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">[null, null, null, null, null, null, false]</p>
+          </div>
+        </div>
+      </div> <!-- Ending of test cases -->
+
+    </div>
+  </div>
+  <div *ngIf="elementId=='five'">
+    <div class="card-body">
+      <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+
+    </div>
+  </div>
+</div>
