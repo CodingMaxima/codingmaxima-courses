@@ -96,7 +96,8 @@ export class DsAlgoMapData {
         { name: "Print Binary Tree levels in sorted order", url: "ds-algo/queue/printinsortedorder" },
         { name: "Queue using stack", url: "ds-algo/queue/queuetostack" },
         { name: "Reverse First K elements of Queue", url: "ds-algo/queue/reversequeue" },
-        
+        { name: "Circular Queue", url: "ds-algo/queue/circlequeue" },
+        { name: "Double ended Queue", url: "ds-algo/queue/doubleendqueue" },   
       ],
     },
     {

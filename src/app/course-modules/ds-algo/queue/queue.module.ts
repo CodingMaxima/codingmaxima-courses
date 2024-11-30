@@ -13,6 +13,8 @@ import { PrintinsortedorderComponent } from './printinsortedorder/printinsortedo
 import { QueuetostackComponent } from './queuetostack/queuetostack.component';
 import { ReversequeueComponent } from './reversequeue/reversequeue.component';
 import { QueueimplComponent } from './queueimpl/queueimpl.component';
+import { CirclequeueComponent } from './circlequeue/circlequeue.component';
+import { DoubleendqueueComponent } from './doubleendqueue/doubleendqueue.component';
 
 
 
@@ -28,7 +30,9 @@ import { QueueimplComponent } from './queueimpl/queueimpl.component';
     PrintinsortedorderComponent,
     QueuetostackComponent,
     ReversequeueComponent,
-    QueueimplComponent
+    QueueimplComponent,
+    CirclequeueComponent,
+    DoubleendqueueComponent
   ],
   imports: [
     CommonModule,
@@ -46,8 +50,8 @@ import { QueueimplComponent } from './queueimpl/queueimpl.component';
       {path:"ds-algo/queue/printinsortedorder", component:PrintinsortedorderComponent},
       {path:"ds-algo/queue/queuetostack", component:QueuetostackComponent},
       {path:"ds-algo/queue/reversequeue", component:ReversequeueComponent},
-     
-      
+      {path:"ds-algo/queue/circlequeue", component:CirclequeueComponent},
+      {path:"ds-algo/queue/doubleendqueue", component:DoubleendqueueComponent}
     ])
   ]
 })
