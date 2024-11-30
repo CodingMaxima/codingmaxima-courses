@@ -12,6 +12,7 @@ import { PriorityqueueComponent } from './priorityqueue/priorityqueue.component'
 import { PrintinsortedorderComponent } from './printinsortedorder/printinsortedorder.component';
 import { QueuetostackComponent } from './queuetostack/queuetostack.component';
 import { ReversequeueComponent } from './reversequeue/reversequeue.component';
+import { QueueimplComponent } from './queueimpl/queueimpl.component';
 
 
 
@@ -26,23 +27,25 @@ import { ReversequeueComponent } from './reversequeue/reversequeue.component';
     PriorityqueueComponent,
     PrintinsortedorderComponent,
     QueuetostackComponent,
-    ReversequeueComponent
+    ReversequeueComponent,
+    QueueimplComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
     RouterModule.forRoot([
-      {path:"ds-algo/queue/completetree/completetree", component:CompletetreeComponent},
-      {path:"ds-algo/queue/completetree/firstnonrepeatingchar", component:FirstnonrepeatingcharComponent},
-      {path:"ds-algo/queue/completetree/iplmatch2", component:Iplmatch2Component},
-      {path:"ds-algo/queue/completetree/iplmatch2", component:Iplmatch2Component},
-      {path:"ds-algo/queue/completetree/kthlargestsum", component:KthlargestsumComponent},
-      {path:"ds-algo/queue/completetree/maximumdiamond", component:MaximumdiamondComponent},
-      {path:"ds-algo/queue/completetree/maximumcostrope", component:MaximumcostropeComponent},
-      {path:"ds-algo/queue/completetree/priorityqueue", component:PriorityqueueComponent},
-      {path:"ds-algo/queue/completetree/printinsortedorder", component:PrintinsortedorderComponent},
-      {path:"ds-algo/queue/completetree/queuetostack", component:QueuetostackComponent},
-      {path:"ds-algo/queue/completetree/reversequeue", component:ReversequeueComponent},
+      {path:"ds-algo/queue/queueimpl", component:QueueimplComponent},
+      {path:"ds-algo/queue/completetree", component:CompletetreeComponent},
+      {path:"ds-algo/queue/firstnonrepeatingchar", component:FirstnonrepeatingcharComponent},
+      {path:"ds-algo/queue/iplmatch2", component:Iplmatch2Component},
+      {path:"ds-algo/queue/iplmatch2", component:Iplmatch2Component},
+      {path:"ds-algo/queue/kthlargestsum", component:KthlargestsumComponent},
+      {path:"ds-algo/queue/maximumdiamond", component:MaximumdiamondComponent},
+      {path:"ds-algo/queue/maximumcostrope", component:MaximumcostropeComponent},
+      {path:"ds-algo/queue/priorityqueue", component:PriorityqueueComponent},
+      {path:"ds-algo/queue/printinsortedorder", component:PrintinsortedorderComponent},
+      {path:"ds-algo/queue/queuetostack", component:QueuetostackComponent},
+      {path:"ds-algo/queue/reversequeue", component:ReversequeueComponent},
      
       
     ])
