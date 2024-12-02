@@ -1,77 +1,90 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Kth Largest Sum Contiguous Subarray</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Kth Largest Sum Contiguous Subarray</h1>
-            <div>
-              <span class="company-tag">Goldman Sachs</span>
-              <span class="company-tag">Jane Street</span>
-              <span class="company-tag">Bloomberg</span>
-              <span class="company-tag">Two Sigma</span>
-              <span class="company-tag">Citadel</span>
-              <span class="company-tag">Morgan Stanley</span>
-              <span class="company-tag">Capital One</span>
-              <span class="company-tag">Quantitative Research Firms</span>
-          </div>
-            <br>
-            <p>Given an array of integers a[] and an integer K, the task is to find the Kth largest sum of contiguous subarrays within the array.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>array = [1, 2, 3, 4, 5], k = 3<br>
-                <strong>Output : </strong>12<br>
-                <strong>Explanation : </strong>Calculate all possible contiguous subarray sums: [1, 2, 3, 4, 5, 3, 5, 7, 9, 6, 9, 12, 10, 14, 15]. The 3rd largest sum is 12.
-              
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>array = [3, -2, 5, -1], k = 2<br>
-                <strong>Output : </strong>5<br>
-                <strong>Explanation : </strong>all possible contiguous subarray sums :
-                <li>Subarray [3] has sum 3.</li>
-                <li>Subarray [3, -2] has sum 1.</li>
-                <li>Subarray [3, -2, 5] has sum 6.</li>
-                <li>Subarray [3, -2, 5, -1] has sum 5.</li>
-                <li>Subarray [-2] has sum -2.</li>
-                <li>Subarray [-2, 5] has sum 3.</li>
-                <li>Subarray [-2, 5, -1] has sum 2.</li>
-                <li>Subarray [5] has sum 5.</li>
-                <li>Subarray [5, -1] has sum 4.</li>
-                <li>Subarray [-1] has sum -1.</li>
-                From the all 5 is the 2nd largest sum.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The size of array can be: 1 ≤ n ≤ 10^3</li> 
-              <li>Each element in the array can range from -100 to 100.</li>
-              <li>K can range from 1 to the length of the array (i.e.,  1 ≤ k ≤ n).</li>
-              <li>Should aim for the time complexity O(n^2 log K) and space complexity O(K)</li>
-            </ul>
-          </div>
-        </div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">K-th Largest Contiguous Subarray Sum</h1>
+        <div>
+          <span class="company-tag">Goldman Sachs</span>
+          <span class="company-tag">Jane Street</span>
+          <span class="company-tag">Bloomberg</span>
+          <span class="company-tag">Two Sigma</span>
+          <span class="company-tag">Citadel</span>
+          <span class="company-tag">Morgan Stanley</span>
+          <span class="company-tag">Capital One</span>
+          <span class="company-tag">Quantitative Research Firms</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            You are provided with an array of integers that may contain both positive and negative numbers. Your task is
+            to write a program to determine the K-th largest sum that can be obtained from any contiguous subarray
+            within the given array.
+            The problem requires you to compute all possible sums of contiguous subarrays and identify the K-th largest
+            value among them.<br>
 
-        <!-- Starting of examples-->
+            <li><strong>Input:</strong><br></li>
+            An integer array arr[] of size n, where each element can be positive, negative, or zero.
+            An integer K representing the position of the largest sum to find.<br>
+            <li><strong>Output:</strong><br></li>
+            A single integer representing the K-th largest sum of a contiguous subarray
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The size of array can be: 1 ≤ n ≤ 10^3</li>
+            <li>Each element in the array can range from -100 to 100.</li>
+            <li>K can range from 1 to the length of the array (i.e., 1 ≤ k ≤ n).</li>
+            <li>Should aim for the time complexity O(n^2 log K) and space complexity O(K)</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>array = [1, 2, 3, 4, 5], k = 3
+              <strong>Output Explanation : </strong><br>Calculate all possible contiguous subarray sums: [1, 2, 3, 4, 5,
+              3, 5, 7, 9, 6, 9, 12, 10, 14, 15]. The 3rd largest sum is 12.
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>array = [3, -2, 5, -1], k = 2
+              <strong>Output Explanation : </strong>all possible contiguous subarray sums :
+              <li>Subarray [3] has sum 3.</li>
+              <li>Subarray [3, -2] has sum 1.</li>
+              <li>Subarray [3, -2, 5] has sum 6.</li>
+              <li>Subarray [3, -2, 5, -1] has sum 5.</li>
+              <li>Subarray [-2] has sum -2.</li>
+              <li>Subarray [-2, 5] has sum 3.</li>
+              <li>Subarray [-2, 5, -1] has sum 2.</li>
+              <li>Subarray [5] has sum 5.</li>
+              <li>Subarray [5, -1] has sum 4.</li>
+              <li>Subarray [-1] has sum -1.</li>
+              From the all 5 is the 2nd largest sum.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -101,25 +114,461 @@
             </div>
           </div>
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
+        </div><!--closing of card-group-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+    </div><!--closing of approach buttons-->
+
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm:K-th Largest Contigious Sum</strong>(BruteForce Approach)</h4>
+          <h6><strong>Approach: </strong>Find the sum of all sub arrays,store them in another array then sort it and
+            print the kth element.</h6>
+          <ul>
+            <li>create a new Array to store the computed sub array sums,say resultArray.</li>
+            <li>Run a OuterLoop from index 0 to n-1, where n is the length of the given array.</li>
+            <li>Inside the Loop , add the ith element of the given array to the resultArray as every element iself is a
+              subarray.</li>
+            <li>Declare a variable sum,and assign with arr[i].</li>
+            <li>Run an InnerLoop from i+1 to n.</li>
+            <li>calculate the contigious sub array sum using sum=sum+arr[j].</li>
+            <li>Add this sum to the resultArray in every inner iteration.</li>
+            <li>At the end of outer loop,add the element arr[n-1] to the resultArray.</li>
+            <li>Now sort the resultArray using Collections sort() method or any method.</li>
+            <li>At Last return the element at the index k-1 in the resultArray.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='java'">
+             <code>
+<span class="keyword">import</span> java.util.ArrayList;
+<span class="keyword">import</span> java.util.Collections;
+
+<span class="keyword">public class</span> KthLargestSum &lbrace;
+
+	<span class="keyword">public static </span> largestSumBruteForce(<span class="keyword">int</span>[] arr,<span class="keyword">int</span> k) &lbrace;
+		ArrayList&lt;Integer&gt; resultArray=new ArrayList<>();
+		<span class="keyword">int</span> n=arr.length;
+		<span class="keyword">for</span>(<span class="keyword">int</span> i=0;i&lt;n-1;i++) &lbrace;
+			resultArray.add(arr[i]);
+			<span class="keyword">int</span> sum=arr[i];
+			<span class="keyword">for</span>(<span class="keyword">int</span> j=i+1;j&lt;n;j++) &lbrace;
+				sum+=arr[j];
+				resultArray.add(sum);
+			&rbrace;
+		&rbrace;
+		resultArray.add(arr[n-1]);
+		Collections.sort(resultArray,Collections.reverseOrder());
+		return resultArray.get(k-1);
+	&rbrace;
+	<span class="keyword">public static void</span> main(String args[]) &lbrace;
+		<span class="keyword">int</span>[] arr= &lbrace;-5, -2, -3, -1&rbrace;;
+		<span class="keyword">int</span> k=1;
+		System<span class="keyword1">.out.</span>println(largestSumBruteForce(arr,k));
+	&rbrace;
+&rbrace;
+
+<span class="output">output: </span> -1
+             </code>
+            </pre>
+          </div><!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='python'">
+              <code>
+<span class="keyword">from</span> itertools <span class="keyword">import</span> combinations
+
+<span class="keyword">def</span> <span class="output">largest_sum_brute_force</span>(arr, k):
+    result_array = []
+    n = <span class="variable">len</span>(arr)
+    
+    # Generate all contiguous subarray sums
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="variable">range</span>(n):
+        current_sum = arr[i]
+        result_array.append(current_sum)
+        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="variable">range</span>(i + 1, n):
+            current_sum += arr[j]
+            result_array.append(current_sum)
+    
+    # Sort the sums in descending order and return the k-th largest
+    result_array.sort(reverse=<span class="output">True</span>)
+    <span class="keyword">return</span> result_array[k - 1]
+
+<span class="keyword">if</span> __name__ == "__main__":
+    arr = [-5, -2, -3, -1]
+    k = 1
+    <span class="variable">print</span>(largest_sum_brute_force(arr, k))
+
+<span class="output">output: </span>-1
+              </code>
+            </pre>
+          </div><!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+                <div class="analysis-section time-analysis">
+                    <h3>Time Complexity Analysis</h3>
+                    <ul>
+                        <li>Outer loop runs (n - 1) times.</li>
+                        <li>Inner loop runs (n - i - 1) times for each (i).</li>
+                        <li>Total iterations: O(n^2).</li>
+                        <li>Inserting elements into the heap and maintaining its size at most k values:</li>
+                        <li>O(log k) per insertion or replacement.</li>
+                        <li>Overall Time Complexity: O(n^2.log k)</li>
+                    </ul>
+                </div>
+                <div class="analysis-section space-analysis">
+                    <h3>Space Complexity Analysis</h3>
+                    <ul>
+                        <li>Sums list stores O(n^2) elements.</li>
+                        <li>Heap stores at most k elements.</li>
+                        <li>Overall Space Complexity: O(n^2 + k).</li>
+                    </ul>
+                </div>
+            </div>
+          </div>
+        
+        
+        
+        </div><!--closing of code-->
+      </div>
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm:K-th Largest Contigious Sum</strong>(Using Prefix Sum & Min-Heap)</h4>
+          <h6><strong>Approach: </strong>Use a prefix sum array to calculate subarray sums on the fly,push them into the Min-Heap only if the size of Min-Heap is less than K or the current sum is greater than the root of the Min-Heap. In the end, return the root of the Min-Heap</h6>
+          <ul class="line-height=1.8">
+            <li> Build a prefix sum array to calculate subarray sums in O(1) time.</li>
+            <li>Create a min-heap to store the 𝑘 k-largest subarray sums.</li>
+            <li>For every subarray defined by indices (i,j), calculate its sum using prefixSum[j] - prefixSum[i]</li>
+            <li>Add the sum to the heap if it has fewer than 𝑘 elements or replace the smallest if the current sum is larger</li>
+            <li>The smallest element in the heap is the 𝑘 k-th largest sum.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='java'">
+              <code>
+<span class="keyword">import</span> java.util.PriorityQueue;
+
+<span class="keyword">public class</span> KthLargestSumOptimized &lbrace;
+
+    <span class="keyword">public static <span class="keyword">int</span></span> largestSum(<span class="keyword">int</span>[] arr, <span class="keyword">int</span> k) &lbrace;
+        <span class="keyword">int</span> n = arr.length;
+
+        <span class="keyword">int</span>[] prefixSum = new <span class="keyword">int</span>[n + 1];
+        prefixSum[0] = 0;
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = 1; i &lt;= n; i++) &lbrace;
+            prefixSum[i] = prefixSum[i - 1] + arr[i - 1];
+        &rbrace;
+
+        PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;();
+
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i < n; i++) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int</span> j = i + 1; j &lt;= n; j++) &lbrace;
+                <span class="keyword">int</span> sum = prefixSum[j] - prefixSum[i];
+
+                <span class="keyword">if</span> (heap.size() &lt; k) &lbrace;
+                    heap.add(sum);
+                &rbrace; else <span class="keyword">if</span> (heap.peek() &lt; sum) &lbrace;
+                    heap.poll();
+                    heap.add(sum);
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return</span> heap.peek();
+    &rbrace;
+
+    <span class="keyword">public static void</span> main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] arr = &lbrace;10, -10, 20, -40&rbrace;;
+        <span class="keyword">int</span> k = 6;
+        System.out.println(largestSum(arr, k)); 
+    &rbrace;
+&rbrace;
+
+<span class="output">output: </span>-10
+              </code>
+            </pre>
+          </div>
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='python'">
+              <code>
+<span class="keyword">import</span> heapq
+
+<span class="keyword">def</span> largest_sum(arr, k):
+    n = <span class="variable">len</span>(arr)
+    
+    
+    prefix_sum = [0] * (n + 1)
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="variable">range</span>(1, n + 1):
+        prefix_sum[i] = prefix_sum[i - 1] + arr[i - 1]
+
+    
+    heap = []
+
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="variable">range</span>(n):
+        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="variable">range</span>(i + 1, n + 1):
+            subarray_sum = prefix_sum[j] - prefix_sum[i]
+
+            <span class="keyword">if</span> <span class="variable">len</span>(heap) &lt; k:
+                heapq.heappush(heap, subarray_sum)
+            <span class="keyword">el<span class="keyword">if</span></span> heap[0] < subarray_sum:
+                heapq.heappop(heap)
+                heapq.heappush(heap, subarray_sum)
+
+    <span class="keyword">return</span> heap[0]
+
+<span class="keyword">if</span> __name__ == "__main__":
+    arr = [10, -10, 20, -40]
+    k = 6
+    <span class="variable">print</span>(largest_sum(arr, k))  
+
+<span class="output">output: </span>-10
+              </code>
+            </pre>
+          </div>
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+                <div class="analysis-section time-analysis">
+                    <h3>Time Complexity Analysis</h3>
+                    <ul>
+                        <li>Computing the prefix sum array takes O(n)</li>
+                        <li>Calculating Subarray sums: Nested Loops i.e., O(n^2)</li>
+                        <li>Total iterations: O(n^2).</li>
+                        <li>Inserting elements into the heap and maintaining its size at most k values:</li>
+                        <li>O(log k) per insertion or replacement.</li>
+                        <li>Overall Time Complexity: O(n^2.log k)</li>
+                    </ul>
+                </div>
+                <div class="analysis-section space-analysis">
+                    <h3>Space Complexity Analysis</h3>
+                    <ul>
+                        <li>Prefix sum array requires O(n) space.</li>
+                        <li>Heap stores at most k elements.</li>
+                        <li>Overall Space Complexity: O(n + k).</li>
+                    </ul>
+                </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div><!-- Ending of problem statement card body-->
-  </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+      <div *ngIf="elementId2=='approach3'">
+        <div class="algorithm">
+          <h4><strong>Algorithm:K-th Largest Contigious Sum</strong>(Using Prefix Sum In-Place & Min-Heap)</h4>
+          <h6><strong>Approach: </strong>Instead of creating a separate prefix sum array, compute prefix sums in-place in the input array,push them into the Min-Heap only if the size of Min-Heap is less than K or the current sum is greater than the root of the Min-Heap. In the end, return the root of the Min-Heap</h6>
+          <ul>
+<li>Transform the input array into a prefix sum array by adding each element to its predecessor.</li>
+<li>Create a min-heap to store the  k -largest subarray sums. </li>
+<li>For every subarray defined by indices (i, j) , calculate its sum as  arr[j] - arr[i-1]  (handling (
+  i = 0 ) separately).</li>
+<li>Add the sum to the heap if it has fewer than  k  elements, or replace the smallest if the current sum is larger.
+</li>
+<li>The smallest element in the heap is the  k -th largest sum.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='java'">
+              <code>
+<span class="keyword"><span class="keyword">import</span></span> java.util.PriorityQueue;
+
+<span class="keyword">public class</span> KthLargestSumOptimizedInPlace &lbrace;
+
+    <span class="keyword">public static <span class="keyword">int</span></span> largestSum(<span class="keyword">int</span>[] arr, <span class="keyword">int</span> k) &lbrace;
+        <span class="keyword">int</span> n = arr.length;
+
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = 1; i &lt; n; i++) &lbrace;
+            arr[i] += arr[i - 1];
+        &rbrace;
+
+        PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;();
+
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; n; i++) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int</span> j = i; j &lt; n; j++) &lbrace;
+                <span class="keyword">int</span> sum = arr[j] - (i &gt; 0 ? arr[i - 1] : 0);
+
+                <span class="keyword">if</span> (heap.size() &lt; k) &lbrace;
+                    heap.add(sum);
+                &rbrace; <span class="keyword">else</span> <span class="keyword">if</span> (heap.peek() &lt; sum) &lbrace;
+                    heap.poll();
+                    heap.add(sum);
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return</span> heap.peek();
+    &rbrace;
+
+    <span class="keyword">public static void</span> main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] arr = &lbrace;10, -10, 20, -40&rbrace;;
+        <span class="keyword">int</span> k = 6;
+        System<span class="output">.out.</span>println(largestSum(arr, k));
+    &rbrace;
+&rbrace;
+
+<span class="output">output: </span>-10
+              </code>
+            </pre>
+          </div>
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='python'">
+              <code>
+<span class="keyword">import</span> heapq
+
+<span class="keyword">def</span> largest_sum(arr, k):
+    n = <span class="variable">len</span>(arr)
+    
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="variable">range</span>(1, n):
+        arr[i] += arr[i - 1]
+    
+    heap = []
+
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="variable">range</span>(n):
+        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="variable">range</span>(i, n):
+            subarray_sum = arr[j] - (arr[i - 1] <span class="keyword">if</span> i &gt; 0 <span class="keyword">else</span> 0)
+            
+            <span class="keyword">if</span> <span class="variable">len</span>(heap) &lt; k:
+                heapq.heappush(heap, subarray_sum)
+            <span class="keyword">elif</span> heap[0] &lt; subarray_sum:
+                heapq.heappop(heap)
+                heapq.heappush(heap, subarray_sum)
+
+    <span class="variable">return</span> heap[0]
+
+<span class="keyword">if</span> __name__ == "__main__":
+    arr = [10, -10, 20, -40]
+    k = 6
+    print(largest_sum(arr, k))  
+
+<span class="output">output: </span>-10
+              </code>
+            </pre>
+          </div>
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+                <div class="analysis-section time-analysis">
+                    <h3>Time Complexity Analysis</h3>
+                    <ul>
+                        <li>Computing the prefix sum array takes O(n)</li>
+                        <li>Calculating Subarray sums: Nested Loops i.e., O(n^2)</li>
+                        <li>Total iterations: O(n^2).</li>
+                        <li>Inserting elements into the heap and maintaining its size at most k values:</li>
+                        <li>O(log k) per insertion or replacement.</li>
+                        <li>Overall Time Complexity: O(n^2.log k)</li>
+                    </ul>
+                </div>
+                <div class="analysis-section space-analysis">
+                    <h3>Space Complexity Analysis</h3>
+                    <ul>
+                        <li>Heap requires O(k) space.</li>
+                        <li>The input array is modified in place, so no extra space is used for prefix sums.</li>
+                        <li>Overall Space Complexity: O(k).</li>
+                    </ul>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+
+
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+<span class="keyword"><span class="keyword">import</span></span> java.util.PriorityQueue;
+
+<span class="keyword">public class</span> KthLargestSumOptimizedInPlace &lbrace;
+
+<span class="keyword">public static <span class="keyword">int</span></span> largestSum(<span class="keyword">int</span>[] arr, <span class="keyword">int</span> k) &lbrace;
+    <span class="keyword">int</span> n = arr.length;
+
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = 1; i &lt; n; i++) &lbrace;
+        arr[i] += arr[i - 1];
+    &rbrace;
+
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;();
+
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; n; i++) &lbrace;
+        <span class="keyword">for</span> (<span class="keyword">int</span> j = i; j &lt; n; j++) &lbrace;
+            <span class="keyword">int</span> sum = arr[j] - (i &gt; 0 ? arr[i - 1] : 0);
+
+            <span class="keyword">if</span> (heap.size() &lt; k) &lbrace;
+                heap.add(sum);
+            &rbrace; <span class="keyword">else</span> <span class="keyword">if</span> (heap.peek() &lt; sum) &lbrace;
+                heap.poll();
+                heap.add(sum);
+            &rbrace;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">return</span> heap.peek();
+&rbrace;
+
+<span class="keyword">public static void</span> main(String[] args) &lbrace;
+    <span class="keyword">int</span>[] arr = &lbrace;10, -10, 20, -40&rbrace;;
+    <span class="keyword">int</span> k = 6;
+    System<span class="output">.out.</span>println(largestSum(arr, k));
+&rbrace;
+&rbrace;
+          </code>
+        </pre>
+      </div>
+  </div>
+  
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

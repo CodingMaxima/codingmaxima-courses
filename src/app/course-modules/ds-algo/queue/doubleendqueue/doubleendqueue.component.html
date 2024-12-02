@@ -1,1 +1,516 @@
-<p>doubleendqueue works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Double Ended Queue Implementation</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+            data-hover="Problem Statement">Problem Statement</span>
+        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+            data-hover="Solutions">Solutions</span>
+        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+            data-hover="Program">Program</span>
+        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+            data-hover="Animation Video">Animation Video</span>
+        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+            data-hover="Test Cases">Test Cases</span>
+        <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+            data-hover="Practice">Practice</span>
+    </div>
+
+    <div *ngIf="elementId=='one'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+                <h1 id="questionheading">Implement Double Ended Queue using Arrays</h1>
+                <div>
+                  <span class="company-tag">Adobe</span>
+                  <span class="company-tag">Goldman Sachs</span>
+                  <span class="company-tag">TCS</span>
+                  <span class="company-tag">GeeksforGeeks</span>
+                  <span class="company-tag">Nutanix</span>
+                </div><!--close of company-tags-->
+                <br>
+                <section class="content-section">
+                    <h5><strong>Problem Statement</strong></h5>
+                    <p>
+                        Design and implement a <strong>double-ended queue (Deque)</strong> using arrays that supports insertion and deletion of elements from both ends in O(1) time. The implementation should provide efficient handling of edge cases and include operations such as enqueue at front/rear, dequeue from front/rear.
+                    </p>
+                </section><!--problem statement section-->
+                
+                <section class="content-section">
+                    <h5><strong>Operations</strong></h5>
+                    <ul>
+                        <li><strong>InsertFront:</strong> Adds an element to the front of the deque.</li>
+                        <li><strong>InsertRear: </strong>Adds an element to the rear of the deque.</li>
+                        <li><strong>DeleteFront:</strong> Removes an element from the front of the deque.</li>
+                        <li><strong>DeleteRear:</strong> Removes an element from the rear of the deque.</li>
+                        <li><strong>GetFront: </strong>Retrieves the front element of the deque without removing it</li>
+                        <li><strong> GetRear: </strong>Retrieves the rear element of the deque without removing it.</li>
+                        <li><strong>isEmpty:</strong>Checks whether the deque is empty.</li>
+                        <li><strong>isFull: </strong>Checks whether the deque is full(for a bounded deque).</li>
+                        <li><strong>Size: </strong>Returns the number of elements currently in the deque.</li>
+                        <li><strong>Clear: </strong>Removes all elements from the deque</li>
+                    </ul>                    
+                </section><!--closing of operations-->
+
+                <section class="content-section">
+                    <h5><strong>Constraints</strong></h5>
+                    <ul>
+                        <li>The deque must have a fixed maximum size, and operations should not exceed this limit.</li>
+                        <li>Ensure all available spaces in the array are utilized, avoiding wasted space.</li>
+                        <li>All operations (insertions, deletions, access) must have O(1) time complexity.</li>
+                    </ul>
+                </section><!--constraints section-->
+
+                <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>
+                InsertFront(10);
+                InsertRear(20);
+                InsertFront(5);
+                DeleteFront();
+                DeleteRear();
+                DeleteFront();
+                <br>
+                <strong>Output Explanation : </strong><br>After Enqueue Front(10), the deque is: [10]<br>
+                After Enqueue Rear(20), the deque is: [10, 20]<br>
+                After Enqueue Front(5), the deque is: [5, 10, 20]<br>
+                After Dequeue Front(), 5 is removed, leaving the deque as: [10, 20]<br>
+                After Dequeue Rear(), 20 is removed, leaving the deque as: [10]<br>
+                After Dequeue Front(), 10 is removed, leaving the deque empty.
+              </p>
+            </div>
+           
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>
+                InsertRear(30);
+                InsertFront(15);
+                InsertRear(40);
+                DeleteFront();
+                InsertFront(5);
+                DeleteRear();
+                <br>
+                <strong>Output Explanation : </strong><br>After Enqueue Rear(30), the deque is: [30]<br>
+                After Enqueue Front(15), the deque is: [15, 30]<br>
+                After Enqueue Rear(40), the deque is: [15, 30, 40]<br>
+                After Dequeue Front(), 15 is removed, leaving the deque as: [30, 40]<br>
+                After Enqueue Front(5), the deque is: [5, 30, 40]<br>
+                After Dequeue Rear(), 40 is removed, leaving the deque as: [5, 30].
+              </p>
+            </div>
+                </section><!--examples-->  
+               
+          </div><!--closing of card-body-->
+        </div><!--closing of card-->
+    </div>
+
+    <div *ngIf="elementId=='two'">
+        <div class="tab-title tab-slide-effect">
+            <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+                (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <div *ngIf="elementId2=='approach1'">
+                <br>
+                <div class="code">
+                    <!-- Language Tabs for Approach 1 -->
+                    <button (click)="selectLanguage('java')" class="language-button"
+                        [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                        Java
+                    </button>
+                    <button (click)="selectLanguage('python')" class="language-button"
+                        [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                        Python
+                    </button>
+
+                    <div class="code-container">
+                        <pre *ngIf="selectedLanguage=='java'">
+                           <code>
+<span class="keyword">class</span> Deque &lbrace;
+    <span class="keyword">private</span> int[] deque;
+    <span class="keyword">private</span> <span class="keyword">int </span>front, rear, size, capacity;
+
+    <span class="keyword">public</span> Deque(<span class="keyword">int </span>capacity) &lbrace;
+        this.capacity = capacity;
+        this.deque = new int[capacity];
+        this.front = -1;
+        this.rear = 0;
+        this.size = 0;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">boolean</span>isEmpty() &lbrace;
+        <span class="keyword">return</span> size == 0;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">boolean</span>isFull() &lbrace;
+        <span class="keyword">return</span> size == capacity;
+    &rbrace;
+
+    <span class="keyword">public</span> void enqueueFront(<span class="keyword">int </span>element) &lbrace;
+        if (isFull()) throw new IllegalStateException("Deque is full");
+        if (isEmpty()) &lbrace;
+            front = 0;
+            rear = 0;
+        &rbrace; else &lbrace;
+            front = (front - 1 + capacity) % capacity;
+        &rbrace;
+        deque[front] = element;
+        size++;
+    &rbrace;
+
+    <span class="keyword">public</span> void enqueueRear(<span class="keyword">int </span>element) &lbrace;
+        if (isFull()) throw new IllegalStateException("Deque is full");
+        if (isEmpty()) &lbrace;
+            front = 0;
+            rear = 0;
+        &rbrace; else &lbrace;
+            rear = (rear + 1) % capacity;
+        &rbrace;
+        deque[rear] = element;
+        size++;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int </span>dequeueFront() &lbrace;
+        if (isEmpty()) throw new IllegalStateException("Deque is empty");
+        <span class="keyword">int </span>element = deque[front];
+        if (size == 1) &lbrace;
+            front = -1;
+            rear = -1;
+        &rbrace; else &lbrace;
+            front = (front + 1) % capacity;
+        &rbrace;
+        size--;
+        <span class="keyword">return</span> element;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int </span>dequeueRear() &lbrace;
+        if (isEmpty()) throw new IllegalStateException("Deque is empty");
+        <span class="keyword">int </span>element = deque[rear];
+        if (size == 1) &lbrace;
+            front = -1;
+            rear = -1;
+        &rbrace; else &lbrace;
+            rear = (rear - 1 + capacity) % capacity;
+        &rbrace;
+        size--;
+        <span class="keyword">return</span> element;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int </span>front() &lbrace;
+        if (isEmpty()) throw new IllegalStateException("Deque is empty");
+        <span class="keyword">return</span> deque[front];
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int </span>rear() &lbrace;
+        if (isEmpty()) throw new IllegalStateException("Deque is empty");
+        <span class="keyword">return</span> deque[rear];
+    &rbrace;
+
+    <span class="keyword">public</span> void clear() &lbrace;
+        front = -1;
+        rear = 0;
+        size = 0;
+    &rbrace;
+
+    <span class="keyword">public</span> void display() &lbrace;
+        if (isEmpty()) &lbrace;
+            System<span class="keyword1">.out.</span>println("Deque is empty");
+            <span class="keyword">return</span>;
+        &rbrace;
+        <span class="keyword">int </span>i = front;
+        for (<span class="keyword">int </span>count = 0; count &lt; size; count++) &lbrace;
+            System<span class="keyword1">.out.</span>print(deque[i] + " ");
+            i = (i + 1) % capacity;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println();
+    &rbrace;
+&rbrace;
+
+
+<span class="keyword">public</span> <span class="keyword">class</span> DequeDriver &lbrace;
+    <span class="keyword">public</span> <span class="keyword">static void</span> main(String[] args) &lbrace;
+        Deque deque = new Deque(5);
+
+        deque.enqueueRear(5);
+        deque.enqueueRear(15);
+        deque.enqueueRear(25);
+        deque.enqueueFront(35);
+        deque.dequeueFront();
+        deque.dequeueRear();
+        deque.enqueueFront(45);
+        deque.enqueueRear(55);
+
+        System<span class="keyword1">.out.</span>println("Front element: " + deque.front());
+        System<span class="keyword1">.out.</span>println("Rear element: " + deque.rear());
+
+        System<span class="keyword1">.out.</span>print("Deque elements: ");
+        deque.display();
+    &rbrace;
+&rbrace;
+
+<span class="output">Output:</span>
+Front element: 45  
+Rear element: 55  
+Deque elements: 45 5 15 25 55 
+                           </code>
+                        </pre>
+                    </div><!--closing of java-->
+                    
+                    <div class="code-container">
+                        <pre *ngIf="selectedLanguage=='python'">
+                           <code>
+<span class="keyword">class</span> Deque:
+    <span class="keyword">def</span> __init__(self, capacity):
+        self.capacity = capacity
+        self.deque = [None] * capacity
+        self.front = -1
+        self.rear = 0
+        self.size = 0
+
+    <span class="keyword">def</span> isEmpty(self):
+        <span class="variable">return</span> self.size == 0
+
+    <span class="keyword">def</span> isFull(self):
+        <span class="variable">return</span> self.size == self.capacity
+
+    <span class="keyword">def</span> enqueueFront(self, element):
+        <span class="variable">if </span>self.isFull():
+            raise OverflowError("Deque is full")
+        <span class="variable">if </span>self.isEmpty():
+            self.front = 0
+            self.rear = 0
+        else:
+            self.front = (self.front - 1 + self.capacity) % self.capacity
+        self.deque[self.front] = element
+        self.size += 1
+
+    <span class="keyword">def</span> enqueueRear(self, element):
+        <span class="variable">if </span>self.isFull():
+            raise OverflowError("Deque is full")
+        <span class="variable">if </span>self.isEmpty():
+            self.front = 0
+            self.rear = 0
+        else:
+            self.rear = (self.rear + 1) % self.capacity
+        self.deque[self.rear] = element
+        self.size += 1
+
+    <span class="keyword">def</span> dequeueFront(self):
+        <span class="variable">if </span>self.isEmpty():
+            raise IndexError("Deque is empty")
+        element = self.deque[self.front]
+        <span class="variable">if </span>self.size == 1:
+            self.front = -1
+            self.rear = 0
+        else:
+            self.front = (self.front + 1) % self.capacity
+        self.size -= 1
+        <span class="variable">return</span> element
+
+    <span class="keyword">def</span> dequeueRear(self):
+        <span class="variable">if </span>self.isEmpty():
+            raise IndexError("Deque is empty")
+        element = self.deque[self.rear]
+        <span class="variable">if </span>self.size == 1:
+            self.front = -1
+            self.rear = 0
+        else:
+            self.rear = (self.rear - 1 + self.capacity) % self.capacity
+        self.size -= 1
+        <span class="variable">return</span> element
+
+    <span class="keyword">def</span> Front(self):
+        <span class="variable">if </span>self.isEmpty():
+            raise IndexError("Deque is empty")
+        <span class="variable">return</span> self.deque[self.front]
+
+    <span class="keyword">def</span> Rear(self):
+        <span class="variable">if </span>self.isEmpty():
+            raise IndexError("Deque is empty")
+        <span class="variable">return</span> self.deque[self.rear]
+
+    <span class="keyword">def</span> clear(self):
+        self.front = -1
+        self.rear = 0
+        self.size = 0
+
+    <span class="keyword">def</span> display(self):
+        <span class="variable">if </span>self.isEmpty():
+            <span class="keyword">print</span>("Deque is empty")
+            <span class="variable">return</span>
+        i = self.front
+        for _ in range(self.size):
+            <span class="keyword">print</span>(self.deque[i], end=" ")
+            i = (i + 1) % self.capacity
+        <span class="keyword">print</span>()
+
+<span class="variable">if </span>__name__ == <span class="comment">"__main__"</span>:
+    deque = Deque(5)
+
+    deque.enqueueRear(5)
+    deque.enqueueRear(15)
+    deque.enqueueRear(25)
+    deque.enqueueFront(35)
+    deque.dequeueFront()
+    deque.dequeueRear()
+    deque.enqueueFront(45)
+    deque.enqueueRear(55)
+
+    <span class="keyword">print</span>("Front element:", deque.Front())
+    <span class="keyword">print</span>("Rear element:", deque.Rear())
+
+    <span class="keyword">print</span>("Deque elements:", end=" ")
+    deque.display()
+
+
+<span class="output">Output:</span>
+Front element: 45  
+Rear element: 55  
+Deque elements: 45 5 15 25 55
+                           </code>
+                        </pre>
+                    </div><!--closing of python-->
+                </div><!--closing of code-->
+            </div><!--closing of apporach1-->
+        </div><!--closing of card-->
+    </div><!--closing of two-->
+
+
+    <div *ngIf="elementId=='three'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+                    <span class="keyword">class</span> Deque &lbrace;
+                        <span class="keyword">private</span> int[] deque;
+                        <span class="keyword">private</span> <span class="keyword">int </span>front, rear, size, capacity;
+                    
+                        <span class="keyword">public</span> Deque(<span class="keyword">int </span>capacity) &lbrace;
+                            this.capacity = capacity;
+                            this.deque = new int[capacity];
+                            this.front = -1;
+                            this.rear = 0;
+                            this.size = 0;
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> <span class="keyword">boolean</span>isEmpty() &lbrace;
+                            <span class="keyword">return</span> size == 0;
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> <span class="keyword">boolean</span>isFull() &lbrace;
+                            <span class="keyword">return</span> size == capacity;
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> void enqueueFront(<span class="keyword">int </span>element) &lbrace;
+                            if (isFull()) throw new IllegalStateException("Deque is full");
+                            if (isEmpty()) &lbrace;
+                                front = 0;
+                                rear = 0;
+                            &rbrace; else &lbrace;
+                                front = (front - 1 + capacity) % capacity;
+                            &rbrace;
+                            deque[front] = element;
+                            size++;
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> void enqueueRear(<span class="keyword">int </span>element) &lbrace;
+                            if (isFull()) throw new IllegalStateException("Deque is full");
+                            if (isEmpty()) &lbrace;
+                                front = 0;
+                                rear = 0;
+                            &rbrace; else &lbrace;
+                                rear = (rear + 1) % capacity;
+                            &rbrace;
+                            deque[rear] = element;
+                            size++;
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> <span class="keyword">int </span>dequeueFront() &lbrace;
+                            if (isEmpty()) throw new IllegalStateException("Deque is empty");
+                            <span class="keyword">int </span>element = deque[front];
+                            if (size == 1) &lbrace;
+                                front = -1;
+                                rear = -1;
+                            &rbrace; else &lbrace;
+                                front = (front + 1) % capacity;
+                            &rbrace;
+                            size--;
+                            <span class="keyword">return</span> element;
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> <span class="keyword">int </span>dequeueRear() &lbrace;
+                            if (isEmpty()) throw new IllegalStateException("Deque is empty");
+                            <span class="keyword">int </span>element = deque[rear];
+                            if (size == 1) &lbrace;
+                                front = -1;
+                                rear = -1;
+                            &rbrace; else &lbrace;
+                                rear = (rear - 1 + capacity) % capacity;
+                            &rbrace;
+                            size--;
+                            <span class="keyword">return</span> element;
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> <span class="keyword">int </span>front() &lbrace;
+                            if (isEmpty()) throw new IllegalStateException("Deque is empty");
+                            <span class="keyword">return</span> deque[front];
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> <span class="keyword">int </span>rear() &lbrace;
+                            if (isEmpty()) throw new IllegalStateException("Deque is empty");
+                            <span class="keyword">return</span> deque[rear];
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> void clear() &lbrace;
+                            front = -1;
+                            rear = 0;
+                            size = 0;
+                        &rbrace;
+                    
+                        <span class="keyword">public</span> void display() &lbrace;
+                            if (isEmpty()) &lbrace;
+                                System<span class="keyword1">.out.</span>println("Deque is empty");
+                                <span class="keyword">return</span>;
+                            &rbrace;
+                            <span class="keyword">int </span>i = front;
+                            for (<span class="keyword">int </span>count = 0; count &lt; size; count++) &lbrace;
+                                System<span class="keyword1">.out.</span>print(deque[i] + " ");
+                                i = (i + 1) % capacity;
+                            &rbrace;
+                            System<span class="keyword1">.out.</span>println();
+                        &rbrace;
+                    &rbrace;
+                    
+                    
+                    <span class="keyword">public</span> <span class="keyword">class</span> DequeDriver &lbrace;
+                        <span class="keyword">public</span> <span class="keyword">static void</span> main(String[] args) &lbrace;
+                            Deque deque = new Deque(5);
+                    
+                            deque.enqueueRear(5);
+                            deque.enqueueRear(15);
+                            deque.enqueueRear(25);
+                            deque.enqueueFront(35);
+                            deque.dequeueFront();
+                            deque.dequeueRear();
+                            deque.enqueueFront(45);
+                            deque.enqueueRear(55);
+                    
+                            System<span class="keyword1">.out.</span>println("Front element: " + deque.front());
+                            System<span class="keyword1">.out.</span>println("Rear element: " + deque.rear());
+                    
+                            System<span class="keyword1">.out.</span>print("Deque elements: ");
+                            deque.display();
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="output">Output:</span>
+                    Front element: 45  
+                    Rear element: 55  
+                    Deque elements: 45 5 15 25 55 
+                                               </code>
+            </pre>
+        </div><!--closing of java-->
+    </div><!--closing of three-->
+
+    <div *ngIf="elementId=='four'"></div>
+    <div *ngIf="elementId=='five'"></div>
+    <div *ngIf="elementId=='six'"></div>
+</div>

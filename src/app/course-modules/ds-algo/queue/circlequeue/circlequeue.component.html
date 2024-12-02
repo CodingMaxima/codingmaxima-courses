@@ -1,1 +1,439 @@
-<p>circlequeue works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Circular Queue Implementation</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+            data-hover="Problem Statement">Problem Statement</span>
+        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+            data-hover="Solutions">Solutions</span>
+        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+            data-hover="Program">Program</span>
+        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+            data-hover="Animation Video">Animation Video</span>
+        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+            data-hover="Test Cases">Test Cases</span>
+        <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+            data-hover="Practice">Practice</span>
+    </div>
+
+    <div *ngIf="elementId=='one'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+                <h1 id="questionheading">Implement Circular Queue using Arrays</h1>
+                <div>
+                  <span class="company-tag">Apple</span>
+                  <span class="company-tag">Infosys</span>
+                  <span class="company-tag">ShareChat</span>
+                  <span class="company-tag">HashedIn</span>
+                  <span class="company-tag">Wolters kluwer</span>
+                </div><!--close of company-tags-->
+                <br>
+                <section class="content-section">
+                    <h5><strong>Problem Statement</strong></h5>
+                    <p>
+                        Design and implement a <strong>circular queue</strong> using arrays to efficiently manage a fixed-size data structure that supports all core operations: enqueue, dequeue, front, rear, and isEmpty/isFull. The implementation should handle wrap-around logic to optimize space utilization, ensuring constant time complexity for operations.
+                    </p>
+                </section><!--problem statement section-->
+                
+                <section class="content-section">
+                    <h5><strong>Operations</strong></h5>
+                    <ul>
+                        <li><strong>Enqueue:</strong> Adds an element to the rear of the queue if space is available.</li>
+                        <li><strong>Dequeue:</strong> Removes and returns the front element of the queue if it is not empty.</li>
+                        <li><strong>Front(Peek):</strong> Retrieves the front element of the queue without removing it.</li>
+                        <li><strong>Rear(Peek):</strong> Retrieves the rear element of the queue without removing it.</li>
+                        <li><strong>isEmpty:</strong>Checks whether the queue is empty.</li>
+                        <li><strong>isFull: </strong>Checks whether the queue is full.</li>
+                        <li><strong>Size: </strong>Returns the current number of elements in the queue.</li>
+                        <li><strong>Clear: </strong>Resets the queue to its initial empty state.</li>
+                    </ul>                    
+                </section><!--closing of operations-->
+
+                <section class="content-section">
+                    <h5><strong>Constraints</strong></h5>
+                    <ul>
+                        <li>The queue should have a predefined size, and operations must respect this limit.</li>
+                        <li>Ensure the rear pointer wraps back to the beginning of the array when it reaches the end, forming a circular structure.</li>
+                        <li>All operations (enqueue, dequeue, front, rear) should execute in O(1) time complexity.</li>
+                        <li>Ensure all array slots are utilized effectively without unnecessary gaps.</li>
+                    </ul>
+                </section><!--constraints section-->
+
+                <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Queue Size:</strong> 5</p>
+              <p><strong>Input : </strong>Enqueue(10);
+                Enqueue(20);
+                Enqueue(30);
+                Dequeue();
+                Enqueue(40);
+                Enqueue(50);
+                Enqueue(60);
+                Display();
+                <br>
+                <strong>Output Explanation : </strong><br>Elements 10, 20, and 30 are enqueued; the queue becomes [10, 20, 30].<br>
+                Dequeue removes the front element (10); the queue becomes [20, 30].<br>
+                Elements 40, 50, and 60 are added, and the rear pointer wraps around due to circular logic.<br>
+                Final queue state is [20, 30, 40, 50, 60].
+              </p>
+            </div>
+           
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Queue size:</strong> 4</p>
+              <p><strong>Input : </strong>
+                Enqueue(5);
+                Enqueue(15);
+                Enqueue(25);
+                Enqueue(35);
+                Dequeue();
+                Dequeue();
+                Enqueue(45);
+                Enqueue(55);
+                Front();
+                Rear();
+                <br>
+                <strong>Output Explanation : </strong><br>Elements 5, 15, 25, and 35 are enqueued; the queue becomes [5, 15, 25, 35].<br>
+                Two elements (5 and 15) are dequeued, leaving [25, 35].<br>
+                Elements 45 and 55 are enqueued; the rear pointer wraps around, and the queue becomes [45, 55, 25, 35].<br>
+                The front is 25, and the rear is 55.
+              </p>
+            </div>
+                </section><!--examples-->  
+               
+          </div><!--closing of card-body-->
+        </div><!--closing of card-->
+    </div>
+
+    <div *ngIf="elementId=='two'">
+        <div class="tab-title tab-slide-effect">
+            <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+                (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <div *ngIf="elementId2=='approach1'">
+                <br>
+                <div class="code">
+                    <!-- Language Tabs for Approach 1 -->
+                    <button (click)="selectLanguage('java')" class="language-button"
+                        [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                        Java
+                    </button>
+                    <button (click)="selectLanguage('python')" class="language-button"
+                        [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                        Python
+                    </button>
+
+                    <div class="code-container">
+                        <pre *ngIf="selectedLanguage=='java'">
+                            <code>
+<span class="keyword">class</span> <span class="output">CircularQueue</span> &lbrace;
+    <span class="keyword">private</span> <span class="keyword">int</span>[] queue;
+    <span class="keyword">private</span> <span class="keyword">int</span> front, rear, size, capacity;
+
+    <span class="keyword">public</span> <span class="output">CircularQueue</span>(<span class="keyword">int</span> capacity) &lbrace;
+        <span class="variable">this.</span>capacity = capacity;
+        <span class="variable">this.</span>queue = <span class="keyword">new</span> <span class="keyword">int</span>[capacity];
+        <span class="variable">this.</span>front = -1;
+        <span class="variable">this.</span>rear = -1;
+        <span class="variable">this.</span>size = 0;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">boolean.</span> <span class="output">isEmpty</span>() &lbrace;
+        <span class="keyword">return</span> size == 0;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">boolean</span> <span class="output">isFull</span>() &lbrace;
+        <span class="keyword">return</span> size == capacity;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="output">enqueue</span>(<span class="keyword">int</span> element) &lbrace;
+        if (<span class="output">isFull</span>()) System.out.println("Queue is full");
+        if (<span class="output">isEmpty</span>()) front = 0;
+        rear = (rear + 1) % capacity;
+        queue[rear] = element;
+        size++;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int</span> <span class="output">dequeue</span>() &lbrace;
+        if (<span class="output">isEmpty</span>()) System.out.println("Queue is empty");
+        <span class="keyword">int</span> element = queue[front];
+        if (size == 1) &lbrace;
+            front = -1;
+            rear = -1;
+        &rbrace; else &lbrace;
+            front = (front + 1) % capacity;
+        &rbrace;
+        size--;
+        <span class="keyword">return</span> element;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int</span> front() &lbrace;
+        if (<span class="output">isEmpty.</span>()) throw <span class="keyword">new</span> IllegalStateException("Queue is empty");
+        <span class="keyword">return</span> queue[front];
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int</span> rear() &lbrace;
+        if (<span class="output">isEmpty.</span>()) throw <span class="keyword">new</span> IllegalStateException("Queue is empty");
+        <span class="keyword">return</span> queue[rear];
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">void</span> clear() &lbrace;
+        front = -1;
+        rear = -1;
+        size = 0;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">void</span> display() &lbrace;
+        if (<span class="output">isEmpty.</span>()) &lbrace;
+            System.out.pr<span class="keyword">int</span>ln("Queue is empty");
+            <span class="keyword">return</span>;
+        &rbrace;
+        <span class="keyword">int</span> i = front;
+        for (<span class="keyword">int</span> count = 0; count &lt; size; count++) &lbrace;
+            System.out.print(queue[i] + " ");
+            i = (i + 1) % capacity;
+        &rbrace;
+        System.out.println();
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class</span> <span class="output">CircularQueueDriver</span> &lbrace;
+    <span class="keyword">public static void</span> main(String[] args) &lbrace;
+        CircularQueue queue = <span class="keyword">new</span> CircularQueue(4);
+
+        queue.enqueue(5);
+        queue.enqueue(15);
+        queue.enqueue(25);
+        queue.enqueue(35);
+
+        queue.dequeue();
+        queue.dequeue();
+
+        queue.enqueue(45);
+        queue.enqueue(55);
+
+        System.<span class="keyword1">out</span>.println("Front element: " + queue.front());
+        System.<span class="keyword1">out</span>.println("Rear element: " + queue.rear());
+
+        System.<span class="keyword1">out</span>.print("Queue elements: ");
+        queue.display();
+    &rbrace;
+&rbrace;
+
+<span class="output">Output:</span>
+Front element: 25  
+Rear element: 55  
+Queue elements: 25 35 45 55
+                            </code>
+                        </pre>
+                    </div><!--closing of java-->
+                    
+                    <div class="code-container">
+                        <pre *ngIf="selectedLanguage=='python'">
+                           <code>
+<span class="keyword">class</span> CircularQueue:
+    <span class="keyword">def</span> __init__(self, capacity):
+        self.capacity = capacity
+        self.queue = [None] * capacity
+        self.front = -1
+        self.rear = -1
+        self.size = 0
+
+    <span class="keyword">def</span> isEmpty(self):
+        <span class="keyword">return</span> self.size == 0
+
+    <span class="keyword">def</span> isFull(self):
+        <span class="keyword">return</span> self.size == self.capacity
+
+    <span class="keyword">def</span> enqueue(self, element):
+        <span class="keyword">if</span> self.isFull():
+            raise OverflowError("Queue is full")
+        <span class="keyword">if</span> self.isEmpty():
+            self.front = 0
+        self.rear = (self.rear + 1) % self.capacity
+        self.queue[self.rear] = element
+        self.size += 1
+
+    <span class="keyword">def</span> dequeue(self):
+        <span class="keyword">if</span> self.isEmpty():
+            raise IndexError("Queue is empty")
+        element = self.queue[self.front]
+        <span class="keyword">if</span> self.size == 1:
+            self.front = -1
+            self.rear = -1
+        <span class="keyword">else</span>:
+            self.front = (self.front + 1) % self.capacity
+        self.size -= 1
+        <span class="keyword">return</span> element
+
+    <span class="keyword">def</span> Front(self):
+        <span class="keyword">if</span> self.isEmpty():
+            raise IndexError("Queue is empty")
+        <span class="keyword">return</span> self.queue[self.front]
+
+    <span class="keyword">def</span> Rear(self):
+        <span class="keyword">if</span> self.isEmpty():
+            raise IndexError("Queue is empty")
+        <span class="keyword">return</span> self.queue[self.rear]
+
+    <span class="keyword">def</span> clear(self):
+        self.front = -1
+        self.rear = -1
+        self.size = 0
+
+    <span class="keyword">def</span> display(self):
+        <span class="keyword">if</span> self.isEmpty():
+            <span class="variable">print</span>("Queue is empty")
+            <span class="keyword">return</span>
+        i = self.front
+        <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="variable">range</span>(self.size):
+            <span class="variable">print</span>(self.queue[i], end=" ")
+            i = (i + 1) % self.capacity
+        <span class="variable">print</span>()
+
+
+<span class="keyword">if</span> __name__ == <span class="comment">"__main__"</span>:
+    queue = CircularQueue(4)
+
+    queue.enqueue(5)
+    queue.enqueue(15)
+    queue.enqueue(25)
+    queue.enqueue(35)
+
+    queue.dequeue()
+    queue.dequeue()
+
+    queue.enqueue(45)
+    queue.enqueue(55)
+
+    <span class="variable">print</span>("Front element:", queue.Front())
+    <span class="variable">print</span>("Rear element:", queue.Rear())
+
+    <span class="variable">print</span>("Queue elements:", end=" ")
+    queue.display()
+
+<span class="output">Output: </span>
+Front element: 25  
+Rear element: 55  
+Queue elements: 25 35 45 55
+                           </code>
+                        </pre>
+                    </div><!--closing of python-->
+                </div><!--closing of code-->
+            </div><!--closing of apporach1-->
+        </div><!--closing of card-->
+    </div><!--closing of two-->
+
+
+    <div *ngIf="elementId=='three'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+<span class="keyword">class</span> <span class="output">CircularQueue</span> &lbrace;
+    <span class="keyword">private</span> <span class="keyword">int</span>[] queue;
+    <span class="keyword">private</span> <span class="keyword">int</span> front, rear, size, capacity;
+
+    <span class="keyword">public</span> <span class="output">CircularQueue</span>(<span class="keyword">int</span> capacity) &lbrace;
+        <span class="variable">this.</span>capacity = capacity;
+        <span class="variable">this.</span>queue = <span class="keyword">new</span> <span class="keyword">int</span>[capacity];
+        <span class="variable">this.</span>front = -1;
+        <span class="variable">this.</span>rear = -1;
+        <span class="variable">this.</span>size = 0;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">boolean.</span> <span class="output">isEmpty</span>() &lbrace;
+        <span class="keyword">return</span> size == 0;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">boolean</span> <span class="output">isFull</span>() &lbrace;
+        <span class="keyword">return</span> size == capacity;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="output">enqueue</span>(<span class="keyword">int</span> element) &lbrace;
+        if (<span class="output">isFull</span>()) System.out.println("Queue is full");
+        if (<span class="output">isEmpty</span>()) front = 0;
+        rear = (rear + 1) % capacity;
+        queue[rear] = element;
+        size++;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int</span> <span class="output">dequeue</span>() &lbrace;
+        if (<span class="output">isEmpty</span>()) System.out.println("Queue is empty");
+        <span class="keyword">int</span> element = queue[front];
+        if (size == 1) &lbrace;
+            front = -1;
+            rear = -1;
+        &rbrace; else &lbrace;
+            front = (front + 1) % capacity;
+        &rbrace;
+        size--;
+        <span class="keyword">return</span> element;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int</span> front() &lbrace;
+        if (<span class="output">isEmpty.</span>()) throw <span class="keyword">new</span> IllegalStateException("Queue is empty");
+        <span class="keyword">return</span> queue[front];
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">int</span> rear() &lbrace;
+        if (<span class="output">isEmpty.</span>()) throw <span class="keyword">new</span> IllegalStateException("Queue is empty");
+        <span class="keyword">return</span> queue[rear];
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">void</span> clear() &lbrace;
+        front = -1;
+        rear = -1;
+        size = 0;
+    &rbrace;
+
+    <span class="keyword">public</span> <span class="keyword">void</span> display() &lbrace;
+        if (<span class="output">isEmpty.</span>()) &lbrace;
+            System.out.pr<span class="keyword">int</span>ln("Queue is empty");
+            <span class="keyword">return</span>;
+        &rbrace;
+        <span class="keyword">int</span> i = front;
+        for (<span class="keyword">int</span> count = 0; count &lt; size; count++) &lbrace;
+            System.out.print(queue[i] + " ");
+            i = (i + 1) % capacity;
+        &rbrace;
+        System.out.println();
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class</span> <span class="output">CircularQueueDriver</span> &lbrace;
+    <span class="keyword">public static void</span> main(String[] args) &lbrace;
+        CircularQueue queue = <span class="keyword">new</span> CircularQueue(4);
+
+        queue.enqueue(5);
+        queue.enqueue(15);
+        queue.enqueue(25);
+        queue.enqueue(35);
+
+        queue.dequeue();
+        queue.dequeue();
+
+        queue.enqueue(45);
+        queue.enqueue(55);
+
+        System.<span class="keyword1">out</span>.println("Front element: " + queue.front());
+        System.<span class="keyword1">out</span>.println("Rear element: " + queue.rear());
+
+        System.<span class="keyword1">out</span>.print("Queue elements: ");
+        queue.display();
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+Front element: 25  
+Rear element: 55  
+Queue elements: 25 35 45 55 
+                </code>
+            </pre>
+        </div><!--closing of java-->
+    </div><!--closing of three-->
+
+    <div *ngIf="elementId=='four'"></div>
+    <div *ngIf="elementId=='five'"></div>
+    <div *ngIf="elementId=='six'"></div>
+</div>
