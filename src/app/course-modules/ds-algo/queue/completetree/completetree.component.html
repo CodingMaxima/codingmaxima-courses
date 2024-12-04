@@ -1,94 +1,123 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Complete Binary Tree</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="elementId == 'one' ? 'active' : ''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="elementId == 'six' ? 'active' : ''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="elementId == 'two' ? 'active' : ''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="elementId == 'three' ? 'active' : ''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="elementId == 'four' ? 'active' : ''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="elementId == 'five' ? 'active' : ''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
-  <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Complete Binary Tree</h1>
-            <div>
-              <span class="company-tag">Google</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Facebook</span>
-              <span class="company-tag">Apple</span>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">Intel</span>
-            </div>
-            <br>
-            <p>A complete binary tree is a type of binary tree in which all the levels are completely filled except
-              possibly for the last level, and the nodes at the last level are filled from left to right. Your task is
-              to provide a boolean output that if the tree is a complete binary tree or not.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <pre>
-                 1
-                / \
-               2   3
-              / \ /
-             4  5 6
-            /
-           7
-              </pre>
-              <p><strong>Input : </strong> tree = [1, 2, 3, 4, 5, 6, null, 7]<br>
-                <strong>Output : </strong>false<br>
-                <strong>Explanation : </strong>This tree is not a complete binary tree because node 6 is as far left as
-                possible in the last level, but node 7 is not. Node 7 should have been the leftmost node in the last
-                level to qualify as complete.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <pre>
-                 1
-                / \
-               2   3
-              / \ / \
-             4  5 6  7
-            / \
-           8   9         
-              </pre>
-              <p><strong>Input : </strong> tree = [1, 2, 3, 4, 5, 6, 7, 8, 9]<br>
-                <strong>Output : </strong>true<br>
-                <strong>Explanation : </strong>This tree is complete. All levels are fully filled, and nodes in the last
-                level (8 and 9) are filled from left to right.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of nodes in the tree is in the range [1, 100]</li>
-              <li>The value of each node can vary from [1 <= Node.val <=1000]</li>
-              <li>Should aim for the time complexity O(1) and space complexity O(n)</li>
-            </ul>
-          </div>
+  <div *ngIf="elementId == 'one'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif">
+        <h1 id="questionheading">Check for Complete Binary Tree</h1>
+        <div>
+          <span class="company-tag">Google</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Facebook</span>
+          <span class="company-tag">Apple</span>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">Intel</span>
         </div>
+        <!--close of company-tags-->
+        <br />
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            A binary tree is considered a Complete Binary Tree (CBT) if all its
+            levels, except possibly the last, are fully filled, and all nodes in
+            the last level are positioned as far left as possible. Given the
+            root of a binary tree, your task is to determine whether the tree
+            satisfies the conditions of a Complete Binary Tree. The solution
+            should return a boolean value: true if the binary tree is complete,
+            and false otherwise.<br />
+          </p>
+        </section>
+        <!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in the tree is in the range [1, 100]</li>
+            <li>The value of each node can vary from [1 <= Node.val <=1000]</li>
+            <li>
+              Should aim for the time complexity O(1) and space complexity O(n).
+            </li>
+          </ul>
+        </section>
+        <!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <div>
+              <h5><strong>Example 1</strong></h5>
+              <p>
+                <strong>Input : </strong>tree = [1, 2, 3, 4, 5, 6, null, 7]<br />
+                <strong>Output: </strong>false<br />
+                <strong>Output Explanation : </strong><br />This tree is not a
+                complete binary tree because node 6 is as far left as possible
+                in the last level, but node 7 is not. <br />
+                Node 7 should have been the leftmost node in the last level to
+                qualify as complete.
+              </p>
+            </div>
+            <div>
+              <pre>
+              1
+             / \
+            2   3
+           / \ /
+          4  5 6
+         /
+        7
+           </pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <div>
+              <h5><strong>Example 2</strong></h5>
+              <p>
+                <strong>Input : </strong>tree = [1, 2, 3, 4, 5, 6, 7, 8, 9]<br />
+                <strong>Output: </strong>true<br />
+                <strong>Output Explanation : </strong>This tree is complete. All
+                levels are fully filled, and nodes in the last level (8 and 9)
+                are filled from left to right.
+              </p>
+            </div>
+            <div>
+              <pre>
+                1
+               / \
+              2   3
+             / \ / \
+            4  5 6  7
+           / \
+          8   9         
+             </pre>
+            </div>
+          </div>
+        </section>
+        <!--examples-->
+
         <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
-                Tree = [1, 2, 3, 4, 5]
+              <p class="card-text">
+                <br />
+                tree = [1, 2, 3, 4, 5]
               </p>
 
               <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
@@ -97,11 +126,12 @@
             </div>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 4</b></div>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px">
+            <div class="card-header text-center"><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
+              <p class="card-text">
+                <br />
                 tree = [1, 2, null, 4, 5]
               </p>
 
@@ -110,40 +140,536 @@
               <p class="card-text">false</p>
             </div>
           </div>
+        </div>
+        <!--closing of card-group-->
+      </div>
+      <!--closing of card-body-->
+    </div>
+    <!--closing of card-->
+  </div>
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    </div>
+    <!--closing of approach buttons-->
+
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Complete Binary Tree</strong></h4>
+          <h6>
+            <strong>Approach: </strong>The approach involves performing a
+            level-order traversal starting from the root. During this traversal,
+            if a node is encountered that is not a full node (i.e., it does not
+            have both left and right children), all subsequent nodes in the
+            traversal must be leaf nodes. A node is considered a full node if
+            both its left and right children are present (non-NULL).
+          </h6>
+          <br />
+          <ul>
+            <li>
+              If the root is null, return true (an empty tree is complete).
+            </li>
+            <li>Create a queue and add the root node.</li>
+            <li>
+              Set a boolean flag end to false to indicate if a null child has
+              been encountered.
+            </li>
+            <li>
+              Perform a breadth-first traversal of the tree using the queue.
+            </li>
+            <li>
+              If the left child exists but end is true, return false; otherwise,
+              add it to the queue.
+            </li>
+            <li>If the left child is null, set end to true.</li>
+            <li>
+              If the right child exists but end is true, return false;
+              otherwise, add it to the queue.
+            </li>
+            <li>If the right child is null, set end to true.</li>
+            <li>
+              If the loop completes without returning false, return true (the
+              tree is complete).
+            </li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+             <code>
+<span class="keyword">import</span> java.util.LinkedList;
+<span class="keyword">import</span> java.util.Queue;
+
+<span class="keyword">class</span> Node&lbrace;
+	<span class="keyword">private</span> int data;
+	Node left;
+	Node right;
+	
+	Node(int data)&lbrace;
+		<span class="variable">this</span>.data=data;
+		<span class="variable">this</span>.left=null;
+		<span class="variable">this</span>.right=null;
+	&rbrace;
+&rbrace;
+<span class="keyword">public class</span> CompleteBinarytree &lbrace;
+	
+	<span class="keyword">public static boolean</span> isCompleteBinaryTree(Node root) &lbrace;
+		if(root==null)
+			<span class="keyword">return</span> true;
+		Queue&lt;Node&gt; queue=new LinkedList&lt;&gt;();
+		boolean end=false;
+		queue.add(root);
+		<span class="keyword">while</span>(!queue.isEmpty()) &lbrace;
+			Node current=queue.poll();
+			
+			if(current.left!=null) &lbrace;
+				if(end)
+					<span class="keyword">return</span> false;
+				queue.add(current.left);
+			&rbrace;
+			else &lbrace;
+				end=true;
+			&rbrace;
+			
+			if(current.right!=null) &lbrace;
+				if(end)
+					<span class="keyword">return</span> false;
+				queue.add(current.right);
+			&rbrace;
+			else &lbrace;
+				end=true;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return</span> true;
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+		Node root=new Node(10);
+		root.left=new Node(20);
+		root.right=new Node(30);
+		root.left.left=new Node(60);
+		
+		if(isCompleteBinaryTree(root))
+			System<span class="keyword1">.out.</span>println("Complete Binary Tree");
+		else
+			System<span class="keyword1">.out.</span>println("Not a Complete Binary Tree");
+	&rbrace;
+
+&rbrace;
+
+<span class="output">Output: </span>Complete Binary Tree
+             </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>
+<span class="keyword">from</span> collections <span class="keyword">import</span> deque
+
+class Node:
+    <span class="keyword">def</span> __init__(self, data):
+        self.data = data
+        self.left = <span class="output">None</span>
+        self.right = <span class="output">None</span>
+
+class CompleteBinaryTree:
+    <span class="output">@staticmethod</span>
+    <span class="keyword">def</span> is_complete_binary_tree(root):
+        if root is <span class="output">None</span>:
+            <span class="keyword">return</span> True
+        
+        queue = deque()
+        queue.append(root)
+        end = False
+        
+        <span class="keyword">while</span> queue:
+            current = queue.popleft()
+            
+            if current.left:
+                if end:
+                    <span class="keyword">return</span> False
+                queue.append(current.left)
+            else:
+                end = True
+            
+            if current.right:
+                if end:
+                    <span class="keyword">return</span> False
+                queue.append(current.right)
+            else:
+                end = True
+        
+        <span class="keyword">return</span> True
+
+
+if __name__ == <span class="comment">"__main__"</span>:
+    root = Node(10)
+    root.left = Node(20)
+    root.right = Node(30)
+    root.left.left = Node(60)
+    
+    
+    if CompleteBinaryTree.is_complete_binary_tree(root):
+        <span class="variable">print</span>("Complete Binary Tree")
+    else:
+        <span class="variable">print</span>("Not a Complete Binary Tree")
+
+<span class="output">Output: </span>Complete Binary Tree
+              </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>
+                    The algorithm performs a level-order traversal of the binary
+                    tree using a queue.
+                  </li>
+                  <li>
+                    Each node is visited exactly once, meaning the traversal
+                    takes O(n) time
+                  </li>
+                  <li>
+                    Adding a node to the queue and removing it both occur in
+                    O(1) time
+                  </li>
+                  <li>
+                    Inserting elements into the heap and maintaining its size at
+                    most k values:
+                  </li>
+                  <li>
+                    Adding a node to the queue and removing it both occur in
+                    O(1) time
+                  </li>
+                  <li>Overall Time Complexity: O(n)</li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>
+                    In the worst case, the maximum number of nodes in the queue
+                    occurs when the tree is completely filled up to the
+                    second-to-last level
+                  </li>
+                  <li>
+                    This corresponds to O(n/2) nodes, which simplifies to O(n).
+                  </li>
+                  <li>Variables such as end and current consume O(1) space</li>
+                  <li>Overall Space Complexity: O(n).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
+      <div *ngIf="elementId2 == 'approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Complete Binary Tree</strong></h4>
+          <h6>
+            <strong>Approach: </strong>Approach is to verify whether any null
+            node encountered is the final node in the binary tree. If a null
+            node appears as the last node, the tree qualifies as a complete
+            binary tree. However, if a valid node exists after a null node, the
+            tree does not satisfy the conditions of a complete binary tree.
+          </h6>
+          <br />
+          <ul class="line-height=1.8">
+            <li>Check if the root node is null; if yes, return true.</li>
+            <li>Initialize a queue and add the root node to it.</li>
+            <li>
+              Create a flag isNullEncountered to track if a null node has been
+              encountered.
+            </li>
+            <li>Perform a level-order traversal using the queue:</li>
+            <ul>
+              <li>Dequeue the current node.</li>
+              <li>
+                If the current node is null, set isNullEncountered to true
+              </li>
+              <li>
+                Otherwise, if isNullEncountered is already true, return false
+              </li>
+              <li>
+                Add the left and right children of the current node to the
+                queue.
+              </li>
+            </ul>
+            <li>If traversal completes without issues, return true</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+              <code>
+<span class="keyword">import</span> java.util.LinkedList;
+<span class="keyword">import</span> java.util.Queue;
+
+<span class="keyword">class</span> Node&lbrace;
+	<span class="keyword">private</span> int data;
+	Node left;
+	Node right;
+	
+	Node(int data)&lbrace;
+		<span class="variable">this</span>.data=data;
+		<span class="variable">this</span>.left=null;
+		<span class="variable">this</span>.right=null;
+	&rbrace;
+&rbrace;
+<span class="keyword">public class</span> CompleteBinarytree &lbrace;
+	
+	<span class="keyword">public static boolean</span> isCompleteBinaryTree(Node root) &lbrace;
+		if(root==null)
+			<span class="keyword">return</span> true;
+		Queue&lt;Node&gt; queue=new LinkedList&lt;&gt;();
+		queue.add(root);
+		boolean isNullEncountered=false;
+		
+		<span class="keyword">while</span>(!queue.isEmpty()) &lbrace;
+			Node current=queue.poll();
+			if(current==null)
+				isNullEncountered=true;
+			else &lbrace;
+				if(isNullEncountered)
+					<span class="keyword">return</span> false;
+				queue.add(current.left);
+				queue.add(current.right);
+			&rbrace;
+				
+		&rbrace;
+		
+		<span class="keyword">return</span> true;
+	&rbrace;
+
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+		Node root=new Node(10);
+		root.left=new Node(20);
+		root.right=new Node(30);
+		root.left.left=new Node(60);
+		
+		if(isCompleteBinaryTree(root))
+			System<span class="keyword1">.out.</span>println("Complete Binary Tree");
+		else
+			System<span class="keyword1">.out.</span>println("Not a Complete Binary Tree");
+	&rbrace;
+
+&rbrace;
+
+<span class="output">Output: </span>Complete Binary Tree
+              </code>
+            </pre>
+          </div>
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>
+<span class="keyword">from</span> collections <span class="keyword">import</span> deque
+
+class Node:
+    <span class="keyword">def</span> __init__(self, data):
+        self.data = data
+        self.left = <span class="output">None</span>
+        self.right = <span class="output">None</span>
+
+class CompleteBinaryTree:
+   <span class="output">@staticmethod</span>
+    <span class="keyword">def</span> is_complete_binary_tree(root):
+        if root is <span class="output">None</span>:
+            <span class="keyword">return</span> True
+        
+        queue = deque()
+        queue.append(root)
+        is_null_encountered = False
+        
+        <span class="keyword">while</span> queue:
+            current = queue.popleft()
+            
+            if current is <span class="output">None</span>:
+                is_null_encountered = True
+            else:
+                if is_null_encountered:
+                    <span class="keyword">return</span> False
+                queue.append(current.left)
+                queue.append(current.right)
+        
+        <span class="keyword">return</span> True
+
+
+if __name__ == <span class="variable">"__main__"</span>:
+    root = Node(10)
+    root.left = Node(20)
+    root.right = Node(30)
+    root.left.left = Node(60)
+    
+    
+    if CompleteBinaryTree.is_complete_binary_tree(root):
+        <span class="variable">print</span>("Complete Binary Tree")
+    else:
+        <span class="variable">print</span>("Not a Complete Binary Tree")
+
+<span class="output">Output: </span>Complete Binary Tree
+              </code>
+            </pre>
+          </div>
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>
+                    If there are n nodes in the binary tree, the traversal takes
+                    O(n) time.
+                  </li>
+                  <li>
+                    Adding a node to the queue and removing it both occur in
+                    O(1) time.
+                  </li>
+                  <li>
+                    each node is enqueued and dequeued exactly once, the time
+                    contribution from these operations is O(n).
+                  </li>
+                  <li>Overall Time Complexity: O(n)</li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>
+                    In the worst case, the maximum number of nodes in the queue
+                    occurs when the tree is completely filled up to the
+                    second-to-last level.
+                  </li>
+                  <li>
+                    This number corresponds to half of all nodes in the tree,
+                    i.e., O(n/2), which simplifies to O(n).
+                  </li>
+                  <li>
+                    A constant amount of space is used for variables like
+                    isNullEncountered and current.
+                  </li>
+                  <li>These consume O(1) space.</li>
+                  <li>Overall Space Complexity: O(n).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div><!-- Ending of problem statement card body-->
-  </div>
-
-  
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
     </div>
   </div>
-  <div *ngIf="elementId=='three'">
-    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+
+  <div *ngIf="elementId == 'two'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+  <span class="keyword">import</span> java.util.LinkedList;
+  <span class="keyword">import</span> java.util.Queue;
+          
+  <span class="keyword">class</span> Node&lbrace;
+      <span class="keyword">private</span> int data;
+      Node left;
+      Node right;
+            
+      Node(int data)&lbrace;
+          <span class="variable">this</span>.data=data;
+          <span class="variable">this</span>.left=null;
+          <span class="variable">this</span>.right=null;
+      &rbrace;
+  &rbrace;
+
+  <span class="keyword">public class</span> CompleteBinarytree &lbrace;
+            
+      <span class="keyword">public static boolean</span> isCompleteBinaryTree(Node root) &lbrace;
+          if(root==null)
+            <span class="keyword">return</span> true;
+          Queue&lt;Node&gt; queue=new LinkedList&lt;&gt;();
+          queue.add(root);
+          boolean isNullEncountered=false;
+              
+          <span class="keyword">while</span>(!queue.isEmpty()) &lbrace;
+              Node current=queue.poll();
+              if(current==null)
+                isNullEncountered=true;
+              else &lbrace;
+                if(isNullEncountered)
+              <span class="keyword">return</span> false;
+              queue.add(current.left);
+              queue.add(current.right);
+          &rbrace;    
+      &rbrace;
+              
+      <span class="keyword">return</span> true;
+  &rbrace;
+          
+  <span class="keyword">public static void</span> main(String[] args) &lbrace;
+      Node root=new Node(10);
+      root.left=new Node(20);
+      root.right=new Node(30);
+      root.left.left=new Node(60);
+              
+      if(isCompleteBinaryTree(root))
+          System<span class="keyword1">.out.</span>println("Complete Binary Tree");
+      else
+          System<span class="keyword1">.out.</span>println("Not a Complete Binary Tree");
+      &rbrace;
+          
+  &rbrace;
+          
+<span class="output">Output: </span>Complete Binary Tree
+        </code>
+       </pre>
+    </div>
+  </div>
+  
+  <div *ngIf="elementId == 'three'">
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1; border-radius: 10px">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
     </div>
   </div>
-  <div *ngIf="elementId=='four'">
+  <div *ngIf="elementId == 'four'">
     <div class="card-body">
-
       <!-- Starting of test cases -->
       <div class="card-group">
-        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-          <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+        <div class="card border-primary" style="border: 2px solid; margin: 10px">
+          <div class="card-header text-center font-weight-bold">
+            TestCase - 1
+          </div>
           <div class="card-body">
             <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
             <p class="card-text">tree = [1, 2, 3, 4, 5, null, 7, 8, 9]</p>
@@ -152,8 +678,10 @@
           </div>
         </div>
 
-        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-          <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+        <div class="card border-primary" style="border: 2px solid; margin: 10px">
+          <div class="card-header text-center font-weight-bold">
+            TestCase - 2
+          </div>
           <div class="card-body">
             <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
             <p class="card-text">tree = [1, 2, 3, 4, 5, 6, 7]</p>
@@ -162,8 +690,10 @@
           </div>
         </div>
 
-        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-          <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+        <div class="card border-primary" style="border: 2px solid; margin: 10px">
+          <div class="card-header text-center font-weight-bold">
+            TestCase - 3
+          </div>
           <div class="card-body">
             <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
             <p class="card-text">tree = [1, 2, null]</p>
@@ -171,14 +701,13 @@
             <p class="card-text">true</p>
           </div>
         </div>
-      </div> <!-- Ending of test cases -->
-
+      </div>
+      <!-- Ending of test cases -->
     </div>
   </div>
-  <div *ngIf="elementId=='five'">
+  <div *ngIf="elementId == 'five'">
     <div class="card-body">
       <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
-
     </div>
   </div>
 </div>
