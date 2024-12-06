@@ -1,74 +1,96 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Reverse First K Elements of Queue</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
-  <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Reverse First K Elements of Queue</h1>
-            <div>
-              <span class="company-tag">Apple</span>
-              <span class="company-tag">LinkedIn</span>
-              <span class="company-tag">Bloomberg</span>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">Goldman Sachs</span>
-              <span class="company-tag">Google</span>
-            </div>
-            <br>
-            <p>Given an integer 'K' and a queue of integers, you need to reverse the order of the first 'K' elements of the
-              queue, leaving the rest of the elements in the same relative order. The task is to modify the queue such
-              that the first 'K' elements are reversed while the remaining elements stay in their original order.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>Queue = [10, 20, 30, 40, 50], K = 3<br>
-                <strong>Output : </strong>[30, 20, 10, 40, 50]<br>
-                <strong>Explanation : </strong><br>The first three elements [10, 20, 30] are reversed to [30, 20, 10].
-                The rest of the queue remains unchanged.
-
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>Queue = [1, 2, 3, 4, 5, 6, 7, 8, 9], K = 5<br>
-                <strong>Output : </strong>[5, 4, 3, 2, 1, 6, 7, 8, 9]<br>
-                <strong>Explanation : </strong><br>The first five elements [1, 2, 3, 4, 5] are reversed to [5, 4, 3, 2,
-                1]. The remaining elements are [6, 7, 8, 9].
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The size of queue can be: K ≤ n ≤ 10^5</li>
-              <li>The size of K can be : 1 ≤ K ≤ n.</li>
-              <li>Should aim for the time complexity O(n) and space complexity O(K)</li>
-            </ul>
-          </div>
+  <div *ngIf="elementId == 'one'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif">
+        <h1 id="questionheading">Reverse the First K Elements in Queue</h1>
+        <div>
+          <span class="company-tag">Apple</span>
+          <span class="company-tag">LinkedIn</span>
+          <span class="company-tag">Bloomberg</span>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">Goldman Sachs</span>
+          <span class="company-tag">Google</span>
         </div>
+        <!--close of company-tags-->
+        <br />
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Given a queue of integers and an integer K, reverse the order of the first K elements in the queue while keeping the remaining elements in their original sequence. Implement an efficient solution to modify the queue in-place.You can use only standard queue operations to solve this.<br/>
+          </p>
+        </section>
+        <!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Operations</strong></h5>
+            <ul>
+              <li><strong>Enqueue(x): </strong>enqueue the element into the queue.</li>
+              <li><strong>Dequeue(): </strong>Removes the element fromt the queue.</li>
+              <li><strong>Top(): </strong>Returns the element at the front of the queue.</li>
+              <li><strong>size(): </strong>Returns number of elements of queue.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The size of queue can be: K ≤ n ≤ 10^5</li>
+            <li>The size of K can be : 1 ≤ K ≤ n.</li>
+            <li>Should aim for the time complexity O(n) and space complexity O(K)</li>
+          </ul>
+        </section>
+        <!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <div>
+              <h5><strong>Example 1</strong></h5>
+              <p>
+                <strong>Input : </strong>Queue = [10, 20, 30, 40, 50], K = 3<br>
+                <strong>Output: </strong>[30, 20, 10, 40, 50]<br/>
+                <strong>Output Explanation : </strong><br/>The first three elements [10, 20, 30] are reversed to [30, 20, 10].<br>
+                The rest of the queue remains unchanged.
+              </p>
+            </div>
+          </div>
+
+          <div class="example">
+            <div>
+              <h5><strong>Example 2</strong></h5>
+              <p>
+                <strong>Input: </strong>Queue = [1, 2, 3, 4, 5, 6, 7, 8, 9], K = 5<br>
+                <strong>Output: </strong>[5, 4, 3, 2, 1, 6, 7, 8, 9]<br />
+                <strong>Output Explanation: </strong>The first five elements [1, 2, 3, 4, 5] are reversed to [5, 4, 3, 2,1]. <br>
+                The remaining elements are [6, 7, 8, 9].
+              </p>
+            </div>
+          </div>
+        </section>
+        <!--examples-->
+
         <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
+              <p class="card-text">
                 Queue = [10, 20, 30], K = 1
               </p>
 
@@ -78,39 +100,242 @@
             </div>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 4</b></div>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px">
+            <div class="card-header text-center"><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
+              <p class="card-text">
                 Queue = [5, 10, 15, 20, 25, 30], K = 4
               </p>
 
               <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
               <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">21</p>
+              <p class="card-text">[20,15,10,5,25,30</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
+        <!--closing of card-group-->
       </div>
-    </div><!-- Ending of problem statement card body-->
+      <!--closing of card-body-->
+    </div>
+    <!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    </div>
+    <!--closing of approach buttons-->
+
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Reverse the first K Elements of a Queue.</strong></h4>
+          <h6>
+            <strong>Approach: </strong>In this approach , we use stack to reverse the first K elements and then enqueues those into queue again.
+          </h6>
+          <ul>
+            <li>Creates an Empty Stack.</li>
+            <li>dequeue the first K elements from the queue one by one and add it to the stack.</li>
+            <li>Enqueue the stack elements into the Queue again (from rear side).</li>
+            <li>dequeue the N-K elements from the queue and add it to the same queue from rear side.</li>
+            <li>Return the Queue.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+              <code>
+<span class="keyword">import</span> java.util.LinkedList;
+<span class="keyword">import</span> java.util.Queue;
+<span class="keyword">import</span> java.util.Stack;
+
+<span class="keyword">public class</span> ReverseFirstKElements &lbrace;
+
+    <span class="keyword">public static</span> Queue&lt;Integer&gt; reverseKElements(Queue&lt;Integer&gt; queue, int k) &lbrace;
+        if (queue == null || k &lt;= 0 || k &gt; queue.size()) &lbrace;
+            return queue;
+        &rbrace;
+
+        Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();
+
+        <span class="keyword">for</span> (int i = 0; i &lt; k; i++) &lbrace;
+            stack.push(queue.poll());
+        &rbrace;
+
+        <span class="keyword">while</span> (!stack.isEmpty()) &lbrace;
+            queue.add(stack.pop());
+        &rbrace;
+
+        int remaining = queue.size() - k;
+        <span class="keyword">for</span> (int i = 0; i &lt; remaining; i++) &lbrace;
+            queue.add(queue.poll());
+        &rbrace;
+
+        return queue;
+    &rbrace;
+
+    <span class="keyword">public static</span> void main(String[] args) &lbrace;
+        Queue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();
+        queue.add(10);
+        queue.add(20);
+        queue.add(30);
+        queue.add(40);
+        queue.add(50);
+
+        int k = 3;
+        Queue&lt;Integer&gt; result = reverseKElements(queue, k);
+
+        System<span class="keyword1">.out.</span>println(result); 
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>[30,20,10,40,50]
+              </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>
+<span class="keyword">from</span> queue <span class="keyword">import</span> Queue
+
+<span class="keyword">def</span> reverse_k_elements(queue, k):
+    if queue.qsize() &lt; k or k &lt;= 0:
+        <span class="variable">return</span> queue
+    
+    stack = []
+    
+    <span class="variable">for</span> _ in range(k):
+        stack.append(queue.get())
+    
+    <span class="keyword">while</span> stack:
+        queue.put(stack.pop())
+    
+    size = queue.qsize()
+    <span class="variable">for</span> _ in range(size):
+        queue.put(queue.get())
+    
+    <span class="variable">return</span> queue
+
+q = Queue()
+<span class="variable">for</span> item in [10, 20, 30, 40, 50]:
+    q.put(item)
+
+k = 3
+result = reverse_k_elements(q, k)
+
+output = []
+<span class="keyword">while</span> not result.empty():
+    output.append(result.get())
+
+<span class="variable">print</span>(output)  
+
+
+<span class="output">Output: </span>[30,20,10,40,50]
+              </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>Removing K elements from the queue and pushing them onto the stack takes O(k).</li>
+                  <li>Popping K elements from the stack and adding them back to the queue takes O(k).</li>
+                  <li>Moving the remaining N−K elements to the back of the queue takes O(N-k).</li>
+                  <li>Overall Time Complexity: O(k)+O(k)+O(N-k) = O(N).</li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>
+                    A stack is used to hold k elements i.e O(k).
+                  </li>
+                  <li>The queue itself does not require additional space since the operations are performed in-place.</li>
+                  <li>
+                    Overall Space Complexity:O(k).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
     </div>
   </div>
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import</span> java.util.LinkedList;
+<span class="keyword">import</span> java.util.Queue;
+<span class="keyword">import</span> java.util.Stack;
+
+<span class="keyword">public class</span> ReverseFirstKElements &lbrace;
+
+<span class="keyword">public static</span> Queue&lt;Integer&gt; reverseKElements(Queue&lt;Integer&gt; queue, int k) &lbrace;
+  if (queue == null || k &lt;= 0 || k &gt; queue.size()) &lbrace;
+      return queue;
+  &rbrace;
+
+  Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();
+
+  <span class="keyword">for</span> (int i = 0; i &lt; k; i++) &lbrace;
+      stack.push(queue.poll());
+  &rbrace;
+
+  <span class="keyword">while</span> (!stack.isEmpty()) &lbrace;
+      queue.add(stack.pop());
+  &rbrace;
+
+  int remaining = queue.size() - k;
+  <span class="keyword">for</span> (int i = 0; i &lt; remaining; i++) &lbrace;
+      queue.add(queue.poll());
+  &rbrace;
+
+  return queue;
+&rbrace;
+
+<span class="keyword">public static</span> void main(String[] args) &lbrace;
+  Queue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();
+  queue.add(10);
+  queue.add(20);
+  queue.add(30);
+  queue.add(40);
+  queue.add(50);
+
+  int k = 3;
+  Queue&lt;Integer&gt; result = reverseKElements(queue, k);
+
+  System<span class="keyword1">.out.</span>println(result); 
+&rbrace;
+&rbrace;
+
+<span class="output">Output: </span>[30,20,10,40,50]
+        </code>
+      </pre>
+    </div>
+  </div>
+  
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

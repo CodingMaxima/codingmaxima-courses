@@ -1,81 +1,108 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Queue Using Stack</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
-  <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Queue Using Stack</h1>
-            <div>
-              <span class="company-tag">Cisco</span>
-              <span class="company-tag">Intel</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">VMware</span>
-              <span class="company-tag">Square</span>
-            </div>
-            <br>
-            <p>The problem “Queue Using Stack” involves implementing a queue using two stacks. A queue follows the
-              First-In-First-Out (FIFO) principle, where elements are added to the back (enqueue) and removed from the
-              front (dequeue). In contrast, a stack follows the Last-In-First-Out (LIFO) principle. The goal is to use
-              the properties of stacks to simulate the behavior of a queue.<br><br> Implement the following key operations :
-              <li><b>Enqueue:</b> Add an element to the end of the queue.</li>
-              <li><b>Dequeue:</b> Remove and return the element at the front of the queue.</li>
-              <li><b>Peek:</b> Return the element at the front of the queue without removing it.</li>
-              <li><b>IsEmpty:</b> Check if the queue is empty.</li>
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>enqueue(1), enqueue(2), dequeue()<br>
-                <strong>Output : </strong>1<br>
-                <strong>Explanation : </strong><br>Here, enqueue(1) resulting in stack1 = [1], enqueue(2) resulting in
-                stack1 = [1, 2] and dequeue transferring elements from stack1 to stack2 (stack2 = [2, 1]), and then pop
-                the top of stack2, which is 1.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>enqueue(3), enqueue(4), peek()<br>
-                <strong>Output : </strong>3<br>
-                <strong>Explanation : </strong><br>Here, enqueue(3) resulting in stack1 = [3], enqueue (4) resulting in
-                stack1 = [3, 4]. When performing the peek operation, stack2 is empty, so transfer all elements from
-                stack1 to stack2, which results in stack2 = [4, 3]. Peek at the top of stack2 to see the front element
-                of the queue, which is 3.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>You should use exactly two stacks to implement the queue operations.</li>
-              <li>Ensure that the queue operations maintain the FIFO order despite the LIFO nature of stacks.</li>
-              <li>Should aim for the time complexity O(1) and space complexity O(n)</li>
-            </ul>
-          </div>
+  <div *ngIf="elementId == 'one'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif">
+        <h1 id="questionheading">Queue using Stack</h1>
+        <div>
+          <span class="company-tag">Cisco</span>
+          <span class="company-tag">Intel</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">VMware</span>
+          <span class="company-tag">Square</span>
         </div>
+        <!--close of company-tags-->
+        <br />
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Design and implement a queue using two stacks, ensuring the queue supports standard operations like enqueue, dequeue, and top, while maintaining the FIFO behavior.
+            A queue follows the First-In-First-Out (FIFO) principle, where elements are added to the back (enqueue) and removed from the front (dequeue). In contrast, a stack follows the Last-In-First-Out (LIFO) principle. The goal is to use the properties of stacks to simulate the behavior of a queue..<br/>
+          </p>
+        </section>
+        <!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Operations</strong></h5>
+          <p>Implement these Operations in the Custom Queue Class using only Stacks.</p>
+            <ul>
+              <li><strong>Enqueue(x): </strong>enqueue the element into the queue.</li>
+              <li><strong>Dequeue(): </strong>Removes the element fromt the queue.</li>
+              <li><strong>Top(): </strong>Returns the element at the front of the queue.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>You should use exactly two stacks to implement the queue operations.</li>
+            <li>Ensure that the queue operations maintain the FIFO order despite the LIFO nature of stacks.</li>
+            <li>Should aim for the time complexity O(1) and space complexity O(n)</li>
+          </ul>
+        </section>
+        <!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <div>
+              <h5><strong>Example 1</strong></h5>
+              <p>
+                <strong>Input : </strong>enqueue(10)<br>
+                enqueue(20)<br>
+                dequeue()<br>
+                top()<br>
+                <strong>Output: </strong>10 20<br />
+                <strong>Output Explanation : </strong><br />Firts 10 and 20 are enqueued into the Queue i.e queue =&gt; [10,20] i.e First 10 inserted then 20.<br>
+                dequeue() called , it removes 10 from the queue and returned it.<br>
+                Now queue becomes [20],then top() returns 20.
+              </p>
+            </div>
+          </div>
+
+          <div class="example">
+            <div>
+              <h5><strong>Example 2</strong></h5>
+              <p>
+                <strong>Input: </strong>enqueue(10)<br/>
+                enqueue(20)<br>
+                enqueue(30)<br>
+                top()<br>
+                dequeue()<br>
+                dequeue()<br>
+                <strong>Output: </strong>10 10 20<br />
+                <strong>Output Explanation: </strong>Enqueued 10,20,30 i.e, Queue becomes queue =&gt;
+                [10,20,30].Then top() returns the 10.<br>
+                dequeue() returns 10 which is at the front of queue.<br>
+                dequeue() returns 20 this time which is at front of queue.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!--examples-->
+
         <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
+              <p class="card-text">
                 enqueue(5), enqueue(6), enqueue(7), dequeue(), dequeue()
               </p>
 
@@ -85,37 +112,417 @@
             </div>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 4</b></div>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px">
+            <div class="card-header text-center"><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
-                enqueue(8), isEmpty(), dequeue(), isEmpty()
+              <p class="card-text">
+                enqueue(3), enqueue(4), peek()
               </p>
 
               <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
               <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">false, 8, true</p>
+              <p class="card-text">3</p>
             </div>
           </div>
+        </div>
+        <!--closing of card-group-->
+      </div>
+      <!--closing of card-body-->
+    </div>
+    <!--closing of card-->
+  </div>
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    </div>
+    <!--closing of approach buttons-->
+
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Implement Queue using two stacks.</strong>(Enqueue Costly)</h4>
+          <h6>
+            <strong>Approach: </strong>The Enqueue Costly approach involves shifting existing elements of stack1 into stack2 while inserting new element and insert new element into stack1 and push back all the stack2 elements into stack1 again.
+          </h6>
+          <h6><strong>enqueue(x):</strong></h6>
+          <ul>
+            <li>While stack1 is not empty, push everything from stack1 to stack2.</li>
+            <li>Push x to stack1.</li>
+            <li>Push everything back to stack1.</li>
+          </ul>
+          <h6><strong>dequeue():</strong></h6>
+          <ul>
+            <li>If stack is empty throw the error.</li>
+            <li>Pop an element from stack1 and return it.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+              <code>
+<span class="keyword">import</span> java.util.Stack;
+
+<span class="keyword">class</span> Queue&lbrace;
+	Stack&lt;Integer&gt; s1=new Stack&lt;&gt;();
+	Stack&lt;Integer&gt; s2=new Stack&lt;&gt;();
+	
+	<span class="keyword">public</span> void enqueue(int x) &lbrace;
+		<span class="keyword">while</span>(!s1.isEmpty()) &lbrace;
+			s2.push(s1.pop());
+		&rbrace;
+		s1.push(x);
+		<span class="keyword">while</span>(!s2.isEmpty()) &lbrace;
+			s1.push(s2.pop());
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">public</span> int dequeue() &lbrace;
+		if(s1.isEmpty())
+			<span class="keyword">throw</span> new RuntimeException(<span class="output">"Queue is Empty"</span>);
+		<span class="keyword">return</span> s1.pop();
+	&rbrace;
+	
+	<span class="keyword">public</span> int top() &lbrace;
+		if(s1.isEmpty())
+		<span class="keyword">throw</span> new RuntimeException(<span class="output">"Queue is Empty"</span>);
+	<span class="keyword">return</span> s1.peek();
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public</span> <span class="keyword">class</span> QueueUsingStack &lbrace;
+    <span class="keyword">public</span> static void main(String[] args) &lbrace;
+        Queue queue = new Queue();
+        queue.enqueue(10);
+        queue.enqueue(20);
+        queue.enqueue(30);
+	System<span class="keyword1">.out.</span>println("top is:"+queue.top());       
+        System<span class="keyword1">.out.</span>println("dequeued element:"+queue.dequeue());  
+        System<span class="keyword1">.out.</span>println("top after dequeue:"+queue.top());
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+top is:10
+dequeued element:10
+top after dequeue:20
+              </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>
+<span class="keyword">class</span> <span class="variable">Queue</span>:
+    <span class="keyword">def</span> __init__(self):
+        self.s1 = []  
+        self.s2 = [] 
+
+    <span class="keyword">def</span> enqueue(self, x):
+        <span class="keyword">while</span> self.s1:
+            self.s2.append(self.s1.pop())
+        self.s1.append(x)
+        <span class="keyword">while</span> self.s2:
+            self.s1.append(self.s2.pop())
+
+    <span class="keyword">def</span> dequeue(self):
+        <span class="keyword">if </span>not self.s1:
+            raise RuntimeError("<span class="variable">Queue</span> is Empty")
+        <span class="variable">return</span> self.s1.pop()
+
+    <span class="keyword">def</span> top(self):
+        <span class="keyword">if </span>not self.s1:
+            raise RuntimeError("<span class="variable">Queue</span> is Empty")
+        <span class="variable">return</span> self.s1[-1]
+
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    queue = <span class="variable">Queue</span>()
+    queue.enqueue(10)
+    queue.enqueue(20)
+    queue.enqueue(30)
+    print("Top is:", queue.top())            
+    print("Dequeued element:", queue.dequeue())  
+    print("Top after dequeue:", queue.top())  
+
+<span class="output">Output: </span>
+Top is:10
+Dequeued element:10
+Top after dequeue:20
+              </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li><strong>Enqueue: </strong>During each enqueue, all elements from s1 are moved to s2 and back to s1.</li>
+                  <li>For n elements, this operation takes O(n).</li>
+                  <li><strong>Dequeue: </strong>dequeue simply pops element from stack1.</li>
+                  <li>Therefore , this operation takes O(1).</li>
+                  <li><strong>Top: </strong>Top also returns the element at top of stack1.</li>
+                  <li>Therefore this operation also takes O(1).</li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>
+                   Two stacks are used stack1 and stack2 which are of size of n.
+                  </li>
+                  <li>
+                    Overall Space Complexity:O(n).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
+      <div *ngIf="elementId2 == 'approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Queue using two stacks.</strong>(Dequeue Costly)</h4>
+          <h6>
+            <strong>Approach: </strong>In this approach, during the enqueue operation, the new element is pushed onto the top of input stack. For the dequeue operation, if output stack is empty, all elements from input stack are transferred to output stack, and then the top element of output stack is removed and returned.
+          </h6>
+          <ul class="line-height=1.8">
+            <h6><strong>enqueue(x):</strong></h6>
+            <ul>
+              <li>Simpley Push x to input stack.</li>
+            </ul>
+            <h6><strong>dequeue():</strong></h6>
+            <ul>
+              <li>If output stack is not empty , then pop the top of output stack.</li>
+              <li>If output stack is empty ,then:</li>
+              <ul>
+                <li>while input stack is empty,push all input stack elements into output stack.</li>
+              </ul>
+              <li>Pop an element from output stack and return it , if output stack still empty then throw error.</li>
+            </ul>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+             <code>
+<span class="keyword">import</span> java.util.Stack;
+
+<span class="keyword">class</span> Queue &lbrace;
+    Stack&lt;Integer&gt; input = new Stack&lt;&gt;();
+    Stack&lt;Integer&gt; output = new Stack&lt;&gt;();
+
+    <span class="keyword">public</span> void enqueue(int x) &lbrace;
+        input.push(x);
+    &rbrace;
+
+    <span class="keyword">public</span> int dequeue() &lbrace;
+        if (output.isEmpty()) &lbrace;
+            <span class="keyword">while</span> (!input.isEmpty()) &lbrace;
+                output.push(input.pop());
+            &rbrace;
+        &rbrace;
+        if (output.isEmpty()) &lbrace;
+            <span class="keyword">throw</span> new RuntimeException(<span class="output">"Queue is empty"</span>); 
+        &rbrace;
+        <span class="keyword">return</span> output.pop();
+    &rbrace;
+
+    <span class="keyword">public</span> int top() &lbrace;
+        if (output.isEmpty()) &lbrace;
+            <span class="keyword">while</span> (!input.isEmpty()) &lbrace;
+                output.push(input.pop());
+            &rbrace;
+        &rbrace;
+        if (output.isEmpty()) &lbrace;
+            <span class="keyword">throw</span> new RuntimeException(<span class="output">"Queue is empty"</span>); 
+        &rbrace;
+        <span class="keyword">return</span> output.peek();
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public</span> <span class="keyword">class</span> QueueUsingStack &lbrace;
+    <span class="keyword">public</span> static void main(String[] args) &lbrace;
+        Queue queue = new Queue();
+        queue.enqueue(10);
+        queue.enqueue(20);
+        queue.enqueue(30);
+	System<span class="keyword1">.out.</span>println("top is:"+queue.top());       
+        System<span class="keyword1">.out.</span>println("dequeued element:"+queue.dequeue());  
+        System<span class="keyword1">.out.</span>println("top after dequeue:"+queue.top());
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+top is:10
+dequeued element:10
+top after dequeue:20
+             </code>
+            </pre>
+          </div>
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+             <code>
+<span class="keyword">class</span> Queue:
+    <span class="keyword">def</span> __init__(self):
+        self.input = []  
+        self.output = []  
+
+    <span class="keyword">def</span> enqueue(self, x):
+        self.input.append(x)  
+
+    <span class="keyword">def</span> dequeue(self):
+        <span class="keyword"><span class="keyword">if </span>not</span> self.output:
+            while self.input:
+                self.output.append(self.input.pop())
+        <span class="keyword"><span class="keyword">if </span>not</span> self.output:
+            raise RuntimeError(<span class="output">"Queue is empty"</span>)
+        <span class="variable">return</span>self.output.pop()
+
+    <span class="keyword">def</span> top(self):
+        <span class="keyword"><span class="keyword">if </span>not</span> self.output:
+            while self.input:
+                self.output.append(self.input.pop())
+        <span class="keyword"><span class="keyword">if </span>not</span> self.output:
+            raise RuntimeError(<span class="output">"Queue is empty"</span>)
+        <span class="variable">return</span>self.output[-1]
+
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    queue = Queue()
+    queue.enqueue(10)
+    queue.enqueue(20)
+    queue.enqueue(30)
+    <span class="variable">print</span>("Top is:", queue.top())  
+    <span class="variable">print</span>("Dequeued element:", queue.dequeue())  
+    <span class="variable">print</span>("Top after dequeue:", queue.top())  
+
+<span class="output">Output: </span>
+Top is:10
+Dequeued element:10
+Top after dequeue:20
+             </code>
+            </pre>
+          </div>
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li><strong>Enqueue: </strong>enqueue operation simply push the element into input stack with O(1).</li>
+                  <li>For enqueue operation overall takes O(1).</li>
+                  <li><strong>Dequeue: </strong>In General this takes O(N).</li>
+                  <li>But this can be O(1) as amortized time complexity.</li>
+                  <li>Amortized time is the way to express the time complexity when an algorithm has the very bad time complexity only once in a while besides the time complexity that happens most of time.</li>
+                  <li>Therefore we can consider the Overall Time Complexity of Dequeue is:O(1).</li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>
+                   Two stacks are used stack1 and stack2 which are of size of n.
+                  </li>
+                  <li>
+                    Overall Space Complexity:O(n).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div><!-- Ending of problem statement card body-->
+    </div>
   </div>
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import</span> java.util.Stack;
+
+<span class="keyword">class</span> Queue &lbrace;
+Stack&lt;Integer&gt; input = new Stack&lt;&gt;();
+Stack&lt;Integer&gt; output = new Stack&lt;&gt;();
+
+<span class="keyword">public</span> void enqueue(int x) &lbrace;
+   input.push(x);
+&rbrace;
+
+<span class="keyword">public</span> int dequeue() &lbrace;
+   if (output.isEmpty()) &lbrace;
+       <span class="keyword">while</span> (!input.isEmpty()) &lbrace;
+           output.push(input.pop());
+       &rbrace;
+   &rbrace;
+   if (output.isEmpty()) &lbrace;
+       <span class="keyword">throw</span> new RuntimeException(<span class="output">"Queue is empty"</span>); 
+   &rbrace;
+   <span class="keyword">return</span> output.pop();
+&rbrace;
+
+<span class="keyword">public</span> int top() &lbrace;
+   if (output.isEmpty()) &lbrace;
+       <span class="keyword">while</span> (!input.isEmpty()) &lbrace;
+           output.push(input.pop());
+       &rbrace;
+   &rbrace;
+   if (output.isEmpty()) &lbrace;
+       <span class="keyword">throw</span> new RuntimeException(<span class="output">"Queue is empty"</span>); 
+   &rbrace;
+   <span class="keyword">return</span> output.peek();
+&rbrace;
+&rbrace;
+
+<span class="keyword">public</span> <span class="keyword">class</span> QueueUsingStack &lbrace;
+<span class="keyword">public</span> static void main(String[] args) &lbrace;
+   Queue queue = new Queue();
+   queue.enqueue(10);
+   queue.enqueue(20);
+   queue.enqueue(30);
+System<span class="keyword1">.out.</span>println("top is:"+queue.top());       
+   System<span class="keyword1">.out.</span>println("dequeued element:"+queue.dequeue());  
+   System<span class="keyword1">.out.</span>println("top after dequeue:"+queue.top());
+&rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+top is:10
+dequeued element:10
+top after dequeue:20
+        </code>
+       </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">
