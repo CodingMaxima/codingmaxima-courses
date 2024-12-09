@@ -3,6 +3,7 @@ import {  Router } from '@angular/router';
 import { COURSES_MAP } from './operations-module/course-structure-mapping/models/courses.map-data';
 import { ICourse } from './operations-module/course-structure-mapping/models/course.interface';
 
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -28,7 +29,7 @@ export class AppComponent {
   }
   
   
-  ngOnInit() { }
+  ngOnInit() {   }
 
   public loadChapters(course: string) {
     if(course=='Select'){

@@ -1,83 +1,94 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Maximum Diamonds In K minutes</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
-  <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Maximum Diamonds In K minutes</h1>
-            <div>
-              <span class="company-tag">Cisco</span>
-              <span class="company-tag">Intel</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">VMware</span>
-              <span class="company-tag">Square</span>
-            </div>
-            <br>
-            <p>You are given a set of diamond bags, each containing a certain number of diamonds. You have a limited
-              amount of time, K minutes, to collect as many diamonds as possible. In each minute, you can choose any bag
-              and take all the diamonds from it. After you take the diamonds from a bag, the number of diamonds in that
-              bag will be halved (integer division by 2, rounded down if necessary).
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>array = [10, 20, 30], k = 3<br>
-                <strong>Output : </strong>65<br>
-                <strong>Explanation : </strong><br>Minute 1: Choose the bag with 30 diamonds. Collect 30 diamonds. Remaining
-                diamonds in that bag = 15.<br>Minute 2: Choose the bag with 20 diamonds. Collect 20 diamonds. Remaining
-                diamonds in that bag = 10.<br>Minute 3: Choose the bag with 15 diamonds. Collect 15 diamonds. Remaining
-                diamonds in that bag = 7.<br>Total diamonds collected = 30 + 20 + 15 = 65.
-
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>array = [5, 8, 6, 3], k = 5<br>
-                <strong>Output : </strong>26<br>
-                <strong>Explanation : </strong><br>Minute 1: Choose the bag with 8 diamonds. Collect 8 diamonds. Remaining diamonds in that bag = 4.
-                <br>Minute 2: Choose the bag with 6 diamonds. Collect 6 diamonds. Remaining diamonds in that bag = 3.
-                <br>Minute 3: Choose the bag with 5 diamonds. Collect 5 diamonds. Remaining diamonds in that bag = 2.
-                <br>Minute 4: Choose the bag with 4 diamonds. Collect 4 diamonds. Remaining diamonds in that bag = 2.
-                <br>Minute 5: Choose the bag with 3 diamonds. Collect 3 diamonds. Remaining diamonds in that bag = 1.
-              
-                <br>Total diamonds collected = 8 + 6 + 5 + 4 + 3 = 26.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The size of array can be: 1 ≤ n ≤ 10^5</li>
-              <li>Number of diamonds in each bag in the array can range from: 1 to 10^9.</li>
-              <li>Minutes can range from : 1 ≤ k ≤ 10^5 .</li>
-              <li>Should aim for the time complexity O((n+k)logn) and space complexity O(n)</li>
-            </ul>
-          </div>
+  <div *ngIf="elementId == 'one'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif">
+        <h1 id="questionheading">Maximum Diamonds In K Minutes.</h1>
+        <div>
+          <span class="company-tag">Cisco</span>
+          <span class="company-tag">Intel</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">VMware</span>
+          <span class="company-tag">Square</span>
         </div>
+        <!--close of company-tags-->
+        <br />
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            You are given an array representing diamond bags, where each bag contains a certain number of diamonds. In each of K minutes, you can choose a bag, collect all its diamonds, and the number of diamonds in the bag is then halved (rounded down). Determine the maximum number of diamonds you can collect in K minutes.
+          </p>
+        </section>
+        <!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The size of array can be: 1 ≤ n ≤ 10^5</li>
+            <li>Number of diamonds in each bag in the array can range from: 1 to 10^9.</li>
+            <li>Minutes can range from : 1 ≤ k ≤ 10^5 .</li>
+            <li>Should aim for the time complexity O((n+k)logn) and space complexity O(n)</li>
+          </ul>
+        </section>
+        <!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <div>
+              <h5><strong>Example 1</strong></h5><br>
+              <p>
+              <strong>Input : </strong>array = [10, 20, 30], k = 3<br>
+              <strong>Output: </strong>65<br />
+              <strong>Output Explanation : </strong><br>Minute 1: Choose the bag with 30 diamonds. Collect 30 diamonds. Remaining
+              diamonds in that bag = 15.<br>Minute 2: Choose the bag with 20 diamonds. Collect 20 diamonds. Remaining
+              diamonds in that bag = 10.<br>Minute 3: Choose the bag with 15 diamonds. Collect 15 diamonds. Remaining
+              diamonds in that bag = 7.<br>
+              Total diamonds collected = 30 + 20 + 15 = 65.
+             </p>
+            </div>
+          </div>
+
+          <div class="example">
+            <div>
+              <h5><strong>Example 2</strong></h5><br>
+              <p>
+              <strong>Input : </strong>array = [5, 8, 6, 3], k = 5<br>
+              <strong>Output: </strong>26<br />
+              <strong>Output Explanation : </strong><br>Minute 1: Choose the bag with 8 diamonds. Collect 8 diamonds. Remaining diamonds in that bag = 4.
+              <br>Minute 2: Choose the bag with 6 diamonds. Collect 6 diamonds. Remaining diamonds in that bag = 3.
+              <br>Minute 3: Choose the bag with 5 diamonds. Collect 5 diamonds. Remaining diamonds in that bag = 2.
+              <br>Minute 4: Choose the bag with 4 diamonds. Collect 4 diamonds. Remaining diamonds in that bag = 2.
+              <br>Minute 5: Choose the bag with 3 diamonds. Collect 3 diamonds. Remaining diamonds in that bag = 1.
+              <br>Total diamonds collected = 8 + 6 + 5 + 4 + 3 = 26.
+             </p>
+            </div>
+          </div>
+        </section>
+        <!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
+              <p class="card-text">
                 array = [2, 1], k = 4
               </p>
 
@@ -91,7 +102,7 @@
             <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
+              <p class="card-text">
                 array = [7, 1, 5, 8, 6], k = 3
               </p>
 
@@ -100,26 +111,282 @@
               <p class="card-text">21</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
+        <!--closing of card-group-->
         </div>
       </div>
-    </div><!-- Ending of problem statement card body-->
+      <!--closing of card-body-->
+    </div>
+    <!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    </div>
+    <!--closing of approach buttons-->
+
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Collect Maximum Diamonds in K Minutes.</strong>(BruteForce Approach)</h4>
+          <h6>
+            <strong>Approach: </strong>This Approach is Based on Array , and sorting the Initial array in reverse order and for each iteration we sort the array again in reverse order and updates the diamonds value in array.
+          </h6>
+            <ul class="line-height=1.8">
+              <li>Sort the array in descending order.</li>
+              <li>Repeat k times:</li>
+                <ul>
+                  <li>Pick the first bag (largest number of diamonds), add the diamonds to the total, then halve the value in the bag (integer division by 2).</li>
+                  <li>Re-sort the array after each pick to maintain descending order.</li>
+                </ul>
+              <li>Return the total diamonds collected.</li>
+            </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+              <code>
+<span class="keyword">import </span> java.util.Arrays;
+
+<span class="keyword">public class </span> MaxDiamondsBruteForce &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span> maxDiamonds(<span class="keyword">int</span>[] arr, <span class="keyword">int </span>k) &lbrace;
+        Arrays<span class="variable">.sort</span>(arr);
+        <span class="keyword">int </span>totalDiamonds = 0;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; k; i++) &lbrace;
+            <span class="keyword">int </span>maxIndex = arr.length - 1;
+            totalDiamonds += arr[maxIndex];
+            arr[maxIndex] /= 2;
+            Arrays<span class="variable">.sort</span>(arr);
+        &rbrace;
+
+        <span class="keyword">return </span>totalDiamonds;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println(<span class="output">"Maximum Diamonds Collected is :" </span>+ maxDiamonds(new int[]&lbrace;10, 20, 30&rbrace;, 3)); 
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span> Maximum Diamonds Collected is:65
+              </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>
+<span class="keyword">def </span> <span class="output">maxDiamondsBruteForce</span>(arr, k):
+    arr<span class="output">.sort </span>(reverse=<span class="output">True </span>)
+    total_diamonds = 0
+
+    <span class="keyword">for </span>_ in <span class="variable">range</span>(k):
+        total_diamonds += arr[0]
+        arr[0] //= 2
+        arr<span class="output">.sort </span>(reverse=<span class="output">True </span>)
+
+    <span class="keyword">return </span> total_diamonds
+
+<span class="variable">print</span>(<span class="output">"Maximum Diamonds Collected are :" </span>, maxDiamondsBruteForce([10, 20, 30], 3))  
+
+
+<span class="output">Output: </span>Maximum Diamonds Collected are :65
+              </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>Sorting Initially takes O(nlogn)</li>
+                  <li>Sorting inside the loop takes O(k.nlogn)</li>
+                  <li>Overall Time Complexity: O(k.nlogn).
+                  </li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>The Sorting is takes inplace i.e same array.</li>
+                  <li>Overall Space Complexity: O(1).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
+      <div *ngIf="elementId2 == 'approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Collect Maximum Diamonds in K Minutes.</strong>(Optimal Approach)</h4>
+          <h6>
+            <strong>Approach: </strong>This Approach is Based on PriorityQueue (max Heap) , and pushing every element into max Heap and extracting element from heap in each iteration and updating the new diamonds value.
+          </h6>
+            <ul class="line-height=1.8">
+              <li>Convert the array into a max-heap (use a min-heap with negative values).</li>
+              <li>Repeat k times:</li>
+              <ul>
+                <li>Extract the max value, add it to the total diamonds, then push half of it (integer division by 2) back into the heap.</li>
+              </ul>
+              <li>Return the total diamonds collected.</li>
+            </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+                <code>
+<span class="keyword">import </span> java.util.PriorityQueue;
+
+<span class="keyword">public class </span> MaxDiamondsOptimal &lbrace;
+
+    <span class="keyword">public static <span class="keyword">int </span></span> maxDiamonds(int[] arr, <span class="keyword">int </span>k) &lbrace;
+
+        PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;((a, b) -&gt; b - a);
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>diamonds : arr) &lbrace;
+            maxHeap<span class="variable">.offer</span>(diamonds);
+        &rbrace;
+
+        <span class="keyword">int </span>totalDiamonds = 0;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; k; i++) &lbrace;
+            <span class="keyword">int </span>maxDiamonds = maxHeap.poll();
+            totalDiamonds += maxDiamonds;
+            maxHeap<span class="variable">.offer</span>(maxDiamonds / 2);
+        &rbrace;
+
+        <span class="keyword">return </span>totalDiamonds;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+ System<span class="keyword1">.out.</span>println(<span class="output">"Maximum Diamonds Collected is :" </span>+ maxDiamonds(new int[]&lbrace;10, 20, 30&rbrace;, 3)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output:</span> Maximum Diamonds Collected is : 65
+                </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>
+<span class="keyword">import </span>heapq
+
+<span class="keyword">def </span> <span class="output">maxDiamondsOptimal</span>(arr, k):
+    max_heap = [-x <span class="keyword">for </span>x in arr]  
+    heapq.heapify(max_heap)
+    total_diamonds = 0
+
+    <span class="keyword">for </span>_ in <span class="variable">range</span>(k):
+        max_diamonds = -heapq.heappop(max_heap)
+        total_diamonds += max_diamonds
+        heapq<span class="output">.heappush</span>(max_heap, -(max_diamonds // 2))
+
+    <span class="keyword">return </span> total_diamonds
+
+<span class="variable">print</span>(<span class="output">"Maximum Diamonds Collected are : " </span>, maxDiamondsOptimal([10, 20, 30], 3)) 
+
+
+<span class="output">Output: </span>Maximum Diamonds Collected are : 65
+              </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>Building the heap takes O(n)</li>
+                  <li>Extracting and Pushing K elements takes O(klogn)</li>
+                  <li>Overall Time Complexity: O((n+k)logn).
+                  </li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>Only a heap is used to stored the elements.</li>
+                  <li>Overall Space Complexity: O(n).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
     </div>
   </div>
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">      
+      <pre>
+        <code>
+<span class="keyword">import </span> java.util.PriorityQueue;
+
+<span class="keyword">public class </span> MaxDiamondsOptimal &lbrace;
+
+    <span class="keyword">public static <span class="keyword">int </span></span> maxDiamonds(int[] arr, <span class="keyword">int </span>k) &lbrace;
+
+      PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;((a, b) -&gt; b - a);
+
+      <span class="keyword">for </span>(<span class="keyword">int </span>diamonds : arr) &lbrace;
+      maxHeap<span class="variable">.offer</span>(diamonds);
+    &rbrace;
+
+    <span class="keyword">int </span>totalDiamonds = 0;
+    <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; k; i++) &lbrace;
+      <span class="keyword">int </span>maxDiamonds = maxHeap.poll();
+      totalDiamonds += maxDiamonds;
+      maxHeap<span class="variable">.offer</span>(maxDiamonds / 2);
+    &rbrace;
+
+    <span class="keyword">return </span>totalDiamonds;
+  &rbrace;
+
+  <span class="keyword">public static void </span>main(String[] args) &lbrace;
+  System<span class="keyword1">.out.</span>println(<span class="output">"Maximum Diamonds Collected is :" </span>+ maxDiamonds(new int[]&lbrace;10, 20, 30&rbrace;, 3)); 
+  &rbrace;
+&rbrace;
+
+<span class="output">Output:</span> Maximum Diamonds Collected is : 65
+        </code>
+    </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

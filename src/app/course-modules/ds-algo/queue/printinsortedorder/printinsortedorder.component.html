@@ -1,43 +1,61 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Print Binary Tree Levels in Sorted Order</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
-  <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Print Binary Tree Levels in Sorted Order</h1>
+  <div *ngIf="elementId == 'one'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif">
+        <h1 id="questionheading">Print Binary Tree Levels in Sorted Order</h1>
+        <div>
+          <span class="company-tag">Netflix</span>
+          <span class="company-tag">Adobe</span>
+          <span class="company-tag">LinkedIn</span>
+          <span class="company-tag">Twitter</span>
+          <span class="company-tag">Uber</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">Snapchat</span>
+          <span class="company-tag">Airbnb</span>
+        </div>
+        <!--close of company-tags-->
+        <br />
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Given a binary tree, print the nodes at each level in sorted order. The levels of the binary tree should be processed from top to bottom. The Output should be a list of lists, where each inner list contains the  nodes at a particular level sorted in ascending order.<br />
+          </p>
+        </section>
+        <!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in the tree is between 1 and 10^4</li>
+            <li>Each node value is between -10^5 and 10^5.</li>
+            <li>Should aim for the time complexity O(nlogn) and space complexity O(n)</li>
+          </ul>
+        </section>
+        <!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
             <div>
-              <span class="company-tag">Netflix</span>
-              <span class="company-tag">Adobe</span>
-              <span class="company-tag">LinkedIn</span>
-              <span class="company-tag">Twitter</span>
-              <span class="company-tag">Uber</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">Snapchat</span>
-              <span class="company-tag">Airbnb</span>
-            </div>
-            <br>
-            <p>Given a binary tree, print the nodes at each level in sorted order. The levels of the binary tree should
-              be processed from top to bottom. The Output should be a list of lists, where each inner list contains the
-              nodes at a particular level sorted in ascending order.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong></p>
+              <h5><strong>Example 1</strong></h5><br>
+              <p>
+                <strong>Input : </strong><br>
+              </p>
               <pre>
                 4
                / \
@@ -45,45 +63,46 @@
              / \ / \
             1  3 5  7
               </pre>
-              <p><strong>Output : </strong>[[4], [2, 6], [1, 3, 5, 7]]</p>
-              <p><strong>Explanation : </strong><br>
-                The binary tree has 3 levels:
-                <li>Level 1: [4]</li>
-                <li>Level 2: [2, 6]</li>
-                <li>Level 3: [1, 3, 5, 7]</li>
-                The nodes at each level are already in ascending order.
-              </p>
             </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong></p>
-              <pre>
-               1
-                \
-                 2
-                  \
-                   3
-                    \
-                     4
-              </pre>
-              <p><strong>Output : </strong>[[1], [2], [3], [4]]</p>
-              <p><strong>Explanation : </strong><br>The binary tree has nodes only on the right side, forming a straight
-                line.
-                Each level contains a single node: 1, 2, 3, and 4, respectively. The algorithm processes each level,
-                sorts the nodes (though they're already sorted), and outputs: [[1], [2], [3], [4]].</p>
+            <div>
+             <p>
+              <strong>Output: </strong>[[4], [2, 6], [1, 3, 5, 7]]<br />
+              <strong>Output Explanation : </strong><br />The binary tree has 3 levels:
+              <li>Level 1: [4]</li>
+              <li>Level 2: [2, 6]</li>
+              <li>Level 3: [1, 3, 5, 7]</li>
+              The nodes at each level are already in ascending order.
+             </p>
             </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of nodes in the tree is between 1 and 10^4</li>
-              <li>Each node value is between -10^5 and 10^5.</li>
-              <li>Should aim for the time complexity O(nlogn) and space complexity O(n)</li>
-            </ul>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <div>
+              <h5><strong>Example 2</strong></h5><br>
+              <p>
+                <strong>Input : </strong><br>
+              </p>
+              <pre>
+                10
+               / \
+              6   5
+             / \ / \
+            4  3 5  7
+              </pre>
+            </div>
+            <div>
+             <p>
+              <strong>Output: </strong>[[10], [5, 6], [3, 4, 5, 7]]<br />
+              <strong>Output Explanation : </strong><br />The binary tree has 3 levels:
+              <li>Level 1: [10]</li>
+              <li>Level 2: [5, 6]</li>
+              <li>Level 3: [3, 4, 5, 7]</li>
+             </p>
+            </div>
+          </div>
+        </section>
+        <!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -124,26 +143,324 @@
               <p class="card-text">[[5], [8], [7, 12]]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
+        <!--closing of card-group-->
       </div>
-    </div><!-- Ending of problem statement card body-->
+      <!--closing of card-body-->
+    </div>
+    <!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    </div>
+    <!--closing of approach buttons-->
+
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Print the Levels of Binary Tree in Sorted Order.</strong></h4>
+          <h6>
+            <strong>Approach: </strong>The program performs a level-order traversal of a binary tree using a queue. At each level, it collects node values and sorts them using a priority queue (min-heap) to ensure the values are in ascending order. This sorted list of values is then appended to the result list. The traversal continues until all levels of the tree are processed.
+          </h6>
+          <br />
+          <ul>
+            <li>
+              Create a queue for level-order traversal and a result list for the sorted levels.
+            </li>
+            <li>Add the root node to the queue.</li>
+            <li>
+              While the queue is not empty:
+            </li>
+            <ul>
+              <li>Determine the number of nodes in the current level.</li>
+              <li>Extract nodes of the current level into a priority queue (min-heap).</li>
+            </ul>
+            <li>
+              Extract values from the min-heap in sorted order.
+            </li>
+            <li>
+              Add the sorted level to the result list.
+            </li>
+            <li>Add left and right children of processed nodes to the queue.</li>
+            <li>
+              Return the result list containing sorted node values at each level.
+            </li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+             <code>
+<span class="keyword">import</span> java.util.ArrayList;
+<span class="keyword">import</span> java.util.LinkedList;
+<span class="keyword">import</span> java.util.PriorityQueue;
+<span class="keyword">import</span> java.util.Queue;
+
+<span class="keyword">class </span>Node &lbrace;
+    <span class="keyword">int </span>data;
+    Node right;
+    Node left;
+
+    Node(<span class="keyword">int </span>data) &lbrace;
+        this.data = data;
+        this.left = null;
+        this.right = null;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public </span><span class="keyword">class </span>BinaryTreeLevelOrder &lbrace;
+
+    <span class="keyword">public static</span> ArrayList&lt;ArrayList&lt;Integer&gt;&gt; getLevelSortedOrder(Node root) &lbrace;
+        ArrayList&lt;ArrayList&lt;Integer&gt;&gt; list = new ArrayList&lt;&gt;();
+        <span class="keyword">if</span> (root == null)
+            <span class="keyword">return</span> list;
+
+        Queue&lt;Node&gt; queue = new LinkedList&lt;&gt;();
+        queue.add(root);
+
+        <span class="keyword">while</span> (!queue.isEmpty()) &lbrace;
+            ArrayList&lt;Integer&gt; innerList = new ArrayList&lt;&gt;();
+            <span class="keyword">int </span>levels = queue.size();
+
+            PriorityQueue&lt;Integer&gt; currentLevel = <span class="keyword">new</span> PriorityQueue&lt;&gt;();
+
+            <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; levels; i++) &lbrace;
+                Node node = queue.poll();
+
+                currentLevel.add(node.data);
+
+                <span class="keyword">if</span> (node.left != null)
+                    queue.add(node.left);
+                <span class="keyword">if</span> (node.right != null)
+                    queue.add(node.right);
+            &rbrace;
+
+            <span class="keyword">while</span> (!currentLevel.isEmpty()) &lbrace;
+                innerList.add(currentLevel.poll());
+            &rbrace;
+            list.add(innerList);
+        &rbrace;
+
+        <span class="keyword">return</span> list;
+    &rbrace;
+
+    <span class="keyword">public </span>static void main(String[] args) &lbrace;
+        Node root = new Node(10);
+        root.left = new Node(15);
+        root.right = new Node(5);
+        root.left.left = new Node(14);
+        root.left.right = new Node(32);
+        root.right.left = new Node(12);
+        root.right.right = new Node(1);
+
+        ArrayList&lt;ArrayList&lt;Integer&gt;&gt; result = getLevelSortedOrder(root);
+        System<span class="keyword1">.out.</span>println(result);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>[[10], [5, 15], [1, 12, 14, 32]]
+
+
+             </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>
+<span class="keyword">from</span> collections <span class="keyword">import</span> deque
+<span class="keyword">import</span> heapq
+
+<span class="keyword">class</span> Node:
+    <span class="keyword">def</span> <span class="output">__init__</span>(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+<span class="keyword">def</span> <span class="output">get_level_sorted_order</span>(root):
+    <span class="keyword"><span class="keyword">if </span>not</span> root:
+        <span class="keyword">return</span> []
+
+    result = []
+    queue = deque([root])
+
+    <span class="keyword">while</span> queue:
+        current_level = []
+        level_size = len(queue)
+        min_heap = []
+
+        <span class="keyword">for _ in</span> <span class="variable">range</span>(level_size):
+            node = queue.popleft()
+            heapq.heappush(min_heap, node.data)
+
+            <span class="keyword">if </span>node.left:
+                queue.append(node.left)
+            <span class="keyword">if </span>node.right:
+                queue.append(node.right)
+
+        <span class="keyword">while</span> min_heap:
+            current_level.append(heapq.heappop(min_heap))
+
+        result.append(current_level)
+
+    <span class="keyword">return</span> result
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    root = Node(10)
+    root.left = Node(15)
+    root.right = Node(5)
+    root.left.left = Node(14)
+    root.left.right = Node(32)
+    root.right.left = Node(12)
+    root.right.right = Node(1)
+
+    result = <span class="output">get_level_sorted_order</span>(root)
+    <span class="variable">print</span>(result)
+
+
+<span class="output">Output: </span>[[10], [5, 15], [1, 12, 14, 32]]
+
+              </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>
+                    Each node is visited exactly once during the traversal takes O(n),where n is the number of nodes in the binary tree.
+                  </li>
+                  <li>
+                    Sorting is performed using a priority queue(min-heap), which takes O(k logk) at each level , where k is the number of nodes at each level.
+                  </li>
+                  <li>
+                    Summing over all levels , the sorting takes O(n logn) in total.
+                  </li>
+                  <li>
+                    Overall Time Complexity: O(n logn).
+                  </li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>
+                    At most, Queue can store all nodes at the largest level of the tree (maximum O(n) in the worst case for a balanced binary tree).
+                  </li>
+                  <li>
+                    At each level, the Priority Queue (heap) stores all nodes at that level, contributing O(k), where k is the number of nodes at the current level
+                  </li>
+                  <li>The result stores all the node values once i.e O(n)</li>
+                  <li>Overall Space Complexity: O(n).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
     </div>
   </div>
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import</span> java.util.ArrayList;
+<span class="keyword">import</span> java.util.LinkedList;
+<span class="keyword">import</span> java.util.PriorityQueue;
+<span class="keyword">import</span> java.util.Queue;
+
+<span class="keyword">class </span>Node &lbrace;
+<span class="keyword">int </span>data;
+Node right;
+Node left;
+
+Node(<span class="keyword">int </span>data) &lbrace;
+   this.data = data;
+   this.left = null;
+   this.right = null;
+&rbrace;
+&rbrace;
+
+<span class="keyword">public </span><span class="keyword">class </span>BinaryTreeLevelOrder &lbrace;
+
+<span class="keyword">public static</span> ArrayList&lt;ArrayList&lt;Integer&gt;&gt; getLevelSortedOrder(Node root) &lbrace;
+   ArrayList&lt;ArrayList&lt;Integer&gt;&gt; list = new ArrayList&lt;&gt;();
+   <span class="keyword">if</span> (root == null)
+       <span class="keyword">return</span> list;
+
+   Queue&lt;Node&gt; queue = new LinkedList&lt;&gt;();
+   queue.add(root);
+
+   <span class="keyword">while</span> (!queue.isEmpty()) &lbrace;
+       ArrayList&lt;Integer&gt; innerList = new ArrayList&lt;&gt;();
+       <span class="keyword">int </span>levels = queue.size();
+
+       PriorityQueue&lt;Integer&gt; currentLevel = <span class="keyword">new</span> PriorityQueue&lt;&gt;();
+
+       <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; levels; i++) &lbrace;
+           Node node = queue.poll();
+
+           currentLevel.add(node.data);
+
+           <span class="keyword">if</span> (node.left != null)
+               queue.add(node.left);
+           <span class="keyword">if</span> (node.right != null)
+               queue.add(node.right);
+       &rbrace;
+
+       <span class="keyword">while</span> (!currentLevel.isEmpty()) &lbrace;
+           innerList.add(currentLevel.poll());
+       &rbrace;
+       list.add(innerList);
+   &rbrace;
+
+   <span class="keyword">return</span> list;
+&rbrace;
+
+<span class="keyword">public </span>static void main(String[] args) &lbrace;
+   Node root = new Node(10);
+   root.left = new Node(15);
+   root.right = new Node(5);
+   root.left.left = new Node(14);
+   root.left.right = new Node(32);
+   root.right.left = new Node(12);
+   root.right.right = new Node(1);
+
+   ArrayList&lt;ArrayList&lt;Integer&gt;&gt; result = getLevelSortedOrder(root);
+   System<span class="keyword1">.out.</span>println(result);
+&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>[[10], [5, 15], [1, 12, 14, 32]]
+
+
+        </code>
+       </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

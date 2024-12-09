@@ -1,78 +1,84 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Operations on PriorityQueue</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Operations on PriorityQueue</h1>
-            <div>
-              <span class="company-tag">Cisco</span>
-              <span class="company-tag">Intel</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">VMware</span>
-              <span class="company-tag">Square</span>
-              <span class="company-tag">Goldman Sachs</span>
-            </div>
-            <br>
-            <p>A PriorityQueue is a special type of queue where each element is associated with a priority, and elements are served based on their priority. In a typical PriorityQueue, the element with the highest priority is served before the elements with lower priority.
-              <br><br>
-              The operations that can be performed on a PriorityQueue include:
-              <br><br>
-              <li><b>Insertion (enqueue)</b>: Add an element with a priority to the queue.</li>
-              <li><b>Extraction (dequeue)</b>: Remove the element with the highest priority from the queue.</li>
-              <li><b>Peek</b>: View the element with the highest priority without removing it from the queue.</li>
-              <li><b>Change Priority</b>: Update the priority of an element in the queue.</li>
-              <li><b>Size</b>: Get the number of elements in the queue.</li>
-              <li><b>IsEmpty</b>: Check if the queue is empty.</li>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Operations on PriorityQueue</h1>
+        <div>
+          <span class="company-tag">Cisco</span>
+          <span class="company-tag">Intel</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">VMware</span>
+          <span class="company-tag">Square</span>
+          <span class="company-tag">Goldman Sachs</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            A priority queue is a specialized data structure where elements are organized according to their priority levels. Items with higher priority are accessed or removed before those with lower priority. Each element is assigned a priority value, and new elements are added to the queue in a position determined by their priority.
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Operations</strong></h5>
+          <li><b>Insertion (enqueue)</b>: Add an element with a priority to the queue.</li>
+          <li><b>Extraction (dequeue)</b>: Remove the element with the highest priority from the queue.</li>
+          <li><b>Peek</b>: View the element with the highest priority without removing it from the queue.</li>
+          <li><b>Change Priority</b>: Update the priority of an element in the queue.</li>
+          <li><b>Size</b>: Get the number of elements in the queue.</li>
+          <li><b>IsEmpty</b>: Check if the queue is empty.</li>
+        </section>
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The priority queue can handle up to 10^5 operations.</li>
+          </ul>
+        </section><!--constraints section-->
+
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>Insert (5, 10), Insert (3, 15), Insert (7, 5), ExtractMax, ExtractMax, ExtractMax.<br>
+              <strong>Output: </strong>(3, 15), (5, 10), (7, 5)<br>
+              <strong>Output Explanation : </strong><br>Insert elements (5, 10), (3, 15), and (7, 5) with their respective priorities.
+              <br>The element with the highest priority is (3, 15).
+              <br>The next element with the highest priority is (5, 10).
+              <br>The next element is (7, 5).
             </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>Insert (5, 10), Insert (3, 15), Insert (7, 5), ExtractMax, ExtractMax, ExtractMax<br>
-                <strong>Output : </strong>(3, 15), (5, 10), (7, 5)<br>
-                <strong>Explanation : </strong><br>Insert elements (5, 10), (3, 15), and (7, 5) with their respective priorities.
-                <br>The element with the highest priority is (3, 15).
-                <br>The next element with the highest priority is (5, 10).
-                <br>The next element is (7, 5).
-
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>Insert (8, 20), Insert (6, 25), Peek, Insert (10, 15), Peek<br>
-                <strong>Output : </strong>(6, 25), (6, 25)<br>
-                <strong>Explanation : </strong><br>Insert elements (8, 20) and (6, 25).
-                <br>Peek shows (6, 25) as it has the highest priority.
-                <br>Insert (10, 15).
-                <br>Peek still shows (6, 25) as it has the highest priority.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The priority queue can handle up to 10^5 operations.</li>
-            </ul>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>Insert (8, 20), Insert (6, 25), Peek, Insert (10, 15), Peek<br>
+              <strong>Output: </strong>(6, 25), (6, 25)<br>
+              <strong>Output Explanation : </strong>Insert elements (8, 20) and (6, 25).
+              <br>Peek shows (6, 25) as it has the highest priority.
+              <br>Insert (10, 15).
+              <br>Peek still shows (6, 25) as it has the highest priority.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -96,29 +102,681 @@
                 Insert (9, 30), Insert (4, 40), Size, IsEmpty, ExtractMax, Size, ExtractMax, IsEmpty
               </p>
 
-              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+   
               <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
               <p class="card-text">2, false, (4, 40), 1, (9, 30), true</p>
             </div>
           </div>
+        </div>
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    </div><!--closing of approach buttons-->
+
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Operations on PriorityQueue</strong>(Arrays Approach)</h4>
+          <h6><strong>Approach: </strong>Implementing the Operations using Arrays.</h6>
+          <ol>
+            <li>
+              <strong>Insert:</strong>
+              <ul>
+                <li>Create an object with the value and priority.</li>
+                <li>Add the object to the end of the array.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>ExtractMax:</strong>
+              <ul>
+                <li>Iterate through the array to find the element with the maximum priority.</li>
+                <li>Remove and return the element with the maximum priority.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Peek:</strong>
+              <ul>
+                <li>Iterate through the array to find the element with the maximum priority.</li>
+                <li>Return the element without removing it.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Change Priority:</strong>
+              <ul>
+                <li>Iterate through the array to find the element by its value.</li>
+                <li>Update the priority of the found element.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Size:</strong>
+              <ul>
+                <li>Return the length of the array.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>IsEmpty:</strong>
+              <ul>
+                <li>Check if the array is empty.</li>
+              </ul>
+            </li>
+          </ol>
+          
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='java'">
+              <code>
+<span class="keyword">import</span> java.util.ArrayList;
+
+<span class="keyword">class </span>PriorityQueue &lbrace;
+    <span class="keyword">static class </span>Element &lbrace;
+        <span class="keyword">int </span>value;
+        <span class="keyword">int </span>priority;
+
+        Element(<span class="keyword">int </span>value, <span class="keyword">int </span>priority) &lbrace;
+            this.value = value;
+            this.priority = priority;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">private</span> ArrayList&lt;Element&gt; queue;
+
+    <span class="keyword">public</span> PriorityQueue() &lbrace;
+        this.queue = <span class="keyword">new </span>ArrayList&lt;&gt;();
+    &rbrace;
+
+    <span class="keyword">public</span> void insert(<span class="keyword">int </span>value, <span class="keyword">int </span>priority) &lbrace;
+        Element newElement = <span class="keyword">new </span>Element(value, priority);
+        queue.add(newElement);
+    &rbrace;
+
+    <span class="keyword">private</span> <span class="keyword"> int </span>getHighestPriorityIndex() &lbrace;
+        <span class="keyword">if </span>(queue.isEmpty()) &lbrace;
+            <span class="keyword">return</span>-1;
+        &rbrace;
+        <span class="keyword">int </span>maxPriority = Integer.MIN_VALUE;
+        <span class="keyword">int </span>index = -1;
+        for (<span class="keyword">int </span>i = 0; i &lt; queue.size(); i++) &lbrace;
+            <span class="keyword">if </span>(queue.get(i).priority &gt; maxPriority) &lbrace;
+                maxPriority = queue.get(i).priority;
+                index = i;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return</span> index;
+    &rbrace;
+
+    <span class="keyword">public</span> Element extractMax() &lbrace;
+        <span class="keyword">int </span>index = getHighestPriorityIndex();
+        <span class="keyword">if </span>(index == -1) &lbrace;
+            System<span class="keyword1">.out.</span>println("The queue is empty.");
+            <span class="keyword">return </span>null;
+        &rbrace;
+        <span class="keyword">return </span>queue.remove(index);
+    &rbrace;
+
+    <span class="keyword">public </span>Element peek() &lbrace;
+        <span class="keyword">int </span>index = getHighestPriorityIndex();
+        <span class="keyword">if </span>(index == -1) &lbrace;
+            System<span class="keyword1">.out.</span>println("The queue is empty.");
+            <span class="keyword">return </span>null;
+        &rbrace;
+        <span class="keyword">return </span>queue.get(index);
+    &rbrace;
+
+    <span class="keyword">public </span>boolean isEmpty() &lbrace;
+        <span class="keyword">return</span> queue.isEmpty();
+    &rbrace;
+
+    <span class="keyword">public </span><span class="keyword">int </span>size() &lbrace;
+        <span class="keyword">return </span>queue.size();
+    &rbrace;
+
+    <span class="keyword">public </span>void changePriority(<span class="keyword">int </span>value, <span class="keyword">int </span>newPriority) &lbrace;
+        for (Element element : queue) &lbrace;
+            <span class="keyword">if </span>(element.value == value) &lbrace;
+                element.priority = newPriority;
+                return;
+            &rbrace;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("Element not found in the queue.");
+    &rbrace;
+
+    <span class="keyword">public </span>void printQueue() &lbrace;
+        for (Element element : queue) &lbrace;
+            System<span class="keyword1">.out.</span>println("(" + element.value + ", " + element.priority + ")");
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public </span><span class="keyword">static void </span>main(String[] args) &lbrace;
+        PriorityQueue pq = <span class="keyword">new </span>PriorityQueue();
+
+        pq.insert(5, 10);
+        pq.insert(3, 15);
+        pq.insert(7, 5);
+
+        System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax()); 
+        System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax()); 
+        System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax()); 
+
+        System<span class="keyword1">.out.</span>println("Queue is empty: " + pq.isEmpty());
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Extracted: 3
+Extracted: 5
+Extracted: 7
+Queue is empty: true
+
+              </code>
+            </pre>
+          </div><!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='python'">
+                <code>
+<span class="keyword">class </span>PriorityQueue:
+
+    <span class="keyword">class </span>Element:
+        <span class="keyword">def </span>__init__(self, value, priority):
+            self.value = value
+            self.priority = priority
+
+        <span class="keyword">def </span>__repr__(self):
+            <span class="keyword">return</span> f"(&lbrace;self.value&rbrace;, &lbrace;self.priority&rbrace;)"
+
+    <span class="keyword">def </span>__init__(self):
+        self.queue = []
+
+    <span class="keyword">def </span>insert(self, value, priority):
+        new_element = self.Element(value, priority)
+        self.queue.append(new_element)
+
+    <span class="keyword">def </span>get_highest_priority_index(self):
+        <span class="keyword">if </span>not self.queue:
+            <span class="keyword">return</span> -1
+        max_priority = float(<span class="keyword1">'-inf'</span>)
+        index = -1
+        <span class="keyword">for </span>i, element <span class="keyword">in</span> enumerate(self.queue):
+            <span class="keyword">if </span>element.priority &gt; max_priority:
+                max_priority = element.priority
+                index = i
+        <span class="keyword">return</span> index
+
+    <span class="keyword">def </span>extract_max(self):
+        index = self.get_highest_priority_index()
+        <span class="keyword">if </span>index == -1:
+            <span class="variable">print</span>("The queue is empty.")
+            <span class="keyword">return</span> None
+        <span class="keyword">return</span> self.queue.pop(index)
+
+    <span class="keyword">def </span>peek(self):
+        index = self.get_highest_priority_index()
+        <span class="keyword">if </span>index == -1:
+            <span class="variable">print</span>("The queue is empty.")
+            <span class="keyword">return</span> None
+        <span class="keyword">return</span> self.queue[index]
+
+    <span class="keyword">def </span>is_empty(self):
+        <span class="keyword">return</span> len(self.queue) == 0
+
+    <span class="keyword">def </span>size(self):
+        <span class="keyword">return</span> len(self.queue)
+
+    <span class="keyword">def </span>change_priority(self, value, new_priority):
+        <span class="keyword">for </span>element in self.queue:
+            <span class="keyword">if </span>element.value == value:
+                element.priority = new_priority
+                <span class="keyword">return</span>
+        <span class="variable">print</span>("Element not found in the queue.")
+
+    <span class="keyword">def </span><span class="variable">print</span>_queue(self):
+        <span class="keyword">for </span>element in self.queue:
+            <span class="variable">print</span>(element)
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    pq = PriorityQueue()
+
+    pq.insert(5, 10)
+    pq.insert(3, 15)
+    pq.insert(7, 5)
+
+    <span class="variable">print</span>("Extracted:", pq.extract_max()) 
+    <span class="variable">print</span>("Extracted:", pq.extract_max())  
+    <span class="variable">print</span>("Extracted:", pq.extract_max())  
+
+    <span class="variable">print</span>("Queue is empty:", pq.is_empty())
+
+
+<span class="output">Output: </span>Extracted: 3
+Extracted: 5
+Extracted: 7
+Queue is empty: true
+
+                </code>
+            </pre>
+          </div><!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+                <div class="analysis-section time-analysis">
+                    <h3>Time Complexity Analysis</h3>
+                    <ul>
+                        <li><b>Insert: </b>Adding an element to the end of the array takes constant time takes O(1).</li>
+                        <li><b>ExtractMax: </b>Requires scanning the array to find the maximum priority element takes O(n).
+                        </li>
+                        <li><b>Peek: </b>Requires scanning the array to find the maximum priority element takes
+                          O(n)</li>
+                        <li><b>ChangePriority: </b>Requires scanning the array to find the element and update its priority takes O(n).
+                        </li>
+                        <li><b>Size: </b>Accessing the size of the array is a constant-time operation takes O(1).
+                        </li>
+                        <li><b>isEmpty: </b>Checking if the array is empty is a constant-time operation takes O(1).</li>
+                    </ul>
+                </div>
+                <div class="analysis-section space-analysis">
+                    <h3>Space Complexity Analysis</h3>
+                    <ul>
+                        <li>Requires array space for storing all n elements in the array takes (n).</li>
+                    </ul>
+                </div>
+            </div>
+          </div>
+        
+        
+        
+        </div><!--closing of code-->
+      </div>
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Operations on PriorityQueue</strong>(Heap Based Approach)</h4>
+          <h6><strong>Approach: </strong>Implementing PriorityQueue Operations using Heaps.</h6>
+
+          <ol>
+            <li>
+              <strong>Insert:</strong>
+              <ul>
+                <li>Create an object with the value and priority.</li>
+                <li>Add the object to the heap.</li>
+                <li>Reheapify by bubbling up the newly added element to maintain the heap property.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>ExtractMax:</strong>
+              <ul>
+                <li>Remove the root element of the heap (element with the maximum priority).</li>
+                <li>Replace the root with the last element in the heap.</li>
+                <li>Reheapify by bubbling down the new root to maintain the heap property.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Peek:</strong>
+              <ul>
+                <li>Return the root element of the heap without removing it.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Change Priority:</strong>
+              <ul>
+                <li>Find the element in the heap by its value (inefficient in a generic heap).</li>
+                <li>Update the priority of the element.</li>
+                <li>Reheapify the heap to restore the heap property.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Size:</strong>
+              <ul>
+                <li>Return the number of elements in the heap.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>IsEmpty:</strong>
+              <ul>
+                <li>Check if the heap is empty.</li>
+              </ul>
+            </li>
+          </ol>
+          
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='java'">
+                <code>
+<span class="keyword">import</span> java.util.PriorityQueue;
+<span class="keyword">import</span> java.util.Comparator;
+
+<span class="keyword">class </span>OptimizedPriorityQueue &lbrace;
+    <span class="keyword">static class </span>Element &lbrace;
+        <span class="keyword">int </span>value;
+        <span class="keyword">int </span>priority;
+
+        Element(<span class="keyword">int </span>value, <span class="keyword">int </span>priority) &lbrace;
+            this.value = value;
+            this.priority = priority;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">private </span>PriorityQueue&lt;Element&gt; maxHeap;
+
+    <span class="keyword">public </span>OptimizedPriorityQueue() &lbrace;
+        maxHeap = <span class="keyword">new </span>PriorityQueue&lt;&gt;(<span class="keyword">new </span>Comparator&lt;Element&gt;() &lbrace;
+            @Override
+            <span class="keyword">public </span><span class="keyword">int </span>compare(Element e1, Element e2) &lbrace;
+                <span class="keyword">return </span>Integer.compare(e2.priority, e1.priority); 
+            &rbrace;
+        &rbrace;);
+    &rbrace;
+
+    <span class="keyword">public </span>void insert(<span class="keyword">int </span>value, <span class="keyword">int </span>priority) &lbrace;
+        maxHeap.offer(<span class="keyword">new </span>Element(value, priority));
+    &rbrace;
+
+    <span class="keyword">public </span>Element extractMax() &lbrace;
+        <span class="keyword">if </span>(maxHeap.isEmpty()) &lbrace;
+            System<span class="keyword1">.out.</span>println("The queue is empty.");
+            <span class="keyword">return </span>null;
+        &rbrace;
+        <span class="keyword">return </span>maxHeap.poll();
+    &rbrace;
+
+    <span class="keyword">public </span>Element peek() &lbrace;
+        <span class="keyword">if </span>(maxHeap.isEmpty()) &lbrace;
+            System<span class="keyword1">.out.</span>println("The queue is empty.");
+            <span class="keyword">return </span>null;
+        &rbrace;
+        <span class="keyword">return </span>maxHeap.peek();
+    &rbrace;
+
+    <span class="keyword">public </span><span class="keyword">boolean </span>isEmpty() &lbrace;
+        <span class="keyword">return </span>maxHeap.isEmpty();
+    &rbrace;
+
+    <span class="keyword">public </span><span class="keyword">int </span>size() &lbrace;
+        <span class="keyword">return </span>maxHeap.size();
+    &rbrace;
+
+    <span class="keyword">public </span>void changePriority(<span class="keyword">int </span>value, <span class="keyword">int </span>newPriority) &lbrace;
+        // Create a temporary queue to handle priority change
+        PriorityQueue&lt;Element&gt; tempHeap = <span class="keyword">new </span>PriorityQueue&lt;&gt;(maxHeap.comparator());
+        <span class="keyword">boolean </span>found = false;
+
+        while (!maxHeap.isEmpty()) &lbrace;
+            Element element = maxHeap.poll();
+            <span class="keyword">if </span>(element.value == value && !found) &lbrace;
+                tempHeap.offer(<span class="keyword">new </span>Element(value, newPriority));
+                found = true;
+            &rbrace; else &lbrace;
+                tempHeap.offer(element);
+            &rbrace;
+        &rbrace;
+        <span class="keyword">if </span>(!found) &lbrace;
+            System<span class="keyword1">.out.</span>println("Element not found in the queue.");
+        &rbrace;
+        maxHeap = tempHeap;
+    &rbrace;
+
+    <span class="keyword">public static void</span> main(String[] args) &lbrace;
+        OptimizedPriorityQueue pq = <span class="keyword">new </span>OptimizedPriorityQueue();
+
+        pq.insert(5, 10);
+        pq.insert(3, 15);
+        pq.insert(7, 5);
+
+        System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax().value); 
+        System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax().value); 
+        System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax().value); 
+
+        System<span class="keyword1">.out.</span>println("Queue is empty: " + pq.isEmpty());
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Extracted: 3
+Extracted: 5
+Extracted: 7
+Queue is empty: true
+
+                </code>
+            </pre>
+          </div>
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage=='python'">
+                <code>
+<span class="keyword">import</span> heapq
+
+<span class="keyword">class </span>OptimizedPriorityQueue:
+
+    <span class="keyword">class </span>Element:
+        <span class="keyword">def </span>__init__(self, value, priority):
+            self.value = value
+            self.priority = priority
+
+        <span class="keyword">def </span>__lt__(self, other):
+            <span class="keyword">return </span>self.priority &gt; other.priority
+
+        <span class="keyword">def </span>__repr__(self):
+            <span class="keyword">return </span>f"(&lbrace;self.value&rbrace;, &lbrace;self.priority&rbrace;)"
+
+    <span class="keyword">def </span>__init__(self):
+        self.max_heap = []
+
+    <span class="keyword">def </span>insert(self, value, priority):
+        element = self.Element(value, priority)
+        heapq.heappush(self.max_heap, element)
+
+    <span class="keyword">def </span>extract_max(self):
+        <span class="keyword">if </span>self.is_empty():
+            <span class="variable">print</span>("The queue is empty.")
+            <span class="keyword">return </span>None
+        <span class="keyword">return </span>heapq.heappop(self.max_heap)
+
+    <span class="keyword">def </span>peek(self):
+        <span class="keyword">if </span>self.is_empty():
+            <span class="variable">print</span>("The queue is empty.")
+            <span class="keyword">return </span>None
+        <span class="keyword">return </span>self.max_heap[0]
+
+    <span class="keyword">def </span>is_empty(self):
+        <span class="keyword">return </span>len(self.max_heap) == 0
+
+    <span class="keyword">def </span>size(self):
+        <span class="keyword">return </span>len(self.max_heap)
+
+    <span class="keyword">def </span>change_priority(self, value, new_priority):
+        found = False
+        temp_heap = []
+        while self.max_heap:
+            element = heapq.heappop(self.max_heap)
+            <span class="keyword">if </span>element.value == value and not found:
+                found = True
+                temp_heap.append(self.Element(value, new_priority))
+            else:
+                temp_heap.append(element)
+
+        <span class="keyword">if </span>not found:
+            <span class="variable">print</span>("Element not found in the queue.")
+        self.max_heap = temp_heap
+        heapq.heapify(self.max_heap)
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    pq = OptimizedPriorityQueue()
+
+    pq.insert(5, 10)
+    pq.insert(3, 15)
+    pq.insert(7, 5)
+
+    <span class="variable">print</span>("Extracted:", pq.extract_max().value)  
+    <span class="variable">print</span>("Extracted:", pq.extract_max().value)  
+    <span class="variable">print</span>("Extracted:", pq.extract_max().value)  
+
+    <span class="variable">print</span>("Queue is empty:", pq.is_empty())
+
+
+<span class="output">Output: </span>Extracted: 3
+Extracted: 5
+Extracted: 7
+Queue is empty: true
+
+                </code>
+            </pre>
+          </div>
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+                <div class="analysis-section time-analysis">
+                    <h3>Time Complexity Analysis</h3>
+                    <ul>
+                        <li><b>Insert:</b>Insertion into a binary heap requires reheapification (bubble-up) takes O(logn)</li>
+                        <li><b>ExtractMax:</b>Removal of the maximum element requires reheapification (bubble-down) takes O(logn)</li>
+                        <li><b>Peek:</b>Accessing the root of the heap takes constant time takes O(1).</li>
+                        <li><b>ChangePriority:</b>Rebuilding the heap (if required) involves iterating through all elements takes O(n) (inefficient in PQ).</li>
+                        <li><b>Size:</b>Accessing the size of the heap is a constant-time operation takes O(1).</li>
+                        <li><b>isEmpty:</b>Checking if the heap is empty is a constant-time operation takes O(1).</li>
+                    </ul>
+                </div>
+                <div class="analysis-section space-analysis">
+                    <h3>Space Complexity Analysis</h3>
+                    <ul>
+                        <li>Requires heap space for storing all n elements in the binary heap takes O(n).</li>
+                    </ul>
+                </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div><!-- Ending of problem statement card body-->
+
+    </div>
   </div>
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import</span> java.util.PriorityQueue;
+<span class="keyword">import</span> java.util.Comparator;
+
+  <span class="keyword">class </span>OptimizedPriorityQueue &lbrace;
+      <span class="keyword">static class </span>Element &lbrace;
+        <span class="keyword">int </span>value;
+        <span class="keyword">int </span>priority;
+
+        Element(<span class="keyword">int </span>value, <span class="keyword">int </span>priority) &lbrace;
+          this.value = value;
+          this.priority = priority;
+        &rbrace;
+  &rbrace;
+
+  <span class="keyword">private </span>PriorityQueue&lt;Element&gt; maxHeap;
+
+  <span class="keyword">public </span>OptimizedPriorityQueue() &lbrace;
+    maxHeap = <span class="keyword">new </span>PriorityQueue&lt;&gt;(<span class="keyword">new </span>Comparator&lt;Element&gt;() &lbrace;
+        @Override
+        <span class="keyword">public </span><span class="keyword">int </span>compare(Element e1, Element e2) &lbrace;
+          <span class="keyword">return </span>Integer.compare(e2.priority, e1.priority); 
+      &rbrace;
+    &rbrace;);
+  &rbrace;
+
+  <span class="keyword">public </span>void insert(<span class="keyword">int </span>value,     <span class="keyword">int </span>priority) &lbrace;
+      maxHeap.offer(<span class="keyword">new </span>Element(value, priority));
+  &rbrace;
+
+  <span class="keyword">public </span>Element extractMax() &lbrace;
+      <span class="keyword">if </span>(maxHeap.isEmpty()) &lbrace;
+        System<span class="keyword1">.out.</span>println("The queue is empty.");
+      <span class="keyword">return </span>null;
+    &rbrace;
+    <span class="keyword">return </span>maxHeap.poll();
+  &rbrace;
+
+  <span class="keyword">public </span>Element peek() &lbrace;
+      <span class="keyword">if </span>(maxHeap.isEmpty()) &lbrace;
+        System<span class="keyword1">.out.</span>println("The queue is empty.");
+      <span class="keyword">return </span>null;
+    &rbrace;
+    <span class="keyword">return </span>maxHeap.peek();
+  &rbrace;
+
+  <span class="keyword">public </span><span class="keyword">boolean </span>isEmpty() &lbrace;
+    <span class="keyword">return </span>maxHeap.isEmpty();
+  &rbrace;
+
+  <span class="keyword">public </span><span class="keyword">int </span>size() &lbrace;
+    <span class="keyword">return </span>maxHeap.size();
+  &rbrace;
+
+  <span class="keyword">public </span>void changePriority(<span class="keyword">int </span>value, <span class="keyword">int </span>newPriority) &lbrace;
+    PriorityQueue&lt;Element&gt; tempHeap = <span class="keyword">new </span>PriorityQueue&lt;&gt;(maxHeap.comparator());
+    <span class="keyword">boolean </span>found = false;
+
+    <span class="keyword">while</span> (!maxHeap.isEmpty()) &lbrace;
+        Element element = maxHeap.poll();
+        <span class="keyword">if </span>(element.value == value && !found) &lbrace;
+          tempHeap.offer(<span class="keyword">new </span>Element(value, newPriority));
+          found = true;
+        &rbrace; else &lbrace;
+          tempHeap.offer(element);
+        &rbrace;
+    &rbrace;
+    <span class="keyword">if </span>(!found) &lbrace;
+        System<span class="keyword1">.out.</span>println("Element not found in the queue.");
+    &rbrace;
+    maxHeap = tempHeap;
+  &rbrace;
+
+  <span class="keyword">public static void</span> main(String[] args) &lbrace;
+      OptimizedPriorityQueue pq = <span class="keyword">new </span>OptimizedPriorityQueue();
+
+      pq.insert(5, 10);
+      pq.insert(3, 15);
+      pq.insert(7, 5);
+
+      System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax().value); 
+      System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax().value); 
+      System<span class="keyword1">.out.</span>println("Extracted: " + pq.extractMax().value); 
+
+      System<span class="keyword1">.out.</span>println("Queue is empty: " + pq.isEmpty());
+    &rbrace;
+  &rbrace;
+
+
+<span class="output">Output: </span>Extracted: 3
+Extracted: 5
+Extracted: 7
+Queue is empty: true
+
+        </code>
+    </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">
