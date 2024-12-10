@@ -1,76 +1,86 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Minimum Cost Of Ropes</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
-  <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Minimum Cost Of Ropes</h1>
-            <div>
-              <span class="company-tag">Cisco</span>
-              <span class="company-tag">Intel</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">VMware</span>
-              <span class="company-tag">Square</span>
-              <span class="company-tag">Goldman Sachs</span>
-            </div>
-            <br>
-            <p>Given N ropes of different lengths, the task is to connect these ropes into one rope. The cost to connect
-              two ropes is equal to the sum of their lengths. The objective is to connect all the ropes with the minimum
-              cost.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>array = [4, 3, 2, 6]<br>
-                <strong>Output : </strong>29<br>
-                <strong>Explanation : </strong><br>Connect ropes of lengths 2 and 3. Cost = 2 + 3 = 5. Remaining ropes: [5, 4, 6]
-                <br>Connect ropes of lengths 4 and 5. Cost = 4 + 5 = 9. Remaining ropes: [9, 6]
-                <br>Connect ropes of lengths 9 and 6. Cost = 9 + 6 = 15. Remaining ropes: [15]
-              
-                <br>Total cost = 5 + 9 + 15 = 29
-
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>array = [1, 2, 3, 4, 5]<br>
-                <strong>Output : </strong>33<br>
-                <strong>Explanation : </strong><br>Connect ropes of lengths 1 and 2. Cost = 1 + 2 = 3. Remaining ropes: [3, 3, 4, 5]
-                <br>Connect ropes of lengths 3 and 3. Cost = 3 + 3 = 6. Remaining ropes: [6, 4, 5]
-                <br>Connect ropes of lengths 4 and 5. Cost = 4 + 5 = 9. Remaining ropes: [9, 6]
-                <br>Connect ropes of lengths 6 and 9. Cost = 6 + 9 = 15. Remaining ropes: [15]
-              
-                <br>Total cost = 3 + 6 + 9 + 15 = 33
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The size of array of ropes can be: 1 ≤ n ≤ 10^5</li>
-              <li>The length of each rope can be from: 1 to 10^6.</li>
-              <li>Should aim for the time complexity O(nlogn) and space complexity O(n)</li>
-            </ul>
-          </div>
+  <div *ngIf="elementId == 'one'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif">
+        <h1 id="questionheading">Minimum Cost Of Ropes.</h1>
+        <div>
+          <span class="company-tag">Cisco</span>
+          <span class="company-tag">Intel</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">VMware</span>
+          <span class="company-tag">Square</span>
+          <span class="company-tag">Goldman Sachs</span>
         </div>
+        <!--close of company-tags-->
+        <br />
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Given N ropes with varying lengths, the task is to connect all ropes into a single rope. The cost of connecting two ropes is the sum of their lengths, and the goal is to minimize the total cost of connecting all ropes.
+          </p>
+        </section>
+        <!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The size of array of ropes can be: 1 ≤ n ≤ 10^5</li>
+            <li>The length of each rope can be from: 1 to 10^6.</li>
+            <li>Should aim for the time complexity O(nlogn) and space complexity O(n)</li>
+          </ul>
+        </section>
+        <!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <div>
+              <h5><strong>Example 1</strong></h5><br>
+              <p>
+              <strong>Input : </strong>array = [4, 3, 2, 6]<br>
+              <strong>Output: </strong>29<br />
+              <strong>Output Explanation : </strong><br>Connect ropes of lengths 2 and 3. Cost = 2 + 3 = 5. Remaining ropes: [5, 4, 6]
+              <br>Connect ropes of lengths 4 and 5. Cost = 4 + 5 = 9. Remaining ropes: [9, 6]
+              <br>Connect ropes of lengths 9 and 6. Cost = 9 + 6 = 15. Remaining ropes: [15]
+              <br>Total cost = 5 + 9 + 15 = 29
+             </p>
+            </div>
+          </div>
+
+          <div class="example">
+            <div>
+              <h5><strong>Example 2</strong></h5><br>
+              <p>
+              <strong>Input : </strong>array = [1, 2, 3, 4, 5]<br>
+              <strong>Output: </strong>33<br />
+              <strong>Output Explanation : </strong><br>Connect ropes of lengths 1 and 2. Cost = 1 + 2 = 3. Remaining ropes: [3, 3, 4, 5]
+              <br>Connect ropes of lengths 3 and 3. Cost = 3 + 3 = 6. Remaining ropes: [6, 4, 5]
+              <br>Connect ropes of lengths 4 and 5. Cost = 4 + 5 = 9. Remaining ropes: [9, 6]
+              <br>Connect ropes of lengths 6 and 9. Cost = 6 + 9 = 15. Remaining ropes: [15]
+              <br>Total cost = 3 + 6 + 9 + 15 = 33.
+             </p>
+            </div>
+          </div>
+        </section>
+        <!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -99,24 +109,265 @@
               <p class="card-text">58</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
+
       </div>
-    </div><!-- Ending of problem statement card body-->
+      <!--closing of card-body-->
+    </div>
+    <!--closing of card-->
   </div>
+
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    </div>
+    <!--closing of approach buttons-->
+
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Find the Minimum Cost of Ropes</strong>(BruteForce Approach)</h4>
+          <h6>
+            <strong>Approach: </strong>Repeatedly sort the array to find and combine the two smallest ropes, updating the total cost after each step. This method is simple but inefficient due to repeated sorting operations.
+          </h6>
+            <ul class="line-height=1.8">
+              <li>Sort the array in ascending order.</li>
+              <li>Combine the first two ropes, calculate the cost, and add it to the total cost.</li>
+              <li>Insert the combined rope back into the array, maintaining the sorted order.</li>
+              <li>Repeat until only one rope is left.</li>
+            </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+                <code>
+<span class="keyword">import </span>java.util.*;
+
+<span class="keyword">public class </span>MinCostBruteForce &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span>minCost(int[] ropes) &lbrace;
+        List&lt;Integer&gt; ropeList = <span class="keyword">new</span> ArrayList&lt;&gt;();
+        for (<span class="keyword">int </span>rope : ropes) ropeList.add(rope);
+        <span class="keyword">int </span>totalCost = 0;
+        
+        <span class="keyword">while </span>(ropeList.size() &gt; 1) &lbrace;
+            Collections.sort(ropeList); 
+            <span class="keyword">int </span>cost = ropeList.get(0) + ropeList.get(1); 
+            totalCost += cost;
+            ropeList.remove(0); 
+            ropeList.remove(0);
+            ropeList.add(cost); 
+        &rbrace;
+        <span class="keyword">return </span>totalCost;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] ropes = &lbrace;4, 3, 2, 6&rbrace;;
+        System.out.println("Minimum Cost is: "+minCost(ropes)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="keyword">Output: </span>Minimum Cost is: 29
+                </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>
+<span class="keyword">def </span> minCostBruteForce(ropes):
+    <span class="variable">total_cost </span>= 0
+    <span class="keyword">while </span><span class="variable">len</span>(ropes) &gt; 1:
+        ropes<span class="output">.sort</span>()  
+        cost = ropes[0] + ropes[1]  
+        <span class="variable">total_cost </span>+= cost
+        ropes = ropes[2:] + [cost]  
+    <span class="keyword">return </span>total_cost
+
+<span class="variable">print</span>("Minimum Cost is: ",minCostBruteForce([4, 3, 2, 6]))  
+
+
+<span class="output">Output: </span>Minimum Cost is: 29
+              </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>Sorting the array in each iteration takes O(nlogn) and this is repeated n-1 times.</li>
+                  <li>In the worst case, the total complexity is O(n^2), as the array size reduces gradually in each iteration.</li>
+                  <li>Overall Time Complexity: O(n^2).
+                  </li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>The algorithm uses in-place sorting, takes O(1) additional space.</li>
+                  <li>Overall Space Complexity: O(1).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
+      <div *ngIf="elementId2 == 'approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Find the Minimum Cost of Ropes.</strong>(Optimal Approach)</h4>
+          <h6>
+            <strong>Approach: </strong>Utilize a min-heap (priority queue) to efficiently extract and combine the two smallest ropes. This reduces time complexity by ensuring optimal operations for merging.
+          </h6>
+            <ul class="line-height=1.8">
+              <li>Use a min-heap (priority queue) to maintain the smallest ropes efficiently.</li>
+              <li>Push all rope lengths into the heap.</li>
+              <li>While the heap has more than one rope, extract the two smallest, calculate the cost, and push the combined rope back into the heap.</li>
+              <li>Repeat until only one rope is left.</li>
+            </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+                <code>            
+<span class="keyword">import </span>java.util.PriorityQueue;
+
+<span class="keyword">public class </span>MinCostOptimal &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span>minCost(<span class="keyword">int</span>[] ropes) &lbrace;
+        PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+        <span class="keyword">for</span> (<span class="keyword">int </span>rope : ropes) pq.add(rope); 
+        <span class="keyword">int </span>totalCost = 0;
+
+        <span class="keyword">while </span>(pq.size() &gt; 1) &lbrace;
+            <span class="keyword">int </span>cost = pq.poll() + pq.poll(); 
+            totalCost += cost;
+            pq.add(cost); 
+        &rbrace;
+        <span class="keyword">return </span>totalCost;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] ropes = &lbrace;4, 3, 2, 6&rbrace;;
+        System.out.println("Minimum Cost is:" + minCost(ropes)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="keyword">Output: </span>Minimum Cost is: 29
+              </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+                <code>
+<span class="keyword">import </span> heapq
+
+<span class="keyword">def </span> minCostOptimal(ropes):
+    heapq.heapify(ropes)  
+    <span class="variable">total_cost </span>= 0
+    <span class="keyword">while </span><span class="variable">len</span>(ropes) &gt; 1:
+        cost = heapq.heappop(ropes) + heapq.heappop(ropes)  
+        <span class="variable">total_cost </span>+= cost
+        heapq.<span class="output">heappush</span>(ropes, cost)  
+    <span class="keyword">return </span>total_cost
+
+<span class="variable">print</span>("Minimum Cost is: ",minCostOptimal([4, 3, 2, 6]))  
+
+
+
+<span class="output">Output: </span>Minimum Cost is: 29
+                </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>Building the heap takes O(n)</li>
+                  <li>Each heap operation takes O(logn), repeated n-1 times for n-1 merges.</li>
+                  <li>Overall Time Complexity: O(nlogn).
+                  </li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>Only a heap is used to stored the elements.</li>
+                  <li>Overall Space Complexity: O(n).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
+    </div>
+  </div>
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)"> 
+      <pre>
+        <code>
+<span class="keyword">import </span>java.util.PriorityQueue;
+
+<span class="keyword">public class </span>MinCostOptimal &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span>minCost(<span class="keyword">int</span>[] ropes) &lbrace;
+        PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+        <span class="keyword">for</span> (<span class="keyword">int </span>rope : ropes) pq.add(rope); 
+        <span class="keyword">int </span>totalCost = 0;
+
+        <span class="keyword">while </span>(pq.size() &gt; 1) &lbrace;
+            <span class="keyword">int </span>cost = pq.poll() + pq.poll(); 
+            totalCost += cost;
+            pq.add(cost); 
+        &rbrace;
+        <span class="keyword">return </span>totalCost;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] ropes = &lbrace;4, 3, 2, 6&rbrace;;
+        System.out.println("Minimum Cost is:" + minCost(ropes)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="keyword">Output: </span>Minimum Cost is: 29
+        </code>
+      </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">

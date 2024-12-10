@@ -1,83 +1,95 @@
 <div class="card card-body">
   <h3 class="global-component-heading">First Non-repeating Character in a Stream</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
-  <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>First Non-repeating Character in a Stream</h1>
-            <div>
-              <span class="company-tag">Netflix</span>
-              <span class="company-tag">Adobe</span>
-              <span class="company-tag">LinkedIn</span>
-              <span class="company-tag">Twitter</span>
-              <span class="company-tag">Uber</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">Snapchat</span>
-              <span class="company-tag">Airbnb</span>
-            </div>
-            <br>
-            <p>Imagine you're reading a stream of lowercase letters (like 'a', 'b', 'c', etc.). As each new letter
-              arrives, you need to track which letter appears for the first time and has not been repeated since. If
-              multiple letters meet this condition, you should pick the one that appeared earliest in the stream. If no
-              such letter exists at any point, you should return '#' instead.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong> A = "aabbac"<br>
-                <strong>Output : </strong>a#b##c<br>
-                <strong>Explanation : </strong>
-                <li>For 'a': 'a' appears first and is non-repeating, so output 'a'.</li>
-                <li>For 'a': 'a' repeats, so output gets '#'.</li>
-                <li>For 'b': 'b' appears first and is non-repeating, so output 'b'.</li>
-                <li>For 'b': 'b' repeats, so output get '#'.</li>
-                <li>For 'a': 'a' repeats, so output remains '#'.</li>
-                <li>For 'c': 'c' appears first and is non-repeating, so output 'c'.</li>
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong> A = "aabb"<br>
-                <strong>Output : </strong>a#b#<br>
-                <strong>Explanation : </strong>
-                <li>For 'a': 'a' appears first and is non-repeating, so output 'a'.</li>
-                <li>For 'a': 'a' repeats, so output gets '#'.</li>
-                <li>For 'b': 'b' appears first and is non-repeating, so output 'b'.</li>
-                <li>For 'b': 'b' repeats, so output get '#'.</li>
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>If no non-repeating character exists upto index i (0 to n-1), output #.</li>
-              <li>Characters are restricted to lowercase English alphabets ('a' to 'z')</li>
-              <li>Should aim for the time complexity O(1) and space complexity O(1)</li>
-            </ul>
-          </div>
+  <div *ngIf="elementId == 'one'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif">
+        <h1 id="questionheading">First Non-repeating Character in a Stream.</h1>
+        <div>
+          <span class="company-tag">Netflix</span>
+          <span class="company-tag">Adobe</span>
+          <span class="company-tag">LinkedIn</span>
+          <span class="company-tag">Twitter</span>
+          <span class="company-tag">Uber</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">Snapchat</span>
+          <span class="company-tag">Airbnb</span>
         </div>
+        <!--close of company-tags-->
+        <br />
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            You're given a stream of lowercase English characters. As the characters stream in one by one, you need to track which character is the first non-repeating character at any given point in time. If there is no non-repeating character in the stream, you should return a placeholder character #.
+          </p>
+        </section>
+        <!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>If no non-repeating character exists upto index i (0 to n-1), output #.</li>
+            <li>Characters are restricted to lowercase English alphabets ('a' to 'z')</li>
+            <li>Should aim for the time complexity O(n) and space complexity O(n)</li>
+          </ul>
+        </section>
+        <!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <div>
+              <h5><strong>Example 1</strong></h5><br>
+              <p>
+              <strong>Input : </strong>A = "aabbac"<br>
+              <strong>Output: </strong>a#b##c<br>
+              <strong>Output Explanation : </strong><br>
+              <li>For 'a': 'a' appears first and is non-repeating, so output 'a'.</li>
+              <li>For 'a': 'a' repeats, so output gets '#'.</li>
+              <li>For 'b': 'b' appears first and is non-repeating, so output 'b'.</li>
+              <li>For 'b': 'b' repeats, so output get '#'.</li>
+              <li>For 'a': 'a' repeats, so output remains '#'.</li>
+              <li>For 'c': 'c' appears first and is non-repeating, so output 'c'.</li>
+             </p>
+            </div>
+          </div>
+
+          <div class="example">
+            <div>
+              <h5><strong>Example 2</strong></h5><br>
+              <p>
+              <strong>Input : </strong>A = "aabb"<br>
+              <strong>Output: </strong>a#b#<br>
+              <strong>Output Explanation : </strong><br>
+              <li>For 'a': 'a' appears first and is non-repeating, so output 'a'.</li>
+              <li>For 'a': 'a' repeats, so output gets '#'.</li>
+              <li>For 'b': 'b' appears first and is non-repeating, so output 'b'.</li>
+              <li>For 'b': 'b' repeats, so output get '#'.</li>
+             </p>
+            </div>
+          </div>
+        </section>
+        <!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
+              <p class="card-text">
                 A = "abcabcde"
               </p>
 
@@ -91,7 +103,7 @@
             <div class="card-header text-center "><b>Example - 4</b></div>
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
+              <p class="card-text">
                 A = "aabbccddee"
               </p>
 
@@ -101,25 +113,335 @@
             </div>
           </div>
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
+
       </div>
-    </div><!-- Ending of problem statement card body-->
+      <!--closing of card-body-->
+    </div>
+    <!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId == 'six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    </div>
+    <!--closing of approach buttons-->
+
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2 == 'approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Find the First Non-repeating Character in the Stream of Characters.</strong>(Using Hashing/Dictionary)</h4>
+          <h6>
+            <strong>Approach: </strong>
+            This approach maintains an ArrayList to track the order of characters and a HashMap to store their frequencies.This approach is intuitive but can be less efficient due to frequent list operations like indexOf and remove.
+          </h6>
+            <ul class="line-height=1.8">
+              <li>Initialize: Create an ArrayList to maintain character order and a HashMap to track character occurrences.</li>
+              <li>Iterate: Loop through each character in the string.</li>
+              <li>Update: If the character is new, add it to the list and map; otherwise, remove it from the list if it exists.</li>
+              <li>Append: Append the first non-repeating character from the list or '#' if the list is empty to the result string.</li>
+              <li>Output: Return the result string after processing all characters.</li>
+            </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+                <code>
+<span class="keyword">import </span> java.io.*;
+<span class="keyword">import </span> java.util.*;
+
+<span class="keyword">class </span>FirstNonRepeatingUsingHasing &lbrace;
+
+	<span class="keyword">static </span>String firstNonRepeating(String A)
+	&lbrace;
+		ArrayList&lt;Character&gt; list = <span class="keyword">new </span>ArrayList&lt;&gt;(); 
+		HashMap&lt;Character, Integer&gt; map = <span class="keyword">new </span>HashMap&lt;&gt;();
+		StringBuilder sb = <span class="keyword">new </span>StringBuilder();
+
+		<span class="keyword">for </span>(char ch : A.toCharArray()) &lbrace;
+			<span class="keyword">if </span>(!map.containsKey(ch)) &lbrace; 
+				list.add(ch);
+				map.put(ch, 1);
+			&rbrace;
+			<span class="keyword">else </span>&lbrace;
+				<span class="keyword">int </span>index = list.indexOf(ch);
+		
+				<span class="keyword">if </span>(index != -1) 
+					list.remove(index);
+			&rbrace;
+			sb.append(list.isEmpty() ? '#' : list.get(0));
+		&rbrace;
+		<span class="keyword">return </span>sb.toString();
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args)
+	&lbrace;
+		String str = "aabbac";
+		System<span class="keyword1">.out.</span>print("Input: " + str + " -&gt; Output: " + firstNonRepeating(str));
+	&rbrace;
+&rbrace;
+
+<span class="output">Output: </span>Input: aabbac -&gt; Output: a#b##c
+                </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+              <code>  
+<span class="keyword">from</span> collections <span class="keyword">import </span>defaultdict
+
+<span class="keyword">def </span><span class="output">first_non_repeating</span>(A):
+    char_list = []
+    char_count = defaultdict(int)
+    result = []
+
+    <span class="keyword">for </span>ch <span class="variable">in</span> A:
+        <span class="keyword">if </span>ch <span class="variable">not in</span> char_count:
+            char_list.append(ch)
+            char_count[ch] = 1
+        <span class="keyword">else</span>:
+            char_count[ch] += 1
+            <span class="keyword">if </span>ch <span class="variable">in</span> char_list:
+                char_list.remove(ch)
+
+        result.append(char_list[0] <span class="keyword">if </span>char_list <span class="keyword">else</span> '#')
+
+    <span class="variable">return </span> ''.join(result)
+
+inpStream = "aabbac"
+
+<span class="output">print</span>(f"Input: &lbrace;inpStream&rbrace; -&gt; Output: &lbrace;first_non_repeating(inpStream)&rbrace;")  
+
+<span class="output">Output: </span>Input: aabbac -&gt; Output: a#b##c
+              </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>Insertion/Updation in HashMap and Adding Character to ArrayList takes O(1).</li>
+                  <li>Removing a character or fidning its index takes O(n) in the worst case.</li>
+                  <li>In total it may takes O(26*n).</li>
+                  <li>Overall Time Complexity can be considered as: O(n).</li>
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>hashMap stores unique characters,requiring O(26)=O(1).</li>
+                  <li>Overall Space Complexity: O(n).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
+      <div *ngIf="elementId2 == 'approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: Find the First Non-repeating Character from the Stream of Characters.</strong>(Using Count Array)</h4>
+          <h6>
+            <strong>Approach: </strong>This approach uses a frequency array (size 26 for lowercase letters) to count occurrences and a queue to maintain the order of characters.This method is more efficient, leveraging constant-time operations for frequency updates and quick filtering via the queue.
+          </h6>
+            <ul class="line-height=1.8">
+              <li>Initialize: Create a frequency array for 26 lowercase letters and a queue to track the order of characters.</li>
+              <li>Iterate: Loop through each character in the string.</li>
+              <li>Update: Increment the frequency of the character and add it to the queue.</li>
+              <li>Filter: Remove characters from the queue's front if their frequency is greater than 1.</li>
+              <li>Append: Append the first non-repeating character from the queue or '#' if the queue is empty to the result string.</li>
+              <li>Output: Return the result string after processing all characters.</li>
+            </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'java'">
+                <code>
+<span class="keyword">import </span> java.util.*;
+
+<span class="keyword">class </span>FirstNonRepeatingUsingCountArray &lbrace;
+
+    <span class="keyword">public static </span>String firstNonRepeating(String A) &lbrace;
+
+        <span class="keyword">int</span>[] freq = <span class="keyword">new </span><span class="keyword">int</span>[26];
+
+        Queue&lt;Character&gt; queue = <span class="keyword">new </span>LinkedList&lt;&gt;();
+
+        StringBuilder result = <span class="keyword">new </span>StringBuilder();
+
+        <span class="keyword">for </span>(char ch : A.toCharArray()) &lbrace;
+
+            freq[ch - 'a']++;
+
+            queue.add(ch);
+
+            <span class="keyword">while </span>(!queue.isEmpty() && freq[queue.peek() - 'a'] &gt; 1) &lbrace;
+                queue.poll();
+            &rbrace;
+
+            <span class="keyword">if </span>(queue.isEmpty()) &lbrace;
+                result.append('#');
+            &rbrace; <span class="keyword">else </span>&lbrace;
+                result.append(queue.peek());
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return </span>result.toString();
+    &rbrace;
+
+    <span class="keyword">public static void</span> main(String[] args) &lbrace;
+        String str = "aabbac";
+
+        System<span class="keyword1">.out.</span>println("Input: " + str + " -&gt; Output: " + firstNonRepeating(str)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Input: aabbac -&gt; Output: a#b##c
+                </code>
+            </pre>
+          </div>
+          <!--closing of java-->
+          <div class="code-container">
+            <pre *ngIf="selectedLanguage == 'python'">
+                  <code>
+<span class="keyword">from</span> collections <span class="keyword">import </span>deque
+
+<span class="keyword">def </span><span class="output">first_non_repeating</span>(A):
+    freq = [0] * 26
+    queue = deque()
+    result = []
+
+    <span class="keyword">for </span>ch <span class="variable">in</span> A:
+        freq[ord(ch) - ord('a')] += 1
+        queue.append(ch)
+
+        <span class="output">while </span>queue <span class="variable">and</span> freq[ord(queue[0]) - ord('a')] &gt; 1:
+            queue.popleft()
+
+        result.append(queue[0] <span class="keyword">if </span>queue <span class="keyword">else</span> '#')
+
+    <span class="variable">return </span> ''.join(result)
+
+inpStream = "aabbac"
+
+<span class="output">print</span>(f"Input: &lbrace;inpStream&rbrace; -&gt; Output: &lbrace;first_non_repeating(inpStream)&rbrace;") 
+
+<span class="output">Output: </span>Input: aabbac -&gt; Output: a#b##c 
+                  </code>
+            </pre>
+          </div>
+          <!--closing of python-->
+
+          <div class="analysis-container">
+            <h2 class="analysis-heading">Complexity Analysis</h2>
+            <div class="analysis-content">
+              <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                  <li>Frequency Array Update takes O(1) per character.</li>
+                  <li>Adding and Removing also takes O(1) for each element.</li>
+                  <li>For each character,operations within the loop are O(1).</li>
+                  <li>Overall Time Complexity can be considered as: O(n).</li>
+                  
+                </ul>
+              </div>
+              <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                  <li>Fixed size frequency array of 26 elements,requiring O(1).</li>
+                  <li>At most O(n) space for storing characters in Queue.</li>
+                  <li>Overall Space Complexity: O(n).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--closing of code-->
+      </div>
+
     </div>
   </div>
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border: 2px solid rgb(151, 151, 238)"> 
+      <pre>
+        <code>
+<span class="keyword">import </span> java.util.*;
+
+<span class="keyword">class </span>FirstNonRepeatingUsingCountArray &lbrace;
+
+    <span class="keyword">public static </span>String firstNonRepeating(String A) &lbrace;
+
+        <span class="keyword">int</span>[] freq = <span class="keyword">new </span><span class="keyword">int</span>[26];
+
+        Queue&lt;Character&gt; queue = <span class="keyword">new </span>LinkedList&lt;&gt;();
+
+        StringBuilder result = <span class="keyword">new </span>StringBuilder();
+
+        <span class="keyword">for </span>(char ch : A.toCharArray()) &lbrace;
+
+            freq[ch - 'a']++;
+
+            queue.add(ch);
+
+            <span class="keyword">while </span>(!queue.isEmpty() && freq[queue.peek() - 'a'] &gt; 1) &lbrace;
+                queue.poll();
+            &rbrace;
+
+            <span class="keyword">if </span>(queue.isEmpty()) &lbrace;
+                result.append('#');
+            &rbrace; <span class="keyword">else </span>&lbrace;
+                result.append(queue.peek());
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return </span>result.toString();
+    &rbrace;
+
+    <span class="keyword">public static void</span> main(String[] args) &lbrace;
+        String str = "aabbac";
+
+        System<span class="keyword1">.out.</span>println("Input: " + str + " -&gt; Output: " + firstNonRepeating(str)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Input: aabbac -&gt; Output: a#b##c
+        </code>
+      </pre>      
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
