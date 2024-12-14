@@ -1,70 +1,74 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Quick Sort</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Quick Sort</h1>
-            <div>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">Samsung</span>
-              <span class="company-tag">Hike</span>
-              <span class="company-tag">Ola Cabs</span>
-              <span class="company-tag">Goldman Sachs</span>
-              <span class="company-tag">Adobe</span>
-              <span class="company-tag">SAP Labs</span>
-              <span class="company-tag">Qualcomm</span>
-              <span class="company-tag">HSBC</span>
-            </div>
-            <br>
-            <p>Quick Sort is a highly efficient sorting algorithm that works by selecting a 'pivot' element and
-              partitioning the array into two subarrays based on the pivot. The subarrays are then sorted recursively.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [10, 5, 7, 2, 9, 4, 3, 6, 8, 1]<br>
-                <strong>Output : </strong>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]<br>
-                <strong>Explanation : </strong>Quick Sort selects the last element as the pivot, partitions the array
-                into elements smaller and larger than the pivot, then recursively sorts the partitions, resulting in a
-                sorted array.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [7, 2, 1, 6, 8, 5, 3, 4]<br>
-                <strong>Output : </strong>[1, 2, 3, 4, 5, 6, 7, 8]<br>
-                <strong>Explanation : </strong>In Quick Sort, the first element serves as the pivot, leading to
-                partitioning where elements less than the pivot are on the left and greater on the right, followed by
-                recursive sorting, resulting in a sorted array.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Time complexity should aim for O(nlogn), where n is the size of the input array.</li>
-              <li>Space complexity should be O(logn), means it operates in constant space.</li>
-            </ul>
-          </div>
-        </div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Quick Sort</h1>
+        <div>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">Samsung</span>
+          <span class="company-tag">Hike</span>
+          <span class="company-tag">Ola Cabs</span>
+          <span class="company-tag">Goldman Sachs</span>
+          <span class="company-tag">Adobe</span>
+          <span class="company-tag">SAP Labs</span>
+          <span class="company-tag">Qualcomm</span>
+          <span class="company-tag">HSBC</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Design and implement the Quick Sort algorithm to efficiently sort an array of elements. Quick Sort utilizes a divide-and-conquer approach, selecting a pivot element to partition the array into two parts: one containing elements less than the pivot and the other containing elements greater than the pivot. These subarrays are recursively sorted to produce a fully sorted array. 
+          </p>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Time complexity should aim for O(nlogn), where n is the size of the input array.</li>
+            <li>Space complexity should be O(logn), means it operates in constant space.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [10, 5, 7, 2, 9, 4, 3, 6, 8, 1]<br>
+              <strong>Output: </strong>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]<br>
+              <strong>Output Explanation : </strong>Quick Sort selects the last element as the pivot, partitions the array into elements smaller and larger than the pivot, then recursively sorts the partitions, resulting in a
+              sorted array.
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [7, 2, 1, 6, 8, 5, 3, 4]<br>
+              <strong>Output: </strong>[1, 2, 3, 4, 5, 6, 7, 8]<br>
+              <strong>Output Explanation : </strong>In Quick Sort, the first element serves as the pivot, leading to
+              partitioning where elements less than the pivot are on the left and greater on the right, followed by
+              recursive sorting, resulting in a sorted array.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -93,24 +97,239 @@
               <p class="card-text">[1, 2, 4, 6, 9]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Implementation of Quick Sort Algorithm.</h4>
+          <ul>
+              <li>Select a pivot element from the array (commonly the last element).</li>
+              <li>Partition the array into two subarrays: elements less than the pivot and elements greater than or equal to the pivot.</li>
+              <li>Recursively apply Quick Sort on the left subarray.</li>
+              <li>Recursively apply Quick Sort on the right subarray.</li>
+              <li>Combine the sorted subarrays with the pivot to form the final sorted array.</li>           
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>QuickSort &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>arr[] = &lbrace;6, 3, 9, 5, 2, 8, 7&rbrace;;
+	
+	System.<span class="keyword1">out.</span>println("Original Array: ");
+	<span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            System<span class="keyword1">.out.</span>print(arr[i] + " ");
+        &rbrace;
+
+
+        quickSort(arr, 0, arr.length - 1);
+	
+	System.<span class="keyword1">out.</span>println("Sorted Array: ");
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            System<span class="keyword1">.out.</span>print(arr[i] + " ");
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">private static </span>quickSort(<span class="keyword">int</span>[] arr, <span class="keyword">int </span>start, <span class="keyword">int </span>end) &lbrace;
+        <span class="keyword">int </span>i = start;
+        <span class="keyword">int </span>j = end;
+        <span class="keyword">int </span>pivot = start + (end - start) / 2;
+
+        <span class="keyword">while </span>(i &lt;= j) &lbrace;
+            <span class="keyword">while </span>(arr[i] &lt; arr[pivot]) &lbrace;
+                i++;
+            &rbrace;
+            <span class="keyword">while </span>(arr[j] &gt; arr[pivot]) &lbrace;
+                j--;
+            &rbrace;
+            <span class="keyword">if </span>(i &lt;= j) &lbrace;
+                <span class="keyword">int </span>temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+                i++;
+                j--;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">if </span>(start &lt; j) &lbrace;
+            quickSort(arr, start, j);
+        &rbrace;
+        <span class="keyword">if </span>(i &lt; end) &lbrace;
+            quickSort(arr, i, end);
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+
+Original Array: 6, 3, 9, 5, 2, 8, 7
+
+Sorted Array: 2, 3, 5, 6, 7, 8, 9
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">quick_sort</span>(arr, start, end):
+    i = start
+    j = end
+    pivot = start + (end - start) // 2
+
+    <span class="keyword">while </span>i &lt;= j:
+        <span class="keyword">while </span>arr[i] &lt;arr[pivot]:
+            i += 1
+        <span class="keyword">while </span>arr[j] &gt; arr[pivot]:
+            j -= 1
+        <span class="keyword">if </span>i &lt;= j:
+            arr[i], arr[j] = arr[j], arr[i]
+            i += 1
+            j -= 1
+
+    <span class="keyword">if </span>start &lt;j:
+        quick_sort(arr, start, j)
+    <span class="keyword">if </span>i &lt;end:
+        quick_sort(arr, i, end)
+
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    arr = [6, 3, 9, 5, 2, 8, 7]
+    <span class="variable">print</span>("Original Array: ")
+    <span class="keyword">for </span>num <span class="keyword">in</span> arr:
+        <span class="variable">print</span>(num, end=" ")
+
+    quick_sort(arr, 0, len(arr) - 1)
+
+    <span class="variable">print</span>("Sorted Array: ")
+    <span class="keyword">for </span>num <span class="keyword">in</span> arr:
+        <span class="variable">print</span>(num, end=" ")
+
+
+<span class="output">Output: </span>
+Original Array: 6, 3, 9, 5, 2, 8, 7
+
+Sorted Array: 2, 3, 5, 6, 7, 8, 9
+        </code>       
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li><b>Best Case & Average Case : O(n logn).</b>
+                </li>
+                <li>Occur when the pivot divides the array into two roughly equal halves, leading to O(n logn).</li>
+                <li><b>Worst Case: O(n^2).</b>
+                </li>
+                <li>Happens when the pivot is the smallest or largest element,causing n recursive calls of size n-1.
+                </li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+              <li><b>All Cases: O(logn).</b></li>
+                <li>uses O(logn) for recurisve calls in the best and average cases, but remains O(logn) even in the worst case due to tail recursion optimization.
+                </li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>QuickSort &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>arr[] = &lbrace;6, 3, 9, 5, 2, 8, 7&rbrace;;
+	
+	System.<span class="keyword1">out.</span>println("Original Array: ");
+	<span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            System<span class="keyword1">.out.</span>print(arr[i] + " ");
+        &rbrace;
+
+
+        quickSort(arr, 0, arr.length - 1);
+	
+	System.<span class="keyword1">out.</span>println("Sorted Array: ");
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            System<span class="keyword1">.out.</span>print(arr[i] + " ");
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">private static </span>quickSort(<span class="keyword">int</span>[] arr, <span class="keyword">int </span>start, <span class="keyword">int </span>end) &lbrace;
+        <span class="keyword">int </span>i = start;
+        <span class="keyword">int </span>j = end;
+        <span class="keyword">int </span>pivot = start + (end - start) / 2;
+
+        <span class="keyword">while </span>(i &lt;= j) &lbrace;
+            <span class="keyword">while </span>(arr[i] &lt; arr[pivot]) &lbrace;
+                i++;
+            &rbrace;
+            <span class="keyword">while </span>(arr[j] &gt; arr[pivot]) &lbrace;
+                j--;
+            &rbrace;
+            <span class="keyword">if </span>(i &lt;= j) &lbrace;
+                <span class="keyword">int </span>temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+                i++;
+                j--;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">if </span>(start &lt; j) &lbrace;
+            quickSort(arr, start, j);
+        &rbrace;
+        <span class="keyword">if </span>(i &lt; end) &lbrace;
+            quickSort(arr, i, end);
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+
+Original Array: 6, 3, 9, 5, 2, 8, 7
+
+Sorted Array: 2, 3, 5, 6, 7, 8, 9
+        </code>
+      </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">

@@ -1,115 +1,378 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Heap Sort</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Heap Sort</h1>
-            <div>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">Samsung</span>
-              <span class="company-tag">24*7 Innovation Labs</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">Visa</span>
-              <span class="company-tag">Intuit</span>
-              <span class="company-tag">SAP Labs</span>
-              <span class="company-tag">Belzabar</span>
-            </div>
-            <br>
-            <p>Heap Sort utilizes a binary heap to sort array elements. Functions heapify() and buildHeap() are crucial
-              for implementing Heap Sort. It involves building a heap from the input array and repeatedly extracting the
-              maximum (for a max-heap) element and placing it at the end of the sorted array. This process continues
-              until the array is fully sorted.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [12, 11, 13, 5, 6, 7]<br>
-                <strong>Output : </strong>[5, 6, 7, 11, 12, 13]<br>
-                <strong>Explanation : </strong>We build a max-heap from the input array and repeatedly extract the
-                maximum element, placing it at the end of the sorted array until the array is fully sorted.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [3, 7, 4, 9, 5, 2]<br>
-                <strong>Output : </strong>[2, 3, 4, 5, 7, 9]<br>
-                <strong>Explanation : </strong>Similar to Example 1, we build a max-heap from the input array and
-                repeatedly extract the maximum element, placing it at the end of the sorted array until the array is
-                fully sorted.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Time complexity should aim for O(nlogn), where n is the size of the input array.</li>
-              <li>Space complexity should be O(1), means it operates in constant space.</li>
-            </ul>
-          </div>
-        </div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Heap Sort</h1>
+        <div>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">Samsung</span>
+          <span class="company-tag">24*7 Innovation Labs</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">Visa</span>
+          <span class="company-tag">Intuit</span>
+          <span class="company-tag">SAP Labs</span>
+          <span class="company-tag">Belzabar</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Implement the <strong>Heap Sort</strong> algorithm, which uses a binary heap to organize and sort array
+            elements efficiently. The implementation should include the key operations <strong>heapify()</strong> and
+            <strong>buildHeap()</strong>, which are essential for constructing the heap and maintaining its properties.
+            Begin by building a heap from the input array, and then repeatedly extract the maximum element (for a
+            max-heap), placing it in its correct position in the sorted array. Continue this process until the entire
+            array is sorted.
+          </p>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
-        <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center"><b>Example - 3</b></div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"> Array element :<br>
-                nums = [10, 5, 3, 7, 2]
-              </p>
 
-              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">[2, 3, 5, 7, 10]</p>
-            </div>
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Time complexity should aim for O(nlogn), where n is the size of the input array.</li>
+            <li>Space complexity should be O(1), means it operates in constant space.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [12, 11, 13, 5, 6, 7]<br>
+              <strong>Output: </strong>[5, 6, 7, 11, 12, 13]<br>
+              <strong>Output Explanation : </strong>We build a max-heap from the input array and repeatedly extract the
+              maximum element, placing it at the end of the sorted array until the array is fully sorted.
+            </p>
           </div>
 
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 4</b></div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"> Array element :<br>
-                nums = [4, 2, 9, 1, 6]
-              </p>
-
-              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">[1, 2, 4, 6, 9]</p>
-            </div>
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [3, 7, 4, 9, 5, 2]<br>
+              <strong>Output: </strong>[2, 3, 4, 5, 7, 9]<br>
+              <strong>Output Explanation : </strong>Similar to Example 1, we build a max-heap from the input array and
+              repeatedly extract the maximum element, placing it at the end of the sorted array until the array is fully
+              sorted.
+            </p>
           </div>
+        </section><!--examples-->
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Implementation of Heap Sort Algorithm.</h4>
+          <ul>
+            <li>Build a max-heap from the input array using the buildHeap() function.</li>
+            <li>Swap the root (maximum element) of the heap with the last element in the array.</li>
+            <li>Reduce the heap size by one to exclude the sorted element.</li>
+            <li>Re-establish the max-heap property by calling the heapify() function on the reduced heap.</li>
+            <li>Repeat steps 2 to 4 until the heap size becomes 1, leaving the array sorted.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>HeapSort &lbrace;
+
+    <span class="keyword">public static void </span>buildHeap(<span class="keyword">int</span>[] arr) &lbrace;
+        <span class="keyword">int </span>n = arr.length;
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = n / 2 - 1; i &gt;= 0; i--) &lbrace;
+            heapify(arr, n, i);
+        &rbrace;
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = n - 1; i &gt; 0; i--) &lbrace;
+            <span class="keyword">int </span>temp = arr[0];
+            arr[0] = arr[i];
+            arr[i] = temp;
+
+            heapify(arr, i, 0);
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>heapify(<span class="keyword">int</span>[] arr, <span class="keyword">int </span>n, <span class="keyword">int </span>i) &lbrace;
+        <span class="keyword">int </span>largest = i; 
+        <span class="keyword">int </span>left = 2 * i + 1; 
+        <span class="keyword">int </span>right = 2 * i + 2; 
+
+        <span class="keyword">if </span>(left &lt; n && arr[left] &gt; arr[largest]) &lbrace;
+            largest = left;
+        &rbrace;
+
+        <span class="keyword">if </span>(right &lt; n && arr[right] &gt; arr[largest]) &lbrace;
+            largest = right;
+        &rbrace;
+
+        <span class="keyword">if </span>(largest != i) &lbrace;
+            <span class="keyword">int </span>temp = arr[i];
+            arr[i] = arr[largest];
+            arr[largest] = temp;
+
+            heapify(arr, n, largest);
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>printArray(<span class="keyword">int</span>[] arr) &lbrace;
+        <span class="keyword">for</span> (<span class="keyword">int </span>num : arr) &lbrace;
+            System<span class="keyword1">.out.</span>print(num + " ");
+        &rbrace;
+        System<span class="keyword1">.out.</span>println();
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+
+        <span class="keyword">int</span>[] array1 = &lbrace;9,4,3,8,10,2,5&rbrace;;
+        System<span class="keyword1">.out.</span>println("\nOriginal Array 1:");
+        printArray(array1);
+        buildHeap(array1);
+        System<span class="keyword1">.out.</span>println("Sorted Array 1:");
+        printArray(array1);
+
+        <span class="keyword">int</span>[] array2 = &lbrace;9, -1, 0, 8, 7, 3&rbrace;;
+        System<span class="keyword1">.out.</span>println("\nOriginal Array 2:");
+        printArray(array2);
+        buildHeap(array2);
+        System<span class="keyword1">.out.</span>println("Sorted Array 2:");
+        printArray(array2);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Outputs: </span>
+Original Array 1:
+9 4 3 8 10 2 5 
+Sorted Array 1:
+2 3 4 5 8 9 10 
+
+Original Array 2:
+9 -1 0 8 7 3 
+Sorted Array 2:
+-1 0 3 7 8 9
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">build_heap</span>(arr):
+    n = <span class="variable">len</span>(arr)
+
+    <span class="keyword">for </span>i <span class="keyword">in </span><span class="variable">range</span>(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+
+    <span class="keyword">for </span>i <span class="keyword">in </span><span class="variable">range</span>(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+
+        heapify(arr, i, 0)
+
+
+<span class="keyword">def </span><span class="output">heapify</span>(arr, n, i):
+    largest = i  
+    left = 2 * i + 1  
+    right = 2 * i + 2  
+
+    <span class="keyword">if </span>left &lt; n and arr[left] &gt; arr[largest]:
+        largest = left
+
+    <span class="keyword">if </span>right &lt; n and arr[right] &gt; arr[largest]:
+        largest = right
+
+    <span class="keyword">if </span>largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]  
+
+        heapify(arr, n, largest)
+
+
+<span class="keyword">def </span>print_array(arr):
+    <span class="variable">print</span>(" "<span class="variable">.join</span>(<span class="keyword">map</span>(str, arr)))
+
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    array1 = [9, 4, 3, 8, 10, 2, 5]
+    <span class="variable">print</span>("\nOriginal Array 1:")
+    <span class="variable">print</span>_array(array1)
+    <span class="output">build_heap</span>(array1)
+    <span class="variable">print</span>("Sorted Array 1:")
+    <span class="variable">print</span>_array(array1)
+
+    array2 = [9, -1, 0, 8, 7, 3]
+    <span class="variable">print</span>("\nOriginal Array 2:")
+    <span class="variable">print</span>_array(array2)
+    <span class="output">build_heap</span>(array2)
+    <span class="variable">print</span>("Sorted Array 2:")
+    <span class="variable">print</span>_array(array2)
+
+
+<span class="output">Outputs: </span>
+Original Array 1:
+9 4 3 8 10 2 5 
+Sorted Array 1:
+2 3 4 5 8 9 10 
+
+Original Array 2:
+9 -1 0 8 7 3 
+Sorted Array 2:
+-1 0 3 7 8 9
+
+        </code>         
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li><b>Best Case O(nlogn).</b>
+                </li>
+                <li>The best-case scenario does not change its overall complexity because the sorting process requires reorganizing the heap structure, regardless of the initial order.
+                </li>
+                <li><b>Average Case O(nlogn).</b></li>
+                <li>On average, the heap is reorganized with O(logn) complexity for each of the n elements. Heap sort’s performance remains consistent due to its heap properties.
+                </li>
+                <li><b>Worst Case O(nlogn).</b>
+                </li>
+                <li>Even in the worst case, where the heap needs maximum reorganization at every step, the sorting process involves O(logn) operations for each of the n elements, making the total complexity O(nlogn).
+                </li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+              <li><b>All Cases: O(1).</b></li>
+                <li>Heap sort is an in-place sorting algorithm and does not require additional memory for heap storage (beyond the input array). The heap is constructed within the same array, and no auxiliary data structures are needed.
+                </li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>HeapSort &lbrace;
+
+    <span class="keyword">public static void </span>buildHeap(<span class="keyword">int</span>[] arr) &lbrace;
+        <span class="keyword">int </span>n = arr.length;
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = n / 2 - 1; i &gt;= 0; i--) &lbrace;
+            heapify(arr, n, i);
+        &rbrace;
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = n - 1; i &gt; 0; i--) &lbrace;
+            <span class="keyword">int </span>temp = arr[0];
+            arr[0] = arr[i];
+            arr[i] = temp;
+
+            heapify(arr, i, 0);
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>heapify(<span class="keyword">int</span>[] arr, <span class="keyword">int </span>n, <span class="keyword">int </span>i) &lbrace;
+        <span class="keyword">int </span>largest = i; 
+        <span class="keyword">int </span>left = 2 * i + 1; 
+        <span class="keyword">int </span>right = 2 * i + 2; 
+
+        <span class="keyword">if </span>(left &lt; n && arr[left] &gt; arr[largest]) &lbrace;
+            largest = left;
+        &rbrace;
+
+        <span class="keyword">if </span>(right &lt; n && arr[right] &gt; arr[largest]) &lbrace;
+            largest = right;
+        &rbrace;
+
+        <span class="keyword">if </span>(largest != i) &lbrace;
+            <span class="keyword">int </span>temp = arr[i];
+            arr[i] = arr[largest];
+            arr[largest] = temp;
+
+            heapify(arr, n, largest);
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>printArray(<span class="keyword">int</span>[] arr) &lbrace;
+        <span class="keyword">for</span> (<span class="keyword">int </span>num : arr) &lbrace;
+            System<span class="keyword1">.out.</span>print(num + " ");
+        &rbrace;
+        System<span class="keyword1">.out.</span>println();
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+
+        <span class="keyword">int</span>[] array1 = &lbrace;9,4,3,8,10,2,5&rbrace;;
+        System<span class="keyword1">.out.</span>println("\nOriginal Array 1:");
+        printArray(array1);
+        buildHeap(array1);
+        System<span class="keyword1">.out.</span>println("Sorted Array 1:");
+        printArray(array1);
+
+        <span class="keyword">int</span>[] array2 = &lbrace;9, -1, 0, 8, 7, 3&rbrace;;
+        System<span class="keyword1">.out.</span>println("\nOriginal Array 2:");
+        printArray(array2);
+        buildHeap(array2);
+        System<span class="keyword1">.out.</span>println("Sorted Array 2:");
+        printArray(array2);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Outputs: </span>
+Original Array 1:
+9 4 3 8 10 2 5 
+Sorted Array 1:
+2 3 4 5 8 9 10 
+
+Original Array 2:
+9 -1 0 8 7 3 
+Sorted Array 2:
+-1 0 3 7 8 9
+        </code>
+    </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">

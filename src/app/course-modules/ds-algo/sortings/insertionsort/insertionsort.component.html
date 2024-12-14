@@ -1,65 +1,69 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Insertion Sort</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Insertion Sort</h1>
-            <div>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Accolite</span>
-              <span class="company-tag">Samsung</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">CarWale</span>
-              <span class="company-tag">OYO Rooms</span>
-            </div>
-            <br>
-            <p>Insertion Sort builds the sorted array one element at a time by repeatedly picking the next element from
-              the unsorted part and inserting it into its correct position in the sorted part. It's simple, operates
-              in-place, and is efficient for small datasets or nearly sorted arrays.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [5, 2, 4, 6, 1, 3]<br>
-                <strong>Output : </strong>[1, 2, 3, 4, 5, 6]<br>
-                <strong>Explanation : </strong>We start with the first element (5) as our 'sorted' part of the array.
-                Then, we iterate through the remaining elements (2, 4, 6, 1, 3) one by one. For each element, we compare
-                it with the elements in the sorted part from right to left, until we find its correct position.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [8, 3, 7, 1, 5, 4, 6, 2]<br>
-                <strong>Output : </strong>[1, 2, 3, 4, 5, 6, 7, 8]<br>
-                <strong>Explanation : </strong>Similar to example 1, start with the first element (8) as sorted. Insert
-                each subsequent element into its correct position by shifting elements as needed.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Time complexity should aim for O(n), where n is the size of the input array.</li>
-              <li>Space complexity should be O(1), means it operates in constant space.</li>
-            </ul>
-          </div>
-        </div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Insertion Sort</h1>
+        <div>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Accolite</span>
+          <span class="company-tag">Samsung</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">CarWale</span>
+          <span class="company-tag">OYO Rooms</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Design and implement an <b>Insertion Sort Algorithm</b>, a simple and intuitive sorting method. The algorithm sorts an array by iteratively picking elements from the unsorted part and inserting them into their correct position in the sorted portion of the array. 
+          </p>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Time complexity should aim for O(n), where n is the size of the input array.</li>
+              <li>Space complexity should be O(1), means it operates in constant space.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [5, 2, 4, 6, 1, 3]<br>
+              <strong>Output: </strong>[1, 2, 3, 4, 5, 6]<br>
+              <strong>Output Explanation : </strong>We start with the first element (5) as our 'sorted' part of the array.
+              Then, we iterate through the remaining elements (2, 4, 6, 1, 3) one by one. For each element, we compare
+              it with the elements in the sorted part from right to left, until we find its correct position.
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [8, 3, 7, 1, 5, 4, 6, 2]<br>
+              <strong>Output: </strong>[1, 2, 3, 4, 5, 6, 7, 8]<br>
+              <strong>Output Explanation : </strong>Similar to example 1, start with the first element (8) as sorted. Insert each subsequent element into its correct position by shifting elements as needed.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -88,24 +92,188 @@
               <p class="card-text">[1, 2, 4, 6, 9]</p>
             </div>
           </div>
+         </div>
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Implementation of Insertion Sort Algorithm.</h4>
+          <ul>
+            <li>Start with the first element of the array; it is already sorted.</li>
+            <li>Pick the next element from the unsorted part.</li>
+            <li>Compare the picked element with elements in the sorted part, moving backward.</li>
+            <li>Shift the elements of the sorted part that are greater than the picked element to one position ahead.</li>
+            <li>Insert the picked element into its correct position.
+            </li>
+            <li>Repeat steps 2–5 for all elements in the array until the entire array is sorted.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>InsertionSort &lbrace;
+
+    <span class="keyword">public static void </span>insertionSort(<span class="keyword">int</span>[] arr) &lbrace;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; arr.length; i++) &lbrace;
+            <span class="keyword">int </span>key = arr[i];
+            <span class="keyword">int </span>j = i - 1;
+            <span class="keyword">while </span>(j &gt;= 0 && arr[j] &gt; key) &lbrace;
+                arr[j + 1] = arr[j];
+                j--;
+            &rbrace;
+            arr[j + 1] = key;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] data = &lbrace;9, 5, 1, 4, 3&rbrace;;
+        System<span class="keyword1">.out.</span>println("Unsorted Array: ");
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : data) &lbrace;
+            System<span class="keyword1">.out.</span>print(num + " ");
+        &rbrace;
+        System<span class="keyword1">.out.</span>println();
+        
+        insertionSort(data);
+
+        System<span class="keyword1">.out.</span>println("Sorted Array: ");
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : data) &lbrace;
+            System<span class="keyword1">.out.</span>print(num + " ");
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+Unsorted Array: 9, 5, 1, 4, 3.
+
+Sorted Array: 1, 3, 4, 5, 9.
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">insertion_sort</span>(arr):
+    <span class="keyword">for </span>i <span class="keyword">in </span><span class="variable">range</span>(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        <span class="keyword">while </span>j &gt;= 0 and arr[j] &gt; key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    data = [9, 5, 1, 4, 3]
+    <span class="variable">print</span>("Unsorted Array:", data)
+    insertion_sort(data)
+    <span class="variable">print</span>("Sorted Array:", data)
+
+
+<span class="output">Output: </span>
+Unsorted Array: 9, 5, 1, 4, 3.
+
+Sorted Array: 1, 3, 4, 5, 9.
+        </code>        
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li><b>Best Case (Already Sorted Array): O(n).</b>
+                </li>
+                <li>Only one comparison per element is required as no shifting occurs.
+                </li>
+                <li><b>Average Case (Random Order): O(n^2).</b></li>
+                <li>Half the elements in the sorted part are compared on average for each insertion.
+                </li>
+                <li><b>Worst Case (Reversely Sorted Array): O(n^2).</b>
+                </li>
+                <li>Each insertion requires shifting all elements of the sorted part.
+                </li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+              <li><b>All Cases: O(1).</b></li>
+                <li>Insertion Sort is an in-place sorting algorithm requiring no additional storage apart from the input array.
+                </li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>InsertionSort &lbrace;
+
+    <span class="keyword">public static void </span>insertionSort(<span class="keyword">int</span>[] arr) &lbrace;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; arr.length; i++) &lbrace;
+            <span class="keyword">int </span>key = arr[i];
+            <span class="keyword">int </span>j = i - 1;
+            <span class="keyword">while </span>(j &gt;= 0 && arr[j] &gt; key) &lbrace;
+                arr[j + 1] = arr[j];
+                j--;
+            &rbrace;
+            arr[j + 1] = key;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] data = &lbrace;9, 5, 1, 4, 3&rbrace;;
+        System<span class="keyword1">.out.</span>println("Unsorted Array: ");
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : data) &lbrace;
+            System<span class="keyword1">.out.</span>print(num + " ");
+        &rbrace;
+        System<span class="keyword1">.out.</span>println();
+        
+        insertionSort(data);
+
+        System<span class="keyword1">.out.</span>println("Sorted Array: ");
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : data) &lbrace;
+            System<span class="keyword1">.out.</span>print(num + " ");
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+Unsorted Array: 9, 5, 1, 4, 3.
+
+Sorted Array: 1, 3, 4, 5, 9.
+        </code>
+    </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">

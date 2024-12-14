@@ -1,68 +1,72 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Merge Sort</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Merge Sort</h1>
-            <div>
-              <span class="company-tag">Paytm</span>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">Snapdeal</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">Goldman Sachs</span>
-              <span class="company-tag">Wipro</span>
-              <span class="company-tag">Qualcomm</span>
-              <span class="company-tag">Medlife</span>
-            </div>
-            <br>
-            <p>Merge Sort is a popular divide-and-conquer sorting algorithm. It operates on the principle of divide and
-              conquer. In Merge Sort, the input array is repeatedly divided into smaller subarrays until each subarray
-              contains only one element, which is inherently sorted. Then, these sorted subarrays are merged back
-              together in a sorted manner.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [38, 27, 43, 3, 9, 82, 10]<br>
-                <strong>Output : </strong>[3, 9, 10, 27, 38, 43, 82]<br>
-                <strong>Explanation : </strong>Divide array into smaller parts. Sort each part individually. Merge
-                sorted parts. Final sorted array: [3, 9, 10, 27, 38, 43, 82].
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [5, 2, 9, 1, 6, 4]<br>
-                <strong>Output : </strong>[1, 2, 4, 5, 6, 9]<br>
-                <strong>Explanation : </strong>Divide array into smaller parts. Sort each part individually. Merge
-                sorted parts. Final sorted array: [1, 2, 4, 5, 6, 9].
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Time complexity should aim for O(nlogn), where n is the size of the input array.</li>
-              <li>Space complexity should be O(1), means it operates in constant space.</li>
-            </ul>
-          </div>
-        </div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Merge Sort</h1>
+        <div>
+          <span class="company-tag">Paytm</span>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">Snapdeal</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">Goldman Sachs</span>
+          <span class="company-tag">Wipro</span>
+          <span class="company-tag">Qualcomm</span>
+          <span class="company-tag">Medlife</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Design and implement the <b>Merge Sort</b> algorithm to efficiently sort an array of elements. Merge Sort employs a <b>divide-and-conquer</b> approach, recursively breaking down the array into smaller subarrays, sorting them, and then merging the sorted subarrays to produce a fully sorted array. 
+          </p>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Time complexity should aim for O(nlogn), where n is the size of the input array.</li>
+              <li>Space complexity should be O(1), means it operates in constant space.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [38, 27, 43, 3, 9, 82, 10]<br>
+              <strong>Output: </strong>[3, 9, 10, 27, 38, 43, 82]<br>
+              <strong>Output Explanation : </strong>Divide array into smaller parts. Sort each part individually. Merge
+              sorted parts. Final sorted array: [3, 9, 10, 27, 38, 43, 82].
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [5, 2, 9, 1, 6, 4]<br>
+              <strong>Output: </strong>[1, 2, 4, 5, 6, 9]<br>
+              <strong>Output Explanation : </strong>Divide array into smaller parts. Sort each part individually. Merge
+              sorted parts. Final sorted array: [1, 2, 4, 5, 6, 9].
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -92,25 +96,230 @@
             </div>
           </div>
 
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+               </div>
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Implementation of Merge Sort Algorithm.</h4>
+            <ul>
+              <li>Divide the array into two halves recursively until each subarray contains a single element.</li>
+              <li>Sort the individual subarrays as they are trivially sorted.</li>
+              <li>Merge the sorted subarrays by comparing elements and arranging them in ascending order.</li>
+              <li>Continue merging until all subarrays are combined into a single sorted array.</li>
+            </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>MergeSort &lbrace;
+    <span class="keyword">public static void </span>mergeSort(<span class="keyword">int</span>[] array) &lbrace;
+        <span class="keyword">if </span>(array.length &lt; 2) <span class="keyword">return</span>;
+
+        <span class="keyword">int </span>mid = array.length / 2;
+        <span class="keyword">int</span>[] left = <span class="variable">Arrays.</span>copyOfRange(array, 0, mid);
+        <span class="keyword">int</span>[] right = <span class="variable">Arrays.</span>copyOfRange(array, mid, array.length);
+
+        mergeSort(left);
+        mergeSort(right);
+        merge(array, left, right);
+    &rbrace;
+
+    <span class="keyword">private static void </span>merge(<span class="keyword">int</span>[] array, <span class="keyword">int</span>[] left, <span class="keyword">int</span>[] right) &lbrace;
+        <span class="keyword">int </span>i = 0, j = 0, k = 0;
+
+        <span class="keyword">while </span>(i &lt; left.length && j &lt; right.length) &lbrace;
+            <span class="keyword">if </span>(left[i] &lt;= right[j]) &lbrace;
+                array[k++] = left[i++];
+            &rbrace; else &lbrace;
+                array[k++] = right[j++];
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">while </span>(i &lt; left.length) &lbrace;
+            array[k++] = left[i++];
+        &rbrace;
+
+        <span class="keyword">while </span>(j &lt; right.length) &lbrace;
+            array[k++] = right[j++];
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] array = &lbrace;38, 27, 43, 3, 9, 82, 10&rbrace;;
+        System<span class="keyword1">.out.</span>println("Original array: " + <span class="variable">Arrays.</span>toString(array));
+        mergeSort(array);
+        System<span class="keyword1">.out.</span>println("Sorted array: " + <span class="variable">Arrays.</span>toString(array));
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original array: 38, 27, 43, 3, 9, 82, 10
+
+Sorted array: 3, 9, 10, 27, 38, 43, 82
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">merge_sort</span>(array):
+    <span class="keyword">if </span>len(array) &lt; 2:
+        <span class="keyword">return </span>array
+
+    mid = <span class="variable">len</span>(array) // 2
+    left = <span class="output">merge_sort</span>(array[:mid])
+    right = <span class="output">merge_sort</span>(array[mid:])
+    <span class="keyword">return </span>merge(left, right)
+
+<span class="keyword">def </span><span class="output">merge</span>(left, right):
+    sorted_array = []
+    i = j = 0
+
+    <span class="keyword">while</span> i &lt; <span class="variable">len</span>(left) <span class="variable">and</span> j &lt; <span class="variable">len</span>(right):
+        <span class="keyword">if </span>left[i] &lt;= right[j]:
+            sorted_array.append(left[i])
+            i += 1
+        else:
+            sorted_array.append(right[j])
+            j += 1
+
+    sorted_array.extend(left[i:])
+    sorted_array.extend(right[j:])
+    <span class="keyword">return </span>sorted_array
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    array = [38, 27, 43, 3, 9, 82, 10]
+    <span class="variable">print</span>("Original array:", array)
+    sorted_array = <span class="output">merge_sort</span>(array)
+    <span class="variable">print</span>("Sorted array:", sorted_array)
+
+
+<span class="output">Output: </span>
+Original array: 38, 27, 43, 3, 9, 82, 10
+
+Sorted array: 3, 9, 10, 27, 38, 43, 82
+        </code>      
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li><b>Best Case : O(n logn).</b>
+                </li>
+                <li>When the array is already sorted or nearly sorted.
+                </li>
+                <li><b>Average Case : O(n logn).</b></li>
+                <li>When the array is randomly ordered.
+                </li>
+                <li><b>Worst Case : O(n logn).</b>
+                </li>
+                <li>When the array is sorted in reverse order.
+                </li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+              <li><b>All Cases: O(n).</b></li>
+                <li>Additional space is required for the temporary array used during merging.
+                </li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>MergeSort &lbrace;
+    <span class="keyword">public static void </span>mergeSort(<span class="keyword">int</span>[] array) &lbrace;
+        <span class="keyword">if </span>(array.length &lt; 2) <span class="keyword">return</span>;
+
+        <span class="keyword">int </span>mid = array.length / 2;
+        <span class="keyword">int</span>[] left = <span class="variable">Arrays.</span>copyOfRange(array, 0, mid);
+        <span class="keyword">int</span>[] right = <span class="variable">Arrays.</span>copyOfRange(array, mid, array.length);
+
+        mergeSort(left);
+        mergeSort(right);
+        merge(array, left, right);
+    &rbrace;
+
+    <span class="keyword">private static void </span>merge(<span class="keyword">int</span>[] array, <span class="keyword">int</span>[] left, <span class="keyword">int</span>[] right) &lbrace;
+        <span class="keyword">int </span>i = 0, j = 0, k = 0;
+
+        <span class="keyword">while </span>(i &lt; left.length && j &lt; right.length) &lbrace;
+            <span class="keyword">if </span>(left[i] &lt;= right[j]) &lbrace;
+                array[k++] = left[i++];
+            &rbrace; else &lbrace;
+                array[k++] = right[j++];
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">while </span>(i &lt; left.length) &lbrace;
+            array[k++] = left[i++];
+        &rbrace;
+
+        <span class="keyword">while </span>(j &lt; right.length) &lbrace;
+            array[k++] = right[j++];
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] array = &lbrace;38, 27, 43, 3, 9, 82, 10&rbrace;;
+        System<span class="keyword1">.out.</span>println("Original array: " + <span class="variable">Arrays.</span>toString(array));
+        mergeSort(array);
+        System<span class="keyword1">.out.</span>println("Sorted array: " + <span class="variable">Arrays.</span>toString(array));
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original array: 38, 27, 43, 3, 9, 82, 10
+
+Sorted array: 3, 9, 10, 27, 38, 43, 82
+        </code>
+    </pre>
+    </div>
+  </div>
+  
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
