@@ -1,66 +1,71 @@
 <div class="card card-body">
-  <h3 class="global-component-heading">Find Triplet Sum Equal Zero</h3>
+  <h3 class="global-component-heading">Find Triplet Sum Equal to Zero</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Find Triplet Sum Equal Zero</h1>
-            <div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Find Triplet Sum Equal to Zero</h1>
+        <div>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Google</span>
               <span class="company-tag">Facebook</span>
               <span class="company-tag">Cisco</span>
               <span class="company-tag">Nagarro</span>
               <span class="company-tag">Accenture</span>
-            </div>
-            <br>
-            <p>You have an array of integers. Your task is to find a unique set of three numbers from the array where
-              the sum of the three numbers is zero. If you find such a set, return a Boolean value True; otherwise,
-              return False. However, the set should consist of three different numbers (no duplicates).</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [-1, 0, 1, 2, -1, -4]<br>
-                <strong>Output : </strong>True<br>
-                <strong>Explanation : </strong>In this array, there are two unique sets of three numbers that sum up to
-                zero: (-1, -1, 2) and (-1, 0, 1).
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [0, 0, 0, 0]<br>
-                <strong>Output : </strong>True<br>
-                <strong>Explanation : </strong>In this array, all elements are zeros. There is only one unique set of
-                three zeros that sum up to zero.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Handles negative and positive integers in the input array.</li>
-              <li>Handles edge cases such as empty arrays or arrays with fewer than three elements.</li>
-              <li>Time complexity should aim for O(n^2), where n is the size of the input array.</li>
-              <li>Space complexity should be O(1), means it operates in constant space.</li>
-            </ul>
-          </div>
-        </div>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Given an array of integers, determine if there exist <b>three distinct integers</b> in the array such that their sum equals zero. The solution should ensure no duplicate triplets are considered, and the algorithm should prioritize efficiency in both time and space. <br>
+            If you find such a set, return a Boolean value True; otherwise, return False. However, the set should consist of three different numbers (no duplicates).
+          </p>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Handles negative and positive integers in the input array.</li>
+            <li>Handles edge cases such as empty arrays or arrays with fewer than three elements.</li>
+            <li>Time complexity should aim for O(n^2), where n is the size of the input array.</li>
+            <li>Space complexity should be O(1), means it operates in constant space.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [-1, 0, 1, 2, -1, -4]<br>
+              <strong>Output: </strong>True<br>
+              <strong>Output Explanation : </strong>In this array, there are two unique sets of three numbers that sum up to
+              zero: (-1, -1, 2) and (-1, 0, 1).
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [0, 0, 0, 0]<br>
+              <strong>Output: </strong>True<br>
+              <strong>Output Explanation : </strong>In this array, all elements are zeros. There is only one unique set of
+              three zeros that sum up to zero.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -89,26 +94,289 @@
               <p class="card-text">False</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find the Existence of Triplet Sum Equal to Zero(BruteForce)</h4>
+          <ul>
+            <li>Iterate through the array with three nested loops for indices i,j and k.</li>
+            <li>Check if the sum of nums[i] + nums[j] + nums[k] == 0.</li>
+            <li>Return true if such triplet found,otherwise return false after all the iterations.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>TripletSumBruteForce &lbrace;
+    <span class="keyword">public static boolean </span>findTripletSumZero(<span class="keyword">int</span>[] nums) &lbrace;
+        <span class="keyword">int </span>n = nums.length;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = i + 1; j &lt; n; j++) &lbrace;
+                <span class="keyword">for </span>(<span class="keyword">int </span>k = j + 1; k &lt; n; k++) &lbrace;
+                    <span class="keyword">if </span>(nums[i] + nums[j] + nums[k] == 0) &lbrace;
+                        <span class="keyword">return </span>true;
+                    &rbrace;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>false;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] nums = &lbrace;-1, 0, 1, 2, -1, -4&rbrace;;
+        System<span class="keyword1">.out.</span>println(findTripletSumZero(nums));  
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span> true
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">findTripletSumZeroBruteForce</span>(nums):
+    n = <span class="variable">len</span>(nums)
+    <span class="keyword">for </span>i <span class="keyword">in </span><span class="variable">range</span>(n):
+        <span class="keyword">for </span>j <span class="keyword">in </span><span class="variable">range</span>(i + 1, n):
+            <span class="keyword">for </span>k <span class="keyword">in </span><span class="variable">range</span>(j + 1, n):
+                <span class="keyword">if </span>nums[i] + nums[j] + nums[k] == 0:
+                    <span class="variable">return </span><span class="output">True</span>
+    <span class="variable">return </span><span class="output">False</span>
+
+<span class="variable">print</span>(findTripletSumZeroBruteForce([-1, 0, 1, 2, -1, -4]))  
+
+
+<span class="output">Output: </span> True
+        </code>       
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>The three nested loops iterate over the array, leading to cubic complexity.</li>
+                <li>This approach is inefficient for large inputs as it examines all possible triplets without optimization.</li>
+                <li>The Overall Time Complexity is: <b>O(n^3)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used, so the space usage is constant.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find the Existence of Triplet Sum Equal to Zero(Optimal)</h4>
+          <ul>
+            <li>Sort the array.</li>
+            <li>loop through the array with index i as the first fixed number.</li>
+            <li>For each i, use two pointers: </li> 
+            <ul>
+              <li>left starts just after i.</li>
+              <li>right starts at the end of the array.</li>
+            </ul>
+            <li>Check the sum of nums[i] + nums[left] + nums[right].</li>
+            <ul>
+              <li>If the sum equals 0, we found a triplet.</li>
+              <li>If the sum is less than 0, increment left to increase the sum.</li>
+              <li>If the sum is greater than 0,decrement right to decrease the sum.</li>
+            </ul>
+            <li>skip duplicate numbers for both i,left, and right to ensure uniqueness.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import</span> java.util.Arrays;
+
+<span class="keyword">public class </span>TripletSumOptimal &lbrace;
+    <span class="keyword">public static boolean </span>findTripletSumZero(<span class="keyword">int</span>[] nums) &lbrace;
+        Arrays.sort(nums);  
+        <span class="keyword">int </span>n = nums.length;
+        
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+            <span class="keyword">if </span>(i &gt; 0 && nums[i] == nums[i - 1]) &lbrace;
+                continue;  
+            &rbrace;
+            <span class="keyword">int </span>target = -nums[i];
+            <span class="keyword">int </span>left = i + 1, right = n - 1;
+            
+            <span class="keyword">while </span>(left &lt; right) &lbrace;
+                <span class="keyword">int </span>currentSum = nums[left] + nums[right];
+                <span class="keyword">if </span>(currentSum == target) &lbrace;
+                    <span class="keyword">return </span>true;  
+                &rbrace; else <span class="keyword">if </span>(currentSum &lt; target) &lbrace;
+                    left++;
+                &rbrace; else &lbrace;
+                    right--;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>false;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] nums = &lbrace;-1, 0, 1, 2, -1, -4&rbrace;;
+        System<span class="keyword1">.out.</span>println(findTripletSumZero(nums));  
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span> true
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">findTripletSumZeroOptimal</span>(nums):
+    nums.sort()  
+    n = <span class="variable">len</span>(nums)
+    <span class="keyword">for </span>i <span class="keyword">in </span><span class="variable">range</span>(n):
+        <span class="keyword">if </span>i &gt; 0 and nums[i] == nums[i - 1]:
+            <span class="keyword">continue</span>
+        target = -nums[i]
+        left, right = i + 1, n - 1
+        <span class="keyword">while </span>left &lt; right:
+            current_sum = nums[left] + nums[right]
+            <span class="keyword">if </span>current_sum == target:
+                <span class="variable">return </span>True 
+            <span class="keyword">elif</span> current_sum &lt; target:
+                left += 1
+            <span class="keyword">else</span>:
+                right -= 1
+    <span class="variable">return </span><span class="output">False</span>
+
+<span class="variable">print</span>(findTripletSumZeroOptimal([-1, 0, 1, 2, -1, -4]))
+
+
+<span class="output">Output: </span> True
+        </code>       
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Sorting the array takes O(n logn).</li>
+                <li>The two-pointer technique for finding pairs runs in O(n) for each of the n iterations of the outer loop, leading to O(n^2) in total.</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The solution operates in constant space, as no additional data structures are required</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import</span> java.util.Arrays;
+
+<span class="keyword">public class </span>TripletSumOptimal &lbrace;
+    <span class="keyword">public static boolean </span>findTripletSumZero(<span class="keyword">int</span>[] nums) &lbrace;
+        Arrays.sort(nums);  
+        <span class="keyword">int </span>n = nums.length;
+        
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+            <span class="keyword">if </span>(i &gt; 0 && nums[i] == nums[i - 1]) &lbrace;
+                continue;  
+            &rbrace;
+            <span class="keyword">int </span>target = -nums[i];
+            <span class="keyword">int </span>left = i + 1, right = n - 1;
+            
+            <span class="keyword">while </span>(left &lt; right) &lbrace;
+                <span class="keyword">int </span>currentSum = nums[left] + nums[right];
+                <span class="keyword">if </span>(currentSum == target) &lbrace;
+                    <span class="keyword">return </span>true;  
+                &rbrace; else <span class="keyword">if </span>(currentSum &lt; target) &lbrace;
+                    left++;
+                &rbrace; else &lbrace;
+                    right--;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>false;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] nums = &lbrace;-1, 0, 1, 2, -1, -4&rbrace;;
+        System<span class="keyword1">.out.</span>println(findTripletSumZero(nums));  
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span> true
+        </code>
+    </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
