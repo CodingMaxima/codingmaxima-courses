@@ -1,68 +1,70 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Anagram</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Anagram</h1>
-            <div>
-              <span class="company-tag">Flipkart</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Anagram</h1>
+        <div>
+          <span class="company-tag">Flipkart</span>
               <span class="company-tag">Netflix</span>
               <span class="company-tag">Adobe</span>
               <span class="company-tag">Cisco</span>
               <span class="company-tag">Salesforce</span>
               <span class="company-tag">Twitter</span>
               <span class="company-tag">Nagarro</span>
-            </div>
-            <br>
-            <p>In this problem, you're given two strings, each made up of lowercase letters. Your task is to determine
-              whether these two strings are anagrams of each other or not. An anagram of a string is another string that
-              contains the same characters, just arranged in a different order.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>str1 = "hello", str2 = "world"<br>
-                <strong>Output : </strong>False<br>
-                <strong>Explanation : </strong>These strings have different letters and lengths, so they cannot be
-                anagrams of each other.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>str1 = "listen", str2 = "silent"<br>
-                <strong>Output : </strong>True<br>
-                <strong>Explanation : </strong>Both strings contain the same letters ('l', 'i', 's', 't', 'e', 'n'),
-                just in different orders. Therefore, they are anagrams of each other.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Given two strings composed of lowercase English letters, determine if they are anagrams of each other. An anagram is a word or phrase formed by rearranging the letters of another word or phrase, using all the original letters exactly once. 
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
               <li>Input strings are composed of lowercase English letters.</li>
               <li>The algorithm should have efficient time complexity, ideally O(nlogn) or better.</li>
               <li>The output should be a boolean indicating whether the strings are anagrams or not.</li>
-            </ul>
+          </ul>
+        </section><!--constraints section-->
 
-
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>str1 = "hello", str2 = "world"<br>
+              <strong>Output: </strong>False<br>
+              <strong>Output Explanation : </strong>These strings have different letters and lengths, so they cannot be
+              anagrams of each other.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>str1 = "listen", str2 = "silent"<br>
+              <strong>Output: </strong>True<br>
+              <strong>Output Explanation : </strong>Both strings contain the same letters ('l', 'i', 's', 't', 'e', 'n'),
+              just in different orders. Therefore, they are anagrams of each other.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -91,24 +93,338 @@
               <p class="card-text">False</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Check for Anagram (using Sorting)</h4>
+          <ul>
+            <li>Check if the lengths of the two strings are equal. If not, return False.</li>
+            <li>Sort both strings.</li>
+            <li>Compare the sorted strings for equality.</li>
+            <li>If the sorted strings are equal, return True; otherwise, return False.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>Anagrams &lbrace;
+    <span class="keyword">public static boolean </span>areAnagramsSorting(String str1, String str2) &lbrace;
+        <span class="keyword">if </span>(str1.length() != str2.length()) <span class="keyword">return </span>false;
+        char[] arr1 = str1.toCharArray();
+        char[] arr2 = str2.toCharArray();
+        Arrays.sort(arr1);
+        Arrays.sort(arr2);
+        <span class="keyword">return </span>Arrays.equals(arr1, arr2);
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println("Are Both strings are Anagrams: ",areAnagramsSorting("listen", "silent")); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Are Both strings are Anagrams: true
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span><span class="output">are_anagrams_sorting</span>(str1, str2):
+    <span class="keyword">if </span><span class="variable">len</span>(str1) != <span class="variable">len</span>(str2):
+        <span class="variable">return </span>False
+    <span class="variable">return </span>sorted(str1) == sorted(str2)
+
+<span class="variable">print</span>("Are Both strings are Anagrams: "+ are_anagrams_sorting("listen", "silent"))  
+
+<span class="output">Output: </span>Are Both strings are Anagrams: True
+          </code>      
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>sorting both strings takes O( n logn), where n is the length of the strings.</li>
+                <li>Comparision of the sorted strings is O(n),but it is dominated by the sorting step.
+                </li>
+                <li>The Overall Time Complexity is: <b>O(n logn)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Sorting typically requires O(n) additional space for the sorted copies of the strings or the sorting algorithm itself.</li>
+                <li>The Overall Space Complexity is: O(n).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Check for Anagrams (using Character Frequency)</h4>
+          <ul>
+            <li>Check if the lengths of the two strings are equal. If not, return False.</li>
+            <li>Create frequency arrays or hashmaps for both strings to count the occurrences of each character.</li>
+            <li>Compare the two frequency arrays/maps.</li>
+            <li>If they are identical, return True; otherwise, return False.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashMap;
+
+<span class="keyword">public class </span>Anagrams &lbrace;
+    <span class="keyword">public static boolean </span>areAnagramsFrequency(String str1, String str2) &lbrace;
+        <span class="keyword">if </span>(str1.length() != str2.length()) <span class="keyword">return </span>false;
+
+        HashMap&lt;Character, Integer&gt; freq1 = <span class="keyword">new </span>HashMap&lt;&gt;();
+        HashMap&lt;Character, Integer&gt; freq2 = <span class="keyword">new </span>HashMap&lt;&gt;();
+
+        <span class="keyword">for </span>(<span class="keyword">char </span>c : str1.toCharArray()) &lbrace;
+            freq1.put(c, freq1.getOrDefault(c, 0) + 1);
+        &rbrace;
+        <span class="keyword">for </span>(<span class="keyword">char </span>c : str2.toCharArray()) &lbrace;
+            freq2.put(c, freq2.getOrDefault(c, 0) + 1);
+        &rbrace;
+        <span class="keyword">return </span>freq1.equals(freq2);
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println("Are Both strings are Anagrams: ",areAnagramsFrequency("listen", "silent")); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Are Both strings are Anagrams: true
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span><span class="output">are_anagrams_frequency</span>(str1, str2):
+    <span class="keyword">if </span><span class="variable">len</span>(str1) != <span class="variable">len</span>(str2):
+        <span class="variable">return </span>False
+    freq1 = &lbrace;&rbrace;
+    freq2 = &lbrace;&rbrace;
+    <span class="keyword">for </span>ch <span class="variable">in </span> str1:
+        freq1[ch] = freq1.get(ch, 0) + 1
+    <span class="keyword">for </span>ch <span class="variable">in </span> str2:
+        freq2[ch] = freq2.get(ch, 0) + 1
+    <span class="variable">return </span>freq1 == freq2
+
+<span class="variable">print</span>("Are Both strings are Anagrams: "+ are_anagrams_frequency("listen", "silent")) 
+
+<span class="output">Output: </span>Are Both strings are Anagrams: True
+       </code>    
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Building frequency arrays/maps for both strings takes O(n).</li>
+                <li>Comparing the arrays/maps is O(k) , where k is the size of the character set.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>storing frequency counts requires O(k) space, where k=26 for lowercase letters, making it O(1).</li>
+                <li>The Overall Space Complexity is: <b>O(k) or O(1).</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach3'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Check for Anagrams (using Character Frequency)</h4>
+          <ul>
+            <li>Check if the lengths of the two strings are equal. If not, return False.</li>
+            <li>Use a single frequency hashmap or array to track the counts of each character in str1 and decrement counts using str2.</li>
+            <li>Verify if all counts return to zero.</li>
+            <li>If yes, return True; otherwise, return False.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashMap;
+
+<span class="keyword">public class </span>Anagrams &lbrace;
+    <span class="keyword">public static boolean </span>areAnagramsOptimized(String str1, String str2) &lbrace;
+        <span class="keyword">if </span>(str1.length() != str2.length()) <span class="keyword">return </span>false;
+
+        HashMap&lt;Character, Integer&gt; freq = <span class="keyword">new </span>HashMap&lt;&gt;();
+        <span class="keyword">for </span>(<span class="keyword">char </span>c : str1.toCharArray()) &lbrace;
+            freq.put(c, freq.getOrDefault(c, 0) + 1);
+        &rbrace;
+        <span class="keyword">for </span>(<span class="keyword">char </span>c : str2.toCharArray()) &lbrace;
+            <span class="keyword">if </span>(!freq.containsKey(c) || freq.get(c) == 0) <span class="keyword">return </span>false;
+            freq.put(c, freq.get(c) - 1);
+        &rbrace;
+        <span class="keyword">return </span>freq.values().stream().allMatch(count -&gt; count == 0);
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println("Are Both strings are Anagrams: ",areAnagramsOptimized("listen", "silent")); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Are Both strings are Anagrams: true
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span><span class="output">are_anagrams_optimized</span>(str1, str2):
+    <span class="keyword">if </span><span class="variable">len</span>(str1) != <span class="variable">len</span>(str2):
+        <span class="variable">return </span>False
+    freq = &lbrace;&rbrace;
+    <span class="keyword">for </span>ch <span class="variable">in </span> str1:
+        freq[ch] = freq.get(ch, 0) + 1
+    <span class="keyword">for </span>ch <span class="variable">in </span> str2:
+        <span class="keyword">if </span>ch <span class="variable">not in </span>freq or freq[ch] == 0:
+            <span class="variable">return </span>False
+        freq[ch] -= 1
+    <span class="variable">return </span>all(value == 0 <span class="keyword">for </span>value <span class="variable">in </span> freq.values())
+
+<span class="variable">print</span>("Are Both strings are Anagrams: "+ are_anagrams_optimized("listen", "silent"))  
+
+<span class="output">Output: </span>Are Both strings are Anagrams: True
+       </code>    
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Traversing both strings takes O(n).</li>
+                <li>Each character insertion or update in the map is O(1).</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>storing frequency counts requires O(k) space, where k=26 for lowercase letters, making it O(1).</li>
+                <li>The Overall Space Complexity is: <b>O(k) or O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import </span>java.util.HashMap;
+
+<span class="keyword">public class </span>Anagrams &lbrace;
+    <span class="keyword">public static boolean </span>areAnagramsOptimized(String str1, String str2) &lbrace;
+        <span class="keyword">if </span>(str1.length() != str2.length()) <span class="keyword">return </span>false;
+
+        HashMap&lt;Character, Integer&gt; freq = <span class="keyword">new </span>HashMap&lt;&gt;();
+        <span class="keyword">for </span>(<span class="keyword">char </span>c : str1.toCharArray()) &lbrace;
+            freq.put(c, freq.getOrDefault(c, 0) + 1);
+        &rbrace;
+        <span class="keyword">for </span>(<span class="keyword">char </span>c : str2.toCharArray()) &lbrace;
+            <span class="keyword">if </span>(!freq.containsKey(c) || freq.get(c) == 0) <span class="keyword">return </span>false;
+            freq.put(c, freq.get(c) - 1);
+        &rbrace;
+        <span class="keyword">return </span>freq.values().stream().allMatch(count -&gt; count == 0);
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println("Are Both strings are Anagrams: ",areAnagramsOptimized("listen", "silent")); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Are Both strings are Anagrams: true
+        </code>
+    </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">
