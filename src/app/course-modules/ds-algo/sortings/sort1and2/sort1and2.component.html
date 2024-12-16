@@ -1,72 +1,76 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Sort an array of 0s, 1s and 2s</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Sort an array of 0s, 1s and 2s</h1>
-            <div>
-              <span class="company-tag">Paytm</span>
-              <span class="company-tag">Flipkart</span>
-              <span class="company-tag">Morgan Stanley</span>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">OYO Rooms</span>
-              <span class="company-tag">Samsung</span>
-              <span class="company-tag">Snapdeal</span>
-              <span class="company-tag">MakeMyTrip</span>
-              <span class="company-tag">Ola Cabs</span>
-              <span class="company-tag">Walmart</span>
-              <span class="company-tag">Adobe</span>
-              <span class="company-tag">Qualcomm</span>
-            </div>
-            <br>
-            <p>You're given an array A[] containing only 0s, 1s, and 2s. Your goal is to create a function that
-              organizes this array such that all the 0s appear before all the 1s, and all the 1s appear before all the
-              2s. Essentially, you want to sort the array such that 0s come first, followed by 1s, and then 2s.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [1, 0, 1, 2, 0, 2]<br>
-                <strong>Output : </strong>[0, 0, 1, 1, 2, 2]<br>
-                <strong>Explanation : </strong>After sorting, all 0s come before all 1s, and all 1s come before all 2s.
-                The relative order of duplicates is preserved.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [0, 0, 1, 1, 2, 2]<br>
-                <strong>Output : </strong>[0, 0, 1, 1, 2, 2]<br>
-                <strong>Explanation : </strong>The array is already sorted, with all 0s before all 1s and all 1s before
-                all 2s. The function returns the same array without performing any additional operations.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Handle all the edge cases, like when the input array is empty or array is already sorted</li>
-              <li>Time complexity should aim for O(n), where n is the size of the input array.</li>
-              <li>Space complexity should be O(1), means it operates in constant space.</li>
-            </ul>
-          </div>
-        </div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Sort an array of 0s, 1s and 2s</h1>
+        <div>
+          <span class="company-tag">Paytm</span>
+          <span class="company-tag">Flipkart</span>
+          <span class="company-tag">Morgan Stanley</span>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">OYO Rooms</span>
+          <span class="company-tag">Samsung</span>
+          <span class="company-tag">Snapdeal</span>
+          <span class="company-tag">MakeMyTrip</span>
+          <span class="company-tag">Ola Cabs</span>
+          <span class="company-tag">Walmart</span>
+          <span class="company-tag">Adobe</span>
+          <span class="company-tag">Qualcomm</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            You are tasked with sorting an array containing only 0s, 1s, and 2s in ascending order. The goal is to reorganize the array such that all 0s appear first, followed by all 1s, and finally all 2s. The sorting must be performed with optimal time and space complexity, ensuring edge cases like empty or already sorted arrays are handled efficiently.
+          </p>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Handle all the edge cases, like when the input array is empty or array is already sorted</li>
+            <li>Time complexity should aim for O(n), where n is the size of the input array.</li>
+            <li>Space complexity should be O(1), means it operates in constant space.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 0, 1, 2, 0, 2]<br>
+              <strong>Output: </strong>[0, 0, 1, 1, 2, 2]<br>
+              <strong>Output Explanation : </strong>After sorting, all 0s come before all 1s, and all 1s come before all 2s.
+              The relative order of duplicates is preserved.
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [0, 0, 1, 1, 2, 2]<br>
+              <strong>Output: </strong>[0, 0, 1, 1, 2, 2]<br>
+              <strong>Output Explanation : </strong>The array is already sorted, with all 0s before all 1s and all 1s before
+              all 2s. The function returns the same array without performing any additional operations.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -95,24 +99,376 @@
               <p class="card-text">[2, 1, 0]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Sort an array of 0s, 1s, and 2s.(using counting - Two pass)</h4>
+          <ul>
+            <li>Traverse through the array.
+            </li>
+            <li>while traversing , count the number of 0s, 1s and 2s and store in varaibles say, count0, count1 and count2.</li>
+            <li>Overwrite the array with the appropriate number of 0s, followed by 1s, and then 2s.</li>
+            <li>i.e, From index 0 to count0 fill with 0s, then from count0 to count0+count1 fill with 1s and finally count0+count1 till nums.length fill with 2s.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>SortAnArray &lbrace;
+
+    <span class="keyword">static void </span>sort012(<span class="keyword">int</span>[] nums) &lbrace;
+        <span class="keyword">int </span>count0 = 0, count1 = 0, count2 = 0;
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : nums) &lbrace;
+            <span class="keyword">if </span>(num == 0) count0++;
+            <span class="keyword">else if </span>(num == 1) count1++;
+            <span class="keyword">else </span>count2++;
+        &rbrace;
+
+        Arrays.<span class="variable">fill</span>(nums, 0, count0, 0);
+        Arrays.<span class="variable">fill</span>(nums, count0, count0 + count1, 1);
+        Arrays.<span class="variable">fill</span>(nums, count0 + count1, nums.length, 2);
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] nums = &lbrace;1, 0, 1, 2, 0, 2&rbrace;;
+	System<span class="keyword1">.out.</span>println("Original Array: " + Arrays.toString(nums));
+        sort012(nums);
+        System<span class="keyword1">.out.</span>println("Sorted Array: " + Arrays.toString(nums));
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original Array:
+1, 0, 1, 2, 0, 2
+Sorted Array:
+0, 0, 1, 1, 2, 2
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span><span class="output">sort012</span> (nums):
+    count0, count1, count2 = nums.count(0), nums.count(1), nums.count(2)
+    nums[:count0] = [0] * count0
+    nums[count0:count0 + count1] = [1] * count1
+    nums[count0 + count1:] = [2] * count2
+    <span class="variable">return </span>nums
+
+nums = [1, 0, 1, 2, 0, 2]
+<span class="variable">print</span>("Original Array:", nums)
+<span class="variable">print</span>("Sorted Array:", sort012(nums))
+
+<span class="output">Output: </span>
+Original Array: [1, 0, 1, 2, 0, 2]
+Sorted Array: [0, 0, 1, 1, 2, 2]
+          </code>     
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Iterating through the array once to count the elements takes (n).
+              </li>
+                <li>Reconstructing the array based on counts takes O(n).
+                </li>
+                <li>Total O(n) + O(n) = O(2n)</li>
+                <li>The Overall Time Complexity is: <b>O(2n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used, so the space usage is constant.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Sort an Array of 0s,1s and 2s(using 3 pointers - one pass).</h4>
+          <div class="example">
+          <h5>Intution Behind Three Pointers:</h5>
+          <p><b>The intution behind this approach lies in maintaining four distinct segments within the array as follows:</b></p>
+          <ol>
+            <li><b>Segment 1:</b> All the Elements from index 0 to (low-1) contains 0s.</li>
+            <li><b>Segment 2:</b> All the Elements from index low to (mid-1) contains 1s.</li>
+            <li><b>Segment 3: </b>All the Elements from index mid to high are unsorted (can be 0/1/2).</li>
+            <li><b>Segment 4: </b>All the Elements from index (high+1) to (n-1) contains 2s.</li>
+          </ol>
+          </div>
+          <div class="example">
+          <h6>Intial Pointer Setup:</h6>
+          <ul>
+            <li>low and mid start at index 0 (beginning of the array).</li>
+            <li>high starts at index (n-1) i.e end of the array.</li>
+          </ul>
+          </div>
+          <div class="example">
+          <h6>Key Idea:</h6>
+          <p>The goal is to sort the <i>unsorted segment</i> (from mid to high) by ensuring that the other three conditions hold true.</p>
+          </div>
+          <div class="example">
+          <h6>Algorithm steps: </h6>
+          <ul>
+            <li>Traverse through the array, while <b>mid &lt;= high</b></li>
+            <li>Depending on the value of the element at the <b>mid</b> pointer:</li>
+            <ul>
+              <li>If <b>arr[mid] == 0:</b></li>
+              <ul>
+                <li>swap the element at <b>mid</b> with the element at<b>low</b></li>
+                <li>Increment both <b>low</b> and <b>mid</b> pointers.(since the 0 is now sorted).</li>
+              </ul>
+              <li>If <b>arr[mid] == 1:</b></li>
+              <ul>
+                <li>simply increment the <b>mid</b> pointer(as the 1 is already sorted).</li>
+              </ul>
+              <li>If <b>arr[mid] == 2:</b></li>
+              <ul>
+                <li>swap the element at <b>mid</b> with the element at <b>high</b></li>
+                <li>decrement the <b>high</b> pointer (as the 2 is now sorted).</li>
+                <li>do not increment the <b>mid</b>, as the swapped element from <b>high</b> needs to be checked.</li>
+              </ul>
+            </ul>
+            <li>Repeat this process until <b>mid</b> exceeds <b>high</b>.</li>
+          </ul>
+          </div>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>SortAnArray &lbrace;
+	
+	<span class="keyword">static void </span>sort012(int[] arr) &lbrace;
+		<span class="keyword">int </span>n=arr.length;
+		<span class="keyword">int </span>low=0,mid=0,high=n-1;
+		
+		<span class="keyword">while</span>(mid&lt;=high) &lbrace;
+
+			<span class="keyword">if</span>(arr[mid]==0) &lbrace;
+				<span class="keyword">int </span><span class="variable">temp</span>=arr[mid];
+				arr[mid]=arr[low];
+				arr[low]=temp;
+				
+				low++;
+				mid++;
+			&rbrace;
+			<span class="keyword">else if</span>(arr[mid]==1) &lbrace;
+				mid++;
+			&rbrace;
+			<span class="keyword">else </span>&lbrace;
+				<span class="keyword">int </span><span class="variable">temp</span>=arr[mid];
+				arr[mid]=arr[high];
+				arr[high]=temp;
+				
+				high--;
+			&rbrace;
+		&rbrace;
+		
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+
+		<span class="keyword">int</span>[] arr= &lbrace;1,2,1,2,0,0,0,1,2,1,0,2,1,0&rbrace;;
+
+		System<span class="keyword1">.out.</span>println("Original Array: ");
+		<span class="keyword">for</span>(<span class="keyword">int </span>ele:arr) &lbrace;
+			System<span class="keyword1">.out.</span>print(ele+" ");
+		&rbrace;
+		System<span class="keyword1">.out.</span>println();
+		
+		sort012(arr);
+		
+		System<span class="keyword1">.out.</span>println("Sorted Array: ");
+		<span class="keyword">for</span>(<span class="keyword">int </span>ele:arr) &lbrace;
+			System<span class="keyword1">.out.</span>print(ele+" ");
+		&rbrace;
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+
+&rbrace;
+
+<span class="output">Output: </span>
+Original Array: 
+1 2 1 2 0 0 0 1 2 1 0 2 1 0 
+Sorted Array: 
+0 0 0 0 0 1 1 1 1 1 2 2 2 2 
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">sort012</span> (arr):
+    n = <span class="variable">len</span>(arr)
+    low, mid, high = 0, 0, n - 1
+    
+    <span class="keyword">while</span> mid &lt;= high:
+
+        <span class="keyword">if</span> arr[mid] == 0:
+            arr[mid], arr[low] = arr[low], arr[mid]
+            low += 1
+            mid += 1
+        <span class="keyword">elif</span> arr[mid] == 1:
+            mid += 1
+        <span class="keyword">else</span>:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+arr = [1, 2, 1, 2, 0, 0, 0, 1, 2, 1, 0, 2, 1, 0]
+
+<span class="variable">print</span>("Original Array:")
+<span class="variable">print</span>(" ".<span class="variable">join</span>(<span class="keyword">map</span>(str, arr)))
+
+sort012(arr)
+
+<span class="variable">print</span>("Sorted Array:")
+<span class="variable">print</span>(" ".<span class="variable">join</span>(<span class="keyword">map</span>(str, arr)))
+
+
+<span class="output">Output: </span>
+Original Array:
+1 2 1 2 0 0 0 1 2 1 0 2 1 0
+Sorted Array:
+0 0 0 0 0 1 1 1 1 1 2 2 2 2
+        </code>  
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>The array is traversed exaclty once, and each element is processed at most once(swapped or skipped).</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The solution operates in-place,as no additional data structures are required</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>SortAnArray &lbrace;
+	<span class="keyword">static void </span>sort012(int[] arr) &lbrace;
+		<span class="keyword">int </span>n=arr.length;
+		<span class="keyword">int </span>low=0,mid=0,high=n-1;
+		
+		<span class="keyword">while</span>(mid&lt;=high) &lbrace;
+			<span class="keyword">if</span>(arr[mid]==0) &lbrace;
+				<span class="keyword">int </span><span class="variable">temp</span>=arr[mid];
+				arr[mid]=arr[low];
+				arr[low]=temp;
+				
+				low++;
+				mid++;
+			&rbrace;
+			<span class="keyword">else if</span>(arr[mid]==1) &lbrace;
+				mid++;
+			&rbrace;
+			<span class="keyword">else </span>&lbrace;
+				<span class="keyword">int </span><span class="variable">temp</span>=arr[mid];
+				arr[mid]=arr[high];
+				arr[high]=temp;
+				
+				high--;
+			&rbrace;
+		&rbrace;
+		
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		<span class="keyword">int</span>[] arr= &lbrace;1,2,1,2,0,0,0,1,2,1,0,2,1,0&rbrace;;
+
+		System<span class="keyword1">.out.</span>println("Original Array: ");
+		<span class="keyword">for</span>(<span class="keyword">int </span>ele:arr) &lbrace;
+			System<span class="keyword1">.out.</span>print(ele+" ");
+		&rbrace;
+		System<span class="keyword1">.out.</span>println();
+		
+		sort012(arr);
+		
+		System<span class="keyword1">.out.</span>println("Sorted Array: ");
+		<span class="keyword">for</span>(<span class="keyword">int </span>ele:arr) &lbrace;
+			System<span class="keyword1">.out.</span>print(ele+" ");
+		&rbrace;
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+
+&rbrace;
+
+<span class="output">Output: </span>
+Original Array: 
+1 2 1 2 0 0 0 1 2 1 0 2 1 0 
+Sorted Array: 
+0 0 0 0 0 1 1 1 1 1 2 2 2 2 
+        </code>
+      </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">
