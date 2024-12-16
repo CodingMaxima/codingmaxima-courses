@@ -1,69 +1,75 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Wave Array</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Wave Array</h1>
-            <div>
-              <span class="company-tag">Paytm</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Wave Array</h1>
+        <div>
+          <span class="company-tag">Paytm</span>
               <span class="company-tag">Flipkart</span>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Microsoft</span>
               <span class="company-tag">FactSet</span>
               <span class="company-tag">Goldman Sachs</span>
               <span class="company-tag">Google</span>
-            </div>
-            <br>
-            <p>A wave array is an array where the elements are arranged in a pattern such that they are in alternating
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+              A wave array is an array where the elements are arranged in a pattern such that they are in alternating
               increasing and decreasing order. Specifically, the first element is larger than the second, the second
               element is smaller than the third, the third element is larger than the fourth, into a sequence such that
-              arr[1] >= arr[2] <= arr[3]>= arr[4] <= arr[5].. and so on. </p>
-                  <hr />
-                  <div class="example">
-                    <h4>Example 1 :-</h4>
-                    <p><strong>Input : </strong>nums = [1, 2, 3, 4, 5]<br>
-                      <strong>Output : </strong>[2, 1, 4, 3, 5]<br>
-                      <strong>Explanation : </strong>The elements are rearranged such that the first element is larger
-                      than the second, the second is smaller than the third, and so on.
-                    </p>
-                  </div>
-                  <hr />
-                  <div class="example">
-                    <h4>Example 2 :-</h4>
-                    <p><strong>Input : </strong>nums = [2, 4, 7, 8, 9, 10]<br>
-                      <strong>Output : </strong>[4, 2, 8, 7, 10, 9]<br>
-                      <strong>Explanation : </strong>Array elements after sorting it in wave form are [4, 2, 8, 7, 10,
-                      9]. The elements are rearranged to form a wave pattern where each element alternates between being
-                      larger and smaller than its neighbors.
-                    </p>
-                  </div>
-                  <hr>
-                  <h4>Constraints :-</h4>
-                  <ul>
-                    <li>Handle all the edge cases, like when the input array is empty or array have less then 2
-                      elements.</li>
-                    <li>Time complexity should aim for O(n), where n is the size of the input array.</li>
-                    <li>Space complexity should be O(1), means it operates in constant space.</li>
-                  </ul>
-          </div>
-        </div>
+              arr[1] >= arr[2] <= arr[3]>= arr[4] <= arr[5].. and so on.
+          </p>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Handle all the edge cases, like when the input array is empty or array have less then 2
+              elements.</li>
+            <li>Time complexity should aim for O(n), where n is the size of the input array.</li>
+            <li>Space complexity should be O(1), means it operates in constant space.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 2, 3, 4, 5]<br>
+              <strong>Output: </strong>[2, 1, 4, 3, 5]<br>
+              <strong>Output Explanation : </strong>The elements are rearranged such that the first element is larger
+              than the second, the second is smaller than the third, and so on.
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [2, 4, 7, 8, 9, 10]<br>
+              <strong>Output: </strong>[4, 2, 8, 7, 10, 9]<br>
+              <strong>Output Explanation : </strong>Array elements after sorting it in wave form are [4, 2, 8, 7, 10,
+              9]. The elements are rearranged to form a wave pattern where each element alternates between being
+              larger and smaller than its neighbors.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -92,24 +98,255 @@
               <p class="card-text">[1, 1, 1, 1, 1]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Sort the array in Wave Array Form.(BruteForce)</h4>
+          <ul>
+            <li>Sort the input array in ascending order.
+            </li>
+            <li>Iterate through the array with a step of 2.</li>
+            <li>Swap every two adjacent elements.</li>
+            <li>Return the modified array.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>WaveArray &lbrace;
+    <span class="keyword">public static int</span>[] waveArray(<span class="keyword">int</span>[] nums) &lbrace;
+        <span class="keyword">if </span>(nums == null || nums.length &lt; 2) 
+            <span class="keyword">return </span>nums;  
+        Arrays.<span class="variable">sort</span>(nums);
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; nums.length; i += 2) &lbrace;
+            <span class="keyword">int </span>temp = nums[i];
+            nums[i] = nums[i - 1];
+            nums[i - 1] = temp;
+        &rbrace;
+        <span class="keyword">return </span>nums;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] result = waveArray(new int[]&lbrace;1, 2, 3, 4, 5&rbrace;);
+        System<span class="keyword1">.out.</span>println("Resultant Wave Array is :" + Arrays.toString(result));  
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+Resultant Wave Array is: 2, 1, 4, 3, 5
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span><span class="output">wave_array</span>(nums):
+    <span class="keyword"><span class="keyword">if </span>not </span>nums <span class="variable">or </span>len(nums) &lt; 2:
+        <span class="variable">return </span>nums  
+    nums.<span class="variable">sort</span>()
+    <span class="keyword">for </span>i in range(1, len(nums), 2):
+        nums[i - 1], nums[i] = nums[i], nums[i - 1]
+    <span class="variable">return </span>nums
+
+
+<span class="variable">print</span>("Resultant Wave Array is: ", wave_array([1, 2, 3, 4, 5])) 
+
+
+<span class="output">Output: </span>
+Resultant Wave Array is: [2, 1, 4, 3, 5]
+          </code>     
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Sorting takes O(n logn) , and swapping takes O(n/2)</li>
+              
+                <li>The Overall Time Complexity is: <b>O(n logn)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Sorting is done in-place.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Sort the array in Wave Array Form (Optimal).</h4>
+          <ul>
+            <li>Iterate through the array from index 0 to n-1.</li>
+            <li>For every odd index , ensure nums[i-1] >= nums[i] <= nums[i+1].</li>
+            <li>For every even index, ensure nums[i] >= nums[i+1] (if valid indices exist).</li> 
+            <li>If the condition is violated , swap the corresponding elements.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+       <code>
+<span class="keyword">public class </span>WaveArrayOptimal &lbrace;
+    <span class="keyword">public static int</span>[] waveArrayOptimal(<span class="keyword">int</span>[] nums) &lbrace;
+        <span class="keyword">if </span>(nums == null || nums.length &lt; 2) 
+            <span class="keyword">return </span>nums;  
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; nums.length; i++) &lbrace;
+            <span class="keyword">if </span>(i % 2 == 0 && i + 1 &lt; nums.length && nums[i] &lt; nums[i + 1]) &lbrace;
+                <span class="keyword">int </span>temp = nums[i];
+                nums[i] = nums[i + 1];
+                nums[i + 1] = temp;
+            &rbrace; else <span class="keyword">if </span>(i % 2 != 0 && nums[i] &gt; nums[i - 1]) &lbrace;
+                <span class="keyword">int </span>temp = nums[i];
+                nums[i] = nums[i - 1];
+                nums[i - 1] = temp;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>nums;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int</span>[] result = waveArrayOptimal(new int[]&lbrace;1, 2, 3, 4, 5&rbrace;);
+        System<span class="keyword1">.out.</span>println("Resultant Wave Array is :" + Arrays.toString(result));  
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Resultant Wave Array is: 2, 1, 4, 3, 5
+       </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span><span class="output">wave_array_optimal</span>(nums):
+    <span class="keyword"><span class="keyword">if </span>not </span>nums <span class="variable">or </span>len(nums) &lt; 2:
+        <span class="variable">return </span>nums  
+    <span class="keyword">for </span>i in range(len(nums)):
+        <span class="keyword">if </span>i % 2 == 0:  
+            <span class="keyword">if </span>i + 1 &lt; len(nums) and nums[i] &lt; nums[i + 1]:
+                nums[i], nums[i + 1] = nums[i + 1], nums[i]
+        <span class="keyword">else: </span>  
+            <span class="keyword">if </span>nums[i] &gt; nums[i - 1]:
+                nums[i], nums[i - 1] = nums[i - 1], nums[i]
+    <span class="variable">return </span>nums
+
+<span class="variable">print</span>("Resultant Wave Array is: ", wave_array_optimal([1, 2, 3, 4, 5])) 
+
+
+<span class="output">Output: </span>
+Resultant Wave Array is: [2, 1, 4, 3, 5] 
+       </code>    
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Only single iteration through the array takes O(n).</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The solution operates in-place as no additional data structures are required</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre >
+        <code>
+ <span class="keyword">public class </span>WaveArrayOptimal &lbrace;
+     <span class="keyword">public static int</span>[] waveArrayOptimal(<span class="keyword">int</span>[] nums) &lbrace;
+         <span class="keyword">if </span>(nums == null || nums.length &lt; 2) 
+             <span class="keyword">return </span>nums;  
+         <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; nums.length; i++) &lbrace;
+             <span class="keyword">if </span>(i % 2 == 0 && i + 1 &lt; nums.length && nums[i] &lt; nums[i + 1]) &lbrace;
+                 <span class="keyword">int </span>temp = nums[i];
+                 nums[i] = nums[i + 1];
+                 nums[i + 1] = temp;
+             &rbrace; else <span class="keyword">if </span>(i % 2 != 0 && nums[i] &gt; nums[i - 1]) &lbrace;
+                 <span class="keyword">int </span>temp = nums[i];
+                 nums[i] = nums[i - 1];
+                 nums[i - 1] = temp;
+             &rbrace;
+         &rbrace;
+         <span class="keyword">return </span>nums;
+     &rbrace;
+ 
+     <span class="keyword">public static void </span>main(String[] args) &lbrace;
+         <span class="keyword">int</span>[] result = waveArrayOptimal(new int[]&lbrace;1, 2, 3, 4, 5&rbrace;);
+         System<span class="keyword1">.out.</span>println("Resultant Wave Array is :" + Arrays.toString(result));  
+     &rbrace;
+ &rbrace;
+ 
+ 
+ <span class="output">Output: </span>
+ Resultant Wave Array is: 2, 1, 4, 3, 5
+        </code>
+     </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">
