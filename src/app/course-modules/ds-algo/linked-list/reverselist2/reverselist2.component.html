@@ -1,72 +1,75 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Reverse a Linked-List</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div> 
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Reverse a Linked-List</h1>
-            <div>
-              <span class="company-tag">Netflix</span>
-              <span class="company-tag">Intel</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">Square</span>
-              <span class="company-tag">VMware</span>
-              <span class="company-tag">Palantir</span>
-              <span class="company-tag">Twitter</span>
-            </div>            
-            <br>
-            <p>Given a singly linked list, reverse the nodes of the list such that the current head becomes the tail and
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Reverse a Linked-List</h1>
+        <div>
+          <span class="company-tag">Netflix</span>
+          <span class="company-tag">Intel</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">Square</span>
+          <span class="company-tag">VMware</span>
+          <span class="company-tag">Palantir</span>
+          <span class="company-tag">Twitter</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Given a singly linked list, reverse the nodes of the list such that the current head becomes the tail and
               each node points to its previous node instead of the next one. For example, if the linked list is 1 -> 2
               -> 3 -> 4 , after reversing it should become 4 -> 3 -> 2 -> 1 .
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in each linked list is in the range [1, 100].</li>
+            <li>Each node contains a single digit: 0 ≤ Node.val ≤ 9</li>
+            <li>The linked lists do not contain any leading zero, except for the number 0 itself.</li>
+            <li>If the list is empty (null), simply return 'null'</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>list = [1, 2, 3, 4, 5]<br>
+              <strong>Output: </strong>[5, 4, 3, 2, 1]<br>
+              <strong>Output Explanation : </strong>In this example, the input linked list has nodes containing integers from
+              1 to 5. After reversing the list, the last node (5) becomes the head of the list, and each node points
+              to its previous node instead of the next one.
             </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>list = [1, 2, 3, 4, 5]<br>
-                <strong>Output : </strong>[5, 4, 3, 2, 1]<br>
-                <strong>Explanation : </strong>In this example, the input linked list has nodes containing integers from
-                1 to 5. After reversing the list, the last node (5) becomes the head of the list, and each node points
-                to its previous node instead of the next one.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>list = []<br>
-                <strong>Output : </strong>null<br>
-                <strong>Explanation : </strong>An empty list remains empty (NULL) after attempting to reverse it, as
-                there are no nodes to reorder.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of nodes in each linked list is in the range [1, 100].</li>
-              <li>Each node contains a single digit: 0 ≤ Node.val ≤ 9</li>
-              <li>The linked lists do not contain any leading zero, except for the number 0 itself.</li>
-              <li>If the list is empty (null), simply return 'null'</li>
-            </ul>
-
-
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>list = []<br>
+              <strong>Output: </strong>null<br>
+              <strong>Output Explanation : </strong>An empty list remains empty (NULL) after attempting to reverse it, as
+              there are no nodes to reorder.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -96,24 +99,682 @@
               <p class="card-text">[2, 1]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                      <div class="card-header text-center"><b>Example - 3</b></div>
-                      <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                        <p class="card-text">Enter a number</p>
-                        <p style="margin-top: -20px;" class="card-text">85</p>
-                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                        <p class="card-text">85 is odd number.</p>
-                      </div>
-                    </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Reverse a LinkedList.(Stack-Based Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Stacks naturally reverse the order of elements as they follow the Last In, First Out (LIFO) principle.We will push all values to stack then pop and override the values in linkedlist.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+              <li>Push all the nodes onto the stack using temp.</li>
+              <li>Reset temp to point back to the head of the linked list.</li>
+              <li>Pop elements from the stack and override the temp node's values with the popped values.</li>
+              <li>Increment temp to the next node after each override.</li>
+              <li>The structure of the list remains unchanged; only the node values are reversed.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class </span>Node &lbrace;
+    <span class="keyword">int </span>data;
+    Node next;
+
+    Node(<span class="keyword">int </span>data) &lbrace;
+        this.data = data;
+        this.next = <span class="keyword">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LinkedListPalindromeOrNot &lbrace;
+
+    <span class="keyword">public static </span>Node reverseUsingStack(Node head) &lbrace;
+        <span class="keyword">if</span> (head == <span class="keyword">null</span>) <span class="keyword">return </span><span class="keyword">null</span>;
+
+        Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();
+        Node temp = head;
+
+        <span class="keyword">while </span>(temp != <span class="keyword">null</span>) &lbrace;
+            stack.push(temp.data);
+            temp = temp.next;
+        &rbrace;
+
+        temp = head;
+        <span class="keyword">while</span>(temp != <span class="keyword">null</span>) &lbrace;
+            temp.data = stack.pop(); 
+            temp = temp.next;
+        &rbrace;
+        <span class="keyword">return </span>head;
+    &rbrace;
+    
+    <span class="keyword">public static </span>Node createList(int[] nums) &lbrace;
+         Node dummy=new Node(0);
+	 Node current=dummy;
+	 for(<span class="keyword">int </span>num:nums) 
+	 &lbrace;
+	     current.next=new Node(num);
+	     current=current.next;
+         &rbrace;
+         <span class="keyword">return </span>dummy.next;
+    &rbrace;
+
+    <span class="keyword">public static </span>void printList(Node head) &lbrace;
+        Node temp = head;
+        <span class="keyword">while </span>(temp != <span class="keyword">null</span>) &lbrace;
+            System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+            temp = temp.next;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+    &rbrace;
+
+    <span class="keyword">public static </span>void main(String[] args) &lbrace;
+
+    	Node l1=createList(new int[]&lbrace;1,2,3,4,5&rbrace;);
+
+        System<span class="keyword1">.out.</span>println("Original List:");
+        printList(l1);
+
+        System<span class="keyword1">.out.</span>println("Reversed List (Stack-Based):");
+        Node reversedStack=reverseUsingStack(l1);
+        printList(reversedStack);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original List:
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+Reversed List (Stack-Based):
+5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword">__init__</span>(self, data):
+        self.data = data
+        self.next = None
+
+<span class="keyword">class </span>LinkedListPalindromeOrNot:
+
+    @staticmethod
+    <span class="keyword">def </span>reverse_using_stack(head):
+        <span class="keyword">if</span> not head:
+            <span class="keyword">return </span>None
+
+        stack = []
+        temp = head
+
+        <span class="keyword">while </span>temp:
+            stack.append(temp.data)
+            temp = temp.next
+
+        temp = head
+        <span class="keyword">while </span>temp:
+            temp.data = stack.pop()  
+            temp = temp.next
+
+        <span class="keyword">return </span>head
+
+    @staticmethod
+    <span class="keyword">def </span>create_list(nums):
+        dummy = Node(0)
+        current = dummy
+        for num in nums:
+            current.next = Node(num)
+            current = current.next
+        <span class="keyword">return </span>dummy.next
+
+    @staticmethod
+    <span class="keyword">def </span>print_list(head):
+        temp = head
+        <span class="keyword">while </span>temp:
+            <span class="variable">print</span>(temp.data, end=" -&gt; ")
+            temp = temp.next
+        <span class="variable">print</span>("null")
+
+<span class="keyword">if</span> __name__ == <span class="comment">"__main__"</span>:
+    l1 = LinkedListPalindromeOrNot.create_list([1, 2, 3, 4, 5])
+
+    <span class="variable">print</span>("Original List:")
+    LinkedListPalindromeOrNot.print_list(l1)
+
+    <span class="variable">print</span>("Reversed List (Stack-Based):")
+    reversed_stack = LinkedListPalindromeOrNot.reverse_using_stack(l1)
+    LinkedListPalindromeOrNot.print_list(reversed_stack)
+
+
+<span class="output">Output: </span>
+Original List:
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+    
+Reversed List (Stack-Based):
+5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+        </code>     
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Each node is visited once for the stack operations and once for the override process.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The stack is used to store the nodes.</li>
+                <li>The Overall Space Complexity is: O(n).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Reverse a LinkedList (Iterative Optimal Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Reversing the pointers one by one avoids creating new nodes or using additional space. It's simple and directly modifies the structure of the linked list.
+          </p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize three pointers:
+                <ul>
+                    <li>prev as null (to mark the new end of the list).</li>
+                    <li>curr as the head of the linked list (to traverse the list).</li>
+                    <li>next as null (to store the next node temporarily during traversal).</li>
+                </ul>
+            </li>
+            <li>Iterate through the linked list:
+                <ul>
+                    <li>Save the next node (next = curr.next).</li>
+                    <li>Reverse the current node's pointer (curr.next = prev).</li>
+                    <li>Move the prev and curr pointers one step forward (prev = curr, curr = next).</li>
+                </ul>
+            </li>
+            <li>When curr becomes null, prev points to the new head of the reversed linked list.</li>
+            <li>Return prev as the new head.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class </span>Node &lbrace;
+    <span class="keyword">int </span>data;
+    Node next;
+
+    Node(<span class="keyword">int </span>data) &lbrace;
+        this.data = data;
+        this.next = <span class="keyword">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LinkedListPalindromeOrNot &lbrace;
+
+    <span class="keyword">public static </span>Node reverseIterative(Node head) &lbrace;
+        Node prev = <span class="keyword">null</span>;
+        Node curr = head;
+        Node next = <span class="keyword">null</span>;
+
+        <span class="keyword">while </span>(curr != <span class="keyword">null</span>) &lbrace;
+            next = curr.next;   
+            curr.next = prev;   
+            prev = curr;        
+            curr = next;       
+        &rbrace;
+        <span class="keyword">return </span>prev;
+    &rbrace;
+    
+    <span class="keyword">public static </span>Node createList(int[] nums) &lbrace;
+         Node dummy=new Node(0);
+	 Node current=dummy;
+	 for(<span class="keyword">int </span>num:nums) 
+	 &lbrace;
+	     current.next=new Node(num);
+	     current=current.next;
+         &rbrace;
+         <span class="keyword">return </span>dummy.next;
+    &rbrace;
+
+    <span class="keyword">public static </span>void printList(Node head) &lbrace;
+        Node temp = head;
+        <span class="keyword">while </span>(temp != <span class="keyword">null</span>) &lbrace;
+            System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+            temp = temp.next;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+    &rbrace;
+
+    <span class="keyword">public static </span>void main(String[] args) &lbrace;
+
+    	Node l1=createList(new int[]&lbrace;1,2,3,4,5&rbrace;);
+
+        System<span class="keyword1">.out.</span>println("Original List:");
+        printList(l1);
+
+        System<span class="keyword1">.out.</span>println("Reversed List (Iterative):");
+        Node reversedIterative = reverseIterative(l1);
+        printList(reversedIterative);
+
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+Original List:
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+Reversed List (Iterative):
+5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword">__init__</span>(self, data):
+        self.data = data
+        self.next = None
+
+<span class="keyword">class </span>LinkedListPalindromeOrNot:
+
+    @staticmethod
+    <span class="keyword">def </span>reverse_iterative(head):
+        prev = None
+        curr = head
+
+        <span class="keyword">while </span>curr:
+            next_node = curr.next  
+            curr.next = prev  
+            prev = curr  
+            curr = next_node  
+
+        <span class="keyword">return </span>prev
+
+    @staticmethod
+    <span class="keyword">def </span>create_list(nums):
+        dummy = Node(0)
+        current = dummy
+        for num in nums:
+            current.next = Node(num)
+            current = current.next
+        <span class="keyword">return </span>dummy.next
+
+    @staticmethod
+    <span class="keyword">def </span>print_list(head):
+        temp = head
+        <span class="keyword">while </span>temp:
+            <span class="variable">print</span>(temp.data, end=" -&gt; ")
+            temp = temp.next
+        <span class="variable">print</span>("null")
+
+<span class="keyword">if</span> __name__ == <span class="comment">"__main__"</span>:
+    l1 = LinkedListPalindromeOrNot.create_list([1, 2, 3, 4, 5])
+
+    <span class="variable">print</span>("Original List:")
+    LinkedListPalindromeOrNot.<span class="variable">print</span>_list(l1)
+
+    <span class="variable">print</span>("Reversed List (Iterative):")
+    reversed_iterative = LinkedListPalindromeOrNot.reverse_iterative(l1)
+    LinkedListPalindromeOrNot.print_list(reversed_iterative)
+
+<span class="output">Output: </span>
+Original List:
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+Reversed List (Iterative):
+5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+       </code>    
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Each node is visited once.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Only a few pointers are used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+      <div *ngIf="elementId2=='approach3'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Reverse a LinkedList (Recursive Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>This approach uses the call stack to keep track of previous nodes. As the recursion unwinds, it reverses the pointers.
+          </p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Define a base case:
+                <ul>
+                    <li>If the list is empty or has only one node, return the node.</li>
+                </ul>
+            </li>
+            <li>Make a recursive call for the rest of the list (head.next).</li>
+            <li>Adjust pointers:
+                <ul>
+                    <li>The next node's pointer should point back to the current node (head.next.next = head).</li>
+                </ul>
+            </li>
+            <li>Set the current node’s next pointer to null (head.next = null).</li>
+            <li>Return the new head of the reversed list.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class </span>Node &lbrace;
+    <span class="keyword">int </span>data;
+    Node next;
+
+    Node(<span class="keyword">int </span>data) &lbrace;
+        this.data = data;
+        this.next = <span class="keyword">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LinkedListPalindromeOrNot &lbrace;
+  
+    <span class="keyword">public static </span>Node reverseRecursive(Node head) &lbrace;
+        <span class="keyword">if </span>(head == <span class="keyword"><span class="keyword">null</span></span>|| head.next == <span class="keyword">null</span>) &lbrace;
+            <span class="keyword">return </span>head;  
+        &rbrace;
+
+        Node newHead = reverseRecursive(head.next);  
+        head.next.next = head; 
+        head.next = <span class="keyword">null</span>;  
+
+        <span class="keyword">return </span>newHead; 
+    &rbrace;
+    
+    <span class="keyword">public static </span>Node createList(int[] nums) &lbrace;
+         Node dummy=new Node(0);
+	 Node current=dummy;
+	 for(<span class="keyword">int </span>num:nums) 
+	 &lbrace;
+	     current.next=new Node(num);
+	     current=current.next;
+         &rbrace;
+         <span class="keyword">return </span>dummy.next;
+    &rbrace;
+
+    <span class="keyword">public static </span>void printList(Node head) &lbrace;
+        Node temp = head;
+        <span class="keyword">while </span>(temp != <span class="keyword">null</span>) &lbrace;
+            System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+            temp = temp.next;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+    &rbrace;
+
+    <span class="keyword">public static </span>void main(String[] args) &lbrace;
+
+    	Node l1=createList(new int[]&lbrace;1,2,3,4,5&rbrace;);
+
+        System<span class="keyword1">.out.</span>println("Original List:");
+        printList(l1);
+
+        System<span class="keyword1">.out.</span>println("Reversed List (Recursive):");
+        Node reversedRecursive = reverseRecursive(l1);
+        printList(reversedRecursive);
+
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original List:
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+Reversed List (Recursive):
+5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword">__init__</span>(self, data):
+        self.data = data
+        self.next = None
+
+<span class="keyword">class </span>LinkedListPalindromeOrNot:
+
+    @staticmethod
+    <span class="keyword">def </span>reverse_recursive(head):
+        <span class="keyword">if</span> head is None or head.next is None:
+            <span class="keyword">return </span>head  
+
+        new_head = LinkedListPalindromeOrNot.reverse_recursive(head.next)  
+        head.next.next = head  
+        head.next = None  
+
+        <span class="keyword">return </span>new_head
+
+    @staticmethod
+    <span class="keyword">def </span>create_list(nums):
+        dummy = Node(0)
+        current = dummy
+        for num in nums:
+            current.next = Node(num)
+            current = current.next
+        <span class="keyword">return </span>dummy.next
+
+    @staticmethod
+    <span class="keyword">def </span><span class="variable">print</span>_list(head):
+        temp = head
+        <span class="keyword">while </span>temp:
+            <span class="variable">print</span>(temp.data, end=" -&gt; ")
+            temp = temp.next
+        <span class="variable">print</span>("null")
+
+<span class="keyword">if</span> __name__ == <span class="comment">"__main__"</span>:
+    l1 = LinkedListPalindromeOrNot.create_list([1, 2, 3, 4, 5])
+
+    <span class="variable">print</span>("Original List:")
+    LinkedListPalindromeOrNot.<span class="variable">print</span>_list(l1)
+
+    <span class="variable">print</span>("Reversed List (Recursive):")
+    reversed_recursive = LinkedListPalindromeOrNot.reverse_recursive(l1)
+    LinkedListPalindromeOrNot.<span class="variable">print</span>_list(reversed_recursive)
+
+<span class="output">Output: </span>
+Original List:
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+Reversed List (Recursive):
+5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+       </code>   
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Each node is visited once.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Due to the recursion stack.</li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach3-->
+
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
   <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class </span>Node &lbrace;
+    <span class="keyword">int </span>data;
+    Node next;
+
+    Node(<span class="keyword">int </span>data) &lbrace;
+        this.data = data;
+        this.next = <span class="keyword">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LinkedListPalindromeOrNot &lbrace;
+
+    <span class="keyword">public static </span>Node reverseIterative(Node head) &lbrace;
+        Node prev = <span class="keyword">null</span>;
+        Node curr = head;
+        Node next = <span class="keyword">null</span>;
+
+        <span class="keyword">while </span>(curr != <span class="keyword">null</span>) &lbrace;
+            next = curr.next;   
+            curr.next = prev;   
+            prev = curr;        
+            curr = next;       
+        &rbrace;
+        <span class="keyword">return </span>prev;
+    &rbrace;
+    
+    <span class="keyword">public static </span>Node createList(int[] nums) &lbrace;
+         Node dummy=new Node(0);
+	 Node current=dummy;
+	 for(<span class="keyword">int </span>num:nums) 
+	 &lbrace;
+	     current.next=new Node(num);
+	     current=current.next;
+         &rbrace;
+         <span class="keyword">return </span>dummy.next;
+    &rbrace;
+
+    <span class="keyword">public static </span>void printList(Node head) &lbrace;
+        Node temp = head;
+        <span class="keyword">while </span>(temp != <span class="keyword">null</span>) &lbrace;
+            System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+            temp = temp.next;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+    &rbrace;
+
+    <span class="keyword">public static </span>void main(String[] args) &lbrace;
+
+    	Node l1=createList(new int[]&lbrace;1,2,3,4,5&rbrace;);
+
+        System<span class="keyword1">.out.</span>println("Original List:");
+        printList(l1);
+
+        System<span class="keyword1">.out.</span>println("Reversed List (Iterative):");
+        Node reversedIterative = reverseIterative(l1);
+        printList(reversedIterative);
+
+    &rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+Original List:
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+Reversed List (Iterative):
+5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+        </code>
+    </pre>
     </div>
   </div>
   <div *ngIf="elementId=='three'">

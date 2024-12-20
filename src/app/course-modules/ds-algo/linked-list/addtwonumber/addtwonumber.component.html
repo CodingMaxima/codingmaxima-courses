@@ -1,69 +1,72 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Add Two Numbers Represented By Linked-List</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div> 
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Add Two Numbers</h1>
-            <div>
-              <span class="company-tag">Google</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Facebook</span>
-              <span class="company-tag">Apple</span>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">Intel</span>
-            </div>
-            <br>
-            <p>You are given two non-empty linked lists that represent two non-negative integers. These integers are
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Add Two Numbers Represented By Linked-List</h1>
+        <div>
+          <span class="company-tag">Google</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Facebook</span>
+          <span class="company-tag">Apple</span>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">Intel</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            You are given two non-empty linked lists that represent two non-negative integers. These integers are
               stored such that each node contains a single digit, and the digits are stored in reverse order. This means
               the 1's place is at the head of the linked list, the 10's place is the next node, and so on. Your task is
               to add these two numbers and return the result as a linked list, also in reverse order.
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in each linked list is in the range [1, 100].</li>
+            <li>Each node contains a single digit: 0 ≤ Node.val ≤ 9</li>
+            <li>The linked lists do not contain any leading zero, except for the number 0 itself.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>l1 = [2, 4, 3], l2 = [5, 6, 4]<br>
+              <strong>Output: </strong>[7, 0, 8]<br>
+              <strong>Output Explanation : </strong>l1 represents 342 (in reverse order: 2 -> 4 -> 3), l2 represents 465 (in reverse order: 5 -> 6 -> 4), The sum is 342 + 465 = 807, and 807 in reverse order is represented as 7 -> 0 -> 8.
             </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>l1 = [2, 4, 3], l2 = [5, 6, 4]<br>
-                <strong>Output : </strong>[7, 0, 8]<br>
-                <strong>Explanation : </strong>l1 represents 342 (in reverse order: 2 -> 4 -> 3), l2 represents 465 (in reverse order: 5 -> 6 -> 4), The sum is 342 + 465 = 807, and 807 in reverse order is represented as 7 -> 0 -> 8.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>l1 = [9, 9, 9, 9, 9, 9, 9], l2 = [9, 9, 9, 9]<br>
-                <strong>Output : </strong>[8, 9, 9, 9, 0, 0, 0, 1]<br>
-                <strong>Explanation : </strong>l1 represents 9999999 (in reverse order: 9 -> 9 -> 9 -> 9 -> 9 -> 9 -> 9), l2 represents 9999 (in reverse order: 9 -> 9 -> 9 -> 9),The sum of 9999999 and 9999 is 10009998, and in reverse order, it is represented as 8 -> 9 -> 9 -> 9 -> 0 -> 0 -> 0 -> 1.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of nodes in each linked list is in the range [1, 100].</li>
-              <li>Each node contains a single digit: 0 ≤ Node.val ≤ 9</li>
-              <li>The linked lists do not contain any leading zero, except for the number 0 itself.</li>
-            </ul>
-
-
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>l1 = [9, 9, 9, 9, 9, 9, 9], l2 = [9, 9, 9, 9]<br>
+              <strong>Output: </strong>[8, 9, 9, 9, 0, 0, 0, 1]<br>
+              <strong>Output Explanation : </strong>l1 represents 9999999 (in reverse order: 9 -> 9 -> 9 -> 9 -> 9 -> 9 -> 9), l2 represents 9999 (in reverse order: 9 -> 9 -> 9 -> 9),The sum of 9999999 and 9999 is 10009998, and in reverse order, it is represented as 8 -> 9 -> 9 -> 9 -> 0 -> 0 -> 0 -> 1.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -93,26 +96,523 @@
               <p class="card-text">[0, 1]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                    <div class="card-header text-center"><b>Example - 3</b></div>
-                    <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
-                    </div>
-                  </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Add Two Numbers Represented By Linked-List.(Iterative Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The iterative approach works directly with the linked lists. Since the numbers are represented in reverse order, we can process the digits one by one from the head of the lists. At each step:</p>
+          <ul>
+            <li>Add the corresponding digits of the two lists, along with any carry from the previous step.</li>
+            <li>Create a new node for the current sum's last digit.</li>
+            <li>Carry forward any overflow to the next iteration.</li>
+          </ul> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Create a dummy node with the value 0 (or any value).</li>
+            <li>Initialize another ListNode type variable temp with the dummy and create a carry variable and assign 0 to it.</li>
+            <li>While there are remanining digits in either l1 or l2:</li>
+            <ul>
+              <li>Add the digits from the current nodes of l1 and l2(if they exists) and the carry.</li>
+              <li>Calculate the new carry as sum/10 , and the digit to store as sum%10.</li>
+              <li>Create a new node with the digit and append it to the result list.</li>
+            </ul>
+            <li>If there's a carry left after processing both lists, create a new node for it and return the dummy.next(to eliminate the first dummy node created with value 0).</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class </span>ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>AddTwoNumbers &lbrace;
+	
+	<span class="keyword">public static </span>ListNode addTwoNumbers(ListNode a,ListNode b) 
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode current=dummy;
+		<span class="keyword">int </span>carry=0;
+		
+		<span class="keyword">while</span>(a!=null || b!=null) 
+		&lbrace;
+			<span class="keyword">int </span>x=a!= null ? a.data:0;
+			<span class="keyword">int </span>y=b!=null ? b.data:0;
+			
+			<span class="keyword">int </span>sum=x+y+carry;
+			carry=sum/10;
+			
+			current.next=new ListNode(sum%10);
+			current=current.next;
+			<span class="keyword">if</span>(a!=null) a=a.next;
+			<span class="keyword">if</span>(b!=null) b=b.next;
+			
+		&rbrace;
+		<span class="keyword">if</span>(carry&gt;0) current.next=new ListNode(carry);
+		return dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static </span>ListNode createList(int[] nums) 
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode current=dummy;
+		<span class="keyword">for</span>(<span class="keyword">int </span>num:nums) 
+		&lbrace;
+			current.next=new ListNode(num);
+			current=current.next;
+		&rbrace;
+		<span class="keyword">return</span> dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static void</span> printList(ListNode head) &lbrace;
+		<span class="keyword">while </span>(head!=null) &lbrace;
+			System<span class="keyword1">.out.</span>print(head.data+"-&gt;");
+			head=head.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+		
+		ListNode l1=createList(<span class="keyword">new</span> <span class="keyword">int</span>[]&lbrace;2,4,3&rbrace;);
+		ListNode l2=createList(<span class="keyword">new</span> <span class="keyword">int</span>[] &lbrace;5,6,4&rbrace;);
+		
+		ListNode res=addTwoNumbers(l1,l2);
+		printList(res);
+
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span> 7-&gt;0-&gt;8-&gt;
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span>__init__(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">def </span>add_two_numbers(a, b):
+    dummy = ListNode()
+    current = dummy
+    carry = 0
+
+    <span class="keyword">while </span>a or b or carry &gt; 0:
+        x = a.data <span class="keyword">if </span>a <span class="keyword">else </span>0
+        y = b.data <span class="keyword">if </span>b <span class="keyword">else </span>0
+
+        total = x + y + carry
+        carry = total // 10
+
+        current.next = ListNode(total % 10)
+        current = current.next
+
+        <span class="keyword">if </span>a: 
+            a = a.next
+        <span class="keyword">if </span>b: 
+            b = b.next
+
+    <span class="keyword">return </span>dummy.next
+
+<span class="keyword">def </span>create_list(nums):
+    dummy = ListNode()
+    current = dummy
+    <span class="keyword">for </span>num <span class="keyword">in </span>nums:
+        current.next = ListNode(num)
+        current = current.next
+    <span class="keyword">return </span>dummy.next
+
+<span class="keyword">def </span><span class="variable">print</span>_list(head):
+    <span class="keyword">while </span>head:
+        <span class="keyword">if </span>head.next:
+            <span class="variable">print</span>(f"&lbrace;head.data&rbrace; -&gt;")
+        <span class="keyword">else</span>:
+            <span class="variable">print</span>(head.data)
+        head = head.next
+
+<span class="keyword">if </span>__name__ == "__main__":
+    l1 = create_list([2, 4, 3])
+    l2 = create_list([5, 6, 4])
+
+    <span class="variable">print</span>("Result using iterative approach:")
+    result = add_two_numbers(l1, l2)
+    <span class="variable">print</span>_list(result)
+
+
+<span class="output">Output: </span>Result using iterative approach: 7-&gt;0-&gt;8
+        </code>      
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Each digit of the longer list is processed once.</li>
+                <li>The Overall Time Complexity is: <b>O(max(n,m))</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used, beyond the result list.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Add Two Numbers Represented By Linked-List.(stack-based Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Stacks let us simulate reverse traversal of the linked lists by pushing all the digits onto stacks and then popping them to process from the least significant to the most significant digit.</p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize two stacks (s1 and s2) to store digits of twi lists.</li>
+            <li>Traverse Both linkedlists and push their values onto the respective stacks.</li>
+            <li>Initialize a carry variable to 0 , and a head and tail ListNode type variables.</li>
+            <li>While stack1 or stack2 is empty or carry is greater than 0:</li>
+            <ul>
+              <li>pop element from both the stacks and add it to the sum with carry.</li>
+              <li>Calculate the new carry as sum/10 , and the digit to store as sum%10.</li>
+              <li>if head is null , then point head and tail to the newNode , else add newNode to end of tail.</li>
+            </ul>
+            <li>Return the head.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class </span>ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>AddTwoNumbers &lbrace;
+	
+	<span class="keyword">public static </span>ListNode addTwoNumbersUsingStack(ListNode a,ListNode b)
+	&lbrace;
+		Stack&lt;Integer&gt; s1=new Stack&lt;&gt;();
+		Stack&lt;Integer&gt; s2=new Stack&lt;&gt;();
+		
+		<span class="keyword">int </span>carry=0;
+		ListNode head=null;
+		ListNode temp=null;
+		
+		<span class="keyword">while</span>(a!=null) &lbrace;
+			s1.<span class="variable">push</span>(a.data);
+			a=a.next;
+		&rbrace;
+		
+		<span class="keyword">while</span>(b!=null) &lbrace;
+			s2.<span class="variable">push</span>(b.data);
+			b=b.next;
+		&rbrace;
+		
+		<span class="keyword">while</span>(!s1.isEmpty() || !s2.isEmpty() || carry&gt;0)
+		&lbrace;
+			<span class="keyword">int </span>sum=carry;
+			<span class="keyword">if</span>(!s1.isEmpty()) sum+=s1.pop();
+			<span class="keyword">if</span>(!s2.isEmpty()) sum+=s2.pop();
+			
+			ListNode newNode = new ListNode(sum%10);
+			<span class="keyword">if</span>(head==null) &lbrace;
+				head=temp=newNode;
+			&rbrace;
+				
+			temp.next=newNode;
+			temp=temp.next;
+			carry=sum/10;
+
+		&rbrace;
+		
+		<span class="keyword">return</span> head;
+	&rbrace;
+		
+	<span class="keyword">public static </span>ListNode createList(int[] nums) 
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode current=dummy;
+		<span class="keyword">for</span>(<span class="keyword">int </span>num:nums) 
+		&lbrace;
+			current.next=new ListNode(num);
+			current=current.next;
+		&rbrace;
+		<span class="keyword">return</span> dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static </span>void printList(ListNode head) &lbrace;
+		<span class="keyword">while </span>(head!=null) &lbrace;
+			System<span class="keyword1">.out.</span>print(head.data+"-&gt;");
+			head=head.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+		
+		ListNode l1=createList(<span class="keyword">new</span> <span class="keyword">int</span>[]&lbrace;2,4,3&rbrace;);
+		ListNode l2=createList(<span class="keyword">new</span> <span class="keyword">int</span>[] &lbrace;5,6,4&rbrace;);
+		
+		ListNode res=addTwoNumbersUsingStack(l1,l2);
+		printList(res);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span> 7-&gt;0-&gt;8-&gt;
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span>__init__(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">def </span>add_two_numbers_using_stack(a, b):
+    s1, s2 = [], []
+
+    <span class="keyword">while </span>a:
+        s1.append(a.data)
+        a = a.next
+
+    <span class="keyword">while </span>b:
+        s2.append(b.data)
+        b = b.next
+
+    carry = 0
+    head = None
+
+    <span class="keyword">while </span>s1 or s2 or carry &gt; 0:
+        total = carry
+
+        <span class="keyword">if </span>s1:
+            total += s1.pop()
+        <span class="keyword">if </span>s2:
+            total += s2.pop()
+
+        new_node = ListNode(total % 10)
+        new_node.next = head
+        head = new_node
+
+        carry = total // 10
+
+    <span class="keyword">return </span>head
+
+<span class="keyword">def </span>create_list(nums):
+    dummy = ListNode()
+    current = dummy
+    <span class="keyword">for </span>num <span class="keyword">in </span>nums:
+        current.next = ListNode(num)
+        current = current.next
+    <span class="keyword">return </span>dummy.next
+
+<span class="keyword">def </span><span class="variable">print</span>_list(head):
+    <span class="keyword">while </span>head:
+        <span class="keyword">if </span>head.next:
+            <span class="variable">print</span>(f"&lbrace;head.data&rbrace; -&gt;")
+        <span class="keyword">else</span>:
+            <span class="variable">print</span>(head.data)
+        head = head.next
+
+<span class="keyword">if </span>__name__ == "__main__":
+
+    l1 = create_list([2, 4, 3])
+    l2 = create_list([5, 6, 4])
+
+    <span class="variable">print</span>("Result using stack-based approach:")
+    result = add_two_numbers_using_stack(l1, l2)
+    <span class="variable">print</span>_list(result)
+
+
+<span class="output">Output: </span>Result using stack-based approach: 7-&gt;0-&gt;8
+       </code>     
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>All digits are pushed to and popped from stacks omce.</li>
+                <li>The Overall Time Complexity is: <b>O(n+m)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Two Stacks are used to store the digits of both lists.</li>
+                <li>The Overall Space Complexity is: <b>O(n+m)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class </span>ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>AddTwoNumbers &lbrace;
+	
+	<span class="keyword">public static </span>ListNode addTwoNumbers(ListNode a,ListNode b) 
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode current=dummy;
+		<span class="keyword">int </span>carry=0;
+		
+		<span class="keyword">while</span>(a!=null || b!=null) 
+		&lbrace;
+			<span class="keyword">int </span>x=a!= null ? a.data:0;
+			<span class="keyword">int </span>y=b!=null ? b.data:0;
+			
+			<span class="keyword">int </span>sum=x+y+carry;
+			carry=sum/10;
+			
+			current.next=new ListNode(sum%10);
+			current=current.next;
+			<span class="keyword">if</span>(a!=null) a=a.next;
+			<span class="keyword">if</span>(b!=null) b=b.next;
+			
+		&rbrace;
+		<span class="keyword">if</span>(carry&gt;0) current.next=new ListNode(carry);
+		return dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static </span>ListNode createList(int[] nums) 
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode current=dummy;
+		<span class="keyword">for</span>(<span class="keyword">int </span>num:nums) 
+		&lbrace;
+			current.next=new ListNode(num);
+			current=current.next;
+		&rbrace;
+		<span class="keyword">return</span> dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static void</span> printList(ListNode head) &lbrace;
+		<span class="keyword">while </span>(head!=null) &lbrace;
+			System<span class="keyword1">.out.</span>print(head.data+"-&gt;");
+			head=head.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+		
+		ListNode l1=createList(<span class="keyword">new</span> <span class="keyword">int</span>[]&lbrace;2,4,3&rbrace;);
+		ListNode l2=createList(<span class="keyword">new</span> <span class="keyword">int</span>[] &lbrace;5,6,4&rbrace;);
+		
+		ListNode res=addTwoNumbers(l1,l2);
+		printList(res);
+
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span> 7-&gt;0-&gt;8-&gt;
+        </code>
+    </pre>
+    </div>
+  </div>
+  
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
