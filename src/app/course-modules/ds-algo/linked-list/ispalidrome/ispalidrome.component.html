@@ -1,78 +1,74 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Check if Linked-List is Palindrome</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Check if Linked List is Palindrome</h1>
-            <div>
-              <span class="company-tag">Netflix</span>
-              <span class="company-tag">Twitter</span>
-              <span class="company-tag">Dropbox</span>
-              <span class="company-tag">Airbnb</span>
-              <span class="company-tag">Salesforce</span>
-              <span class="company-tag">Spotify</span>
-              <span class="company-tag">Cisco</span>
-              <span class="company-tag">Pinterest</span>
-              <span class="company-tag">Snap Inc.</span>
-              <span class="company-tag">Zillow</span>
-            </div> 
-            <br>
-            <p>Given the head node of a singly linked list, determine if the list is a palindrome. Return 'true' if it is
-              a palindrome, otherwise return 'false'.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <pre style="font-size: 20px;">
-                1 -> 2 -> 2 -> 1
-              </pre>
-              <p><strong>Input : </strong>head = [1, 2, 2, 1]<br>
-                <strong>Output : </strong>true<br>
-                <strong>Explanation : </strong>The linked list reads the same forwards and backwards (1, 2, 2, 1). Thus,
-                it is a palindrome.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <pre style="font-size: 20px;">
-                1 -> 2 -> 3
-              </pre>
-              <p><strong>Input : </strong>head = [1, 2, 3]<br>
-                <strong>Output : </strong>false<br>
-                <strong>Explanation : </strong>The linked list reads 1 -> 2 -> 3 forwards and 3 -> 2 -> 1 backwards.
-                Since they are not the same, it is not a palindrome.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The linked list can have zero or more nodes.</li>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">check if a Linked-List is Palindrome</h1>
+        <div>
+          <span class="company-tag">Netflix</span>
+          <span class="company-tag">Twitter</span>
+          <span class="company-tag">Dropbox</span>
+          <span class="company-tag">Airbnb</span>
+          <span class="company-tag">Salesforce</span>
+          <span class="company-tag">Spotify</span>
+          <span class="company-tag">Cisco</span>
+          <span class="company-tag">Pinterest</span>
+          <span class="company-tag">Snap Inc.</span>
+          <span class="company-tag">Zillow</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Design a solution to determine if a singly linkedlist is a palindrome.Given a list of elements , construct the LinkedList , and determine whether the LinkedList of Palindrome or not , if yes , return true otherwise false.
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The linked list can have zero or more nodes.</li>
               <li>The solution should have a time complexity of O(n) and space complexity of O(1), where n is the number
                 of nodes in the linked list.</li>
               <li>The values within the nodes are integers and can be positive, negative, or zero.</li>
-            </ul>
+          </ul>
+        </section><!--constraints section-->
 
-
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>List = [1, 2, 2, 1]<br>
+              <strong>Output: </strong>true<br>
+              <strong>Output Explanation : </strong>The linked list reads the same forwards and backwards (1, 2, 2, 1). Thus,
+              it is a palindrome.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>list = [1,2,3,4,3]<br>
+              <strong>Output: </strong>false<br>
+              <strong>Output Explanation : </strong>The linked list reads 1 -> 2 -> 3 forwards and 3 -> 2 -> 1 backwards.
+              Since they are not the same, it is not a palindrome.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -102,26 +98,607 @@
               <p class="card-text">true</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                      <div class="card-header text-center"><b>Example - 3</b></div>
-                      <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                        <p class="card-text">Enter a number</p>
-                        <p style="margin-top: -20px;" class="card-text">85</p>
-                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                        <p class="card-text">85 is odd number.</p>
-                      </div>
-                    </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Check if LinkedList is Palindrome.(Stack-Based Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>This approach leverages a stack to store the linked list's elements, allowing easy comparison by popping elements in reverse order.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Traverse the linked list and push all elements into a stack.</li> 
+            <li>Traverse the linked list again, comparing each element with the top of the stack.</li> 
+            <li>Return "True" if all elements match; otherwise, return "False".</li> 
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int</span> data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int</span> data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LinkedListPalindromeOrNot
+&lbrace;
+
+	<span class="keyword">public static boolean </span>isPalindromeUsingStack(ListNode head)
+	&lbrace;
+		<span class="keyword">if</span>(head==null || head.next==null)
+		&lbrace;
+			<span class="keyword">return </span><span class="output">true</span>;
+		&rbrace;
+		Stack&lt;Integer&gt; stack=new Stack&lt;&gt;();
+		ListNode temp=head;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			stack.push(temp.data);
+			temp=temp.next;
+		&rbrace;
+		temp=head;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			<span class="keyword">if</span>(temp.data!=stack.pop())
+			&lbrace;
+				<span class="keyword">return </span><span class="output">false</span>;
+			&rbrace;
+			temp=temp.next;
+		&rbrace;
+		<span class="keyword">return </span><span class="output">true</span>;
+	&rbrace;
+	
+	<span class="keyword">public static </span>ListNode createList(<span class="keyword">int</span>[] arr)
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode current=dummy;
+		<span class="keyword">for</span>(<span class="keyword">int</span> num:arr)
+		&lbrace;
+			current.next=new ListNode(num);
+			current=current.next;
+		&rbrace;
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static void</span> printList(ListNode head)
+	&lbrace;
+		ListNode temp=head;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("null");
+	&rbrace;
+	
+	<span class="keyword">public static void</span> main(String args[])
+	&lbrace;
+		int arr[]=new int[] &lbrace;1,2,3,2,1,0,1,2,3,2,1&rbrace;;
+		ListNode l1=createList(arr);
+		
+		printList(l1);
+		if(isPalindromeUsingStack(l1))
+		&lbrace;
+		   System<span class="keyword1">.out.</span>println("Given LinkedList is a Palindrome");
+		&rbrace;
+		else
+		&lbrace;
+		   System<span class="keyword1">.out.</span>println("Given LinkedList is not a Palindrome");
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+<span class="output">Output: </span>
+1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; 0 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+Given LinkedList is a Palindrome
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span>__init__(self, data):
+        self.data = data
+        self.next = None
+
+<span class="keyword">def </span>is_palindrome_using_stack(head):
+    <span class="keyword">if </span><span class="keyword">not </span>head or <span class="keyword">not </span>head.next:
+        <span class="variable">return </span><span class="output">True </span>
+
+    stack = []
+    temp = head
+    <span class="keyword">while </span>temp:
+        stack.append(temp.data)
+        temp = temp.next
+
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="keyword">if </span>temp.data != stack.pop():
+            <span class="variable">return </span><span class="output">False</span>
+        temp = temp.next
+
+    <span class="variable">return </span><span class="output">True </span>
+
+<span class="keyword">def </span>create_list(arr):
+    dummy = ListNode(0)
+    current = dummy
+    <span class="keyword">for </span>num in arr:
+        current.next = ListNode(num)
+        current = current.next
+    <span class="variable">return </span>dummy.next
+
+<span class="keyword">def </span>print_list(head):
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(temp.data, end=" -&gt; ")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    arr = [1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1]
+    l1 = create_list(arr)
+
+    print_list(l1)
+    <span class="keyword">if </span>is_palindrome_using_stack(l1):
+	<span class="variable">print</span>("Given LinkedList is a Palindrome")
+    <span class="keyword">else</span>:
+	<span class="variable">print</span>("Given LinkedList is not a Palindrome")
+
+
+<span class="output">Output: </span>
+1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; 0 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+Given LinkedList is a Palindrome
+        </code>     
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Single traversal for stack insertion and another traversal for comparison.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Additional space is required for the stack.
+                </li>
+                <li>The Overall Space Complexity is: O(n).</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Check if LinkedList is Palindrome (Optimal)</h4>
+          <h5>Intuition:</h5>
+          <p>The optimal method splits the linked list into two halves, reverses the second half in-place, and compares both halves for equality.
+          </p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Use two pointers (slow and fast) to find the middle of the linked list.</li>
+            <ul>
+              <li>Both slow and fast pointers starts from head and slow pointer moves one node at a time and fast pointer moves two nodes at a time.</li>
+            </ul>
+            <li>Reverse the second half of the linked list in-place.</li> 
+            <li>Compare the first half and the reversed second half element by element.</li> 
+            <li>Restore the list by reversing the second half again.</li> 
+            <li>Return "True" if all elements match; otherwise, return "False".</li> 
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int</span> data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int</span> data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LinkedListPalindromeOrNot
+&lbrace;
+
+	<span class="keyword">public static </span>ListNode reverseALinkedList(ListNode head)
+	&lbrace;
+		<span class="keyword">if</span>(head==null || head.next==null)
+		&lbrace;
+			<span class="keyword">return </span>head;
+		&rbrace;
+		
+		ListNode prev=null;
+		ListNode current=head;
+		ListNode front=null;
+		
+		<span class="keyword">while</span>(current!=null)
+		&lbrace;
+			front=current.next;
+			current.next=prev;
+			prev=current;
+			current=front;
+		&rbrace;
+		
+		<span class="keyword">return </span>prev;
+	&rbrace;
+	
+	<span class="keyword"><span class="keyword">public static </span>boolean </span>isPalindromeOptimal(ListNode head)
+	&lbrace;
+		<span class="keyword">if</span>(head==null || head.next==null)
+		&lbrace;
+			<span class="keyword">return </span><span class="output">true</span>;
+		&rbrace;
+		
+		ListNode slow=head;
+		ListNode fast=head;
+		
+		<span class="keyword">while</span>(fast.next!=null && fast.next.next!=null)
+		&lbrace;
+			slow=slow.next;
+			fast=fast.next.next;
+		&rbrace;
+		
+		ListNode newHead=reverseALinkedList(slow.next);
+		ListNode first=head;
+		ListNode second=newHead;
+		
+		<span class="keyword">while</span>(second!=null)
+		&lbrace;
+			<span class="keyword">if</span>(first.data!=second.data)
+			&lbrace;
+				reverseALinkedList(newHead);
+				<span class="keyword">return </span><span class="output">false</span>;
+			&rbrace;
+			first=first.next;
+			second=second.next;
+		&rbrace;
+		
+		reverseALinkedList(newHead);
+		
+		<span class="keyword">return </span><span class="output">true</span>;
+	&rbrace;
+	
+	<span class="keyword">public static </span>ListNode createList(int[] arr)
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode current=dummy;
+		<span class="keyword">for</span>(<span class="keyword">int</span> num:arr)
+		&lbrace;
+			current.next=new ListNode(num);
+			current=current.next;
+		&rbrace;
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static void</span> printList(ListNode head)
+	&lbrace;
+		ListNode temp=head;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("null");
+	&rbrace;
+	
+	<span class="keyword">public static void</span> main(String args[])
+	&lbrace;
+		<span class="keyword">int</span> arr[]=new int[] &lbrace;1,2,3,2,1,0,1,2,3,2,1&rbrace;;
+		ListNode l1=createList(arr);
+		
+		printList(l1);
+		<span class="keyword">if</span>(isPalindromeOptimal(l1))
+		&lbrace;
+		   System<span class="keyword1">.out.</span>println("Given LinkedList is a Palindrome");
+		&rbrace;
+		else
+		&lbrace;
+		   System<span class="keyword1">.out.</span>println("Given LinkedList is not a Palindrome");
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; 0 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+Given LinkedList is a Palindrome
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span>__init__(self, data):
+        self.data = data
+        self.next = None
+
+<span class="keyword">def </span>reverse_linked_list(head):
+    <span class="keyword">if </span><span class="keyword">not </span>head or <span class="keyword">not </span>head.next:
+        <span class="variable">return </span>head
+
+    prev = None
+    current = head
+    <span class="keyword">while </span>current:
+        front = current.next
+        current.next = prev
+        prev = current
+        current = front
+
+    <span class="variable">return </span>prev
+
+<span class="keyword">def </span>is_palindrome_optimal(head):
+    <span class="keyword">if </span><span class="keyword">not </span>head or <span class="keyword">not </span>head.next:
+        <span class="variable">return </span><span class="output">True </span>
+
+    slow, fast = head, head
+
+    <span class="keyword">while </span>fast.next and fast.next.next:
+        slow = slow.next
+        fast = fast.next.next
+
+    new_head = reverse_linked_list(slow.next)
+    first, second = head, new_head
+
+    <span class="keyword">while </span>second:
+        <span class="keyword">if </span>first.data != second.data:
+            reverse_linked_list(new_head)
+            <span class="variable">return </span><span class="output">False</span>
+        first = first.next
+        second = second.next
+
+    reverse_linked_list(new_head)
+    <span class="variable">return </span><span class="output">True </span>
+
+<span class="keyword">def </span>create_list(arr):
+    dummy = ListNode(0)
+    current = dummy
+    <span class="keyword">for </span>num in arr:
+        current.next = ListNode(num)
+        current = current.next
+    <span class="variable">return </span>dummy.next
+
+<span class="keyword">def </span>print_list(head):
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(temp.data, end=" -&gt; ")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    arr = [1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1]
+    l1 = create_list(arr)
+
+    print_list(l1)
+    <span class="keyword">if </span>is_palindrome_optimal(l1):
+	<span class="variable">print</span>("Given LinkedList is a Palindrome")
+    <span class="keyword">else</span>:
+	<span class="variable">print</span>("Given LinkedList is not a Palindrome")
+
+
+<span class="output">Output: </span>
+1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; 0 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+Given LinkedList is a Palindrome
+        </code>    
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Single traversal to find the middle, reverse the list, and compare elements.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional space is used beyond a few pointers.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int</span> data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int</span> data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LinkedListPalindromeOrNot
+&lbrace;
+
+	<span class="keyword">public static </span>ListNode reverseALinkedList(ListNode head)
+	&lbrace;
+		<span class="keyword">if</span>(head==null || head.next==null)
+		&lbrace;
+			<span class="keyword">return </span>head;
+		&rbrace;
+		
+		ListNode prev=null;
+		ListNode current=head;
+		ListNode front=null;
+		
+		<span class="keyword">while</span>(current!=null)
+		&lbrace;
+			front=current.next;
+			current.next=prev;
+			prev=current;
+			current=front;
+		&rbrace;
+		
+		<span class="keyword">return </span>prev;
+	&rbrace;
+	
+	<span class="keyword"><span class="keyword">public static </span>boolean </span>isPalindromeOptimal(ListNode head)
+	&lbrace;
+		<span class="keyword">if</span>(head==null || head.next==null)
+		&lbrace;
+			<span class="keyword">return </span><span class="output">true</span>;
+		&rbrace;
+		
+		ListNode slow=head;
+		ListNode fast=head;
+		
+		<span class="keyword">while</span>(fast.next!=null && fast.next.next!=null)
+		&lbrace;
+			slow=slow.next;
+			fast=fast.next.next;
+		&rbrace;
+		
+		ListNode newHead=reverseALinkedList(slow.next);
+		ListNode first=head;
+		ListNode second=newHead;
+		
+		<span class="keyword">while</span>(second!=null)
+		&lbrace;
+			<span class="keyword">if</span>(first.data!=second.data)
+			&lbrace;
+				reverseALinkedList(newHead);
+				<span class="keyword">return </span><span class="output">false</span>;
+			&rbrace;
+			first=first.next;
+			second=second.next;
+		&rbrace;
+		
+		reverseALinkedList(newHead);
+		
+		<span class="keyword">return </span><span class="output">true</span>;
+	&rbrace;
+	
+	<span class="keyword">public static </span>ListNode createList(int[] arr)
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode current=dummy;
+		<span class="keyword">for</span>(<span class="keyword">int</span> num:arr)
+		&lbrace;
+			current.next=new ListNode(num);
+			current=current.next;
+		&rbrace;
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static void</span> printList(ListNode head)
+	&lbrace;
+		ListNode temp=head;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("null");
+	&rbrace;
+	
+	<span class="keyword">public static void</span> main(String args[])
+	&lbrace;
+		<span class="keyword">int</span> arr[]=new int[] &lbrace;1,2,3,2,1,0,1,2,3,2,1&rbrace;;
+		ListNode l1=createList(arr);
+		
+		printList(l1);
+		<span class="keyword">if</span>(isPalindromeOptimal(l1))
+		&lbrace;
+		   System<span class="keyword1">.out.</span>println("Given LinkedList is a Palindrome");
+		&rbrace;
+		else
+		&lbrace;
+		   System<span class="keyword1">.out.</span>println("Given LinkedList is not a Palindrome");
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; 0 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null
+Given LinkedList is a Palindrome
+        </code>
+    </pre>
+    </div>
+  </div>
+  
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
