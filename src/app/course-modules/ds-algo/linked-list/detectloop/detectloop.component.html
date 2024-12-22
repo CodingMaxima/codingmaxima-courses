@@ -1,78 +1,81 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Detect Loop in Linked-List</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Detect Loop in Linked List</h1>
-            <div>
-              <span class="company-tag">Google</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Facebook</span>
-              <span class="company-tag">Apple</span>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Oracle</span>
-              <span class="company-tag">Intel</span>
-            </div> 
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Detect a Loop in Linked-List</h1>
+        <div>
+          <span class="company-tag">Google</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Facebook</span>
+          <span class="company-tag">Apple</span>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Oracle</span>
+          <span class="company-tag">Intel</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Given the head of a linked list, check whether the list contains a cycle. A cycle exists if any node in the list can be revisited by repeatedly following the next pointers. The variable pos indicates the index of the node to which the tail's next pointer connects, but it is not provided as input.
             <br>
-            <p>Given the head of a singly linked list, determine if the linked list has a cycle in it. A linked list
-              cycle occurs when a node's next pointer points back to a previous node, creating a loop in the structure.
-              The task is to return true if there is a cycle in the linked list, and false otherwise.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <pre style="font-size: 18px;">
-                3 -> 2 -> 0 -> -4
-                     ^          |
-                     |__________|
-              </pre>
-              <p><strong>Input : </strong>head = [3, 2, 0, -4], pos = 1<br>
-                <strong>Output : </strong>true<br>
-                <strong>Explanation : </strong>There is a cycle in the linked list, where the tail connects to the second node or 1st index node (value 2).
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <pre style="font-size: 18px;">
-                1 -> 2 -> 3 -> 4 -> 5
-                          ^         |
-                          |_________|
-              </pre>
-              <p><strong>Input : </strong>head = [1, 2, 3, 4, 5], pos = 2<br>
-                <strong>Output : </strong>true<br>
-                <strong>Explanation : </strong>There is a cycle in the linked list, where the tail connects to the third node or 2nd index node (value 3).
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
+            Return true if a cycle is detected in the linked list, otherwise return false.
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
               <li>The number of nodes in the list is in the range [0, 10^4].</li>
               <li>Each node contains a single digit: -10^5 <= Node.val <= 10^5</li>
               <li>The space complexity should ideally be O(1) for an optimal solution.</li>
-            </ul>
+          </ul>
+        </section><!--constraints section-->
 
-
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <pre style="font-size: 18px;">
+              1 -> 2 -> 3 -> 4 -> 5
+                        ^         |
+                        |_________|
+            </pre>
+            <p><strong>Input : </strong>head = [1, 2, 3, 4, 5], pos = 2<br>
+              <strong>Output: </strong>true<br>
+              <strong>Output Explanation : </strong>There is a cycle in the linked list, where the tail connects to the third node or 2nd index node (value 3).
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <pre style="font-size: 18px;">
+              3 -> 2 -> 0 -> -4
+                   ^          |
+                   |__________|
+            </pre>
+            <p><strong>Input : </strong>head = [3, 2, 0, -4], pos = 1<br>
+              <strong>Output: </strong>true<br>
+              <strong>Output Explanation : </strong>There is a cycle in the linked list, where the tail connects to the second node or 1st index node (value 2).
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -102,26 +105,429 @@
               <p class="card-text">false</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                      <div class="card-header text-center"><b>Example - 3</b></div>
-                      <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                        <p class="card-text">Enter a number</p>
-                        <p style="margin-top: -20px;" class="card-text">85</p>
-                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                        <p class="card-text">85 is odd number.</p>
-                      </div>
-                    </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Detect a Loop in Linked-List(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The idea is to keep track of all visited nodes using a map. If a node is revisited during traversal, a cycle is detected. This approach directly leverages extra memory to remember previously visited nodes.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a map/set to store visited nodes.</li>
+            <li>Traverse the linked list node by node.</li>
+            <li>For each node, check if it exists in the map/set:</li>
+            <ul>
+                <li>If it does, return <b>true</b> (cycle detected).</li>
+                <li>If not, add it to the set.</li>
+            </ul>
+            <li>If the traversal reaches the end, return <b>false</b> (no cycle).</li>
+        </ul>        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashMap;
+<span class="keyword">import </span>java.util.Map;
+
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+<span class="keyword">public class </span>DetectALoopInLinkedList 
+&lbrace;
+	<span class="keyword">public static boolean </span>detectALoopBruteForce(ListNode head)
+	&lbrace;
+		ListNode temp=head;
+		Map&lt;ListNode,Integer&gt; map=<span class="keyword">new </span>HashMap&lt;&gt;();
+		
+		<span class="keyword">while </span>(temp!=null)
+		&lbrace;
+			<span class="keyword">if</span>(map.containsKey(temp))
+			&lbrace;
+				<span class="keyword">return  </span>true;
+			&rbrace;
+			map.put(temp, 1);
+			temp=temp.next;
+		&rbrace;
+		<span class="keyword">return  </span>false;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		ListNode l1=<span class="keyword">new </span>ListNode(3);
+		ListNode l2=<span class="keyword">new </span>ListNode(2);
+		ListNode l3=<span class="keyword">new </span>ListNode(0);
+		ListNode l4=<span class="keyword">new </span>ListNode(-4);
+		
+		l1.next=l2;
+		l2.next=l3;
+		l3.next=l4;
+		l4.next=l2;//creating a loop
+		
+		<span class="keyword">if</span>(detectALoopBruteForce(l1))
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Loop Exist in a LinkedList.");
+		&rbrace;
+		<span class="keyword">else</span> 
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("No Loop in the LinkedList.");
+		&rbrace;
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span> Loop Exist in a LinkedList.
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.next = None
+
+
+<span class="keyword">def </span>detect_a_loop_brute_force(head):
+    temp = head
+    visited_nodes = set()
+    
+    <span class="keyword">while </span>temp is not None:
+        <span class="keyword">if </span> temp in visited_nodes:
+            <span class="variable">return </span><span class="output">True</span>
+        visited_nodes.add(temp)
+        temp = temp.next
+    
+    <span class="variable">return </span><span class="output">False</span>
+
+
+<span class="keyword">if</span> __name__ == <span class="comment">"__main__"</span>:
+    l1 = ListNode(3)
+    l2 = ListNode(2)
+    l3 = ListNode(0)
+    l4 = ListNode(-4)
+
+    l1.next = l2
+    l2.next = l3
+    l3.next = l4
+    l4.next = l2  # creating a loop
+
+    <span class="keyword">if</span> detect_a_loop_brute_force(l1):
+        <span class="variable">print</span>("Loop Exists in the Linked List.")
+    <span class="keyword">else</span>:
+        <span class="variable">print</span>("No Loop in the Linked List.")
+
+
+<span class="output">Output: </span> Loop Exist in the LinkedList.
+        </code>    
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>The loop traverses all nodes of the linked list once, resulting in O(n) time.
+              </li>
+              <li>Checking and adding nodes to the set also takes constant time per node.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A set is used to store references to visited nodes, requiring additional space proportional to the number of nodes.
+                </li>
+                <li>In the worst case (no cycle), all n nodes are stored.</li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Detect a Loop in LinkedList (Optimal Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>This method uses two pointers moving at different speeds. If there is a cycle, the faster pointer will eventually "lap" the slower pointer, meeting at some point within the cycle. If there is no cycle, the faster pointer will reach the end of the list.
+          </p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize two pointers: slow and fast, both pointing to the head of the list.</li>
+            <li>Move slow one step and fast two steps forward in each iteration.</li>
+            <li>If the pointers meet, return true (cycle detected).</li>
+            <li>If fast or fast.next becomes null, return false (no cycle).</li>
+        </ul>        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashMap;
+<span class="keyword">import </span>java.util.Map;
+
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+<span class="keyword">public class </span>DetectALoopInLinkedList 
+&lbrace;
+	
+	<span class="keyword">public static boolean </span>detectALoopOptimal(ListNode head)
+	&lbrace;
+		ListNode slowPtr=head;
+		ListNode fastPtr=head;
+		
+		<span class="keyword">while </span>(fastPtr!=null && fastPtr.next!=null)
+		&lbrace;
+			slowPtr=slowPtr.next;
+			fastPtr=fastPtr.next.next;
+			
+			<span class="keyword">if</span>(slowPtr==fastPtr)
+			&lbrace;
+				<span class="keyword">return  </span>true;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return  </span>false;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		ListNode l1=<span class="keyword">new </span>ListNode(3);
+		ListNode l2=<span class="keyword">new </span>ListNode(2);
+		ListNode l3=<span class="keyword">new </span>ListNode(0);
+		ListNode l4=<span class="keyword">new </span>ListNode(-4);
+		
+		l1.next=l2;
+		l2.next=l3;
+		l3.next=l4;
+		l4.next=l2;//creating a loop
+		
+		
+		<span class="keyword">if</span>(detectALoopOptimal(l1))
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Loop Exist in a LinkedList.");
+		&rbrace;
+		<span class="keyword">else</span> 
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("No Loop in the LinkedList.");
+		&rbrace;
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span> Loop Exist in a LinkedList.
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.next = None
+
+
+<span class="keyword">def </span>detect_a_loop_optimal(head):
+    slow_ptr = head
+    fast_ptr = head
+
+    <span class="keyword">while </span>fast_ptr is not None and fast_ptr.next is not None:
+        slow_ptr = slow_ptr.next
+        fast_ptr = fast_ptr.next.next
+
+        <span class="keyword">if</span> slow_ptr == fast_ptr:
+            <span class="variable">return </span><span class="output">True</span>
+
+    <span class="variable">return </span><span class="output">False</span>
+
+
+<span class="keyword">if</span> __name__ == <span class="comment">"__main__"</span>:
+    l1 = ListNode(3)
+    l2 = ListNode(2)
+    l3 = ListNode(0)
+    l4 = ListNode(-4)
+
+    l1.next = l2
+    l2.next = l3
+    l3.next = l4
+    l4.next = l2  # creating a loop
+
+    <span class="keyword">if</span> detect_a_loop_optimal(l1):
+        <span class="variable">print</span>("Loop Exists in the Linked List.")
+    <span class="keyword">else</span>:
+        <span class="variable">print</span>("No Loop in the Linked List.")
+
+
+<span class="output">Output: </span> Loop Exist in the LinkedList.
+        </code>   
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Both the slow and fast pointers traverse the linked list, but the fast pointer moves twice as fast, resulting in   O(n) time.</li>
+               <li>Even if there is a cycle, the pointers will meet within a few iterations, still keeping the complexity at O(n).
+              </li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used; only two pointers are maintained.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import </span>java.util.HashMap;
+<span class="keyword">import </span>java.util.Map;
+
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+<span class="keyword">public class </span>DetectALoopInLinkedList 
+&lbrace;
+	
+	<span class="keyword">public static boolean </span>detectALoopOptimal(ListNode head)
+	&lbrace;
+		ListNode slowPtr=head;
+		ListNode fastPtr=head;
+		
+		<span class="keyword">while </span>(fastPtr!=null && fastPtr.next!=null)
+		&lbrace;
+			slowPtr=slowPtr.next;
+			fastPtr=fastPtr.next.next;
+			
+			<span class="keyword">if</span>(slowPtr==fastPtr)
+			&lbrace;
+				<span class="keyword">return  </span>true;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return  </span>false;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		ListNode l1=<span class="keyword">new </span>ListNode(3);
+		ListNode l2=<span class="keyword">new </span>ListNode(2);
+		ListNode l3=<span class="keyword">new </span>ListNode(0);
+		ListNode l4=<span class="keyword">new </span>ListNode(-4);
+		
+		l1.next=l2;
+		l2.next=l3;
+		l3.next=l4;
+		l4.next=l2;//creating a loop
+		
+		
+		<span class="keyword">if</span>(detectALoopOptimal(l1))
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Loop Exist in a LinkedList.");
+		&rbrace;
+		<span class="keyword">else</span> 
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("No Loop in the LinkedList.");
+		&rbrace;
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span> Loop Exist in a LinkedList.
+        </code>
+    </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
