@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Intersection Point in Y-Shaped Linked-List</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
-  </div> 
+  </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Intersection Point in Y-Shaped Linked List</h1>
-            <div>
-              <span class="company-tag">Salesforce</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Intersection Point in Y-Shaped Linked-List</h1>
+        <div>
+          <span class="company-tag">Salesforce</span>
               <span class="company-tag">Google</span>
               <span class="company-tag">LinkedIn</span>
               <span class="company-tag">Bloomberg</span>
@@ -28,108 +28,1077 @@
               <span class="company-tag">IBM</span>
               <span class="company-tag">Oracle</span>
               <span class="company-tag">Uber</span>
-            </div>
-            <br>
-            <p>Given the starting nodes (heads) of two singly linked lists, headA and headB, determine the node at which
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Given the starting nodes (heads) of two singly linked lists, headA and headB, determine the node at which
               the two lists converge, meaning they share the same node reference onwards. If the two linked lists do not
               intersect and do not share any nodes, return null.
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in each linked list is in the range [0, 10^4].</li>
+            <li>Each node contains a single digit: -10^5 ≤ Node.val ≤ 10^5 </li>
+            <li>Your solution should run in O(n + m) time complexity and use only O(1) memory.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <pre>
+              List A:   1 -> 2 -> 3
+                                   \
+                                    4 -> 5
+                                   /
+              List B:       6 -> 7
+
+            </pre>
+            <p><strong>Input : </strong>headA = [1, 2, 3, 4, 5], headB = [6, 7, 4, 5]<br>
+              <strong>Output: </strong>Intersection node 4<br>
+              <strong>Output Explanation : </strong>Both lists intersect at node with value 4. headA have 3 node before
+              intersect node and headB have 2 node before intersect node that is 4.
             </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <pre>
-                List A:   1 -> 2 -> 3
-                                     \
-                                      4 -> 5
-                                     /
-                List B:       6 -> 7
-
-              </pre>
-              <p><strong>Input : </strong>headA = [1, 2, 3, 4, 5], headB = [6, 7, 4, 5]<br>
-                <strong>Output : </strong>Intersection node 4<br>
-                <strong>Explanation : </strong>Both lists intersect at node with value 4. headA have 3 node before
-                intersect node and headB have 2 node before intersect node that is 4.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <pre>
-                List A:   10 -> 20 -> 30
-                                         \
-                                          40
-                                         /
-                List B:               15
-
-              </pre>
-              <p><strong>Input : </strong>headA = [10, 20, 30, 40], headB = [15, 40]<br>
-                <strong>Output : </strong>Intersection node 40<br>
-                <strong>Explanation : </strong>Both lists intersect at node with value 40. headA have 3 node before
-                intersect node and headB have 1 node before intersect node that is 40.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of nodes in each linked list is in the range [0, 10^4].</li>
-              <li>Each node contains a single digit: -10^5 ≤ Node.val ≤ 10^5 </li>
-              <li>Your solution should run in O(n + m) time complexity and use only O(1) memory.</li>
-            </ul>
-
-
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <pre>
+              List A:   10 -> 20 -> 30
+                                       \
+                                        40
+                                       /
+              List B:               15
+
+            </pre>
+            <p><strong>Input : </strong>headA = [10, 20, 30, 40], headB = [15, 40]<br>
+              <strong>Output: </strong>Intersection node 40<br>
+              <strong>Output Explanation : </strong>Both lists intersect at node with value 40. headA have 3 node before
+              intersect node and headB have 1 node before intersect node that is 40.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center"><b>Example - 3</b></div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
-                headA = [1, 9, 1, 2, 4], headB = [3, 2, 4]
-              </p>
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center"><b>Example - 3</b></div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text"><br>
+              headA = [1, 9, 1, 2, 4], headB = [3, 2, 4]
+            </p>
 
-              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">Intersection node is 2
-              </p>
-            </div>
+            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">Intersection node is 2
+            </p>
           </div>
-
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 4</b></div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"><br>
-                headA = [3, 6, 9, 15, 30], headB = [10, 15, 30]
-              </p>
-
-              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">Intersection node is 15</p>
-            </div>
-          </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                      <div class="card-header text-center"><b>Example - 3</b></div>
-                      <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                        <p class="card-text">Enter a number</p>
-                        <p style="margin-top: -20px;" class="card-text">85</p>
-                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                        <p class="card-text">85 is odd number.</p>
-                      </div>
-                    </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+        <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+          <div class="card-header text-center "><b>Example - 4</b></div>
+          <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+            <p class="card-text"><br>
+              headA = [3, 6, 9, 15, 30], headB = [10, 15, 30]
+            </p>
+
+            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+            <p class="card-text">Intersection node is 15</p>
+          </div>
+        </div>
+        </div>
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+      <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Intersection Point in Y-Shaped Linked-List(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>In this approach, we compare every node in the first list with every node in the second list to check if they reference the same memory location. It is the simplest and most intuitive way to solve the problem, although inefficient.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Traverse each node of the second linked list.
+            </li>
+            <li>For every node in the second list, traverse the first linked list.
+            </li>
+            <li>If a node in the second list matches a node in the first list, return the matching node as the intersection point.
+            </li>
+            <li>If no intersection is found after the traversal, return null.
+            </li>
+        </ul> 
+        <p><b>Note:</b>You can take any List as OuterList and other List as InnerList.</p>       
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	<span class="keyword">public</span> ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=<span class="keyword">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>IntersectionPointInTwoLinkedLists &lbrace;
+	
+	<span class="keyword">public static </span>ListNode getIntersectionPointBruteForce(ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>,ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>)
+	&lbrace;
+		ListNode temp1=<span class="keyword1"><span class="keyword1">head</span>2</span>;
+		<span class="keyword">while</span>(temp1!=<span class="keyword">null</span>)
+		&lbrace;
+			ListNode temp2=<span class="keyword1"><span class="keyword1">head</span>1</span>;
+			<span class="keyword">while</span>(temp2!=<span class="keyword">null</span>)
+			&lbrace;
+				if(temp1==temp2)
+				&lbrace;
+					<span class="keyword">return </span>temp1;
+				&rbrace;
+				temp2=temp2.next;
+			&rbrace;
+			temp1=temp1.next;
+		&rbrace;
+		<span class="keyword">return </span><span class="keyword">null</span>;
+	&rbrace;
+	
+	<span class="keyword">public static void</span> displayList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=<span class="keyword">null</span>)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+			ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>=<span class="keyword">new </span>ListNode(1);
+			ListNode node12=<span class="keyword">new </span>ListNode(2);
+			ListNode node13=<span class="keyword">new </span>ListNode(3);
+			ListNode node14=<span class="keyword">new </span>ListNode(4);
+			ListNode node15=<span class="keyword">new </span>ListNode(5);
+			
+			<span class="keyword1"><span class="keyword1">head</span>1</span>.next=node12;
+			node12.next=node13;
+			node13.next=node14;
+			node14.next=node15;
+			
+			ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>=<span class="keyword">new </span>ListNode(6);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next=<span class="keyword">new </span>ListNode(7);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next.next=node14;	
+			
+			displayList(<span class="keyword1"><span class="keyword1">head</span>1</span>);
+			displayList(<span class="keyword1"><span class="keyword1">head</span>2</span>);
+			
+			ListNode intersectionPoint=getIntersectionPointBruteForce(<span class="keyword1"><span class="keyword1">head</span>1</span>,<span class="keyword1"><span class="keyword1">head</span>2</span>);
+
+			if(intersectionPoint!=<span class="keyword">null</span>)
+			&lbrace;
+			   System<span class="keyword1">.out.</span>println("Intersection Point Found at Node: "+intersectionPoint.data);
+			&rbrace;
+			else
+			&lbrace;
+			   System<span class="keyword1">.out.</span>println("No Intersection Point Found");
+			&rbrace;
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">def </span>get_intersection_point_brute_force(<span class="keyword1">head1</span>, <span class="keyword1">head2</span>):
+    temp1 = <span class="keyword1">head2</span>
+    <span class="keyword">while </span>temp1:
+        temp2 = <span class="keyword1">head1</span>
+        <span class="keyword">while </span>temp2:
+            <span class="keyword">if </span>temp1 == temp2:
+                <span class="variable">return </span>temp1
+            temp2 = temp2.next
+        temp1 = temp1.next
+    <span class="variable">return </span>None
+
+<span class="keyword">def </span>display_list(head):
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(f"&lbrace;temp.data&rbrace; -&gt; ", end="")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword1">head1</span> = ListNode(1)
+node12 = ListNode(2)
+node13 = ListNode(3)
+node14 = ListNode(4)
+node15 = ListNode(5)
+<span class="keyword1">head1</span>.next = node12
+node12.next = node13
+node13.next = node14
+node14.next = node15
+
+<span class="keyword1">head2</span> = ListNode(6)
+<span class="keyword1">head2</span>.next = ListNode(7)
+<span class="keyword1">head2</span>.next.next = node14
+
+display_list(<span class="keyword1">head1</span>)
+display_list(<span class="keyword1">head2</span>)
+
+intersection_point = get_intersection_point_brute_force(<span class="keyword1">head1</span>, <span class="keyword1">head2</span>)
+<span class="keyword">if </span>intersection_point:
+    <span class="variable">print</span>(f"Intersection Point Found at Node: &lbrace;intersection_point.data&rbrace;")
+<span class="keyword">else</span>:
+    <span class="variable">print</span>("No Intersection Point Found")
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+        </code>    
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>One List is Traversed for every Node in other List.
+              </li>
+              <li>If <b>n</b> is the length of the First List and <b>m</b> is the length of Second List,then the time complexity is O(n * m).</li>
+                <li>The Overall Time Complexity is: <b>O(n * m)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No Extra Space is used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Intersection Point in Y-Shaped Linked-List(Hashing Approach).</h4>
+          <h5>Intuition:</h5>
+          <p>Store all the nodes of one linked list in a hash set. Then, traverse the second list and check for the first occurrence of a node already present in the hash set. This node will be the intersection point.
+          </p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Traverse the first linked list and store each node in a hash set.
+            </li>
+            <li>Traverse the second linked list and check if a node exists in the hash set.
+            </li>
+            <li>If a common node is found, return it as the intersection point.
+            </li>
+            <li>If no intersection is found, return null.</li>
+        </ul>        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashSet;
+
+<span class="keyword">class </span>ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	<span class="keyword">public</span> ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=<span class="keyword">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>IntersectionPointInTwoLinkedLists &lbrace;
+	
+	<span class="keyword">public static </span>ListNode getIntersectionPointHasing(ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>,ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>)
+	&lbrace;
+		HashSet&lt;ListNode&gt; visitedNodes=<span class="keyword">new </span>HashSet&lt;&gt;();
+		ListNode temp1=<span class="keyword1"><span class="keyword1">head</span>1</span>;
+		<span class="keyword">while</span>(temp1!=<span class="keyword">null</span>)
+		&lbrace;
+			visitedNodes.add(temp1);
+			temp1=temp1.next;
+		&rbrace;
+		
+		ListNode temp2=<span class="keyword1"><span class="keyword1">head</span>2</span>;
+		<span class="keyword">while</span>(temp2!=<span class="keyword">null</span>)
+		&lbrace;
+			if(visitedNodes.contains(temp2))
+			&lbrace;
+				<span class="keyword">return </span>temp2;
+			&rbrace;
+			temp2=temp2.next;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword">null</span>;
+	&rbrace;
+	
+	<span class="keyword">public static </span>void displayList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=<span class="keyword">null</span>)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+	&rbrace;
+
+	<span class="keyword">public static </span>void main(String[] args) &lbrace;
+			ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>=<span class="keyword">new </span>ListNode(1);
+			ListNode node12=<span class="keyword">new </span>ListNode(2);
+			ListNode node13=<span class="keyword">new </span>ListNode(3);
+			ListNode node14=<span class="keyword">new </span>ListNode(4);
+			ListNode node15=<span class="keyword">new </span>ListNode(5);
+			
+			<span class="keyword1"><span class="keyword1">head</span>1</span>.next=node12;
+			node12.next=node13;
+			node13.next=node14;
+			node14.next=node15;
+			
+			ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>=<span class="keyword">new </span>ListNode(6);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next=<span class="keyword">new </span>ListNode(7);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next.next=node14;	
+			
+			displayList(<span class="keyword1"><span class="keyword1">head</span>1</span>);
+			displayList(<span class="keyword1"><span class="keyword1">head</span>2</span>);
+
+      ListNode intersectionPoint=getIntersectionPointHasing(head1,head2);
+
+			if(intersectionPoint!=<span class="keyword">null</span>)
+			&lbrace;
+			   System<span class="keyword1">.out.</span>println("Intersection Point Found at Node: "+intersectionPoint.data);
+			&rbrace;
+			else
+			&lbrace;
+			   System<span class="keyword1">.out.</span>println("No Intersection Point Found");
+			&rbrace;
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">def </span>get_intersection_point_hashing(<span class="keyword1">head1</span>, <span class="keyword1">head2</span>):
+    visited_nodes = set()
+    temp1 = <span class="keyword1">head1</span>
+    <span class="keyword">while </span>temp1:
+        visited_nodes.add(temp1)
+        temp1 = temp1.next
+
+    temp2 = <span class="keyword1">head2</span>
+    <span class="keyword">while </span>temp2:
+        <span class="keyword">if </span>temp2 in visited_nodes:
+            <span class="variable">return </span>temp2
+        temp2 = temp2.next
+    <span class="variable">return </span>None
+
+<span class="keyword">def </span>display_list(head):
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(f"&lbrace;temp.data&rbrace; -&gt; ", end="")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword1">head1</span> = ListNode(1)
+node12 = ListNode(2)
+node13 = ListNode(3)
+node14 = ListNode(4)
+node15 = ListNode(5)
+<span class="keyword1">head1</span>.next = node12
+node12.next = node13
+node13.next = node14
+node14.next = node15
+
+<span class="keyword1">head2</span> = ListNode(6)
+<span class="keyword1">head2</span>.next = ListNode(7)
+<span class="keyword1">head2</span>.next.next = node14 
+
+display_list(<span class="keyword1">head1</span>)
+display_list(<span class="keyword1">head2</span>)
+
+intersection_point = get_intersection_point_hashing(<span class="keyword1">head1</span>, <span class="keyword1">head2</span>)
+<span class="keyword">if </span>intersection_point:
+    <span class="variable">print</span>(f"Intersection Point Found at Node: &lbrace;intersection_point.data&rbrace;")
+<span class="keyword">else</span>:
+    <span class="variable">print</span>("No Intersection Point Found")
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+        </code>  
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Both the lists are traversed once.</li>
+              <li>If <b>n</b> is the length of the first list and <b>m</b> is the length of second list.</li>
+                <li>The Overall Time Complexity is: <b>O(n + m)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The hash set stores nodes of the first list, which requires O(n) space.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+      <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Intersection Point in Y-Shaped Linked-List(Length Difference).</h4>
+          <h5>Intuition:</h5>
+          <p>If two lists intersect, their common part must be preceded by unequal lengths in the initial parts of the lists. Align the starting points of both lists by skipping extra nodes in the longer list. Then, traverse both lists together to find the intersection point.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Calculate the lengths of both linked lists.
+            </li>
+            <li>Find the difference in lengths.
+            </li>
+            <li>Skip the extra nodes in the longer list by the length difference.
+            </li>
+            <li>Traverse both lists together until a common node is found.
+            </li>
+            <li>Return the intersection node, or null if no intersection is found.
+            </li>
+        </ul>       
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	<span class="keyword">public</span> ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=<span class="keyword">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>IntersectionPointInTwoLinkedLists &lbrace;
+	
+	<span class="keyword">private static </span><span class="keyword">int </span>getLength(ListNode <span class="keyword1">head</span>)<span class="comment">//Helper Method</span>
+	&lbrace;
+		<span class="keyword">int </span>count=0;
+		<span class="keyword">while</span>(<span class="keyword1">head</span>!=<span class="keyword">null</span>)
+		&lbrace;
+			count++;
+			<span class="keyword1">head</span>=<span class="keyword1">head</span>.next;
+		&rbrace;
+		<span class="keyword">return </span>count;
+	&rbrace;
+	
+	<span class="keyword">private static </span>ListNode getIntersectionPoint(ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>,ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>,<span class="keyword">int </span>diff)<span class="comment">//Helper Method</span>
+	&lbrace;
+		ListNode temp1=<span class="keyword1"><span class="keyword1">head</span>1</span>;
+		ListNode temp2=<span class="keyword1"><span class="keyword1">head</span>2</span>;
+		
+		<span class="keyword">while</span>(diff&gt;0)
+		&lbrace;
+			temp2=temp2.next;
+			diff--;
+		&rbrace;
+		
+		<span class="keyword">while</span>(temp1!=<span class="keyword">null</span> && temp2!=<span class="keyword">null</span>)
+		&lbrace;
+			if(temp1==temp2)
+			&lbrace;
+				<span class="keyword">return </span>temp1;
+			&rbrace;
+			temp1=temp1.next;
+			temp2=temp2.next;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword">null</span>;
+		
+	&rbrace;
+	<span class="keyword">public static </span>ListNode getIntersectionPointUsingNodesCount(ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>,ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>)
+	&lbrace;
+		<span class="keyword">int </span>len1=getLength(<span class="keyword1"><span class="keyword1">head</span>1</span>);
+		<span class="keyword">int </span>len2=getLength(<span class="keyword1"><span class="keyword1">head</span>2</span>);
+		
+		if(len1&lt;len2)<span class="comment">//list2 is bigger in length</span>
+		&lbrace;
+			<span class="keyword">return </span>getIntersectionPoint(<span class="keyword1"><span class="keyword1">head</span>1</span>,<span class="keyword1"><span class="keyword1">head</span>2</span>,len2-len1);
+		&rbrace;
+		else<span class="comment">//list1 is bigger or equal size</span>
+		&lbrace;
+			<span class="keyword">return </span>getIntersectionPoint(<span class="keyword1"><span class="keyword1">head</span>2</span>,<span class="keyword1"><span class="keyword1">head</span>1</span>,len1-len2);
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">public static void</span> displayList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=<span class="keyword">null</span>)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+	&rbrace;
+
+	<span class="keyword">public static </span>void main(String[] args) &lbrace;
+			ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>=<span class="keyword">new </span>ListNode(1);
+			ListNode node12=<span class="keyword">new </span>ListNode(2);
+			ListNode node13=<span class="keyword">new </span>ListNode(3);
+			ListNode node14=<span class="keyword">new </span>ListNode(4);
+			ListNode node15=<span class="keyword">new </span>ListNode(5);
+			
+			<span class="keyword1"><span class="keyword1">head</span>1</span>.next=node12;
+			node12.next=node13;
+			node13.next=node14;
+			node14.next=node15;
+			
+			ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>=<span class="keyword">new </span>ListNode(6);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next=<span class="keyword">new </span>ListNode(7);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next.next=node14;	
+			
+			displayList(<span class="keyword1"><span class="keyword1">head</span>1</span>);
+			displayList(<span class="keyword1"><span class="keyword1">head</span>2</span>);
+
+      ListNode intersectionPoint = getIntersectionPointUsingNodesCount(head1,head2);
+
+			if(intersectionPoint!=<span class="keyword">null</span>)
+			&lbrace;
+			   System<span class="keyword1">.out.</span>println("Intersection Point Found at Node: "+intersectionPoint.data);
+			&rbrace;
+			else
+			&lbrace;
+			   System<span class="keyword1">.out.</span>println("No Intersection Point Found");
+			&rbrace;
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">def </span>get_length(head):
+    count = 0
+    <span class="keyword">while </span>head:
+        count += 1
+        head = head.next
+    <span class="variable">return </span>count
+
+<span class="keyword">def </span>get_intersection_point_using_nodes_count(<span class="keyword1">head1</span>, <span class="keyword1">head2</span>):
+    len1 = get_length(<span class="keyword1">head1</span>)
+    len2 = get_length(<span class="keyword1">head2</span>)
+
+    temp1 = <span class="keyword1">head1</span>
+    temp2 = <span class="keyword1">head2</span>
+
+    <span class="comment"># Align the longer list to the same starting position as the shorter list</span>
+    <span class="keyword">if </span>len1 &gt; len2:
+        for _ in range(len1 - len2):
+            temp1 = temp1.next
+    <span class="keyword">else</span>:
+        for _ in range(len2 - len1):
+            temp2 = temp2.next
+
+    <span class="comment"># Find the intersection point</span>
+    <span class="keyword">while </span>temp1 and temp2:
+        <span class="keyword">if </span>temp1 == temp2:
+            <span class="variable">return </span>temp1
+        temp1 = temp1.next
+        temp2 = temp2.next
+
+    <span class="variable">return </span>None
+
+<span class="keyword">def </span>display_list(head):
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(f"&lbrace;temp.data&rbrace; -&gt; ", end="")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword1">head1</span> = ListNode(1)
+node12 = ListNode(2)
+node13 = ListNode(3)
+node14 = ListNode(4)
+node15 = ListNode(5)
+<span class="keyword1">head1</span>.next = node12
+node12.next = node13
+node13.next = node14
+node14.next = node15
+
+<span class="keyword1">head2</span> = ListNode(6)
+<span class="keyword1">head2</span>.next = ListNode(7)
+<span class="keyword1">head2</span>.next.next = node14 
+
+display_list(<span class="keyword1">head1</span>)
+display_list(<span class="keyword1">head2</span>)
+
+intersection_point = get_intersection_point_using_nodes_count(<span class="keyword1">head1</span>, <span class="keyword1">head2</span>)
+<span class="keyword">if </span>intersection_point:
+    <span class="variable">print</span>(f"Intersection Point Found at Node: &lbrace;intersection_point.data&rbrace;")
+<span class="keyword">else</span>:
+    <span class="variable">print</span>("No Intersection Point Found")
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+        </code>   
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+              <li>If <b>n</b> is the length of the First List and <b>m</b> is the length of Second List.</li>
+              <li>Calculating Lengths takes O(n+m).
+              </li>
+              <li>Traversing the aligned lists takes another O(n+m).</li>
+                <li>The Overall Time Complexity is: <b>O(n + m)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No Extra Space is used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach3-->
+
+      <div *ngIf="elementId2=='approach4'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Intersection Point in Y-Shaped Linked-List(Length Difference).</h4>
+          <h5>Intuition:</h5>
+          <p>If the two lists intersect, they must have a common tail from the intersection point onwards. By traversing both lists alternately (switching heads when reaching the end), we effectively align the two pointers by making their traversals equal in length.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize two pointers at the heads of both linked lists.
+            </li>
+            <li>Traverse both lists simultaneously.
+            </li>
+            <li>When a pointer reaches the end of a list, redirect it to the head of the other list.
+            </li>
+            <li>Continue until both pointers meet at the intersection node or reach null.
+            </li>
+            <li>Return the intersection node if found; otherwise, return null.
+            </li>
+        </ul>       
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	<span class="keyword">public</span> ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=<span class="keyword">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>IntersectionPointInTwoLinkedLists &lbrace;
+	
+	<span class="keyword">public static </span>ListNode getIntersectionPointOptimal(ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>,ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>)
+	&lbrace;
+		ListNode temp1=<span class="keyword1"><span class="keyword1">head</span>1</span>;
+		ListNode temp2=<span class="keyword1"><span class="keyword1">head</span>2</span>;
+		
+		if(<span class="keyword1"><span class="keyword1">head</span>1</span>==<span class="keyword">null</span> || <span class="keyword1"><span class="keyword1">head</span>2</span>==<span class="keyword">null</span>)
+		&lbrace;
+			<span class="keyword">return </span><span class="keyword">null</span>;
+		&rbrace;
+		
+		<span class="keyword">while</span>(temp1!=temp2)
+		&lbrace;
+			temp1=temp1!=<span class="keyword">null</span>?temp1.next:<span class="keyword1"><span class="keyword1">head</span>2</span>;
+			temp2=temp2!=<span class="keyword">null</span>?temp2.next:<span class="keyword1"><span class="keyword1">head</span>1</span>;
+		&rbrace;
+		
+		<span class="keyword">return </span>temp1;
+	&rbrace;
+	
+	<span class="keyword">public static </span>void displayList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=<span class="keyword">null</span>)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+			ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>=<span class="keyword">new </span>ListNode(1);
+			ListNode node12=<span class="keyword">new </span>ListNode(2);
+			ListNode node13=<span class="keyword">new </span>ListNode(3);
+			ListNode node14=<span class="keyword">new </span>ListNode(4);
+			ListNode node15=<span class="keyword">new </span>ListNode(5);
+			
+			<span class="keyword1"><span class="keyword1">head</span>1</span>.next=node12;
+			node12.next=node13;
+			node13.next=node14;
+			node14.next=node15;
+			
+			ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>=<span class="keyword">new </span>ListNode(6);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next=<span class="keyword">new </span>ListNode(7);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next.next=node14;	
+			
+			displayList(<span class="keyword1"><span class="keyword1">head</span>1</span>);
+			displayList(<span class="keyword1"><span class="keyword1">head</span>2</span>);
+
+      ListNode intersectionPoint = getIntersectionPointOptimal(head1,head2);
+
+			if(intersectionPoint!=<span class="keyword">null</span>)
+			&lbrace;
+			   System<span class="keyword1">.out.</span>println("Intersection Point Found at Node: "+intersectionPoint.data);
+			&rbrace;
+			else
+			&lbrace;
+		           System<span class="keyword1">.out.</span>println("No Intersection Point Found");
+			&rbrace;
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">def </span>get_intersection_point_optimal(<span class="keyword1">head1</span>, <span class="keyword1">head2</span>):
+    temp1 = <span class="keyword1">head1</span>
+    temp2 = <span class="keyword1">head2</span>
+
+    <span class="keyword">if </span>not <span class="keyword1">head1</span> or not <span class="keyword1">head2</span>:
+        <span class="variable">return </span>None
+
+    <span class="keyword">while </span>temp1 != temp2:
+        temp1 = temp1.next <span class="keyword">if </span>temp1 <span class="keyword">else</span> <span class="keyword1">head2</span>
+        temp2 = temp2.next <span class="keyword">if </span>temp2 <span class="keyword">else</span> <span class="keyword1">head1</span>
+
+    <span class="variable">return </span>temp1
+
+<span class="keyword">def </span>display_list(head):
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(f"&lbrace;temp.data&rbrace; -&gt; ", end="")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword1">head1</span> = ListNode(1)
+node12 = ListNode(2)
+node13 = ListNode(3)
+node14 = ListNode(4)
+node15 = ListNode(5)
+<span class="keyword1">head1</span>.next = node12
+node12.next = node13
+node13.next = node14
+node14.next = node15
+
+<span class="keyword1">head2</span> = ListNode(6)
+<span class="keyword1">head2</span>.next = ListNode(7)
+<span class="keyword1">head2</span>.next.next = node14 
+
+display_list(<span class="keyword1">head1</span>)
+display_list(<span class="keyword1">head2</span>)
+
+intersection_point = get_intersection_point_optimal(<span class="keyword1">head1</span>, <span class="keyword1">head2</span>)
+<span class="keyword">if </span>intersection_point:
+    <span class="variable">print</span>(f"Intersection Point Found at Node: &lbrace;intersection_point.data&rbrace;")
+<span class="keyword">else</span>:
+    <span class="variable">print</span>("No Intersection Point Found")
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+          </code>   
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+              <li>If <b>n</b> is the length of the First List and <b>m</b> is the length of Second List.</li>
+              <li>Calculating Lengths takes O(n+m).
+              </li>
+              <li>Each pointer traverses at most n + m nodes (combined length of both lists), making the time complexity O(n + m).</li>
+                <li>The Overall Time Complexity is: <b>O(n + m)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No Extra Space is used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach4-->
+
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">class</span> ListNode
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	<span class="keyword">public</span> ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=<span class="keyword">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>IntersectionPointInTwoLinkedLists &lbrace;
+	
+	<span class="keyword">public static </span>ListNode getIntersectionPointOptimal(ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>,ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>)
+	&lbrace;
+		ListNode temp1=<span class="keyword1"><span class="keyword1">head</span>1</span>;
+		ListNode temp2=<span class="keyword1"><span class="keyword1">head</span>2</span>;
+		
+		if(<span class="keyword1"><span class="keyword1">head</span>1</span>==<span class="keyword">null</span> || <span class="keyword1"><span class="keyword1">head</span>2</span>==<span class="keyword">null</span>)
+		&lbrace;
+			<span class="keyword">return </span><span class="keyword">null</span>;
+		&rbrace;
+		
+		<span class="keyword">while</span>(temp1!=temp2)
+		&lbrace;
+			temp1=temp1!=<span class="keyword">null</span>?temp1.next:<span class="keyword1"><span class="keyword1">head</span>2</span>;
+			temp2=temp2!=<span class="keyword">null</span>?temp2.next:<span class="keyword1"><span class="keyword1">head</span>1</span>;
+		&rbrace;
+		
+		<span class="keyword">return </span>temp1;
+	&rbrace;
+	
+	<span class="keyword">public static </span>void displayList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=<span class="keyword">null</span>)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("<span class="keyword">null</span>");
+	&rbrace;
+
+	<span class="keyword">public static void</span> main(String[] args) &lbrace;
+			ListNode <span class="keyword1"><span class="keyword1">head</span>1</span>=<span class="keyword">new </span>ListNode(1);
+			ListNode node12=<span class="keyword">new </span>ListNode(2);
+			ListNode node13=<span class="keyword">new </span>ListNode(3);
+			ListNode node14=<span class="keyword">new </span>ListNode(4);
+			ListNode node15=<span class="keyword">new </span>ListNode(5);
+			
+			<span class="keyword1"><span class="keyword1">head</span>1</span>.next=node12;
+			node12.next=node13;
+			node13.next=node14;
+			node14.next=node15;
+			
+			ListNode <span class="keyword1"><span class="keyword1">head</span>2</span>=<span class="keyword">new </span>ListNode(6);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next=<span class="keyword">new </span>ListNode(7);
+			<span class="keyword1"><span class="keyword1">head</span>2</span>.next.next=node14;	
+			
+			displayList(<span class="keyword1"><span class="keyword1">head</span>1</span>);
+			displayList(<span class="keyword1"><span class="keyword1">head</span>2</span>);
+
+      ListNode intersectionPoint = getIntersectionPointOptimal(head1,head2);
+
+			if(intersectionPoint!=<span class="keyword">null</span>)
+			&lbrace;
+			   System<span class="keyword1">.out.</span>println("Intersection Point Found at Node: "+intersectionPoint.data);
+			&rbrace;
+			else
+			&lbrace;
+		           System<span class="keyword1">.out.</span>println("No Intersection Point Found");
+			&rbrace;
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output:</span>
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+6 -&gt; 7 -&gt; 4 -&gt; 5 -&gt; null
+Intersection Point Found at Node: 4
+        </code>
+    </pre>
+    </div>
+  </div>
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

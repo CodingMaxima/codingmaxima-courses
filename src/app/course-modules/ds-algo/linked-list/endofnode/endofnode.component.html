@@ -1,25 +1,25 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Nth Node from End of Linked-List</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div> 
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Nth Node from End of Linked-List</h1>
-            <div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Remove Nth Node From End of Linked-List</h1>
+        <div>
               <span class="company-tag">Netflix</span>
               <span class="company-tag">Salesforce</span>
               <span class="company-tag">Pinterest</span>
@@ -28,54 +28,56 @@
               <span class="company-tag">Spotify</span>
               <span class="company-tag">VMware</span>
               <span class="company-tag">Goldman Sachs</span>
-            </div>
-            <br>
-            <p>You are given a linked list where each node contains a value and a pointer to the next node. Your task is
-              to remove the nth node from the end of the list and return the modified list.
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            Design a solution to accurately remove the N-th node from the end of a singly linked list while handling edge cases such as  N exceeding the list length or N being equal to the total number of nodes.Then Return the head of the Modified Linked-List.
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in each linked list is in the range [1, 30].</li>
+            <li>Each node contains a single digit: 0 ≤ Node.val ≤ 100</li>
+            <li>After removing the nth node from the end, the structure of the list (connections between nodes) should remain intact.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <pre>
+              1 -> 2 -> 3 -> <b>4</b>
+                    
+              1 -> 2 -> 3
+            </pre>
+            <p><strong>Input : </strong>list = [1, 2, 3, 4], n = 1<br>
+              <strong>Output: </strong>[1, 2, 3]<br>
+              <strong>Output Explanation : </strong>The linked list has 4 nodes: 1 -> 2 -> 3 -> 4.
+              We need to remove the 1st node from the end, which is 4.
+              After removal, the list becomes: 1 -> 2 -> 3.
             </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <pre>
-                1 -> 2 -> 3 -> <b>4</b>
-                      
-                1 -> 2 -> 3
-              </pre>
-              <p><strong>Input : </strong>list = [1, 2, 3, 4], n = 1<br>
-                <strong>Output : </strong>[1, 2, 3]<br>
-                <strong>Explanation : </strong>The linked list has 4 nodes: 1 -> 2 -> 3 -> 4.
-                We need to remove the 1st node from the end, which is 4.
-                After removal, the list becomes: 1 -> 2 -> 3 .
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <pre>
-                <b>1</b> -> 2 -> 3 -> 4 -> 5
-                      
-                2 -> 3 -> 4 -> 5
-              </pre>
-              <p><strong>Input : </strong>list = [1, 2, 3, 4, 5], n = 5<br>
-                <strong>Output : </strong>[2, 3, 4, 5]<br>
-                <strong>Explanation : </strong>The linked list has 5 nodes: 1 -> 2 -> 3 -> 4 -> 5.
-                We need to remove the 5th node from the end, which is 1 (the head).
-                After removal, the list becomes: 2 -> 3 -> 4 -> 5.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of nodes in each linked list is in the range [1, 30].</li>
-              <li>Each node contains a single digit: 0 ≤ Node.val ≤ 100</li>
-              <li>After removing the nth node from the end, the structure of the list (connections between nodes) should remain intact.</li>
-            </ul>
-
-
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <pre>
+              <b>1</b> -> 2 -> 3 -> 4 -> 5
+                    
+              2 -> 3 -> 4 -> 5
+            </pre>
+            <p><strong>Input : </strong>list = [1, 2, 3, 4, 5], n = 5<br>
+              <strong>Output: </strong>[2, 3, 4, 5]<br>
+              <strong>Output Explanation : </strong>The linked list has 5 nodes: 1 -> 2 -> 3 -> 4 -> 5.
+              We need to remove the 5th node from the end, which is 1 (the head).
+              After removal, the list becomes: 2 -> 3 -> 4 -> 5.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -97,34 +99,579 @@
             <div class="card-body">
               <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
               <p class="card-text"><br>
-                list = [1, 2, 3, 4, 5], n = 1
+                list = [1, 2, 3, 4, 5], n = 6
               </p>
 
               <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
               <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">[1, 2, 3, 4]</p>
+              <p class="card-text">[1, 2, 3, 4,5]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                      <div class="card-header text-center"><b>Example - 3</b></div>
-                      <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                        <p class="card-text">Enter a number</p>
-                        <p style="margin-top: -20px;" class="card-text">85</p>
-                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                        <p class="card-text">85 is odd number.</p>
-                      </div>
-                    </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Remove Nth Node From End of LinkedList.(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The brute force approach calculates the total length of the linked list in a single traversal. Using this length, it identifies the target node’s position by subtracting 
+          N from the total length. A second traversal is performed to reach the node just before the target, and its reference is updated to skip the target node.</p> 
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize length = 0 and traverse the list to calculate its length.</li>
+            <li>If N is greater than length, return the head as no removal is possible.</li>
+            <li>If N == length, return head.next to remove the head node.</li>
+            <li>Calculate the target position as length - N.</li>
+            <li>Traverse the list to the node just before the target node.</li>
+            <li>Update the next reference of the current node to skip the target node.</li>
+            <li>Return the updated head.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode
+&lbrace;
+	int data;
+	ListNode next;
+	
+	ListNode(int data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>NthNodeFromEnd
+&lbrace;
+
+	<span class="keyword">public static </span>ListNode RemoveNthNodeFromEndBruteForce(ListNode <span class="keyword1">head</span>,int N) 
+	&lbrace;
+		<span class="keyword">if</span>(<span class="keyword1">head</span>==null)
+			<span class="keyword">return </span>null;
+
+		int length=0;
+		
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			length++;
+			temp=temp.next;
+		&rbrace;
+		
+		<span class="keyword">if</span>(N&gt;length)
+		&lbrace;
+			System.err.println("N is greater than length of linkedlist...");
+			<span class="keyword">return </span><span class="keyword1">head</span>;
+		&rbrace;
+		
+		<span class="keyword">if</span>(length==N)
+		&lbrace;
+			<span class="keyword">return </span><span class="keyword1">head</span>.next;
+		&rbrace;
+		
+		int target=length-N;
+		temp=<span class="keyword1">head</span>;
+		
+		<span class="keyword">while</span>(target&gt;1)
+		&lbrace;
+			temp=temp.next;
+			target--;
+		&rbrace;
+		
+		<span class="keyword">if</span>(temp!=null && temp.next!=null)
+		&lbrace;
+			temp.next=temp.next.next;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword1">head</span>;
+	&rbrace;
+
+	<span class="keyword">public static </span>ListNode createList(int[] nums)
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode temp=dummy;
+		
+		<span class="keyword">for</span>(int num:nums)
+		&lbrace;
+			temp.next=new ListNode(num);
+			temp=temp.next;
+		&rbrace;
+		
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static void</span> printList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("null");
+	&rbrace;
+	
+	<span class="keyword">public static </span>void main(String args[])
+	&lbrace;
+		int[] list= &lbrace;1,2,3,4,5&rbrace;;
+		ListNode <span class="keyword1">head</span>=createList(list);
+		System<span class="keyword1">.out.</span>println("Original List is: ");
+		printList(<span class="keyword1">head</span>);
+		
+		System<span class="keyword1">.out.</span>println("After Removal of Node From End : ");
+		ListNode newHead=RemoveNthNodeFromEndBruteForce(<span class="keyword1">head</span>,4);
+		printList(newHead);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Orginal List is: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+After Removal of Node From End : 
+1 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">class </span>NthNodeFromEnd:
+    
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>remove_nth_node_from_end_brute_force(<span class="keyword1">head</span>, n):
+        <span class="keyword">if </span><span class="variable">not </span><span class="keyword1">head</span>:
+            <span class="variable">return </span>None
+        
+        length = 0
+        temp = <span class="keyword1">head</span>
+        <span class="variable">while </span>temp:
+            length += 1
+            temp = temp.next
+        
+        <span class="keyword">if </span>n &gt; length:
+            <span class="variable">print</span>("N is greater than the length of the linked list...")
+            <span class="variable">return </span><span class="keyword1">head</span>
+        
+        <span class="keyword">if </span>length == n:
+            <span class="variable">return </span><span class="keyword1">head</span>.next
+        
+        target = length - n
+        temp = <span class="keyword1">head</span>
+        <span class="variable">while </span>target &gt; 1:
+            temp = temp.next
+            target -= 1
+        
+        <span class="keyword">if </span>temp and temp.next:
+            temp.next = temp.next.next
+        
+        <span class="variable">return </span><span class="keyword1">head</span>
+    
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>create_list(nums):
+        dummy = ListNode(0)
+        temp = dummy
+        <span class="keyword">for </span>num <span class="variable">in </span>nums:
+            temp.next = ListNode(num)
+            temp = temp.next
+        <span class="variable">return </span>dummy.next
+    
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>display_list(<span class="keyword1">head</span>):
+        temp = <span class="keyword1">head</span>
+        <span class="variable">while </span>temp:
+            <span class="variable">print</span>(temp.data, end=" -&gt; ")
+            temp = temp.next
+        <span class="variable">print</span>("null")
+
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    nums = [1, 2, 3, 4, 5]
+    <span class="keyword1">head</span> = NthNodeFromEnd.create_list(nums)
+    
+    <span class="variable">print</span>("Original List:")
+    NthNodeFromEnd.display_list(<span class="keyword1">head</span>)
+    
+    <span class="variable">print</span>("\n After Removal:")
+    new_<span class="keyword1">head</span> = NthNodeFromEnd.remove_nth_node_from_end_brute_force(<span class="keyword1">head</span>, 4)
+    NthNodeFromEnd.display_list(new_<span class="keyword1">head</span>)
+    
+
+<span class="output">Output: </span>
+Orginal List: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+After Removal: 
+1 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+        </code>      
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Firts traversal to calculate the length takes O(L), where L is the length of the linkedlist.</li>
+               <li>Second traversal to locate the target node takes O(L)</li>
+                <li>The Overall Time Complexity is: <b>O(L+L) ~= O(L)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Only a few variables (length,temp..) are used.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Remove Nth Node From End of LinkedList.(Optimal Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The optimal approach uses two pointers, fast and slow. The fast pointer is moved N steps ahead, creating a gap of 
+            N nodes between the two pointers. Both pointers then move one step at a time until fast reaches the end of the list. At this point, the slow pointer is just before the target node, enabling a direct removal.</p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize two pointers, fast and slow, both pointing to the head.</li>
+            <li>Move the fast pointer N steps forward.</li>
+            <li>If fast becomes null after the move, return head.next to remove the head node.</li>
+            <li>Traverse the list with both pointers until fast.next is null.</li>
+            <li>Update the next reference of the slow pointer to skip the target node.</li>
+            <li>Return the updated head.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode
+&lbrace;
+	int data;
+	ListNode next;
+	
+	ListNode(int data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>NthNodeFromEnd
+&lbrace;
+
+	<span class="keyword">public static </span>ListNode RemoveNthNodeFromEndOptimal(ListNode <span class="keyword1">head</span>,int N)
+	&lbrace;
+		ListNode slowPtr=<span class="keyword1">head</span>;
+		ListNode fastPtr=<span class="keyword1">head</span>;
+		
+		<span class="keyword">for</span>(int i=0;i&lt;N;i++)
+		&lbrace;
+			fastPtr=fastPtr.next;
+		&rbrace;
+		
+		<span class="keyword">if</span>(fastPtr==null)
+		&lbrace;
+			<span class="keyword">return </span><span class="keyword1">head</span>.next;
+		&rbrace;
+		
+		<span class="keyword">while</span>(fastPtr.next!=null)
+		&lbrace;
+			slowPtr=slowPtr.next;
+			fastPtr=fastPtr.next;
+		&rbrace;
+		
+		slowPtr.next=slowPtr.next.next;
+		<span class="keyword">return </span><span class="keyword1">head</span>;
+	&rbrace;
+	
+	<span class="keyword">public static </span>ListNode createList(int[] nums)
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode temp=dummy;
+		
+		<span class="keyword">for</span>(int num:nums)
+		&lbrace;
+			temp.next=new ListNode(num);
+			temp=temp.next;
+		&rbrace;
+		
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static </span>void printList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("null");
+	&rbrace;
+	
+	<span class="keyword">public static void</span> main(String args[])
+	&lbrace;
+		int[] list= &lbrace;1,2,3,4,5&rbrace;;
+		ListNode <span class="keyword1">head</span>=createList(list);
+		System<span class="keyword1">.out.</span>println("Original List is: ");
+		printList(<span class="keyword1">head</span>);
+		
+		System<span class="keyword1">.out.</span>println("After Removal of Node from End: ");
+		ListNode newHead=RemoveNthNodeFromEndOptimal(<span class="keyword1">head</span>,4);
+		printList(newHead);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Orginal List is: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+After Removal of Node From End : 
+1 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">class </span>NthNodeFromEnd:
+    
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>remove_nth_node_from_end_optimal(<span class="keyword1">head</span>, n):
+        slow_ptr = <span class="keyword1">head</span>
+        fast_ptr = <span class="keyword1">head</span>
+        
+        <span class="keyword">for </span>_ <span class="variable">in </span>range(n):
+            <span class="keyword">if </span><span class="variable">not </span>fast_ptr:
+                <span class="variable">return </span><span class="keyword1">head</span>
+            fast_ptr = fast_ptr.next
+        
+        <span class="keyword">if </span><span class="variable">not </span>fast_ptr:
+            <span class="variable">return </span><span class="keyword1">head</span>.next
+        
+        <span class="variable">while </span>fast_ptr.next:
+            slow_ptr = slow_ptr.next
+            fast_ptr = fast_ptr.next
+        
+        slow_ptr.next = slow_ptr.next.next
+        <span class="variable">return </span><span class="keyword1">head</span>
+    
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>create_list(nums):
+        dummy = ListNode(0)
+        temp = dummy
+        <span class="keyword">for </span>num <span class="variable">in </span>nums:
+            temp.next = ListNode(num)
+            temp = temp.next
+        <span class="variable">return </span>dummy.next
+    
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>display_list(<span class="keyword1">head</span>):
+        temp = <span class="keyword1">head</span>
+        <span class="variable">while </span>temp:
+            <span class="variable">print</span>(temp.data, end=" -&gt; ")
+            temp = temp.next
+        <span class="variable">print</span>("null")
+
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    nums = [1, 2, 3, 4, 5]
+    <span class="keyword1">head</span> = NthNodeFromEnd.create_list(nums)
+    
+    <span class="variable">print</span>("Original List:")
+    NthNodeFromEnd.display_list(<span class="keyword1">head</span>)
+    
+    <span class="variable">print</span>("\n After Removal:")
+    new_<span class="keyword1">head</span> = NthNodeFromEnd.remove_nth_node_from_end_optimal(<span class="keyword1">head</span>, 4)
+    NthNodeFromEnd.display_list(new_<span class="keyword1">head</span>)
+
+
+<span class="output">Output: </span>
+Orginal List: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+After Removal: 
+1 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+        </code>     
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+              <li>The fast pointer moves N steps initially i.e O(N),where N is the Nth Node.</li>
+              <li>Both pointers traverse the remaning part of the list together takes O(L-N), where L is the length of the list.</li>
+              <li>The Overall Time Complexity is: <b>O(N + (L-N)) = O(L).</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Only uses two pointers fastPtr and slowPtr.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b></li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of two-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode
+&lbrace;
+	int data;
+	ListNode next;
+	
+	ListNode(int data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>NthNodeFromEnd
+&lbrace;
+
+	<span class="keyword">public static </span>ListNode RemoveNthNodeFromEndOptimal(ListNode <span class="keyword1">head</span>,int N)
+	&lbrace;
+		ListNode slowPtr=<span class="keyword1">head</span>;
+		ListNode fastPtr=<span class="keyword1">head</span>;
+		
+		<span class="keyword">for</span>(int i=0;i&lt;N;i++)
+		&lbrace;
+			fastPtr=fastPtr.next;
+		&rbrace;
+		
+		<span class="keyword">if</span>(fastPtr==null)
+		&lbrace;
+			<span class="keyword">return </span><span class="keyword1">head</span>.next;
+		&rbrace;
+		
+		<span class="keyword">while</span>(fastPtr.next!=null)
+		&lbrace;
+			slowPtr=slowPtr.next;
+			fastPtr=fastPtr.next;
+		&rbrace;
+		
+		slowPtr.next=slowPtr.next.next;
+		<span class="keyword">return </span><span class="keyword1">head</span>;
+	&rbrace;
+	
+	<span class="keyword">public static </span>ListNode createList(int[] nums)
+	&lbrace;
+		ListNode dummy=new ListNode(0);
+		ListNode temp=dummy;
+		
+		<span class="keyword">for</span>(int num:nums)
+		&lbrace;
+			temp.next=new ListNode(num);
+			temp=temp.next;
+		&rbrace;
+		
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">public static </span>void printList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>println("null");
+	&rbrace;
+	
+	<span class="keyword">public static void</span> main(String args[])
+	&lbrace;
+		int[] list= &lbrace;1,2,3,4,5&rbrace;;
+		ListNode <span class="keyword1">head</span>=createList(list);
+		System<span class="keyword1">.out.</span>println("Original List is: ");
+		printList(<span class="keyword1">head</span>);
+		
+		System<span class="keyword1">.out.</span>println("After Removal of Node from End: ");
+		ListNode newHead=RemoveNthNodeFromEndOptimal(<span class="keyword1">head</span>,4);
+		printList(newHead);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Orginal List is: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+
+After Removal of Node From End : 
+1 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null
+        </code>
+    </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
