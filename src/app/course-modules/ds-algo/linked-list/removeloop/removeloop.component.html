@@ -1,85 +1,90 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Remove Loop in Linked-List</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
-  </div>
+  </div>  
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Remove Loop in Linked List</h1>
-            <div>
-              <span class="company-tag">Cisco</span>
-              <span class="company-tag">Palantir</span>
-              <span class="company-tag">Dropbox</span>
-              <span class="company-tag">Quora</span>
-              <span class="company-tag">Reddit</span>
-              <span class="company-tag">Snap Inc.</span>
-              <span class="company-tag">PayPal</span>
-              <span class="company-tag">Lyft</span>
-            </div>            
-            <br> 
-            <p>You are given a linked list that may potentially contain a loop. Your task is to write a function that
-              detects the presence of a loop and then removes it if found. A loop in a linked list occurs when a node's
-              next pointer points back to a previous node, creating a cycle. The function should ensure that after the
-              removal of the loop, the linked list remains a valid singly linked list without any cycles, and it should
-              return the head of the modified list.
-            </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <pre>
-                8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2
-                                    ^         |
-                                    |_________|
-              </pre>
-              <p><strong>Input : </strong>list = [8, 7, 6, 5, 4, 3, 2], pos = 5<br>
-                <strong>Output : </strong>[8, 7, 6, 5, 4, 3, 2]<br>
-                <strong>Explanation : </strong>Linked List: 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 6 (points back to node 6
-                from ending node 2). For the procedure detect the loop, adjust pointers to remove the loop. After
-                removal, the list should become 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <pre>
-                4 -> 3 -> 2 -> 1
-                ^              |
-                |______________|
-              </pre>
-              <p><strong>Input : </strong>list = [4, 3, 2, 1], pos = 1<br>
-                <strong>Output : </strong>[4, 3, 2, 1]<br>
-                <strong>Explanation : </strong>Linked List: 4 -> 3 -> 2 -> 1 -> 4 (points back to node 4 from ending
-                node 1), For this the procedure is to detect the loop, adjust pointers to remove the loop. and give back
-                the head of the linked list without any loop if there any. After removal, the list should become 4 -> 3
-                -> 2 -> 1.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of nodes in each linked list is in the range [0, 10^4].</li>
-              <li>Each node contains a single digit: -10^5 ≤ Node.val ≤ 10^5</li>
-              <li>It should handle the edge case like no loop is present.</li>
-              <li>The solution should aim to detect and remove the loop in linear time O(n) and use constant space O(1).
-              </li>
-            </ul>
-          </div>
-        </div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Remove Loop in Linked-List.</h1>
+        <div>
+          <span class="company-tag">Cisco</span>
+          <span class="company-tag">Palantir</span>
+          <span class="company-tag">Dropbox</span>
+          <span class="company-tag">Quora</span>
+          <span class="company-tag">Reddit</span>
+          <span class="company-tag">Snap Inc.</span>
+          <span class="company-tag">PayPal</span>
+          <span class="company-tag">Lyft</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+            You are given a linked list that may potentially contain a loop. Your task is to write a function that
+            detects the presence of a loop and then removes it if found. A loop in a linked list occurs when a node's
+            next pointer points back to a previous node, creating a cycle. The function should ensure that after the
+            removal of the loop, the linked list remains a valid singly linked list without any cycles, and it should
+            return the head of the modified list.
+          </p>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in each linked list is in the range [0, 10^4].</li>
+            <li>Each node contains a single digit: -10^5 ≤ Node.val ≤ 10^5</li>
+            <li>It should handle the edge case like no loop is present.</li>
+            <li>The solution should aim to detect and remove the loop in linear time O(n) and use constant space O(1).
+            </li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <pre>
+              8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2
+                                  ^         |
+                                  |_________|
+            </pre>
+            <p><strong>Input : </strong>list = [8, 7, 6, 5, 4, 3, 2], pos = 5<br>
+              <strong>Output: </strong>[8, 7, 6, 5, 4, 3, 2]<br>
+              <strong>Output Explanation : </strong>Linked List: 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 6 (points back to node 6
+              from ending node 2). For the procedure detect the loop, adjust pointers to remove the loop. After
+              removal, the list should become 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2.
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <pre>
+              4 -> 3 -> 2 -> 1
+              ^              |
+              |______________|
+            </pre>
+            <p><strong>Input : </strong>list = [4, 3, 2, 1], pos = 1<br>
+              <strong>Output: </strong>[4, 3, 2, 1]<br>
+              <strong>Output Explanation : </strong>Linked List: 4 -> 3 -> 2 -> 1 -> 4 (points back to node 4 from ending
+              node 1), For this the procedure is to detect the loop, adjust pointers to remove the loop. and give back
+              the head of the linked list without any loop if there any. After removal, the list should become 4 -> 3
+              -> 2 -> 1.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -109,26 +114,584 @@
               <p class="card-text">[10, 20, 30, 40, 50]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                      <div class="card-header text-center"><b>Example - 3</b></div>
-                      <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                        <p class="card-text">Enter a number</p>
-                        <p style="margin-top: -20px;" class="card-text">85</p>
-                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                        <p class="card-text">85 is odd number.</p>
-                      </div>
-                    </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Remove Loop in Linked-List.</h4>
+          <h5>Intuition:</h5>
+          <p>In a linked list, each node should be visited only once in a traversal. If a node is visited multiple times during traversal, it means there is a loop in the list.
+          Use a data structure (set or HashSet) to track visited nodes. If a node is revisited, we know we’ve encountered a loop, and we can remove it by adjusting the next pointer of the previous node.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize an empty set to store visited nodes.</li>
+            <li>Start traversing the linked list from the head.</li>
+            <li>For each node:</li>
+            <li>If the node is already in the set, it means we’ve encountered the loop. Break the loop by setting the next pointer of the previous node to None.</li>
+            <li>Otherwise, add the current node to the set and move to the next node.</li>
+            <li>If traversal completes without revisiting a node, there’s no loop.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashSet;
+
+<span class="keyword">class</span> ListNode &lbrace;
+    int data;
+    ListNode next;
+    
+    ListNode(int data) &lbrace;
+        this.data = data;
+        this.next = null;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>RemoveLoopInLinkedList &lbrace;
+	
+	<span class="keyword">private static void </span>displayList(ListNode head)
+	&lbrace;
+		ListNode temp=head;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System.out.print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System.out.println("null");
+	&rbrace;
+	
+	<span class="keyword">private static void </span>removeLoopBruteForce(ListNode head)
+	&lbrace;
+		ListNode temp=head;
+		ListNode prev=null;
+		
+		HashSet&lt;ListNode&gt; visitedNodes=new HashSet&lt;&gt;();
+		
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			<span class="keyword">if</span>(visitedNodes.contains(temp))
+			&lbrace;
+				prev.next=null;
+				<span class="keyword">return</span>;
+			&rbrace;
+			<span class="keyword">else</span>
+			&lbrace;
+				visitedNodes.add(temp);
+				prev=temp;
+				temp=temp.next;
+			&rbrace;
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		ListNode head=new ListNode(8);
+		ListNode node2=new ListNode(7);
+		ListNode node3=new ListNode(6);
+		ListNode node4=new ListNode(5);
+		ListNode node5=new ListNode(4);
+		ListNode node6=new ListNode(3);
+		ListNode node7=new ListNode(2);
+		
+		head.next=node2;
+		node2.next=node3;
+		node3.next=node4;
+		node4.next=node5;
+		node5.next=node6;
+		node6.next=node7;
+		node7.next=node5;
+		
+		removeLoopBruteForce(head);
+		displayList(head);
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+8 -&gt; 7 -&gt; 6 -&gt; 5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.next = None
+
+<span class="keyword">def </span>display_list(head):
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(f"&lbrace;temp.data&rbrace; -&gt; ", end="")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword">def </span>remove_loop_brute_force(head):
+    temp = head
+    prev = None
+
+    visited_nodes = set()
+
+    <span class="keyword">while </span>temp:
+        <span class="keyword">if </span>temp in visited_nodes:
+            prev.next = None
+            <span class="variable">return</span>
+        <span class="keyword">else</span>:
+            visited_nodes.add(temp)
+            prev = temp
+            temp = temp.next
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    <span class="comment"># Create nodes</span>
+    head = ListNode(8)
+    node2 = ListNode(7)
+    node3 = ListNode(6)
+    node4 = ListNode(5)
+    node5 = ListNode(4)
+    node6 = ListNode(3)
+    node7 = ListNode(2)
+
+    <span class="comment"># Connect nodes to form a linked list with a loop</span>
+    head.next = node2
+    node2.next = node3
+    node3.next = node4
+    node4.next = node5
+    node5.next = node6
+    node6.next = node7
+    node7.next = node5  <span class="comment"># Creates a loop</span>
+
+    <span class="comment"># Remove loop using brute force method</span>
+    remove_loop_brute_force(head)
+
+    <span class="comment"># Display the list</span>
+    display_list(head)
+
+
+<span class="output">Output: </span>
+8 -&gt; 7 -&gt; 6 -&gt; 5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; null
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Each Node is visited Exactly Once.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Used Set to store the visited Nodes.</li>
+                <li>The Overall Space Complexity is: O(n).</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Remove Loop in Linked-List.</h4>
+          <h5>Intuition:</h5>
+          <p>If there is a loop in the linked list, a slow pointer (moving 1 step at a time) and a fast pointer (moving 2 steps at a time) will eventually meet within the loop.<br>
+            Once the loop is detected, resetting one pointer to the head and moving both pointers one step at a time will find the loop's starting point. At this point, the loop can be removed.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>
+                <strong>Detect the Loop:</strong>
+                <ul>
+                    <li>Initialize two pointers: slow and fast. Both start at the head of the linked list.</li>
+                    <li>Move slow by 1 step and fast by 2 steps in each iteration.</li>
+                    <li>If slow and fast meet, a loop is detected. If fast or fast.next becomes None, there’s no loop.</li>
+                </ul>
+            </li>
+            <li>
+                <strong>Find the Loop’s Starting Point:</strong>
+                <ul>
+                    <li>Reset the slow pointer to the head of the list.</li>
+                    <li>Keep moving both slow and fast one step at a time.</li>
+                    <li>The point where they meet is the start of the loop.</li>
+                </ul>
+            </li>
+            <li>
+                <strong>Remove the Loop:</strong>
+                <ul>
+                    <li>Traverse the loop using one pointer until the pointer’s next points to the loop’s starting node.</li>
+                    <li>Set the next pointer of the last node in the loop to None.</li>
+                </ul>
+            </li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode &lbrace;
+    int data;
+    ListNode next;
+
+    ListNode(int data) &lbrace;
+        this.data = data;
+        this.next = null;
+    &rbrace;
+&rbrace;
+
+
+<span class="keyword">public class </span>RemoveLoopInLinkedList &lbrace;
+	
+	<span class="keyword">private static void </span>displayList(ListNode head)
+	&lbrace;
+		ListNode temp=head;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System.out.print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System.out.println("null");
+	&rbrace;
+
+	<span class="keyword">private static void </span>detectAndRemoveLoop(ListNode head) &lbrace;
+
+        <span class="comment">// If list is empty or has only one node</span>
+      	<span class="comment">// without loop</span>
+        <span class="keyword">if</span> (head == null || head.next == null)
+            <span class="keyword">return</span>;
+        
+        ListNode slow = head, fast = head;
+        
+        <span class="comment">// Move slow and fast 1 and 2 steps</span>
+        <span class="comment">// ahead respectively.</span>
+        slow = slow.next;
+        fast = fast.next.next;
+        
+        <span class="comment">// Search for loop using slow and fast pointers</span>
+        <span class="keyword">while</span> (fast != null && fast.next != null) &lbrace;
+            <span class="keyword">if</span> (slow == fast)
+                <span class="keyword">break</span>;
+
+            slow = slow.next;
+            fast = fast.next.next;
+        &rbrace;
+
+        <span class="comment">// If loop exists </span>
+        <span class="keyword">if</span> (slow == fast) &lbrace;
+            slow = head;
+            <span class="keyword">if</span> (slow != fast) &lbrace;
+                <span class="keyword">while</span> (slow.next != fast.next) &lbrace;
+                    slow = slow.next;
+                    fast = fast.next;
+                &rbrace;
+              
+                <span class="comment">// since fast-&gt;next is the looping point </span>
+                <span class="comment">// remove loop </span>
+                  fast.next = null; 
+            &rbrace;
+              <span class="comment">// This case is added if fast and slow</span>
+               <span class="comment">// pointer meet at first position. </span>
+            <span class="keyword">else</span> &lbrace;
+                <span class="keyword">while</span>(fast.next != slow) &lbrace;
+                    fast = fast.next;
+                &rbrace;
+                fast.next = null;
+            &rbrace;
+        &rbrace;
+    &rbrace;
+
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		ListNode head=new ListNode(8);
+		ListNode node2=new ListNode(7);
+		ListNode node3=new ListNode(6);
+		ListNode node4=new ListNode(5);
+		ListNode node5=new ListNode(4);
+		ListNode node6=new ListNode(3);
+		ListNode node7=new ListNode(2);
+		
+		head.next=node2;
+		node2.next=node3;
+		node3.next=node4;
+		node4.next=node5;
+		node5.next=node6;
+		node6.next=node7;
+		node7.next=node5;
+		
+		detectAndRemoveLoop(head);
+		displayList(head);
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+8 -&gt; 7 -&gt; 6 -&gt; 5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.next = None
+
+<span class="keyword">def </span>display_list(head):
+    temp = head
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(f"&lbrace;temp.data&rbrace; -&gt; ", end="")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword">def </span>detect_and_remove_loop(head):
+    <span class="keyword">if </span>not head or not head.next:
+        <span class="variable">return</span>
+
+    slow, fast = head, head
+
+    <span class="comment"># Move slow and fast 1 and 2 steps ahead respectively</span>
+    slow = slow.next
+    fast = fast.next.next
+
+    <span class="comment"># Search for loop using slow and fast pointers</span>
+    <span class="keyword">while </span>fast and fast.next:
+        <span class="keyword">if </span>slow == fast:
+            break
+
+        slow = slow.next
+        fast = fast.next.next
+
+    <span class="comment"># If loop exists</span>
+    <span class="keyword">if </span>slow == fast:
+        slow = head
+        <span class="keyword">if </span>slow != fast:
+            <span class="keyword">while </span>slow.next != fast.next:
+                slow = slow.next
+                fast = fast.next
+
+            <span class="comment"># Remove loop</span>
+            fast.next = None
+        <span class="keyword">else</span>:
+            <span class="comment"># If slow and fast meet at the head</span>
+            <span class="keyword">while </span>fast.next != slow:
+                fast = fast.next
+            fast.next = None
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    <span class="comment"># Create nodes</span>
+    head = ListNode(8)
+    node2 = ListNode(7)
+    node3 = ListNode(6)
+    node4 = ListNode(5)
+    node5 = ListNode(4)
+    node6 = ListNode(3)
+    node7 = ListNode(2)
+
+    <span class="comment"># Connect nodes to form a linked list with a loop</span>
+    head.next = node2
+    node2.next = node3
+    node3.next = node4
+    node4.next = node5
+    node5.next = node6
+    node6.next = node7
+    node7.next = node5  <span class="comment"># Creates a loop</span>
+
+    <span class="comment"># Detect and remove loop</span>
+    detect_and_remove_loop(head)
+
+    <span class="comment"># Display the list</span>
+    display_list(head)
+
+
+
+<span class="output">Output: </span>
+8 -&gt; 7 -&gt; 6 -&gt; 5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; null
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li> Detecting the loop and finding its starting point both require traversing the list.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No extra datastructure is used.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">class</span> ListNode &lbrace;
+    int data;
+    ListNode next;
+
+    ListNode(int data) &lbrace;
+        this.data = data;
+        this.next = null;
+    &rbrace;
+&rbrace;
+
+
+<span class="keyword">public class </span>RemoveLoopInLinkedList &lbrace;
+	
+	<span class="keyword">private static void </span>displayList(ListNode head)
+	&lbrace;
+		ListNode temp=head;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System.out.print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System.out.println("null");
+	&rbrace;
+
+	<span class="keyword">private static void </span>detectAndRemoveLoop(ListNode head) &lbrace;
+
+        <span class="comment">// If list is empty or has only one node</span>
+      	<span class="comment">// without loop</span>
+        <span class="keyword">if</span> (head == null || head.next == null)
+            <span class="keyword">return</span>;
+        
+        ListNode slow = head, fast = head;
+        
+        <span class="comment">// Move slow and fast 1 and 2 steps</span>
+        <span class="comment">// ahead respectively.</span>
+        slow = slow.next;
+        fast = fast.next.next;
+        
+        <span class="comment">// Search for loop using slow and fast pointers</span>
+        <span class="keyword">while</span> (fast != null && fast.next != null) &lbrace;
+            <span class="keyword">if</span> (slow == fast)
+                <span class="keyword">break</span>;
+
+            slow = slow.next;
+            fast = fast.next.next;
+        &rbrace;
+
+        <span class="comment">// If loop exists </span>
+        <span class="keyword">if</span> (slow == fast) &lbrace;
+            slow = head;
+            <span class="keyword">if</span> (slow != fast) &lbrace;
+                <span class="keyword">while</span> (slow.next != fast.next) &lbrace;
+                    slow = slow.next;
+                    fast = fast.next;
+                &rbrace;
+              
+                <span class="comment">// since fast-&gt;next is the looping point </span>
+                <span class="comment">// remove loop </span>
+                  fast.next = null; 
+            &rbrace;
+              <span class="comment">// This case is added if fast and slow</span>
+               <span class="comment">// pointer meet at first position. </span>
+            <span class="keyword">else</span> &lbrace;
+                <span class="keyword">while</span>(fast.next != slow) &lbrace;
+                    fast = fast.next;
+                &rbrace;
+                fast.next = null;
+            &rbrace;
+        &rbrace;
+    &rbrace;
+
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		ListNode head=new ListNode(8);
+		ListNode node2=new ListNode(7);
+		ListNode node3=new ListNode(6);
+		ListNode node4=new ListNode(5);
+		ListNode node5=new ListNode(4);
+		ListNode node6=new ListNode(3);
+		ListNode node7=new ListNode(2);
+		
+		head.next=node2;
+		node2.next=node3;
+		node3.next=node4;
+		node4.next=node5;
+		node5.next=node6;
+		node6.next=node7;
+		node7.next=node5;
+		
+		detectAndRemoveLoop(head);
+		displayList(head);
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+8 -&gt; 7 -&gt; 6 -&gt; 5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; null
+        </code>
+      </pre>
+    </div>
+  </div>
+  
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

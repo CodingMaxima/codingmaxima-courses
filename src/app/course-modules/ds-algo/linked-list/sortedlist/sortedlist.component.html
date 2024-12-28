@@ -1,72 +1,75 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Remove Duplicate Elements from Sorted Linked-List</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
-  </div> 
+  </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Remove Duplicate Elements from Sorted Linked-List</h1>
-            <div>
-              <span class="company-tag">IBM</span>
-              <span class="company-tag">Intel</span>
-              <span class="company-tag">Cisco</span>
-              <span class="company-tag">HP</span>
-              <span class="company-tag">Dell</span>
-              <span class="company-tag">SAP</span>
-              <span class="company-tag">Qualcomm</span>
-              <span class="company-tag">Square</span>
-          </div>          
-            <br>
-            <p>Given a linked list where the elements are sorted in ascending order, create a function that removes all
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Remove Duplicates from Sorted Linked-List</h1>
+        <div>
+          <span class="company-tag">IBM</span>
+          <span class="company-tag">Intel</span>
+          <span class="company-tag">Cisco</span>
+          <span class="company-tag">HP</span>
+          <span class="company-tag">Dell</span>
+          <span class="company-tag">SAP</span>
+          <span class="company-tag">Qualcomm</span>
+          <span class="company-tag">Square</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>
+              Given a linked list where the elements are sorted in ascending order, create a function that removes all
               duplicate elements so that each element appears only one time. The function should return the head of the
               updated list.
+          </p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in each linked list is in the range [0, 300].</li>
+            <li>Each node contains a single digit: -100 ≤ Node.val ≤ 100</li>
+            <li>After removing the duplicate elements, the returned list should retain its sorted order.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>list = [1, 1, 2, 3, 3]<br>
+              <strong>Output: </strong>[1, 2, 3]<br>
+              <strong>Output Explanation : </strong>The linked list is sorted: 1 -> 1 -> 2 -> 3 -> 3.
+              We need to remove the duplicates: 1 (duplicate) and 3 (duplicate).
+              After removing the duplicates, the list becomes: 1 -> 2 -> 3.
             </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>list = [1, 1, 2, 3, 3]<br>
-                <strong>Output : </strong>[1, 2, 3]<br>
-                <strong>Explanation : </strong>The linked list is sorted: 1 -> 1 -> 2 -> 3 -> 3.
-                We need to remove the duplicates: 1 (duplicate) and 3 (duplicate).
-                After removing the duplicates, the list becomes: 1 -> 2 -> 3.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>list = [1, 1, 1, 1, 1]<br>
-                <strong>Output : </strong>[1]<br>
-                <strong>Explanation : </strong>The linked list is sorted: 1 -> 1 -> 1 -> 1 -> 1.
-                We need to remove all duplicates: 1 (duplicates).
-                After removing the duplicates, the list becomes: 1.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of nodes in each linked list is in the range [0, 300].</li>
-              <li>Each node contains a single digit: -100 ≤ Node.val ≤ 100</li>
-              <li>After removing the duplicate elements, the returned list should retain its sorted order.</li>
-            </ul>
-
-
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>list = [1, 1, 1, 1, 1]<br>
+              <strong>Output: </strong>[1]<br>
+              <strong>Output Explanation : </strong>The linked list is sorted: 1 -> 1 -> 1 -> 1 -> 1.
+              We need to remove all duplicates: 1 (duplicates).
+              After removing the duplicates, the list becomes: 1.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -96,26 +99,507 @@
               <p class="card-text">[1, 2, 3, 4, 5]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                      <div class="card-header text-center"><b>Example - 3</b></div>
-                      <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                        <p class="card-text">Enter a number</p>
-                        <p style="margin-top: -20px;" class="card-text">85</p>
-                        <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                        <p class="card-text">85 is odd number.</p>
-                      </div>
-                    </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Remove Duplicates from Sorted Linked-List(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Use a set to track seen values. If a value is not in the set, add it to a new linked list. This ensures that only unique elements are included.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Declare a Empty HashSet and dummy LinkedList.</li>
+            <li>Traverse the list and in each iteration:
+            </li>
+            <li>Check whether the current node's data is present in the set(HashSet)</li>
+            <li>If Not then add to the HashSet, and create a new node with the current node's data and add it to linkedlist.</li>
+            <li>If already Present , then move forward.</li>
+            <li>Repeat this until end of the linkedlist.</li>
+        </ul>        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashSet;
+
+<span class="keyword">class</span> ListNode 
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>RemoveDuplicatesInSortedList &lbrace;
+	
+	<span class="keyword">private static </span>ListNode removeDuplicatesFromSortedListBruteForce(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		HashSet&lt;Integer&gt; hs=<span class="keyword">new </span>HashSet&lt;&gt;();
+		ListNode dummy=<span class="keyword">new </span>ListNode(0);
+		ListNode temp=dummy;
+		ListNode current=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(current!=null)
+		&lbrace;
+			<span class="keyword">if</span>(!hs.contains(current.data))
+			&lbrace;
+				hs.add(current.data);
+				temp.next=<span class="keyword">new </span>ListNode(current.data);
+				temp=temp.next;
+			&rbrace;
+			current=current.next;
+		&rbrace;
+		
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+
+	<span class="keyword">private static </span>ListNode createList(int[] nums)
+	&lbrace;
+		ListNode dummy=<span class="keyword">new </span>ListNode(0);
+		ListNode temp=dummy;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>num:nums)
+		&lbrace;
+			temp.next=<span class="keyword">new </span>ListNode(num);
+			temp=temp.next;
+		&rbrace;
+		
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">private static void</span> displayList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>print("null");
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] arr= &lbrace;1,2,2,3,4,5,5,6,7,7&rbrace;;
+		ListNode <span class="keyword1">head</span>=createList(arr);
+		System<span class="keyword1">.out.</span>println("Original List is: ");
+		displayList(<span class="keyword1">head</span>);
+		
+		ListNode newHead=removeDuplicatesFromSortedListBruteForce(<span class="keyword1">head</span>);
+		System<span class="keyword1">.out.</span>println("After Removal: ");
+		displayList(newHead);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original List is: 
+1 -&gt; 2 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; 7 -&gt; null
+After Removal: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">def </span>remove_duplicates_brute_force(<span class="keyword1">head</span>):
+    seen = set()
+    dummy = ListNode(0)
+    temp = dummy
+    current = <span class="keyword1">head</span>
+
+    <span class="keyword">while </span>current:
+        <span class="keyword">if </span>current.data <span class="keyword">not </span><span class="variable">in </span>seen:
+            seen.add(current.data)
+            temp.next = ListNode(current.data)
+            temp = temp.next
+        current = current.next
+
+    <span class="variable">return </span>dummy.next
+
+<span class="keyword">def </span>create_list(nums):
+    dummy = ListNode(0)
+    temp = dummy
+
+    <span class="variable">for </span>num <span class="variable">in </span>nums:
+        temp.next = ListNode(num)
+        temp = temp.next
+
+    <span class="variable">return </span>dummy.next
+
+<span class="keyword">def </span>display_list(<span class="keyword1">head</span>):
+    temp = <span class="keyword1">head</span>
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(temp.data, end=" -&gt; ")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    arr = [1, 2, 2, 3, 4, 5, 5, 6, 7, 7]
+    <span class="keyword1">head</span> = create_list(arr)
+
+    <span class="variable">print</span>("Original List is:")
+    display_list(<span class="keyword1">head</span>)
+
+    new_<span class="keyword1">head</span>_brute_force = remove_duplicates_brute_force(<span class="keyword1">head</span>)
+    <span class="variable">print</span>("After Removal:")
+    display_list(new_head_brute_force)
+
+
+<span class="output">Output: </span>
+Original List is: 
+1 -&gt; 2 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; 7 -&gt; null
+After Removal: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; null
+          </code>   
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>One traversal takes O(n),where n is the no of nodes in LinkedList.
+              </li>
+              <li>Adding elements to the set and creating the new linked list are also linear operations since each value is handled once.
+              </li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Additional space for the set to store unique values, proportional to the number of unique elements in the list.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Remove Duplicate Elements from Sorted Linked-List(Optimal Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Leverage the fact that the input list is sorted. If consecutive nodes have the same value, skip the duplicate by updating the next pointer.
+          </p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a temp pointer which initially points to head of LinkedList.</li>
+            <li>Start Traversing from head till temp's next is null(effectively till last but one node).</li>
+            <li>Compare the adjacent Nodes data i.e if temp's data and temp's next data is same , then change the temp's next to temp's next next.</li>
+            <li>If not same , then move forward.</li>
+            <li>Return the head.</li>
+        </ul>        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode 
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>RemoveDuplicatesInSortedList &lbrace;
+	
+	<span class="keyword">private static </span>ListNode removeDuplicatesFromSortedListOptimal(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null && temp.next!=null)
+		&lbrace;
+			<span class="keyword">if</span>(temp.data==temp.next.data)
+			&lbrace;
+				temp.next=temp.next.next;
+			&rbrace;
+			else
+			&lbrace;
+			temp=temp.next;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span><span class="keyword1">head</span>;
+	&rbrace;
+
+	<span class="keyword">private static </span>ListNode createList(int[] nums)
+	&lbrace;
+		ListNode dummy=<span class="keyword">new </span>ListNode(0);
+		ListNode temp=dummy;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>num:nums)
+		&lbrace;
+			temp.next=<span class="keyword">new </span>ListNode(num);
+			temp=temp.next;
+		&rbrace;
+		
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">private static void</span> displayList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>print("null");
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] arr= &lbrace;1,2,2,3,4,5,5,6,7,7&rbrace;;
+		ListNode <span class="keyword1">head</span>=createList(arr);
+		System<span class="keyword1">.out.</span>println("Original List is: ");
+		displayList(<span class="keyword1">head</span>);
+		
+		ListNode newHead=removeDuplicatesFromSortedListOptimal(<span class="keyword1">head</span>);
+		System<span class="keyword1">.out.</span>println("After Removal: ");
+		displayList(newHead);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original List is: 
+1 -&gt; 2 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; 7 -&gt; null
+After Removal: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; null
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">class </span>ListNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data=0, next=None):
+        self.data = data
+        self.next = next
+
+<span class="keyword">def </span>remove_duplicates_optimal(<span class="keyword1">head</span>):
+    temp = <span class="keyword1">head</span>
+
+    <span class="keyword">while </span>temp and temp.next:
+        <span class="keyword">if </span>temp.data == temp.next.data:
+            temp.next = temp.next.next
+        <span class="keyword">else</span>:
+            temp = temp.next
+
+    <span class="variable">return </span><span class="keyword1">head</span>
+
+<span class="keyword">def </span>create_list(nums):
+    dummy = ListNode(0)
+    temp = dummy
+
+    <span class="variable">for </span>num <span class="variable">in </span>nums:
+        temp.next = ListNode(num)
+        temp = temp.next
+
+    <span class="variable">return </span>dummy.next
+
+<span class="keyword">def </span>display_list(<span class="keyword1">head</span>):
+    temp = <span class="keyword1">head</span>
+    <span class="keyword">while </span>temp:
+        <span class="variable">print</span>(temp.data, end=" -&gt; ")
+        temp = temp.next
+    <span class="variable">print</span>("null")
+
+<span class="keyword">if </span>__name__ == <span class="comment">"__main__"</span>:
+    arr = [1, 2, 2, 3, 4, 5, 5, 6, 7, 7]
+    <span class="keyword1">head</span> = create_list(arr)
+
+    <span class="variable">print</span>("Original List is:")
+    display_list(<span class="keyword1">head</span>)
+
+    new_<span class="keyword1">head</span>_optimal = remove_duplicates_optimal(<span class="keyword1">head</span>)
+    <span class="variable">print</span>("After Removal:")
+    display_list(new_head_optimal)
+
+
+
+<span class="output">Output: </span>
+Original List is: 
+1 -&gt; 2 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; 7 -&gt; null
+After Removal: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; null
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+               <li>Single traversal of the list takes O(n).
+              </li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>In-place removal of duplicates without using extra memory.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class</span> ListNode 
+&lbrace;
+	<span class="keyword">int </span>data;
+	ListNode next;
+	
+	ListNode(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.next=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>RemoveDuplicatesInSortedList &lbrace;
+	
+	<span class="keyword">private static </span>ListNode removeDuplicatesFromSortedListOptimal(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null && temp.next!=null)
+		&lbrace;
+			<span class="keyword">if</span>(temp.data==temp.next.data)
+			&lbrace;
+				temp.next=temp.next.next;
+			&rbrace;
+			else
+			&lbrace;
+			temp=temp.next;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span><span class="keyword1">head</span>;
+	&rbrace;
+
+	<span class="keyword">private static </span>ListNode createList(int[] nums)
+	&lbrace;
+		ListNode dummy=<span class="keyword">new </span>ListNode(0);
+		ListNode temp=dummy;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>num:nums)
+		&lbrace;
+			temp.next=<span class="keyword">new </span>ListNode(num);
+			temp=temp.next;
+		&rbrace;
+		
+		<span class="keyword">return </span>dummy.next;
+	&rbrace;
+	
+	<span class="keyword">private static void</span> displayList(ListNode <span class="keyword1">head</span>)
+	&lbrace;
+		ListNode temp=<span class="keyword1">head</span>;
+		<span class="keyword">while</span>(temp!=null)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(temp.data+" -&gt; ");
+			temp=temp.next;
+		&rbrace;
+		System<span class="keyword1">.out.</span>print("null");
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] arr= &lbrace;1,2,2,3,4,5,5,6,7,7&rbrace;;
+		ListNode <span class="keyword1">head</span>=createList(arr);
+		System<span class="keyword1">.out.</span>println("Original List is: ");
+		displayList(<span class="keyword1">head</span>);
+		
+		ListNode newHead=removeDuplicatesFromSortedListOptimal(<span class="keyword1">head</span>);
+		System<span class="keyword1">.out.</span>println("After Removal: ");
+		displayList(newHead);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original List is: 
+1 -&gt; 2 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; 7 -&gt; null
+After Removal: 
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; null
+        </code>
+    </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
