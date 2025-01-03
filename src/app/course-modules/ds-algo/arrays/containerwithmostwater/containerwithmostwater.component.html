@@ -1,24 +1,24 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Container With Most Water</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Container With Most Water</h1>
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Container With Most Water</h1>
             <div>
               <span class="company-tag">Netflix</span>
               <span class="company-tag">Salesforce</span>
@@ -30,90 +30,369 @@
               <span class="company-tag">Snap Inc.</span>
               <span class="company-tag">Pinterest</span>
               <span class="company-tag">Dropbox</span>
-            </div>
+            </div><!--close of company-tags-->
             <br>
-            <p>Given an array of non-negative integers representing the heights of vertical lines at each position, your
-              task is to find two lines that, together with the x-axis, form a container such that it contains the
-              maximum amount of water. The container's width is determined by the difference in indices of the selected
-              lines, while its height is determined by the minimum height of the two lines.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>Height = [1, 8, 6, 2, 5, 4, 8, 3, 7]<br>
-                <strong>Output : </strong>49<br>
-                <strong>Explanation : </strong>Maximum area is achieved by selecting lines at positions 1 and 8. Width =
-                8 - 1 = 7, Min Height = 7. Maximum area = 7 * 7 = 49.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong> Height = [4, 3, 2, 1, 4]<br>
-                <strong>Output : </strong>16<br>
-                <strong>Explanation : </strong>Maximum area is achieved by selecting lines at positions 1 and 5. Width =
-                5 - 1 = 4, Min Height = 4. Maximum area = 4 * 4 = 16.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>An integer N representing the number of points/lines (2 ≤ N ≤ 10^5).</li>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>Given an array of non-negative integers representing the heights of vertical lines at each position, your
+                task is to find two lines that, together with the x-axis, form a container such that it contains the
+                maximum amount of water. The container's width is determined by the difference in indices of the selected
+                lines, while its height is determined by the minimum height of the two lines.</p>
+            </section><!--problem statement section-->
+    
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                <li>An integer N representing the number of points/lines (2 ≤ N ≤ 10^5).</li>
               <li>An array a[] of size N representing the heights of the vertical lines (1 ≤ ai ≤ 10^4).</li>
-            </ul>
-
-
-          </div>
-        </div>
-
-        <!-- Starting of examples-->
-        <div class="card-group">
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center"><b>Example - 3</b></div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"> Array element :<br>
-                Height = [1, 1, 1, 1, 1]
-              </p>
-
-              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">4</p>
-            </div>
-          </div>
-
-          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-            <div class="card-header text-center "><b>Example - 4</b></div>
-            <div class="card-body">
-              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-              <p class="card-text"> Array element :<br>
-                Height = [1, 2, 1]
-              </p>
-
-              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">2</p>
-            </div>
-          </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
+              </ul>
+            </section><!--constraints section-->
+    
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>Height = [1, 8, 6, 2, 5, 4, 8, 3, 7]<br>
+                  <strong>Output: </strong>49<br>
+                  <strong>Output Explanation : </strong>Maximum area is achieved by selecting lines at positions 1 and 8. Width =
+                  8 - 1 = 7, Min Height = 7. Maximum area = 7 * 7 = 49.
+                </p>
               </div>
-            </div> -->
-        </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+    
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>Height = [4, 3, 2, 1, 4]<br>
+                  <strong>Output: </strong>16<br>
+                  <strong>Output Explanation : </strong>Maximum area is achieved by selecting lines at positions 1 and 5. Width =
+                  5 - 1 = 4, Min Height = 4. Maximum area = 4 * 4 = 16.
+                </p>
+              </div>
+            </section><!--examples-->
+    
+            <div class="card-group">
+              <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center"><b>Example - 3</b></div>
+                <div class="card-body">
+                  <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                  <p class="card-text"> Array element :<br>
+                    Height = [1, 1, 1, 1, 1]
+                  </p>
+    
+                  <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                  <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                  <p class="card-text">4</p>
+                </div>
+              </div>
+    
+              <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center "><b>Example - 4</b></div>
+                <div class="card-body">
+                  <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                  <p class="card-text"> Array element :<br>
+                    Height = [1, 2, 1]
+                  </p>
+    
+                  <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                  <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                  <p class="card-text">2</p>
+                </div>
+              </div>
+            </div>
+    
+          </div><!--closing of card-body-->
+        </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find the Area of the Container With Most Water(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The idea is to consider every possible pair of lines (heights) and calculate the container area formed by them. This ensures finding the maximum area, but it involves a lot of redundant calculations.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Initialize maxArea to 0.</li> 
+            <li>Iterate through all pairs of indices using nested loops (i,j).</li> 
+            <li>Calculate the area with formula height*width , where width is (j-i) and height is min(heights[i],heights[j]).</li>
+            <li>Calculate the area as (j-i)*Math.min(heights[i],heights[j]).</li> 
+            <li>Update maxArea with the maximum of its current value and the calculated area.</li> 
+            <li>Return maxArea after completing all iterations.</li> 
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>ContainerWithMostWater &lbrace;
+	
+<span class="keyword">private static <span class="keyword">int </span></span>findMaxAreaContainer(int[] heights)
+&lbrace;
+  <span class="keyword">int </span>maxArea=0;
+  <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;heights.length;i++)
+  &lbrace;
+    <span class="keyword">for</span>(<span class="keyword">int </span>j=i+1;j&lt;heights.length;j++)
+    &lbrace;
+      <span class="keyword">int </span>area=(j-i)*Math.min(heights[i], heights[j]);
+      maxArea=Math.max(maxArea, area);
+    &rbrace;
+  &rbrace;
+  
+  <span class="keyword">return </span>maxArea;
+&rbrace;
+
+<span class="keyword">public static void </span>main(String[] args) &lbrace;
+  int[] heights= &lbrace;1, 5, 4, 3&rbrace;;
+  <span class="keyword">int </span>maxArea=findMaxAreaContainer(heights);
+  System<span class="keyword1">.out.</span>println("Container with Max Area: "+maxArea);
+  
+&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Container with Max Area: 6
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_max_area_container(heights):
+    max_area = 0
+    <span class="keyword">for </span>i in <span class="variable">range</span>(len(heights)):
+        <span class="keyword">for </span>j in <span class="variable">range</span>(i + 1, len(heights)):
+            area = (j - i) * min(heights[i], heights[j])
+            max_area = max(max_area, area)
+    <span class="variable">return </span>max_area
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    heights = [1, 5, 4, 3]
+    max_area = find_max_area_container(heights)
+    <span class="variable">print</span>("Container with Max Area (Brute Force):", max_area)
+
+
+<span class="output">Output: </span>
+Container with Max Area (Brute Force): 6
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Nested loops iterate through all n(n-1)/2 pairs of indices.</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used.</li>
+                <li>The Overall Space Complexity is: <b>O(1).</b></li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find the Area of Container With Most Water (Optimal Approach).</h4>
+          <h5>Intuition:</h5>
+          <p>Start with the widest container and move the pointers inward, choosing the pointer to move based on the smaller height since increasing width is not possible.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize maxArea to 0 and set pointers first to 0 and last to the last index.</li>
+            <li>Whiile first < last:</li>
+            <ul>
+              <li>Calculate the area as (last-first)*Math.min(heights[first],heights[last]).</li>
+              <li>Update maxArea with the maximum of its current value and the calculated area.</li>
+              <li>Move the pointer pointing to the shorter height inward (first++ if heights[first] < heights[last], else last--).</li>
+            </ul>
+            <li>Return the maxArea.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>ContainerWithMostWater &lbrace;
+
+	<span class="keyword">private static <span class="keyword">int </span></span>findMaxAreaContainerOptimal(int[] heights)
+	&lbrace;
+		<span class="keyword">int </span>maxArea=0;
+		<span class="keyword">int </span>first=0;
+		<span class="keyword">int </span>last=heights.length-1;
+		
+		<span class="keyword">while</span>(first&lt;last)
+		&lbrace;
+			maxArea=Math.max(maxArea,((last-first)*Math.min(heights[last],heights[first])));
+			
+			<span class="keyword">if </span>(heights[first] &lt; heights[last]) &lbrace;
+				first+=1;
+			&rbrace;else &lbrace;
+				last-=1;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>maxArea;
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] heights= &lbrace;1, 5, 4, 3&rbrace;;
+		<span class="keyword">int </span>maxArea=findMaxAreaContainerOptimal(heights);
+		System<span class="keyword1">.out.</span>println("Container with Max Area: "+maxArea);
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Container with Max Area: 6
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_max_area_container_optimal(heights):
+    max_area = 0
+    first = 0
+    last = len(heights) - 1
+
+    <span class="keyword">while </span>first &lt; last:
+        max_area = max(max_area, (last - first) * min(heights[first], heights[last]))
+
+        <span class="keyword">if </span>heights[first] &lt; heights[last]:
+            first += 1
+        <span class="keyword">else</span>:
+            last -= 1
+
+    <span class="variable">return </span>max_area
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    heights = [1, 5, 4, 3]
+    max_area_optimal = find_max_area_container_optimal(heights)
+    <span class="variable">print</span>("Container with Max Area (Optimal):", max_area_optimal)
+
+
+<span class="output">Output: </span>
+Container with Max Area (Optimal): 6
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>The two-pointer approach makes a single pass through the array.
+                </li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No Additional Space is used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>ContainerWithMostWater &lbrace;
+
+	<span class="keyword">private static <span class="keyword">int </span></span>findMaxAreaContainerOptimal(int[] heights)
+	&lbrace;
+		<span class="keyword">int </span>maxArea=0;
+		<span class="keyword">int </span>first=0;
+		<span class="keyword">int </span>last=heights.length-1;
+		
+		<span class="keyword">while</span>(first&lt;last)
+		&lbrace;
+			maxArea=Math.max(maxArea,((last-first)*Math.min(heights[last],heights[first])));
+			
+			<span class="keyword">if </span>(heights[first] &lt; heights[last]) &lbrace;
+				first+=1;
+			&rbrace;else &lbrace;
+				last-=1;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>maxArea;
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] heights= &lbrace;1, 5, 4, 3&rbrace;;
+		<span class="keyword">int </span>maxArea=findMaxAreaContainerOptimal(heights);
+		System<span class="keyword1">.out.</span>println("Container with Max Area: "+maxArea);
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Container with Max Area: 6
+        </code>
+    </pre>
+    </div>
+  </div>
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

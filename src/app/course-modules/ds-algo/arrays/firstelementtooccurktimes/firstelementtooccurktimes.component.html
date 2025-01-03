@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">First Element to occur k times</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>First Element to occur k times</h1>
-            <div>
-              <span class="company-tag">Google</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">First Element to Occur K times</h1>
+        <div>
+          <span class="company-tag">Google</span>
               <span class="company-tag">Microsoft</span>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Facebook</span>
@@ -30,43 +30,45 @@
               <span class="company-tag">Oracle</span>
               <span class="company-tag">Uber</span>
               <span class="company-tag">Airbnb</span>
-            </div>
-            <br>
-            <p>Given an array of N integers, you are required to find the first element that occurs at least K number of
-              times in the array.
-              If no such element exists, return a special value or indicate that there is no such element</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [1, 7, 4, 3, 4, 8, 7] , k = 2<br>
-                <strong>Output : </strong>4<br>
-                <strong>Explanation : </strong>In this example, Both 7 and 4 occur 2 times. But 4 is the first that
-                occurs 2 times.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [5, 2, 3, 5, 5, 2, 2, 3, 3] , k = 2<br>
-                <strong>Output : </strong>5<br>
-                <strong>Explanation : </strong> In this example, the first element to occurs exactly 2 times in the
-                array is 5.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The input array 'nums' contains at least one element.</li>
-              <li>The value of k is a positive integer.</li>
-              <li>Each integer in the array 'nums' will be within the range ([-10^9, 10^9]).</li>
-              <li>The length of the array 'nums' can be as large as (10^5), so the solution should be efficient.</li>
-            </ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given an array of N integers, you are required to find the first element that occurs at least K number of
+            times in the array.
+            If no such element exists, return a special value or indicate that there is no such element</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The input array 'nums' contains at least one element.</li>
+            <li>The value of k is a positive integer.</li>
+            <li>Each integer in the array 'nums' will be within the range ([-10^9, 10^9]).</li>
+            <li>The length of the array 'nums' can be as large as (10^5), so the solution should be efficient.</li>
+          </ul>
+        </section><!--constraints section-->
 
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 7, 4, 3, 4, 8, 7] , k = 2<br>
+              <strong>Output: </strong>4<br>
+              <strong>Output Explanation : </strong>In this example, Both 7 and 4 occur 2 times. But 4 is the first that
+              occurs 2 times.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [5, 2, 3, 5, 5, 2, 2, 3, 3] , k = 2<br>
+              <strong>Output: </strong>5<br>
+              <strong>Output Explanation : </strong> In this example, the first element to occurs exactly 2 times in the
+              array is 5.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -95,26 +97,371 @@
               <p class="card-text">1</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find First Element to Occur K Times.(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>This approach checks all pairs by counting occurences of each element by iterating the array for each element.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Iterate through each element arr[i] in the array.</li> 
+            <li>For each arr[i],Initialize a count variable.</li> 
+            <li>Iterate through the array again, comparing arr[i[ with every other element arr[j].</li>
+            <li>Increment count when arr[i]==arr[j]</li> 
+            <li>If count == k , return the arr[i].</li> 
+            <li>If no element matches the condition, return -1.</li> 
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>    
+<span class="keyword">public class </span>FirstElementToOccursKTimes 
+&lbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findFirstElementToOccurKTimes(int[] arr,<span class="keyword">int </span>k)
+	&lbrace;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;arr.length;i++) 
+		&lbrace;
+			<span class="keyword">int </span>count=0;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j=0;j&lt;arr.length;j++)
+			&lbrace;
+				<span class="keyword">if</span>(arr[i]==arr[j])
+					count++;
+			&rbrace;
+			
+			<span class="keyword">if</span>(count==k) &lbrace;
+				<span class="keyword">return </span>arr[i];
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>-1;
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr= &lbrace;1, 7, 4, 3, 4, 8, 7, 4&rbrace;;
+		<span class="keyword">int </span>k=3;
+		<span class="keyword">int </span>element=findFirstElementToOccurKTimes(arr,k);
+		System<span class="keyword1">.out.</span>println("First Element to Occur "+k+" times is(Bruteforce): "+element);
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+First Element to Occur 3 times is (Bruteforce): 4
+
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_first_element_to_occur_k_times(arr, k):
+    <span class="keyword">for </span>i in <span class="variable">range</span>(<span class="variable">len</span>(arr)):
+        count = 0
+        <span class="keyword">for </span>j in <span class="variable">range</span>(<span class="variable">len</span>(arr)):
+            <span class="keyword">if </span>arr[i] == arr[j]:
+                count += 1
+        <span class="keyword">if </span>count == k:
+            <span class="variable">return </span>arr[i]
+    <span class="variable">return </span>-1
+
+
+arr = [1, 7, 4, 3, 4, 8, 7, 4]
+k = 3
+
+element = find_first_element_to_occur_k_times(arr, k)
+<span class="variable">print</span>(f"First Element to Occur &lbrace;k&rbrace; times is (Bruteforce) : &lbrace;element&rbrace;")
+
+
+<span class="output">Output: </span>
+First Element to Occur 3 times is (Bruteforce): 4
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Outerloop iterates n times, and the inner loop iterates n times for each element.</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used.</li>
+                <li>The Overall Space Complexity is: <b>O(1).</b></li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find First Element to Occur K Times (Optimal Approach).</h4>
+          <h5>Intuition:</h5>
+          <p>Use a HashMap to store occurences of each element in single traversal and use another traversal to find element whose count matches with k.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize an empty HashMap to store element frequencies.</li>
+            <li>Traverse the array and use HashMap.put() or Map.merge() to update the count of each element.</li>
+            <li>Traverse the array again and check the frequency of each element in the map.
+            </li>
+            <li>If an element's frequency matches k, return it.</li>
+            <li>If no element matches the condition, return -1.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+<span class="keyword">import </span>java.util.HashMap;
+<span class="keyword">import </span>java.util.Map;
+
+<span class="keyword">public class </span>FirstElementToOccursKTimes 
+&lbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findFirstElementToOccurKTimesOptimal(int[] arr,<span class="keyword">int </span>k) 
+	&lbrace;
+		Map&lt;Integer,Integer&gt; countsMap=new HashMap&lt;&gt;();
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;arr.length;i++)
+		&lbrace;
+			<span class="keyword">if</span>(countsMap.containsKey(arr[i])) 
+			&lbrace;
+				countsMap.put(arr[i], countsMap.get(arr[i])+1);
+			&rbrace;
+			else
+			&lbrace;
+				countsMap.put(arr[i], 1);
+			&rbrace;
+		&rbrace;
+		
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;arr.length;i++)
+		&lbrace;
+			<span class="keyword">if</span>(countsMap.get(arr[i])==k)
+			&lbrace;
+				<span class="keyword">return </span>arr[i];
+			&rbrace;
+		&rbrace;
+		
+		<span class="comment">/*  using Java-8
+		 
+		for(int num:arr) &lbrace;
+			countsMap.merge(num, 1, Integer::sum);
+		&rbrace;
+		
+		return Arrays.stream(arr)
+			     .filter(num-&gt;countsMap.get(num)==k)
+			     .findFirst()
+			     .orElse(-1);
+		*/</span>
+		
+		<span class="keyword">return </span>-1;
+		
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr= &lbrace;1, 7, 4, 3, 4, 8, 7, 4&rbrace;;
+		<span class="keyword">int </span>k=3;
+		
+		<span class="keyword">int </span>element=findFirstElementToOccurKTimesOptimal(arr,k);
+		System<span class="keyword1">.out.</span>println("First Element to Occur "+k+" times is (Optimal): "+ element);
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+First Element to Occur 3 times is (Optimal): 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_first_element_to_occur_k_times_optimal(arr, k):
+    counts_map = &lbrace;&rbrace;
+    
+    <span class="keyword">for </span>num in arr:
+        counts_map[num] = counts_map.get(num, 0) + 1
+    
+    <span class="keyword">for </span>num in arr:
+        <span class="keyword">if </span>counts_map[num] == k:
+            <span class="variable">return </span>num
+    
+    <span class="variable">return </span>-1
+
+
+arr = [1, 7, 4, 3, 4, 8, 7, 4]
+k = 3
+
+element = find_first_element_to_occur_k_times(arr, k)
+<span class="variable">print</span>(f"First Element to Occur &lbrace;k&rbrace; times is (Optimal): &lbrace;element&rbrace;")
+
+
+<span class="output">Output: </span>
+First Element to Occur 3 times is (Optimal): 4
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>First Traversal to populate the HashMap takes O(n).
+                </li>
+                <li>Second traversal to find the first element with the desired frequency takes O(n).</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The HashMap is used to store frequencies for at most n elements.</li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre >
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+<span class="keyword">import </span>java.util.HashMap;
+<span class="keyword">import </span>java.util.Map;
+
+<span class="keyword">public class </span>FirstElementToOccursKTimes 
+&lbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findFirstElementToOccurKTimesOptimal(int[] arr,<span class="keyword">int </span>k) 
+	&lbrace;
+		Map&lt;Integer,Integer&gt; countsMap=new HashMap&lt;&gt;();
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;arr.length;i++)
+		&lbrace;
+			<span class="keyword">if</span>(countsMap.containsKey(arr[i])) 
+			&lbrace;
+				countsMap.put(arr[i], countsMap.get(arr[i])+1);
+			&rbrace;
+			else
+			&lbrace;
+				countsMap.put(arr[i], 1);
+			&rbrace;
+		&rbrace;
+		
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;arr.length;i++)
+		&lbrace;
+			<span class="keyword">if</span>(countsMap.get(arr[i])==k)
+			&lbrace;
+				<span class="keyword">return </span>arr[i];
+			&rbrace;
+		&rbrace;
+		
+		<span class="comment">/*  using Java-8
+		 
+		for(int num:arr) &lbrace;
+			countsMap.merge(num, 1, Integer::sum);
+		&rbrace;
+		
+		return Arrays.stream(arr)
+			     .filter(num-&gt;countsMap.get(num)==k)
+			     .findFirst()
+			     .orElse(-1);
+		*/</span>
+		
+		<span class="keyword">return </span>-1;
+		
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr= &lbrace;1, 7, 4, 3, 4, 8, 7, 4&rbrace;;
+		<span class="keyword">int </span>k=3;
+		
+		<span class="keyword">int </span>element=findFirstElementToOccurKTimesOptimal(arr,k);
+		System<span class="keyword1">.out.</span>println("First Element to Occur "+k+" times is (Optimal): "+ element);
+		
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+First Element to Occur 3 times is (Optimal): 4
+        </code>
+    </pre>
+    </div>
+  </div>
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

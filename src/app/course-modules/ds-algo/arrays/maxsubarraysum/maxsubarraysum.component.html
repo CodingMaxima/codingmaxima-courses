@@ -1,25 +1,25 @@
 <div class="card card-body">
-  <h3 class="global-component-heading">Maximun Sub Array Sum</h3>
+  <h3 class="global-component-heading">Maximum Sub Array Sum</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
-  </div>
+  </div>  
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Maximun Sub Array Sum</h1>
-            <div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Maximum Sub Array Sum</h1>
+        <div>
               <span class="company-tag">Cisco</span>
               <span class="company-tag">VMware</span>
               <span class="company-tag">Nvidia</span>
@@ -30,37 +30,41 @@
               <span class="company-tag">Dell Technologies</span>
               <span class="company-tag">Sony</span>
               <span class="company-tag">Samsung</span>
-            </div>
-            <br>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
             <p>Given an array of integers, your task is to find the contiguous subarray (containing at least one
               element) with the largest sum. You can efficiently solve this problem using Kadane's algorithm.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]<br>
-                <strong>Output : </strong>6<br>
-                <strong>Explanation : </strong>The subarray [4,-1,2,1] has the largest sum 6.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>arr = [-2, -5, 6, -2, -3, 1, 5, -6]<br>
-                <strong>Output : </strong>7<br>
-                <strong>Explanation : </strong>The subarray [6, -2, -3, 1, 5] has the largest sum 7.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The input array can contain both positive and negative integers, including zero.</li>
-              <li>The array can have repeated elements.</li>
-              <li>The maximum possible length of the array is (10^5), so the solution should be efficient.</li>
-            </ul>
-          </div>
-        </div>
+        </section><!--problem statement section-->
 
-        <!-- Starting of examples-->
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The input array can contain both positive and negative integers, including zero.</li>
+            <li>The array can have repeated elements.</li>
+            <li>The maximum possible length of the array is (10^5), so the solution should be efficient.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]<br>
+              <strong>Output: </strong>6<br>
+              <strong>Output Explanation : </strong>The subarray [4,-1,2,1] has the largest sum 6.
+            </p>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>arr = [-2, -5, 6, -2, -3, 1, 5, -6]<br>
+              <strong>Output: </strong>7<br>
+              <strong>Output Explanation : </strong>The subarray [6, -2, -3, 1, 5] has the largest sum 7.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -89,26 +93,383 @@
               <p class="card-text">-1</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Maximum Sub Array Sum (BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The brute force approach systematically considers all possible subarrays of the given array. For each subarray, the sum is calculated and compared to the maximum sum found so far.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Generate all subarrays starting from each element i to j.</li>
+            <li>In Each Iteration i points to each element , whereas j moves from i to length of the array.</li>
+            <li>Calculate the sum of each subarray.</li>
+            <li>Use another loop , to iterate the current set of elements from i to j and add them.</li>
+            <li>Compare the maximum sum with sum so far, and update the maximum sum.</li>
+            <li>Return the maximum sum.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MaxSubArraySumBruteForce &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;-2, -5, 6, -2, -3, 1, 5, -6&rbrace;;
+        <span class="keyword">int </span>maxSum = getMaxSubArraySumBruteForce(arr);
+        System<span class="keyword1">.out.</span>println("Max Sum of Subarray is: " + maxSum);
+    &rbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>getMaxSubArraySumBruteForce(int[] arr) &lbrace;
+        <span class="keyword">int </span>maxSum = Integer.MIN_VALUE;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = i; j &lt; arr.length; j++) &lbrace;
+                <span class="keyword">int </span>sum = 0;
+                <span class="keyword">for </span>(<span class="keyword">int </span>k = i; k &lt; j; k++) &lbrace;
+                    sum += arr[k];
+                &rbrace;
+                maxSum = Math.max(maxSum, sum);
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>maxSum;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Max Sum of Subarray is: 7
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>max_subarray_sum_brute_force(arr):
+    max_sum = <span class="keyword1">float</span>('-inf')
+    n = len(arr)
+    <span class="keyword">for </span>i <span class="keyword">in </span><span class="variable">range</span>(n):
+        <span class="keyword">for </span>j <span class="keyword">in </span><span class="variable">range</span>(i, n):
+            current_sum = 0
+            <span class="keyword">for </span>k <span class="keyword">in </span><span class="variable">range</span>(i, j):  
+                current_sum += arr[k]
+            max_sum = max(max_sum, current_sum)
+    <span class="variable">return </span>max_sum
+
+arr = [-2, -5, 6, -2, -3, 1, 5, -6]
+<span class="variable">print</span>("Max Sum of Subarray is:", max_subarray_sum_brute_force(arr))
+
+
+<span class="output">Output: </span>
+Max Sum of Subarray is: 7
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Outer loop (i) runs 'n' times.</li>
+                <li>Second loop (j) runs 'n-i' times.</li>
+                <li>Third loop (k) runs 'j-i' times.</li>
+                <li>The Overall Time Complexity is: <b>O(n^3)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li> No extra space apart from variables.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Maximum Sub Array Sum (Better Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Instead of recalculating the sum for each subarray, the sum is updated incrementally by adding the next element. This avoids the innermost loop of the brute force approach.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a variable maxSum to store the maximum subarray sum, set it to the smallest possible integer value.</li>
+            <li>Iterate through the array starting at each index :</li>
+            <ul>
+              <li>Set a temporary variable Sum to 0 to track the sum of subarrays starting at i.</li>
+              <li>for each index j from i to the end of the array:</li>
+              <ul>
+                <li>Add the element at arr[j] to the sum.</li>
+                <li>update maxSum if sum exceeds maxSum.</li>
+              </ul>
+            </ul>
+            <li>Return maxSum as the result.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MaxSubArraySumBetter &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;-2, -5, 6, -2, -3, 1, 5, -6&rbrace;;
+        <span class="keyword">int </span>maxSum = getMaxSubArraySumBetter(arr);
+        System<span class="keyword1">.out.</span>println("Max Sum of Subarray is: " + maxSum);
+    &rbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>getMaxSubArraySumBetter(int[] arr) &lbrace;
+        <span class="keyword">int </span>maxSum = Integer.MIN_VALUE;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            <span class="keyword">int </span>sum = 0;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = i; j &lt; arr.length; j++) &lbrace;
+                sum += arr[j];
+                maxSum = Math.max(maxSum, sum);
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>maxSum;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Max Sum of Subarray is: 7
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>max_subarray_sum_better(arr):
+    max_sum = <span class="keyword1">float</span>('-inf')
+    n = len(arr)
+    <span class="keyword">for </span>i <span class="keyword">in </span><span class="variable">range</span>(n):
+        current_sum = 0
+        <span class="keyword">for </span>j <span class="keyword">in </span><span class="variable">range</span>(i, n):
+            current_sum += arr[j]  
+            max_sum = max(max_sum, current_sum)
+    <span class="variable">return </span>max_sum
+
+arr = [-2, -5, 6, -2, -3, 1, 5, -6]
+<span class="variable">print</span>("Max Sum of Subarray is:", max_subarray_sum_better(arr))
+
+
+<span class="output">Output: </span>
+Max Sum of Subarray is: 7
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Outer Loop (i) runs 'n' times.</li>
+                <li>Inner Loop (j) runs 'n-i' times.</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No extra space apart from variables.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+      <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Maximum Sub Array Sum (Optimal Approach/Kadane’s Algorithm)</h4>
+          <h5>Intuition:</h5>
+          <p>Kadane's algorithm leverages the observation that a subarray with a negative sum cannot contribute to the maximum sum. It dynamically tracks the maximum subarray sum ending at the current index.
+          </p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize maxSum and sum with appropriate values.</li>
+            <li>For Each Element in the array:</li>
+            <ul>
+              <li>Add the element to the sum.</li>
+              <li>Update maxSum if sum exceeds maxSum.</li>
+              <li>Reset sum to 0, if it becomes negative.</li>
+            </ul>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MaxSubArraySumOptimal &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;-2, -5, 6, -2, -3, 1, 5, -6&rbrace;;
+        <span class="keyword">int </span>maxSum = getMaxSubArraySumOptimal(arr);
+        System<span class="keyword1">.out.</span>println("Max Sum of Subarray is: " + maxSum);
+    &rbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>getMaxSubArraySumOptimal(int[] arr) &lbrace;
+        <span class="keyword">int </span>maxSum = Integer.MIN_VALUE;
+        <span class="keyword">int </span>sum = 0;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            sum += arr[i];
+            maxSum = Math.max(maxSum, sum);
+            <span class="keyword">if </span>(sum &lt; 0) &lbrace;
+                sum = 0;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>maxSum;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Max Sum of Subarray is: 7
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>max_subarray_sum_optimal(arr):
+    max_sum = <span class="keyword1">float</span>('-inf')
+    current_sum = 0
+    <span class="keyword">for </span>value <span class="keyword">in </span>arr:
+        current_sum += value
+        <span class="keyword">if </span>current_sum &gt; max_sum:
+            max_sum = current_sum
+        <span class="keyword">if </span>current_sum &lt; 0:  
+            current_sum = 0
+    <span class="variable">return </span>max_sum
+
+arr = [-2, -5, 6, -2, -3, 1, 5, -6]
+<span class="variable">print</span>("Max Sum of Subarray is:", max_subarray_sum_optimal(arr))
+
+
+<span class="output">Output: </span>
+Max Sum of Subarray is: 7
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>single traversal of the array.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No extra space apart from variables.</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach3-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>MaxSubArraySumOptimal &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;-2, -5, 6, -2, -3, 1, 5, -6&rbrace;;
+        <span class="keyword">int </span>maxSum = getMaxSubArraySumOptimal(arr);
+        System<span class="keyword1">.out.</span>println("Max Sum of Subarray is: " + maxSum);
+    &rbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>getMaxSubArraySumOptimal(int[] arr) &lbrace;
+        <span class="keyword">int </span>maxSum = Integer.MIN_VALUE;
+        <span class="keyword">int </span>sum = 0;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            sum += arr[i];
+            maxSum = Math.max(maxSum, sum);
+            <span class="keyword">if </span>(sum &lt; 0) &lbrace;
+                sum = 0;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>maxSum;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Max Sum of Subarray is: 7
+        </code>
+      </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
