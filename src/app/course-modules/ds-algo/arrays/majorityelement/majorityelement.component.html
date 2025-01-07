@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Majority Element</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Majority Element</h1>
-            <div>
-              <span class="company-tag">Microsoft</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Majority Element</h1>
+        <div>
+          <span class="company-tag">Microsoft</span>
               <span class="company-tag">Google</span>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Yahoo</span>
@@ -28,43 +28,44 @@
               <span class="company-tag">Uber</span>
               <span class="company-tag">Airbnb</span>
               <span class="company-tag">LinkedIn</span>
-            </div>
-            <br>
-            <p>The majority element in an array is the element that appears more than [n/2] times, where n is the size
-              of the array. The problem involves finding the majority element efficiently, using techniques such as
-              Boyer-Moore Voting Algorithm or sorting the array.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [3, 3, 4, 2, 4, 4, 2, 4, 4]<br>
-                <strong>Output : </strong>4<br>
-                <strong>Explanation : </strong>In the array [3, 3, 4, 2, 4, 4, 2, 4, 4], the majority element is 4
-                because it appears more than half of the time (5 out of 9 elements).
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [1, 2, 3, 2, 2, 2, 5, 4, 2]<br>
-                <strong>Output : </strong>2<br>
-                <strong>Explanation : </strong>In the array [1, 2, 3, 2, 2, 2, 5, 4, 2], the majority element is 2
-                because it appears more than half of the time (5 out of 9 elements).
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The size of the input array can be up to 10^6 elements.</li>
-              <li>Assuming the majority element always exists, it will always appear more than n/2 times, where n is the
-                size of the array.</li>
-              <li>The algorithm should run in O(n) time complexity, where n is the size of the input array.</li>
-            </ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>The majority element in an array is the element that appears more than [n/2] times, where n is the size
+            of the array. The problem involves finding the majority element efficiently, using techniques such as
+            Boyer-Moore Voting Algorithm or sorting the array.</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The size of the input array can be up to 10^6 elements.</li>
+            <li>Assuming the majority element always exists, it will always appear more than n/2 times, where n is the
+              size of the array.</li>
+            <li>The algorithm should run in O(n) time complexity, where n is the size of the input array.</li>
+          </ul>
+        </section><!--constraints section-->
 
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [3, 3, 4, 2, 4, 4, 2, 4, 4]<br>
+              <strong>Output: </strong>4<br>
+              <strong>Output Explanation : </strong>In the array [3, 3, 4, 2, 4, 4, 2, 4, 4], the majority element is 4
+              because it appears more than half of the time (5 out of 9 elements).
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 2, 3, 2, 2, 2, 5, 4, 2]<br>
+              <strong>Output: </strong>2<br>
+              <strong>Output Explanation : </strong>In the array [1, 2, 3, 2, 2, 2, 5, 4, 2], the majority element is 2
+              because it appears more than half of the time (5 out of 9 elements).
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -93,26 +94,606 @@
               <p class="card-text">7</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+      <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Majority Element in an Array (BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The brute force method compares each element with every other element in the array to count its occurrences. If any element's count exceeds half the size of the array (n/2), it is the majority element.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Start with the first element in the array.</li>
+            <li>Count how many times this element occurs by iterating through the entire array.</li>
+            <li>If the count exceeds half the size of the array (n/2), return the element as the majority element.</li>
+            <li>Repeat for all elements until a majority element is found.</li>
+            <li>If no majority element exists, return -1.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MajorityElement 
+&lbrace;
+	<span class="keyword">private static <span class="keyword">int </span></span>findMajorityElementBruteForce(int[] nums) 
+	&lbrace;
+		<span class="keyword">int </span>n=nums.length;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++)
+		&lbrace;
+			<span class="keyword">int </span>count=0;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j=0;j&lt;n;j++)
+			&lbrace;
+				<span class="keyword">if</span>(nums[i]==nums[j])
+					count++;
+			&rbrace;
+			
+			<span class="keyword">if</span>(count&gt;n/2)
+				<span class="keyword">return </span>nums[i];
+		&rbrace;
+		
+		<span class="keyword">return </span>-1;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] nums= &lbrace;3, 3, 4, 2, 4, 4, 2, 4, 4, 4&rbrace;;
+		
+		<span class="keyword">int </span>majorityElement=findMajorityElementBruteForce(nums);
+		
+		System<span class="keyword1">.out.</span>println("Majority Element is(BruteForce) : "+majorityElement);
+
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Majority Element is(BruteForce) : 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_majority_element_brute_force(nums):
+    n = len(nums)
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n):
+        count = 0
+        <span class="keyword">for </span>j <span class="variable">in </span><span class="variable">range</span>(n):
+            <span class="keyword">if </span>nums[i] == nums[j]:
+                count += 1
+        <span class="keyword">if </span>count &gt; n // 2:
+            <span class="variable">return </span>nums[i]
+    <span class="variable">return </span>-1
+
+nums = [3, 3, 4, 2, 4, 4, 2, 4, 4, 4]
+<span class="variable">print</span>("Majority Element (Brute Force):", find_majority_element_brute_force(nums))
+
+
+<span class="output">Output: </span>
+Majority Element (Brute Force):4
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Each element is compared with every other element, resulting in a nested loop.</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Majority Element in an Array(Using Sorting).</h4>
+          <h5>Intuition:</h5>
+          <p>Sorting groups identical elements together. By scanning the sorted array, the majority element will appear more than n/2 times consecutively, making it easy to identify.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Sort the array in ascending order.</li>
+            <li>Traverse the sorted array and count consecutive occurrences of each element.</li>
+            <li>If the count of an element exceeds n/2, return that element as the majority element.</li>
+            <li>If no such element is found, return -1.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>MajorityElement 
+&lbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findMajorityElementBetter(int[] nums) 
+	&lbrace;
+		<span class="keyword">int </span>n=nums.length;
+		<span class="keyword">int </span>count=1;
+		
+		Arrays.sort(nums);
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=1;i&lt;n;i++)
+		&lbrace;
+			<span class="keyword">if</span>(nums[i-1]==nums[i])
+			&lbrace;
+				count++;
+			&rbrace;
+			<span class="keyword">else</span>
+			&lbrace;
+				<span class="keyword">if</span>(count&gt;n/2)
+					<span class="keyword">return </span>nums[i-1];
+				count=1;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">if</span>(count&gt;n/2)
+			<span class="keyword">return </span>nums[n-1];
+		
+		<span class="keyword">return </span>-1;
+		
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] nums= &lbrace;3, 3, 4, 2, 4, 4, 2, 4, 4, 4&rbrace;;
+		
+		<span class="keyword">int </span>majorityElement=findMajorityElementBetter(nums);
+		
+		System<span class="keyword1">.out.</span>println("Majority Element is(Sorting) : "+majorityElement);
+
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Majority Element is(Sorting) : 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_majority_element_better(nums):
+    nums.sort()
+    count, n = 1, len(nums)
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(1, n):
+        <span class="keyword">if </span>nums[i] == nums[i - 1]:
+            count += 1
+        <span class="keyword">else</span>:
+            <span class="keyword">if </span>count &gt; n // 2:
+                <span class="variable">return </span>nums[i - 1]
+            count = 1
+    <span class="keyword">if </span>count &gt; n // 2:
+        <span class="variable">return </span>nums[-1]
+    <span class="variable">return </span>-1
+
+nums = [3, 3, 4, 2, 4, 4, 2, 4, 4, 4]
+<span class="variable">print</span>("Majority Element (Sorting):", find_majority_element_better(nums))
+
+<span class="output">Output: </span>
+Majority Element (Sorting):4
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Sorting dominates the time complexity.</li>
+                <li>The Overall Time Complexity is: <b>O(n logn)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional space is used (if sorting is in-place).</li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+      <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Majority Element in an Array(Using Hashing)</h4>
+          <h5>Intuition:</h5>
+          <p>A HashMap keeps track of the frequency of each element. If any element's frequency surpasses n/2, it is the majority element.
+          </p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Create an empty HashMap to store the frequency of each element.</li>
+            <li>Traverse the array and update the frequency of each element in the HashMap.</li>
+            <li>If the frequency of any element becomes greater than n/2, return that element as the majority element.</li>
+            <li>If no majority element exists after traversing the array, return -1.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashMap;
+<span class="keyword">import </span>java.util.Map;
+
+<span class="keyword">public class </span>MajorityElement 
+&lbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findMajorityElementHashing(int[] nums) 
+	&lbrace;
+		<span class="keyword">int </span>N=nums.length/2;
+		<span class="keyword">int </span>element=-1;
+		
+		Map&lt;Integer,Integer&gt; map = new HashMap&lt;&gt;();
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;nums.length;i++)
+		&lbrace;
+			<span class="keyword">if</span>(map.containsKey(nums[i]))
+			&lbrace;
+				<span class="keyword">int </span>value=map.get(nums[i]);
+				<span class="keyword">if</span>(value+1 &gt; N)
+				&lbrace;
+					element=nums[i];
+					break;
+				&rbrace;
+				map.put(nums[i], value+1);
+			&rbrace;
+			<span class="keyword">else</span>
+			&lbrace;
+				map.put(nums[i], 1);
+				<span class="keyword">if</span>(nums.length==1)
+				&lbrace;
+					element=nums[i];
+					break;
+				&rbrace;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>element;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] nums= &lbrace;3, 3, 4, 2, 4, 4, 2, 4, 4, 4&rbrace;;
+		
+		<span class="keyword">int </span>majorityElement=findMajorityElementHashing(nums);
+		
+		System<span class="keyword1">.out.</span>println("Majority Element is(Hashing) : "+majorityElement);
+
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Majority Element is(Hashing) : 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_majority_element(nums):
+    freq_map = &lbrace;&rbrace;
+    n = len(nums) // 2
+    <span class="keyword">for </span>num <span class="variable">in </span>nums:
+        freq_map[num] = freq_map.get(num, 0) + 1
+        <span class="keyword">if </span>freq_map[num] &gt; n:
+            <span class="variable">return </span>num
+    <span class="variable">return </span>-1
+
+nums = [3, 3, 4, 2, 4, 4, 2, 4, 4, 4]
+<span class="variable">print</span>("Majority Element (Hashing):", find_majority_element(nums))
+
+
+
+<span class="output">Output: </span>
+Majority Element (Hashing):4
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Traversing the array once and updating the HashMap.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+              <li>Space used to store the frequency of each element in the HashMap.
+                </li>
+                <li>The Overall Space Complexity is:O(n)</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach3-->
+
+      <div *ngIf="elementId2=='approach4'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Majority Element in an Array(Optimal / Boyer-Moore Voting Algorithm)</h4>
+          <h5>Intuition:</h5>
+          <p>This approach relies on the fact that if a majority element exists, it will survive after a series of cancellations. The algorithm selects a candidate element and confirms its majority by counting its occurrences.
+          </p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a candidate variable with -1 and a counter with 0.</li>
+            <li>Traverse the array:</li>
+            <ul>
+                <li>If the counter is 0, assign the current element as the candidate and set the counter to 1.</li>
+                <li>If the current element matches the candidate, increment the counter.</li>
+                <li>Otherwise, decrement the counter.</li>
+            </ul>
+            <li>Verify if the candidate is the majority element by counting its occurrences.</li>
+            <li>If the count exceeds n/2, return the candidate as the majority element; otherwise, return -1.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MajorityElement 
+&lbrace;
+	<span class="keyword">private static <span class="keyword">int </span></span>findMajorityElementOptimal(int[] nums) 
+	&lbrace;
+		<span class="keyword">int </span>candidate=-1;
+		<span class="keyword">int </span>count=0,n=nums.length;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++)
+		&lbrace;
+			<span class="keyword">if</span>(count==0)
+			&lbrace;
+				candidate=nums[i];
+				count=1;
+			&rbrace;
+			<span class="keyword">else</span> <span class="keyword">if</span>(nums[i]==candidate)
+				count++;
+			<span class="keyword">else</span>
+				count--;
+		&rbrace;
+		
+		count=0;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++)
+		&lbrace;
+			<span class="keyword">if</span>(nums[i]==candidate)
+				count++;
+			
+			<span class="keyword">if</span>(count&gt;n/2)
+				<span class="keyword">return </span>candidate;
+		&rbrace;
+		
+		<span class="keyword">return </span>candidate;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] nums= &lbrace;3, 3, 4, 2, 4, 4, 2, 4, 4, 4&rbrace;;
+		
+		<span class="keyword">int </span>majorityElement=findMajorityElementOptimal(nums);
+		
+		System<span class="keyword1">.out.</span>println("Majority Element is(Optimal) : "+majorityElement);
+
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Majority Element is(Optimal) : 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_majority_element_optimal(nums):
+    candidate, count = -1, 0
+    <span class="keyword">for </span>num <span class="variable">in </span>nums:
+        <span class="keyword">if </span>count == 0:
+            candidate, count = num, 1
+        <span class="keyword">elif </span>num == candidate:
+            count += 1
+        <span class="keyword">else</span>:
+            count -= 1
+    <span class="keyword">if </span>nums.count(candidate) &gt; len(nums) // 2:
+        <span class="variable">return </span>candidate
+    <span class="variable">return </span>-1
+
+nums = [3, 3, 4, 2, 4, 4, 2, 4, 4, 4]
+<span class="variable">print</span>("Majority Element (Optimal):", find_majority_element_optimal(nums))
+
+
+
+<span class="output">Output: </span>
+Majority Element (Optimal):4
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+              <li>Single traversal of the array for candidate selection and verification.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional space is required.
+                </li>
+                <li>The Overall Space Complexity is: O(1).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach4-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>MajorityElement 
+&lbrace;
+	<span class="keyword">private static <span class="keyword">int </span></span>findMajorityElementOptimal(int[] nums) 
+	&lbrace;
+		<span class="keyword">int </span>candidate=-1;
+		<span class="keyword">int </span>count=0,n=nums.length;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++)
+		&lbrace;
+			<span class="keyword">if</span>(count==0)
+			&lbrace;
+				candidate=nums[i];
+				count=1;
+			&rbrace;
+			<span class="keyword">else</span> <span class="keyword">if</span>(nums[i]==candidate)
+				count++;
+			<span class="keyword">else</span>
+				count--;
+		&rbrace;
+		
+		count=0;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++)
+		&lbrace;
+			<span class="keyword">if</span>(nums[i]==candidate)
+				count++;
+			
+			<span class="keyword">if</span>(count&gt;n/2)
+				<span class="keyword">return </span>candidate;
+		&rbrace;
+		
+		<span class="keyword">return </span>candidate;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] nums= &lbrace;3, 3, 4, 2, 4, 4, 2, 4, 4, 4&rbrace;;
+		
+		<span class="keyword">int </span>majorityElement=findMajorityElementOptimal(nums);
+		
+		System<span class="keyword1">.out.</span>println("Majority Element is(Optimal) : "+majorityElement);
+
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Majority Element is(Optimal) : 4
+        </code>
+    </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

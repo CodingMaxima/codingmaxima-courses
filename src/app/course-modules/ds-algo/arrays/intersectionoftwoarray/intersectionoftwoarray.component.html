@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Intersection of Two Arrays</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Intersection of Two Arrays</h1>
-            <div>
-              <span class="company-tag">Google</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Intersection of Two Arrays.</h1>
+        <div>
+          <span class="company-tag">Google</span>
               <span class="company-tag">Microsoft</span>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Facebook</span>
@@ -30,40 +30,42 @@
               <span class="company-tag">Oracle</span>
               <span class="company-tag">Uber</span>
               <span class="company-tag">Airbnb</span>
-            </div>
-            <br>
-            <p>You have two arrays, a[] and b[], each containing integers. Your task is to determine how many unique
-              elements are common to both arrays, meaning how many unique elements appear in both arrays return the
-              count of the number that are common.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>a = [1, 2, 2, 1], b = [2, 2]<br>
-                <strong>Output : </strong>1<br>
-                <strong>Explanation : </strong>In this example, The common element between the two arrays is 2 but both
-                are same so we should count only the unique so answer is 1.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>a = [1, 2, 3, 4], b = [5, 6, 7, 8]<br>
-                <strong>Output : </strong>0<br>
-                <strong>Explanation : </strong> In this example, There are no common elements between the two arrays.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Both input arrays, a[] and b[], may contain duplicates.</li>
-              <li>The count of common elements that are unique should be printed as the output.</li>
-            </ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>You have two arrays, a[] and b[], each containing integers. Your task is to determine how many unique
+            elements are common to both arrays, meaning how many unique elements appear in both arrays return the
+            count of the number that are common.</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Both input arrays, a[] and b[], may contain duplicates.</li>
+            <li>The count of common elements that are unique should be printed as the output.</li>
+          </ul>
+        </section><!--constraints section-->
 
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>a = [1, 2, 2, 1], b = [2, 2]<br>
+              <strong>Output: </strong>1<br>
+              <strong>Output Explanation : </strong>In this example, The common element between the two arrays is 2 but both
+              are same so we should count only the unique so answer is 1.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>a = [1, 2, 3, 4], b = [5, 6, 7, 8]<br>
+              <strong>Output: </strong>0<br>
+              <strong>Output Explanation : </strong>In this example, There are no common elements between the two arrays.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -92,26 +94,343 @@
               <p class="card-text">4</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find the Intersection of Two Arrays(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>This method compares every element of the first array with every element of the second array using nested loops. It ensures uniqueness by maintaining a result list and checking for duplicates before adding an element.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize an empty list result_list to store unique common elements.</li>
+            <li>For each element i in arr1:</li>
+            <ul>
+                <li>For each element j in arr2:</li>
+                <ul>
+                    <li>Check if i == j (common element).</li>
+                    <li>If true and i is not in result_list, add it to result_list.</li>
+                </ul>
+            </ul>
+            <li>Return the size of result_list as the count of unique common elements.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>IntersectionOfTwoArrays 
+&lbrace;
+	<span class="keyword">private static <span class="keyword">int </span></span>findIntersectionOfArrays(int[] arr1,int[] arr2)
+	&lbrace;
+		List&lt;Integer&gt; resultList=new ArrayList&lt;&gt;();
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;arr1.length;i++)
+		&lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j=0;j&lt;arr2.length;j++)
+			&lbrace;
+				<span class="keyword">if</span>(arr1[i]==arr2[j])
+				&lbrace;
+					<span class="keyword">if</span>(!resultList.contains(arr1[i])) &lbrace;
+						resultList.add(arr1[i]);
+					&rbrace;
+				&rbrace;		
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>resultList.size();
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr1= &lbrace;1,2,3,4,5&rbrace;;
+		int[] arr2= &lbrace;4,3,2&rbrace;;
+		
+		<span class="keyword">int </span>uniqueElements=findIntersectionOfArrays(arr1,arr2);
+		
+		System<span class="keyword1">.out</span>println("No of Common Unique Elements in both the Arrays are: "+uniqueElements);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+
+No of Common Unique Elements in both the Arrays are: 3
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_intersection_of_arrays(arr1, arr2):
+    result_list = []
+    <span class="keyword">for </span>i <span class="variable">in </span>arr1:
+        <span class="keyword">for </span>j <span class="variable">in </span>arr2:
+            if i == j and i not <span class="variable">in </span>result_list:
+                result_list.append(i)
+    <span class="variable">return </span>len(result_list)
+
+arr1 = [1, 2, 3, 4, 5]
+arr2 = [4, 3, 2]
+common_elements_count = find_intersection_of_arrays(arr1, arr2)
+<span class="variable">print</span>("No of Common Unique Elements in both the Arrays are:", common_elements_count)  
+
+
+
+
+<span class="output">Output: </span>
+
+No of Common Unique Elements in both the Arrays are: 3
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Outer Loops iterates over arr1 say n times.</li>
+                <li>Inner loop , for each element in arr1, iterates over arr2 say m times.</li>
+                <li>Performing linear search through reslutList , in worst case takes O(k), where k is no og common elements.</li>
+                <li>The Overall Time Complexity is: <b>O(n * m * k)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>resultList Stores the unique common elements. In the worst case, it could store all elements of arr1 or arr2.</li>
+                <li>The Overall Space Complexity is: <b>O(min(n,m)).</b></li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find the Intersection of Two Arrays. (Optimal Approach).</h4>
+          <h5>Intuition:</h5>
+          <p>This method leverages a set data structure for efficient lookups. It first stores all elements of the first array in a set and then checks each element of the second array for membership in the set. If an element is found, it is removed from the set to ensure uniqueness.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ol>
+            <li>Create a set from all elements of arr1.</li>
+            <li>Initialize a counter count to 0.</li>
+            <li>For each element j in arr2:</li>
+            <ul>
+                <li>Check if j exists in the set.</li>
+                <li>If true:</li>
+                <ul>
+                    <li>Remove j from the set to ensure uniqueness.</li>
+                    <li>Increment count by 1.</li>
+                </ul>
+            </ul>
+            <li>Return count as the number of unique common elements.</li>
+        </ol>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.HashSet;
+
+<span class="keyword">public class </span>IntersectionOfTwoArrays 
+&lbrace;
+
+	<span class="keyword">private static <span class="keyword">int </span></span>findIntersectionOfArraysHashing(int[] arr1,int[] arr2)
+	&lbrace;
+		HashSet&lt;Integer&gt; set=new HashSet&lt;&gt;();
+		<span class="keyword">int </span>count=0;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;arr1.length;i++)
+		&lbrace;
+			set.add(arr1[i]);
+		&rbrace;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>j=0;j&lt;arr2.length;j++)
+		&lbrace;
+			<span class="keyword">if</span>(set.contains(arr2[j]))
+			&lbrace;
+				set.remove(arr2[j]);
+				count++;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>count;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr1= &lbrace;1,2,3,4,5&rbrace;;
+		int[] arr2= &lbrace;4,3,2&rbrace;;
+		
+		<span class="keyword">int </span>uniqueElements=findIntersectionOfArraysHashing(arr1,arr2);
+
+		System<span class="keyword1">.out.</span>println("No of Common Unique Elements in both the Arrays are: "+uniqueElements);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+
+No of Common Unique Elements in both the Arrays are: 3
+
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_intersection_of_arrays_hashing(arr1, arr2):
+    set_a = set(arr1)  
+    count = 0
+
+    <span class="keyword">for </span>elem <span class="variable">in </span>arr2:
+        if elem <span class="variable">in </span>set_a:
+            set_a.remove(elem)  
+            count += 1
+
+    <span class="variable">return </span>count
+
+arr1 = [1, 2, 3, 4, 5]
+arr2 = [4, 3, 2]
+unique_elements_count = find_intersection_of_arrays_hashing(arr1, arr2)
+<span class="variable">print</span>("No of Common Unique Elements in both the Arrays are:", unique_elements_count)  
+
+
+
+<span class="output">Output: </span>
+
+No of Common Unique Elements in both the Arrays are: 3
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Iterating over arr1 and adds elements to the set takes O(n) , n is the size of the arr1.
+                </li>
+                <li>Iterating over arr2 and for each element performs a set.contains() takes O(1) and set.remove takes O(1).</li>
+                <li>Therefore the above step takes O(m) , where m is the size of arr2.</li>
+                <li>The Overall Time Complexity is: <b>O(n + m)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>HashSet stores the elements of arr1, which uses O(n) space.</li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">import </span>java.util.HashSet;
+
+<span class="keyword">public class </span>IntersectionOfTwoArrays 
+&lbrace;
+
+	<span class="keyword">private static <span class="keyword">int </span></span>findIntersectionOfArraysHashing(int[] arr1,int[] arr2)
+	&lbrace;
+		HashSet&lt;Integer&gt; set=new HashSet&lt;&gt;();
+		<span class="keyword">int </span>count=0;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;arr1.length;i++)
+		&lbrace;
+			set.add(arr1[i]);
+		&rbrace;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>j=0;j&lt;arr2.length;j++)
+		&lbrace;
+			<span class="keyword">if</span>(set.contains(arr2[j]))
+			&lbrace;
+				set.remove(arr2[j]);
+				count++;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>count;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr1= &lbrace;1,2,3,4,5&rbrace;;
+		int[] arr2= &lbrace;4,3,2&rbrace;;
+		
+		<span class="keyword">int </span>uniqueElements=findIntersectionOfArraysHashing(arr1,arr2);
+
+		System<span class="keyword1">.out.</span>println("No of Common Unique Elements in both the Arrays are: "+uniqueElements);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+
+No of Common Unique Elements in both the Arrays are: 3
+
+        </code>
+    </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

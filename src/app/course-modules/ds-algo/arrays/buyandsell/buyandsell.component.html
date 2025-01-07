@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Buy And Sell</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Buy And Sell</h1>
-            <div>
-              <span class="company-tag">Google</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Stock Buy And Sell</h1>
+        <div>
+          <span class="company-tag">Google</span>
               <span class="company-tag">Microsoft</span>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Facebook</span>
@@ -28,42 +28,44 @@
               <span class="company-tag">IBM</span>
               <span class="company-tag">Oracle</span>
               <span class="company-tag">Intel</span>
-            </div>
-            <br>
-            <p>You have an array where each element represents the price of a stock on a particular day. You're allowed
-              to buy and sell the stock once to maximize your profit. However, you cannot buy the stock again before
-              selling it.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>prices = [7, 1, 5, 3, 6, 4]<br>
-                <strong>Output : </strong>5<br>
-                <strong>Explanation : </strong>The best strategy is to buy the stock on day 2 (price = 1) and sell it on
-                day 5 (price = 6). This gives a profit of 6-1 = 5.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong> prices = [7, 6, 4, 3, 1]<br>
-                <strong>Output : </strong>0<br>
-                <strong>Explanation : </strong>It's not profitable to buy and sell the stock in this case as the price
-                keeps decreasing.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The list 'prices' contains at least one element.</li>
-              <li>Each price in the list is a non-negative integer.</li>
-              <li>The length of the list 'prices' can be as large as 10^5, so the solution should be efficient.</li>
-            </ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>You have an array where each element represents the price of a stock on a particular day. You're allowed
+            to buy and sell the stock once to maximize your profit. However, you cannot buy the stock again before
+            selling it.</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The list 'prices' contains at least one element.</li>
+            <li>Each price in the list is a non-negative integer.</li>
+            <li>The length of the list 'prices' can be as large as 10^5, so the solution should be efficient.</li>
+          </ul>
+        </section><!--constraints section-->
 
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>prices = [7, 1, 5, 3, 6, 4]<br>
+              <strong>Output: </strong>5<br>
+              <strong>Output Explanation : </strong>The best strategy is to buy the stock on day 2 (price = 1) and sell it on
+              day 5 (price = 6). This gives a profit of 6-1 = 5.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>prices = [7, 6, 4, 3, 1]<br>
+              <strong>Output: </strong>0<br>
+              <strong>Output Explanation : </strong>It's not profitable to buy and sell the stock in this case as the price
+              keeps decreasing.
+            </p>
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -92,26 +94,315 @@
               <p class="card-text">0</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Stock Buy And Sell (BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The brute force approach iterates over all possible pairs of days (i, j), where j>i, to find the maximum profit.
+            It calculates the profit for each pair of days and updates the maximum profit if the current profit is greater than the previous maximum.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a variable maxProfit to 0.</li>
+            <li>Iterate through all prices with an outer loop index i.</li>
+            <li>For each i, iterate through the remaining prices with an inner loop index j (where j > i).</li>
+            <li>If prices[j] > prices[i] (a valid selling price after buying), calculate the profit as prices[j] - prices[i].</li>
+            <li>Update maxProfit to the maximum of the current maxProfit and the calculated profit.</li>
+            <li>Return maxProfit.</li>
+         </ul>
+        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>BuyAndSell 
+&lbrace;
+	<span class="keyword">private static <span class="keyword">int </span></span>findMaxProfit(int[] prices)
+	&lbrace;
+		<span class="keyword">int </span>maxProfit=0;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;prices.length;i++)
+		&lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j=i+1;j&lt;prices.length;j++)
+			&lbrace;
+				<span class="keyword">if</span>(prices[j]&gt;prices[i])
+				&lbrace;
+					<span class="keyword">int </span>profit = prices[j]-prices[i];
+					maxProfit = maxProfit &lt; profit ? profit : maxProfit;
+				&rbrace;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>maxProfit;
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] prices= &lbrace;7,1,5,3,6,4&rbrace;;
+		
+		<span class="keyword">int </span>maxProfit=findMaxProfit(prices);
+		
+		System<span class="keyword1">.out.</span>println("Maximum Profit is(BruteForce): "+maxProfit);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Maximum Profit is(BruteForce): 5
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_max_profit(prices):
+    max_profit = 0
+    
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(len(prices)):
+        <span class="keyword">for </span>j <span class="variable">in </span><span class="variable">range</span>(i + 1, len(prices)):
+            <span class="keyword">if </span>prices[j] &gt; prices[i]:
+                profit = prices[j] - prices[i]
+                max_profit = max(max_profit, profit)
+    
+    <span class="variable">return </span>max_profit
+
+
+prices = [7, 1, 5, 3, 6, 4]
+
+max_profit = find_max_profit(prices)
+
+<span class="variable">print</span>(f"Maximum Profit (Brute Force): &lbrace;max_profit&rbrace;")
+
+
+<span class="output">Output: </span>
+Maximum Profit (Brute Force): 5
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>The outer loop runs n times, and the inner loop runs n-i-1 times , where n is the length of the array.</li>
+                <li>This results in total n(n-1)/2.</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used.</li>
+                <li>The Overall Space Complexity is: <b>O(1).</b></li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Stock Buy And Sell (Optimal Approach).</h4>
+          <h5>Intuition:</h5>
+          <p>The optimal approach avoids checking every pair by keeping track of the minimum price encountered so far as we iterate through the array.<br>
+          For each price, it computes the potential profit if that price was a selling price and updates the maximum profit if this profit exceeds the previous maximum.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize maxProfit to 0 and minPrice to a very large value.</li>
+            <li>Iterate through the array of prices.</li>
+            <li>For each price, update minPrice to the smaller of minPrice and the current price.</li>
+            <li>Calculate the profit as the difference between the current price and minPrice.</li>
+            <li>Update maxProfit to the maximum of maxProfit and the calculated profit.</li>
+            <li>Return maxProfit.</li>
+        </ul>
+        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>BuyAndSell 
+&lbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findMaxProfitOptimal(int[] prices)
+	&lbrace;
+		<span class="keyword">int </span>maxProfit=0;
+		<span class="keyword">int </span>minPrice=Integer.MAX_VALUE;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;prices.length;i++)
+		&lbrace;
+				
+			minPrice = minPrice&gt;prices[i] ? prices[i] : minPrice;
+			
+			<span class="keyword">int </span>profit=prices[i]-minPrice;
+			
+			maxProfit=Math.max(maxProfit, profit);
+		&rbrace;
+		
+		<span class="keyword">return </span>maxProfit;
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] prices= &lbrace;7,1,5,3,6,4&rbrace;;
+		
+		<span class="keyword">int </span>maximumProfit=findMaxProfitOptimal(prices);
+
+		System<span class="keyword1">.out.</span>println("Maximum Profit is(Optimal): "+maximumProfit);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Maximum Profit is(Optimal): 5
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_max_profit_optimal(prices):
+    max_profit = 0
+    min_price = float('inf')
+    
+    <span class="keyword">for </span>price <span class="variable">in </span>prices:
+        min_price = min(min_price, price)
+        profit = price - min_price
+        max_profit = max(max_profit, profit)
+    
+    <span class="variable">return </span>max_profit
+
+
+prices = [7, 1, 5, 3, 6, 4]
+
+max_profit_optimal = find_max_profit_optimal(prices)
+
+<span class="variable">print</span>(f"Maximum Profit (Optimal): &lbrace;max_profit_optimal&rbrace;")
+
+
+<span class="output">Output: </span>
+Maximum Profit (Optimal): 5
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>The algorithm processes each price exactly once in a single pass.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No Additional Space is used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>BuyAndSell 
+&lbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findMaxProfitOptimal(int[] prices)
+	&lbrace;
+		<span class="keyword">int </span>maxProfit=0;
+		<span class="keyword">int </span>minPrice=Integer.MAX_VALUE;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;prices.length;i++)
+		&lbrace;
+				
+			minPrice = minPrice&gt;prices[i] ? prices[i] : minPrice;
+			
+			<span class="keyword">int </span>profit=prices[i]-minPrice;
+			
+			maxProfit=Math.max(maxProfit, profit);
+		&rbrace;
+		
+		<span class="keyword">return </span>maxProfit;
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] prices= &lbrace;7,1,5,3,6,4&rbrace;;
+		
+		<span class="keyword">int </span>maximumProfit=findMaxProfitOptimal(prices);
+
+		System<span class="keyword1">.out.</span>println("Maximum Profit is(Optimal): "+maximumProfit);
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Maximum Profit is(Optimal): 5
+        </code>
+    </pre>
+    </div>
+  </div>
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

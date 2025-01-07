@@ -7,9 +7,31 @@ import { Component, OnInit } from '@angular/core';
 })
 export class BuyandsellComponent implements OnInit {
   elementId:string;
-  constructor() { this.elementId = "one"; }
+  elementId2:string;
+  constructor() { this.elementId = "one";
+    this.elementId2="approach1";
+   }
+
+  mainTab(event:Event){
+    this.elementId=(event.target as Element).id;
+    this.elementId2="approach1";
+  }
+
+
   tabChange(event:Event){
-    this.elementId = (event.target as Element).id;
+    this.elementId2 = (event.target as Element).id;
+  }
+
+  selectedApproach: string = 'approach1'; // Default to Approach 1
+  selectedLanguage: string = 'java'; // Default to Java
+
+  selectApproach(approach: string) {
+    this.selectedApproach = approach;
+    this.selectedLanguage = 'java'; // Reset to default language tab
+  }
+
+  selectLanguage(language: string) {
+    this.selectedLanguage = language;
   }
 
   ngOnInit(): void {
