@@ -1,68 +1,69 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Missing Number In Array</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Missing Number In Array</h1>
-            <div>
-              <span class="company-tag">Google</span>
-              <span class="company-tag">Amazon</span>
-              <span class="company-tag">Microsoft</span>
-              <span class="company-tag">Facebook</span>
-              <span class="company-tag">Adobe</span>
-              <span class="company-tag">Airbnb</span>
-              <span class="company-tag">LinkedIn</span>
-              <span class="company-tag">Netflix</span>
-            </div>
-            <br>
-            <p>The Missing Number in Array problem involves finding the missing number in an array of consecutive
-              integers from [0, n]. The array may be shuffled, and one number may be missing. The task is to determine
-              which number is missing.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [3, 2, 0]<br>
-                <strong>Output : </strong>1<br>
-                <strong>Explanation : </strong> In the array [3, 2, 0], the missing number is 1, as it is the only number from 0 to 3 that is not present in the array.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [9, 6, 4, 2, 3, 5, 7, 0, 1]<br>
-                <strong>Output : </strong>8<br>
-                <strong>Explanation : </strong> In the array [9, 6, 4, 2, 3, 5, 7, 0, 1], the missing number is 8, as it is the only number from 0 to 9 that is not present in the array.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The input array contains distinct integers.</li>
-              <li>The array size can be up to 10^6 elements.</li>
-              <li>The missing number may be the smallest or largest element in the array or any number in between.</li>
-              <li>The solution should have a time complexity of O(n) or better, where n is the size of the array.</li>
-            </ul>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Missing Number In Array</h1>
+        <div>
+          <span class="company-tag">Google</span>
+          <span class="company-tag">Amazon</span>
+          <span class="company-tag">Microsoft</span>
+          <span class="company-tag">Facebook</span>
+          <span class="company-tag">Adobe</span>
+          <span class="company-tag">Airbnb</span>
+          <span class="company-tag">LinkedIn</span>
+          <span class="company-tag">Netflix</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>The Missing Number in Array problem involves finding the missing number in an array of consecutive
+            integers from [0, n]. The array may be shuffled, and one number may be missing. The task is to determine
+            which number is missing.</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The input array contains distinct integers.</li>
+            <li>The array size can be up to 10^6 elements.</li>
+            <li>The missing number may be the smallest or largest element in the array or any number in between.</li>
+            <li>The solution should have a time complexity of O(n) or better, where n is the size of the array.</li>
+          </ul>
+        </section><!--constraints section-->
 
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [3, 2, 0]<br>
+              <strong>Output: </strong>1<br>
+              <strong>Output Explanation : </strong>In the array [3, 2, 0], the missing number is 1, as it is the only number from 0 to 3 that is not present in the array.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [9, 6, 4, 2, 3, 5, 7, 0, 1]<br>
+              <strong>Output: </strong>8<br>
+              <strong>Output Explanation : </strong> In the array [9, 6, 4, 2, 3, 5, 7, 0, 1], the missing number is 8, as it is the only number from 0 to 9 that is not present in the array.
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -91,26 +92,481 @@
               <p class="card-text">0</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+      <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Missing Number In An Array(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Check every number from 0 to n against the array. If a number is not found, it's the missing one.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Loop from 0 to n</li>
+            <li>Initialize flag with 0.</li>
+            <li>For each number, loop through the array to check if it's present.(Nested Loop)</li>
+            <li>If Present , make flag to  1 and break (since we got out number).</li>
+            <li>Check if flag is 0 , if yes return the value of i, i,e outerLoop value.</li>
+            <li>Return -1 if no missing number found.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MissingNumberBruteForce &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span>findMissingNumber(int[] nums) &lbrace;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt;= nums.length; i++) &lbrace;
+            <span class="keyword">int </span>flag = 0;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = 0; j &lt; nums.length; j++) &lbrace;
+                <span class="keyword">if </span>(nums[j] == i) &lbrace;
+                    flag = 1;
+                    break;
+                &rbrace;
+            &rbrace;
+            <span class="keyword">if </span>(flag == 0)
+                <span class="keyword">return </span>i;
+        &rbrace;
+        <span class="keyword">return </span>-1;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] nums = &lbrace;9, 6, 4, 2, 3, 5, 7, 0, 1&rbrace;;
+        System<span class="keyword1">.out.</span>println("Missing Number: " + findMissingNumber(nums));
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Missing Number: 8
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_missing_number_brute_force(nums):
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(0, len(nums) + 1):
+        <span class="keyword">if </span>i <span class="keyword">not </span><span class="variable">in </span>nums:
+            <span class="variable">return </span>i
+    <span class="variable">return </span>-1
+
+nums = [9, 6, 4, 2, 3, 5, 7, 0, 1]
+<span class="variable">print</span>("Missing Number (Brute Force):", find_missing_number_brute_force(nums))
+
+
+
+<span class="output">Output: </span>
+Missing Number (Brute Force): 8
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Outer Loop runs n+1 times.</li>
+                <li>For each iteration of the outer loop, the inner loop checks the array for the number, which takes O(n^2)</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Missing Number In An Array(Using Frequency-Array).</h4>
+          <h5>Intuition:</h5>
+          <p>Use a frequency array to count occurrences of numbers. Missing number will have a frequency of 0.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize the Frequency Array of size N+1 (where N is the size of the given array).</li>
+            <li>Traverse through the Given Array and increment the count of the element in the Frequency Array.</li>
+            <li>Traverse through the Frequency Array, if any index contains value as 0 , then return that index.</li>
+            <li>If no missing element is found, return -1.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MissingNumberBetter &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span>findMissingNumber(int[] nums) &lbrace;
+        int[] freq = new int[nums.length + 1];
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : nums) &lbrace;
+            freq[num]++;
+        &rbrace;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt;= nums.length; i++) &lbrace;
+            <span class="keyword">if </span>(freq[i] == 0) &lbrace;
+                <span class="keyword">return </span>i;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>-1;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] nums = &lbrace;9, 6, 4, 2, 3, 5, 7, 0, 1&rbrace;;
+        System<span class="keyword1">.out.</span>println("Missing Number: " + findMissingNumber(nums));
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Missing Number: 8
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_missing_number_better(nums):
+    freq = [0] * (len(nums) + 1)
+
+    <span class="keyword">for </span>num <span class="variable">in </span>nums:
+        freq[num] += 1
+
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(0, len(nums) + 1):
+        <span class="keyword">if </span>freq[i] == 0:
+            <span class="variable">return </span>i
+    <span class="variable">return </span>-1
+
+nums = [9, 6, 4, 2, 3, 5, 7, 0, 1]
+<span class="variable">print</span>("Missing Number (Better):", find_missing_number_better(nums))
+
+
+<span class="output">Output: </span>
+Missing Number (Better): 8
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Iterating through the array to populate the frequency array takes O(n).</li>
+                <li>Iterating throught the frequency array to find the missing number takes O(n)</li>
+                <li>The Overall Time Complexity is: <b>O(n)+O(n)=O(n).</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A Frequency array of size n+1 is used.</li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+      <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Missing Number In An Array(Using Sum Formula)</h4>
+          <h5>Intuition:</h5>
+          <p>Compute the sum of first n natural numbers. Subtract the sum of array elements to find the missing number.
+          </p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Compute the sum of first n natural numbers using n(n+1)/2.</li>
+            <li>Compute the sum of array elements.</li>
+            <li>Subtract the two sums to get the missing number.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MissingNumberOptimal1 &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span>findMissingNumber(int[] nums) &lbrace;
+        <span class="keyword">int </span>n = nums.length;
+        <span class="keyword">int </span>expectedSum = (n * (n + 1)) / 2;
+        <span class="keyword">int </span>sum = 0;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : nums) &lbrace;
+            sum += num;
+        &rbrace;
+
+        <span class="keyword">return </span>expectedSum - sum;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] nums = &lbrace;9, 6, 4, 2, 3, 5, 7, 0, 1&rbrace;;
+        System<span class="keyword1">.out.</span>println("Missing Number: " + findMissingNumber(nums));
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Missing Number: 8
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_missing_number_optimal1(nums):
+    n = len(nums)
+    expected_sum = n * (n + 1) // 2
+    actual_sum = sum(nums)
+    <span class="variable">return </span>expected_sum - actual_sum
+
+nums = [9, 6, 4, 2, 3, 5, 7, 0, 1]
+<span class="variable">print</span>("Missing Number (Optimal1):", find_missing_number_optimal1(nums))
+
+
+<span class="output">Output: </span>
+Missing Number (Optimal1): 8
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Calculating the Expected Sum takes O(1) i.e formula computation.</li>
+                <li>Calculating the sum of the array takes O(n).</li>
+                <li>Subtracting the sums takes O(1).</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+              <li>Only a few variables are used.
+                </li>
+                <li>The Overall Space Complexity is:<b>O(1)</b></li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach3-->
+
+      <div *ngIf="elementId2=='approach4'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Missing Number In An Array(Using XOR)</h4>
+          <h5>Intuition:</h5>
+          <p>XOR all numbers from 0 to n and XOR all elements in the array. The result is the missing number.
+          </p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>XOR all numbers from 0 to n.</li>
+            <li>XOR all elements in the array.</li>
+            <li>The result is the missing number.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MissingNumberOptimal2 &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span>findMissingNumber(int[] nums) &lbrace;
+        <span class="keyword">int </span>xor = 0;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt;= nums.length; i++) &lbrace;
+            xor ^= i;
+        &rbrace;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : nums) &lbrace;
+            xor ^= num;
+        &rbrace;
+
+        <span class="keyword">return </span>xor;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] nums = &lbrace;9, 6, 4, 2, 3, 5, 7, 0, 1&rbrace;;
+        System<span class="keyword1">.out.</span>println("Missing Number: " + findMissingNumber(nums));
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Missing Number: 8
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_missing_number_optimal2(nums):
+    xor = 0
+
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(len(nums) + 1):
+        xor ^= i
+
+    <span class="keyword">for </span>num <span class="variable">in </span>nums:
+        xor ^= num
+
+    <span class="variable">return </span>xor
+
+nums = [9, 6, 4, 2, 3, 5, 7, 0, 1]
+<span class="variable">print</span>("Missing Number (Optimal2):", find_missing_number_optimal2(nums))
+
+
+
+<span class="output">Output: </span>
+Missing Number (Optimal2): 8
+          </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+              <li>XOR of all numbers from 0 to n takes O(n).</li>
+              <li>XOR of all elements in the array takes O(n).</li>
+              <li>XOR operation itself is O(1) per element.</li>
+                <li>The Overall Time Complexity is: <b>O(n)+O(n)=O(n).</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Only a few variables (to store intermediate XOR results) are used.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach4-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+<span class="keyword">public class </span>MissingNumberOptimal2 &lbrace;
+    <span class="keyword">public static <span class="keyword">int </span></span>findMissingNumber(int[] nums) &lbrace;
+        <span class="keyword">int </span>xor = 0;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt;= nums.length; i++) &lbrace;
+            xor ^= i;
+        &rbrace;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : nums) &lbrace;
+            xor ^= num;
+        &rbrace;
+
+        <span class="keyword">return </span>xor;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] nums = &lbrace;9, 6, 4, 2, 3, 5, 7, 0, 1&rbrace;;
+        System<span class="keyword1">.out.</span>println("Missing Number: " + findMissingNumber(nums));
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Missing Number: 8
+        </code>
+      </pre>
+    </div>
+  </div>
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

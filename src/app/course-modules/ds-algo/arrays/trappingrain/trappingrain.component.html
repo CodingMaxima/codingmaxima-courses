@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Trapping Rain Water</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Trapping Rain Water</h1>
-            <div>
-              <span class="company-tag">Google</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Trapping Rain Water</h1>
+        <div>
+          <span class="company-tag">Google</span>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Microsoft</span>
               <span class="company-tag">Facebook</span>
@@ -30,44 +30,46 @@
               <span class="company-tag">Airbnb</span>
               <span class="company-tag">LinkedIn</span>
               <span class="company-tag">Netflix</span>
-            </div>
-            <br>
-            <p>Trapping Rain Water is a classic problem in computer science that involves finding the amount of water
-              that can be trapped between the bars of a given histogram. Imagine each bar represents the height of a
-              building and rainwater collects between the gaps. The task is to calculate the total units of water
-              trapped.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>heights = [3, 0, 2, 4, 0, 1, 3, 2]<br>
-                <strong>Output : </strong>9<br>
-                <strong>Explanation : </strong> The above elevation map (black section) is represented by array
-                [3, 0, 2, 4, 0, 1, 3, 2]. In this case, 9 units of rain water (blue section) are being trapped.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>heights = [0,1,0,2,1,0,1,3,2,1,2,1]<br>
-                <strong>Output : </strong>6<br>
-                
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The input array representing the heights of the bars is non-empty and contains at least three
-                integers.</li>
-              <li>Each bar's height is a non-negative integer.</li>
-              <li>The total number of bars can be up to 10^6 elements.</li>
-              <li>The height of each bar can range from 0 to 10^4</li>
-            </ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Trapping Rain Water is a classic problem in computer science that involves finding the amount of water
+            that can be trapped between the bars of a given histogram. Imagine each bar represents the height of a
+            building and rainwater collects between the gaps. The task is to calculate the total units of water
+            trapped.</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The input array representing the heights of the bars is non-empty and contains at least three
+              integers.</li>
+            <li>Each bar's height is a non-negative integer.</li>
+            <li>The total number of bars can be up to 10^6 elements.</li>
+            <li>The height of each bar can range from 0 to 10^4</li>
+          </ul>
+        </section><!--constraints section-->
 
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>heights = [3, 0, 2, 4, 0, 1, 3, 2]<br>
+              <strong>Output: </strong>9<br>
+              <strong>Output Explanation : </strong>The above elevation map (black section) is represented by array
+              [3, 0, 2, 4, 0, 1, 3, 2]. In this case, 9 units of rain water (blue section) are being trapped.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>heights = [0,1,0,2,1,0,1,3,2,1,2,1]<br>
+              <strong>Output: </strong>6<br>
+              <strong>Output Explanation : </strong>The above elevation map (black section) is represented by array
+              [0,1,0,2,1,0,1,3,2,1,2,1]. In this case, 6 units of rain water (blue section) are being trapped.
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -93,29 +95,379 @@
 
               <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
               <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">9</p>
+              <p class="card-text">7</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Maximum Rain Water Trapped (BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>For each index, calculate the maximum height of bars to the left and right. The amount of water trapped at the current index is the minimum of these two maximums minus the current height.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a variable waterTrapped to 0.</li>
+            <li>For Each bar i.e each height: </li>
+            <ul>
+              <li>Compute the maximum height to the left: </li>
+              <ul>
+                <li>Iterate from the current bar to the first bar, keeping track of the maximum height.
+                </li>
+              </ul>
+              <li>Compute the maximum height to the right:
+              </li>
+              <ul>
+                <li>Iterate from the current bar to the last bar, keeping track of the maximum height.
+                </li>
+              </ul>
+
+              <li>Add the trapped water for the current bar:
+              </li>
+              <ul>
+                <li>Calculate min(leftMax, rightMax) - height[i] and add to waterTrapped.
+                </li>
+              </ul>
+            </ul>
+            <li>Return waterTrapped.</li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>TrappingRainingWaterBruteForce &lbrace;
+<span class="keyword">private static <span class="keyword">int </span></span>findRainWaterTrappedBruteForce(int[] heights) &lbrace;
+    <span class="keyword">int </span>n = heights.length;
+    <span class="keyword">int </span>waterTrapped = 0;
+
+    <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+        <span class="keyword">int </span>j = i;
+
+        <span class="keyword">int </span>leftMax = 0, rightMax = 0;
+
+        <span class="keyword">while</span>(j &gt;= 0) &lbrace;
+            leftMax = Math.max(leftMax, heights[j]);
+            j--;
+        &rbrace;
+
+        j = i;
+
+        <span class="keyword">while</span>(j &lt; n) &lbrace;
+            rightMax = Math.max(rightMax, heights[j]);
+            j++;
+        &rbrace;
+
+        waterTrapped += Math.min(leftMax, rightMax) - heights[i];
+    &rbrace;
+
+    <span class="keyword">return </span>waterTrapped;
+&rbrace;
+
+<span class="keyword">public static void </span>main(String[] args) &lbrace;
+    int[] heights = &lbrace;0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1&rbrace;;
+
+    <span class="keyword">int </span>waterTrapped = findRainWaterTrappedBruteForce(heights);
+
+    System<span class="keyword1">.out.</span>println("Total Rain Water Trapped (Brute Force) is: " + waterTrapped);
+&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Total Rain Water Trapped (Brute Force) is: 6
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_rain_water_trapped_brute_force(heights):
+    n = len(heights)
+    water_trapped = 0
+
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n):
+        left_max = 0
+        right_max = 0
+
+        <span class="keyword">for </span>j <span class="variable">in </span><span class="variable">range</span>(i, -1, -1):
+            left_max = max(left_max, heights[j])
+
+        <span class="keyword">for </span>j <span class="variable">in </span><span class="variable">range</span>(i, n):
+            right_max = max(right_max, heights[j])
+
+        water_trapped += min(left_max, right_max) - heights[i]
+
+    <span class="variable">return </span>water_trapped
+
+
+heights = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]
+<span class="variable">print</span>("Total Rain Water Trapped (Brute Force):", find_rain_water_trapped_brute_force(heights))
+
+
+<span class="output">Output: </span>
+Total Rain Water Trapped (Brute Force):6
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>For Each bar we compute leftMax and rightMax , which takes O(n) for each bar.</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used.</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Maximum Rain Water Trapped (Optimal).</h4>
+          <h5>Intuition:</h5>
+          <p>Instead of recalculating the maximum heights repeatedly, precompute and store the maximum heights in two arrays: left (max height to the left of each bar) and right (max height to the right of each bar).</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize arrays left and right to store precomputed maximum heights for each bar.
+            </li>
+            <li>Populate left: </li>
+            <ul>
+              <li>set left[0] = heights[0] , since for first element there is no left element.</li>
+              <li>For each bar from left to right, compute left[i] = max(left[i-1], heights[i]).
+              </li>
+            </ul>
+            <li>Populate right: </li>
+            <ul>
+              <li>Set right[n-1] = heights[n-1] , since for right most bar there is no right bar.
+              </li>
+              <li>For each bar from right to left, compute right[i] = max(right[i+1], heights[i]).
+              </li>
+            </ul>
+            <li>Calculate total trapped water: 
+            </li>
+            <ul>
+              <li>For each bar, calculate min(left[i], right[i]) - heights[i] and add to waterTrapped.
+              </li>
+            </ul>
+            <li>Return waterTrapped.
+            </li>
+        </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+       <code>
+<span class="keyword">public class </span>TrappingRainingWaterOptimized &lbrace;
+    <span class="keyword">private static <span class="keyword">int </span></span>findRainWaterTrappedBetter(int[] heights) &lbrace;
+        <span class="keyword">int </span>n = heights.length;
+        int[] left = new int[n];
+        int[] right = new int[n];
+
+        <span class="keyword">int </span>waterTrapped = 0;
+
+        left[0] = heights[0];
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; n; i++) &lbrace;
+            left[i] = Math.max(left[i - 1], heights[i]);
+        &rbrace;
+
+        right[n - 1] = heights[n - 1];
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = n - 2; i &gt;= 0; i--) &lbrace;
+            right[i] = Math.max(right[i + 1], heights[i]);
+        &rbrace;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+            waterTrapped += Math.min(right[i], left[i]) - heights[i];
+        &rbrace;
+
+        <span class="keyword">return </span>waterTrapped;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] heights = &lbrace;0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1&rbrace;;
+
+        <span class="keyword">int </span>waterTrapped = findRainWaterTrappedBetter(heights);
+
+        System<span class="keyword1">.out.</span>println("Total Rain Water Trapped (Optimized) is: " + waterTrapped);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Total Rain Water Trapped (Optimized) is: 6
+
+       </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_rain_water_trapped_optimized(heights):
+    n = len(heights)
+    <span class="keyword">if </span>n == 0:
+        <span class="variable">return </span>0
+
+    left = [0] * n
+    right = [0] * n
+    water_trapped = 0
+
+    
+    left[0] = heights[0]
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(1, n):
+        left[i] = max(left[i - 1], heights[i])
+
+  
+    right[n - 1] = heights[n - 1]
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n - 2, -1, -1):
+        right[i] = max(right[i + 1], heights[i])
+
+   
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n):
+        water_trapped += min(left[i], right[i]) - heights[i]
+
+    <span class="variable">return </span>water_trapped
+
+heights = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]
+<span class="variable">print</span>("Total Rain Water Trapped (Optimized):", find_rain_water_trapped_optimized(heights))
+
+
+
+<span class="output">Output: </span>
+Total Rain Water Trapped (Optimized):6
+
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Precomputing left and right arrays takes O(n) time each.
+                </li>
+                <li>Calculating trapped water takes O(n).
+                </li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Two additional arrays of size n are used (left and right).
+                </li>
+                <li>The Overall Space Complexity is: O(n).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+ <span class="keyword">public class </span>TrappingRainingWaterOptimized &lbrace;
+     <span class="keyword">private static <span class="keyword">int </span></span>findRainWaterTrappedBetter(int[] heights) &lbrace;
+         <span class="keyword">int </span>n = heights.length;
+         int[] left = new int[n];
+         int[] right = new int[n];
+ 
+         <span class="keyword">int </span>waterTrapped = 0;
+ 
+         left[0] = heights[0];
+         <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; n; i++) &lbrace;
+             left[i] = Math.max(left[i - 1], heights[i]);
+         &rbrace;
+ 
+         right[n - 1] = heights[n - 1];
+         <span class="keyword">for </span>(<span class="keyword">int </span>i = n - 2; i &gt;= 0; i--) &lbrace;
+             right[i] = Math.max(right[i + 1], heights[i]);
+         &rbrace;
+ 
+         <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+             waterTrapped += Math.min(right[i], left[i]) - heights[i];
+         &rbrace;
+ 
+         <span class="keyword">return </span>waterTrapped;
+     &rbrace;
+ 
+     <span class="keyword">public static void </span>main(String[] args) &lbrace;
+         int[] heights = &lbrace;0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1&rbrace;;
+ 
+         <span class="keyword">int </span>waterTrapped = findRainWaterTrappedBetter(heights);
+ 
+         System<span class="keyword1">.out.</span>println("Total Rain Water Trapped (Optimized) is: " + waterTrapped);
+     &rbrace;
+ &rbrace;
+ 
+ 
+ <span class="output">Output: </span>
+ Total Rain Water Trapped (Optimized) is: 6
+ 
+        </code>
+     </pre>
+    </div>
+  </div>
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Product Array Puzzle</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Product Array Puzzle</h1>
-            <div>
-              <span class="company-tag">Flipkart</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Product Array Puzzle</h1>
+        <div>
+          <span class="company-tag">Flipkart</span>
               <span class="company-tag">Accolite</span>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Microsoft</span>
@@ -28,40 +28,41 @@
               <span class="company-tag">Google</span>
               <span class="company-tag">Nagarro</span>
               <span class="company-tag">Atlassian</span>
-            </div>
-            <br>
-            <p>The product array puzzle involves creating an array where each element represents the product of all
-              other elements in the input array except for the element at that index. Write an algorithm that runs in
-              O(n) time and without using the division operation.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [1, 2, 3, 4]<br>
-                <strong>Output : </strong>[24, 12, 8, 6]<br>
-                <strong>Explanation : </strong>For the element at index 0, the product of all other elements is 234 = 24. Similarly, for index 1, the product is 134 = 12, and so on.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [0, 1, 2, 3]<br>
-                <strong>Output : </strong>[6, 0, 0, 0]<br>
-                <strong>Explanation : </strong>Handling zero values - For index 0, the product is 123 = 6. For index 1, the product is 023 = 0, and so on.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>Write an algorithm that runs in O(n) time and without using the division operation.</li>
-              <li>Minimize additional space usage to O(n) or better.</li>
-              <li>Range of elements can be from (-30 to 30)</li>
-            </ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>The product array puzzle involves creating an array where each element represents the product of all
+            other elements in the input array except for the element at that index. Write an algorithm that runs in
+            O(n) time and without using the division operation.</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>Write an algorithm that runs in O(n) time and without using the division operation.</li>
+            <li>Minimize additional space usage to O(n) or better.</li>
+            <li>Range of elements can be from (-30 to 30)</li>
+          </ul>
+        </section><!--constraints section-->
 
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 2, 3, 4]<br>
+              <strong>Output: </strong>[24, 12, 8, 6]<br>
+              <strong>Output Explanation : </strong>For the element at index 0, the product of all other elements is 234 = 24. Similarly, for index 1, the product is 134 = 12, and so on.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [0, 1, 2, 3]<br>
+              <strong>Output: </strong>[6, 0, 0, 0]<br>
+              <strong>Output Explanation : </strong>Handling zero values - For index 0, the product is 123 = 6. For index 1, the product is 023 = 0, and so on.
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -90,26 +91,316 @@
               <p class="card-text">[6, -8, 12, -24]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Products of Elements Except itself.(Using Prefix & Suffix Arrays)</h4>
+          <h5>Intuition:</h5>
+          <p>The idea is to compute the product of all elements before each index (prefix) and all elements after each index (suffix) separately. By multiplying these two arrays, we get the product of all elements except the current one.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Initialize a <em>prefix</em> array with 1 at the first position.</li> 
+            <li>Populate the <em>prefix</em> array with cumulative products from the start.</li> 
+            <li>Initialize a <em>suffix</em> array with 1 at the last position.</li> 
+            <li>Populate the <em>suffix</em> array with cumulative products from the end.</li> 
+            <li>Multiply corresponding <em>prefix</em> and <em>suffix</em> values to fill the <em>products</em> array.</li> 
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>ProductArrayPuzzleWithPrefixSuffix &lbrace;
+    <span class="keyword">private static void </span>findProducts(int[] nums, int[] products) &lbrace;
+        <span class="keyword">int </span>n = nums.length;
+        int[] prefix = new int[n];
+        int[] suffix = new int[n];
+
+        prefix[0] = 1;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; n; i++) &lbrace;
+            prefix[i] = prefix[i - 1] * nums[i - 1];
+        &rbrace;
+
+        suffix[n - 1] = 1;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = n - 2; i &gt;= 0; i--) &lbrace;
+            suffix[i] = suffix[i + 1] * nums[i + 1];
+        &rbrace;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+            products[i] = prefix[i] * suffix[i];
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] nums = &lbrace;1, 2, 3, 4, 5&rbrace;;
+        int[] products = new int[nums.length];
+
+        findProducts(nums, products);
+
+        System<span class="keyword1">.out.</span>print("The Product of Array Elements Except itself is: ");
+        <span class="keyword">for </span>(<span class="keyword">int </span>num : products) &lbrace;
+            System<span class="keyword1">.out.</span>print(num + " ");
+        &rbrace;
+        System<span class="keyword1">.out.</span>println();
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+The Product of Array Elements Except itself is: 120 60 40 30 24 
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+      <span class="keyword">def </span><span class="output">find_products</span>(nums):
+          n = len(nums)
+          prefix = [1] * n
+          suffix = [1] * n
+          products = [0] * n
+      
+          <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(1, n):
+              prefix[i] = prefix[i - 1] * nums[i - 1]
+      
+          <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n - 2, -1, -1):
+              suffix[i] = suffix[i + 1] * nums[i + 1]
+      
+          <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n):
+              products[i] = prefix[i] * suffix[i]
+      
+          <span class="variable">return </span>products
+      
+      nums = [1, 2, 3, 4, 5]
+      <span class="variable">print</span>("The Product of Array Elements Except itself is:", find_products(nums))
+      
+      
+      <span class="output">Output: </span>
+      The Product of Array Elements Except itself is:120 60 40 30 24 
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Calculating the prefix array takes O(n).</li>
+                <li>Calculating the suffix array takes O(n).</li>
+                <li>Calculating the final products array takes O(n).</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The prefix and suffix arrays takes O(n) each.</li>
+                <li>The Overall Space Complexity is: <b>O(n) + O(n) = O(n)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Products of Elements Except itself (Using Prefix & Suffix Multiplication).</h4>
+          <h5>Intuition:</h5>
+          <p>Instead of maintaining a separate suffix array, we use a single variable to keep track of the cumulative suffix product while iterating from the end of the array. This reduces space complexity.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Initialize a <em>prefix</em> array with 1 at the first position.</li> 
+            <li>Populate the <em>prefix</em> array with cumulative products from the start.</li> 
+            <li>Maintain a <em>suffixProduct</em> variable initialized to 1.</li> 
+            <li>Update the <em>products</em> array by multiplying <em>prefix</em> values with <em>suffixProduct</em> while updating <em>suffixProduct</em>.</li> 
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+       <code>
+<span class="keyword">public class </span>ProductArrayPuzzleOptimized &lbrace;
+<span class="keyword">private static void </span>findProducts2(int[] nums, int[] products) &lbrace;
+    <span class="keyword">int </span>n = nums.length;
+    int[] prefix = new int[n];
+
+    prefix[0] = 1;
+    <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; n; i++) &lbrace;
+        prefix[i] = prefix[i - 1] * nums[i - 1];
+    &rbrace;
+
+    <span class="keyword">int </span>suffixProduct = 1;
+    <span class="keyword">for </span>(<span class="keyword">int </span>i = n - 1; i &gt;= 0; i--) &lbrace;
+        products[i] = prefix[i] * suffixProduct;
+        suffixProduct *= nums[i];
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public static void </span>main(String[] args) &lbrace;
+    int[] nums = &lbrace;1, 2, 3, 4, 5&rbrace;;
+    int[] products = new int[nums.length];
+
+    findProducts2(nums, products);
+
+    System<span class="keyword1">.out.</span>print("The Product of Array Elements Except itself is: ");
+    <span class="keyword">for </span>(<span class="keyword">int </span>num : products) &lbrace;
+        System<span class="keyword1">.out.</span>print(num + " ");
+    &rbrace;
+    System<span class="keyword1">.out.</span>println();
+&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+The Product of Array Elements Except itself is:120 60 40 30 24 
+       </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">find_products_optimized</span>(nums):
+    n = len(nums)
+    prefix = [1] * n
+    products = [0] * n
+
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(1, n):
+        prefix[i] = prefix[i - 1] * nums[i - 1]
+
+    suffix_product = 1
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n - 1, -1, -1):
+        products[i] = prefix[i] * suffix_product
+        suffix_product *= nums[i]
+
+    <span class="variable">return </span>products
+
+nums = [1, 2, 3, 4, 5]
+<span class="variable">print</span>("The Product of Array Elements Except itself is:", find_products_optimized(nums))
+
+
+<span class="output">Output: </span>
+The Product of Array Elements Except itself is:120 60 40 30 24 
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Calculating Prefix array takes O(n).
+                </li>
+                <li>Calculating the final products array using suffixProduct is O(n).
+                </li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The prefix array takes O(n).
+                </li>
+                <li>The Overall Space Complexity is: O(n).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+ <span class="keyword">public class </span>ProductArrayPuzzleOptimized &lbrace;
+  <span class="keyword">private static void </span>findProducts2(int[] nums, int[] products) &lbrace;
+     <span class="keyword">int </span>n = nums.length;
+     int[] prefix = new int[n];
+ 
+     prefix[0] = 1;
+     <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; n; i++) &lbrace;
+         prefix[i] = prefix[i - 1] * nums[i - 1];
+     &rbrace;
+ 
+     <span class="keyword">int </span>suffixProduct = 1;
+     <span class="keyword">for </span>(<span class="keyword">int </span>i = n - 1; i &gt;= 0; i--) &lbrace;
+         products[i] = prefix[i] * suffixProduct;
+         suffixProduct *= nums[i];
+     &rbrace;
+ &rbrace;
+ 
+ <span class="keyword">public static void </span>main(String[] args) &lbrace;
+     int[] nums = &lbrace;1, 2, 3, 4, 5&rbrace;;
+     int[] products = new int[nums.length];
+ 
+     findProducts2(nums, products);
+ 
+     System<span class="keyword1">.out.</span>print("The Product of Array Elements Except itself is: ");
+     <span class="keyword">for </span>(<span class="keyword">int </span>num : products) &lbrace;
+         System<span class="keyword1">.out.</span>print(num + " ");
+     &rbrace;
+     System<span class="keyword1">.out.</span>println();
+ &rbrace;
+ &rbrace;
+ 
+ 
+ <span class="output">Output: </span>
+ The Product of Array Elements Except itself is:120 60 40 30 24 
+        </code>
+     </pre>
+    </div>
+  </div>
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
