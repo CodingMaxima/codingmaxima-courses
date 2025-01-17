@@ -1,122 +1,508 @@
 <div class="card card-body">
     <h3 class="global-component-heading">Longest Common Prefix In An Array</h3>
     <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
-    </div>
+        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+          data-hover="Problem Statement">Problem Statement</span>
+        <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+          data-hover="Solutions">Solutions</span>
+        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+          data-hover="Program">Program</span>
+        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+          data-hover="Animation Video">Animation Video</span>
+        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+          data-hover="Test Cases">Test Cases</span>
+        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+          data-hover="Practice">Practice</span>
+      </div>
 
     <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Longest Common Prefix In An Array</h1>
-                        <div>
-                            <span class="company-tag">Microsoft</span>
-                            <span class="company-tag">Google</span>
-                            <span class="company-tag">Amazon</span>
-                            <span class="company-tag">Facebook</span>
-                            <span class="company-tag">Adobe</span>
-                            <span class="company-tag">Apple</span>
-                            <span class="company-tag">Uber</span>
-                            <span class="company-tag">Airbnb</span>
-                            <span class="company-tag">LinkedIn</span>
-                            <span class="company-tag">Netflix</span>
-                        </div>
-                        <br>
-                        <p>Finding the longest common prefix in an array involves identifying the longest sequence of
-                            characters shared by all strings at the same position. Write a function to find the longest
-                            common prefix string amongst an array of strings. If there is no common prefix, return an
-                            empty string "".</p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong>str = ["flower", "flow", "flight"]<br>
-                                <strong>Output : </strong>"fl"<br>
-                                <strong>Explanation : </strong>The longest common prefix among the strings "flower",
-                                "flow", and "flight" is "fl".
-                            </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong>str = ["apple", "app", "apricot"]<br>
-                                <strong>Output : </strong>"ap"<br>
-                                <strong>Explanation : </strong>The longest common prefix among the strings "apple",
-                                "app", and "apricot" is "ap".
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The input array can contain strings of varying lengths and characters.</li>
-                            <li>It may contain up to 10^4 strings.</li>
-                            <li>Each string can have a maximum length of 10^3 characters.</li>
-                            <li>The solution should have a time complexity of O(n * m), where n is the number of strings
-                                and m is the length of the longest string.</li>
-                        </ul>
-
-
-                    </div>
-                </div>
-
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text"> Array element :<br>
-                                str = ["dog", "racecar", "car"]
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">""</p>
-                        </div>
-                    </div>
-
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text"> Array element :<br>
-                                str = ["", "abc", "abcd"]
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">""</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Longest Common Prefix In An Array</h1>
+            <div>
+                <span class="company-tag">Microsoft</span>
+                <span class="company-tag">Google</span>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Facebook</span>
+                <span class="company-tag">Adobe</span>
+                <span class="company-tag">Apple</span>
+                <span class="company-tag">Uber</span>
+                <span class="company-tag">Airbnb</span>
+                <span class="company-tag">LinkedIn</span>
+                <span class="company-tag">Netflix</span>
+            </div><!--close of company-tags-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>Finding the longest common prefix in an array involves identifying the longest sequence of
+                characters shared by all strings at the same position. Write a function to find the longest
+                common prefix string amongst an array of strings. If there is no common prefix, return an
+                empty string "".</p>
+            </section><!--problem statement section-->
+    
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                <li>The input array can contain strings of varying lengths and characters.</li>
+                <li>It may contain up to 10^4 strings.</li>
+                <li>Each string can have a maximum length of 10^3 characters.</li>
+                <li>The solution should have a time complexity of O(n * m), where n is the number of strings
+                    and m is the length of the shortest string.</li>
+            </ul>
+            </section><!--constraints section-->
+    
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>strings = ["flower", "flow", "flight"]<br>
+                  <strong>Output: </strong>"fl<br>
+                  <strong>Output Explanation : </strong>The longest common prefix among the strings "flower",
+                  "flow", and "flight" is "fl".
+                </p>
+              </div>
+    
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>str = ["apple", "app", "apricot"]<br>
+                  <strong>Output: </strong>"ap"<br>
+                  <strong>Output Explanation : </strong>The longest common prefix among the strings "apple",
+                  "app", and "apricot" is "ap".
+              </div>
+            </section><!--examples-->
+    
+            <div class="card-group">
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
                     <div class="card-header text-center"><b>Example - 3</b></div>
                     <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text"> Array element :<br>
+                            str = ["dog", "racecar", "car"]
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">""</p>
                     </div>
-                  </div> -->
+                </div>
+
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                    <div class="card-header text-center "><b>Example - 4</b></div>
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text"> Array element :<br>
+                            str = ["", "abc", "abcd"]
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">""</p>
+                    </div>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
+    
+          </div><!--closing of card-body-->
+        </div><!--closing of card-->
     </div>
+
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+          <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+          <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+          <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Longest Common Prefix In An Array (Using Sorting).</h4>
+              <h5>Intuition:</h5>
+              <p>Sorting the strings ensures that the first and last strings in lexicographical order determine the longest common prefix, as they will have the maximum difference in characters.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Sort the array of strings lexicographically.</li>
+                <li>Get the first and last strings in the sorted array.</li>
+                <li>Traverse through for loop and compare the characters of first and last strings.</li>
+                <li>Run the loop till matching character found and append to the result string.</li>
+                <li>Break the loop , if characters are mismatched.</li>
+            </ul>        
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import</span> java.util.Arrays;
+<span class="keyword">public class </span>SortingBased &lbrace;
+    <span class="keyword">private static String </span>findLongestCommonPrefix(String[] strings) &lbrace;
+        Arrays.sort(strings);
+        StringBuilder result = new StringBuilder();
+        String first = strings[0];
+        String last = strings[strings.length - 1];
+
+        <span class="keyword">for </span>(int i = 0; i &lt; first.length(); i++) &lbrace;
+            <span class="keyword">if </span>(first.charAt(i) == last.charAt(i)) &lbrace;
+                result.append(first.charAt(i));
+            &rbrace; else &lbrace;
+                break;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>result.toString();
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        String[] strings = &lbrace;"club", "clumsy", "cluster", "clue", "clutch"&rbrace;;
+        String prefix = findLongestCommonPrefix(strings);
+        System<span class="keyword1">.out.</span>println("Longest Common Prefix: " + prefix);
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Longest Common Prefix: clu
+          </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">def </span>find_longest_common_prefix(strings):
+    <span class="keyword">if </span><span class="variable">not </span>strings:
+        <span class="variable">return </span>""
+    
+    strings.sort()
+    first, last = strings[0], strings[-1]
+    result = []
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(first)):
+        <span class="keyword">if </span>i &lt; len(last) and first[i] == last[i]:
+            result.append(first[i])
+        <span class="keyword">else</span>:
+            break
+    <span class="variable">return </span>"".join(result)
+
+strings = ["club", "clumsy", "cluster", "clue", "clutch"]
+<span class="variable">print</span>("Longest Common Prefix:", find_longest_common_prefix(strings))
+
+
+<span class="output">Output: </span>
+Longest Common Prefix: clu
+            </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Sorting the array takes O(n*m*logn).</li>
+                    <li>where n is the no of strings in array, m is the average length of the string.</li>
+                    <li>Comparing the strings takes O(L) where L is the length of the shortest string.</li>
+                    <li>Therefore the total time is: O(n*m*logn) + O(L) , since L <= m, the total time complexity is:</li>
+                    <li>The Overall Time Complexity is: <b>O(n*m*logn)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>O(n) for sorting (depends on sorting algorithm)
+                    </li>
+                    <li>StringBuilder stores the result i.e O(L) , where L is the length of the shortest string.</li>
+                    <li>The Overall Space Complexity is: <b>O(n+L)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+          </div><!--closing of apporach1-->
+
+          <div *ngIf="elementId2=='approach2'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Longest Common Prefix In An Array (Word-by-Word Matching).</h4>
+              <h5>Intuition:</h5>
+              <p>This method progressively compares each string with the current prefix. The prefix is shortened every time a mismatch occurs, ensuring only the common part remains.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize the prefix as the first string.</li>
+                <li>Loop through the given array from 1st to last string.</li>
+                <li>For each subsequent string, compare character by character to find the matching prefix.
+                </li>
+                <li>Update the prefix based on matches and stop if it becomes empty.
+                </li>
+                <li>Return the prefix at the end.</li>
+            </ul>        
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">public class </span>WordByWordMatching &lbrace;
+    <span class="keyword">private static String </span>findLongestCommonPrefix(String[] strings) &lbrace;
+        <span class="keyword">if </span>(strings == null || strings.length == 0) &lbrace;
+            <span class="keyword">return </span>"";
+        &rbrace;
+
+        String prefix = strings[0];
+        <span class="keyword">for </span>(int i = 1; i &lt; strings.length; i++) &lbrace;
+            int j = 0;
+            <span class="keyword">while </span>(j &lt; prefix.length() && j &lt; strings[i].length() 
+							&& prefix.charAt(j) == strings[i].charAt(j)) &lbrace;
+                j++;
+            &rbrace;
+            prefix = prefix.substring(0, j);
+            <span class="keyword">if </span>(prefix.isEmpty()) &lbrace;
+                <span class="keyword">return </span>"";
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>prefix;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        String[] strings = &lbrace;"club", "clumsy", "cluster", "clue", "clutch"&rbrace;;
+        String prefix = findLongestCommonPrefix(strings);
+        System<span class="keyword1">.out.</span>println("Longest Common Prefix: " + prefix);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Longest Common Prefix: clu
+          </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">def </span>find_longest_common_prefix(strings):
+    <span class="keyword">if </span><span class="variable">not </span>strings:
+        <span class="variable">return </span>""
+    
+    prefix = strings[0]
+    <span class="keyword">for </span>i <span class="variable">in range</span>(1, len(strings)):
+        j = 0
+        <span class="keyword">while </span>j &lt; len(prefix) and j &lt; len(strings[i]) and prefix[j] == strings[i][j]:
+            j += 1
+        prefix = prefix[:j]
+        <span class="keyword">if </span><span class="variable">not </span>prefix:
+            <span class="variable">return </span>""
+    <span class="variable">return </span>prefix
+
+strings = ["club", "clumsy", "cluster", "clue", "clutch"]
+<span class="variable">print</span>("Longest Common Prefix:", find_longest_common_prefix(strings))
+
+
+<span class="output">Output: </span>
+Longest Common Prefix: clu
+            </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Outer Loop runs n-1 times , where n is the no of stings.</li>
+                    <li>The inner while loop compares characters up to the length of the shortest string, O(m).</li>
+                    <li>Therefore the Overall Time Complexity is: <b>O(n*m)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>No Extra Datastructure is used except variable prefix.</li>
+                    <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+          </div><!--closing of apporach1-->
+
+          <div *ngIf="elementId2=='approach3'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Longest Common Prefix In An Array (Character-by-Character Matching).</h4>
+              <h5>Intuition:</h5>
+              <p>This approach iterates over characters in the first string and checks if all other strings share the same character at the same position. It halts on a mismatch.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Iterate through the characters of the first string.</li>
+                <li>Using another Loop, compare each character with the corresponding character in all other strings.</li>
+                <li>Append the character to the result string if match found.</li>
+                <li>Break the loop , if characters are mismatched.</li>
+                <li>Return the resultant String.</li>
+            </ul>        
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+          <code>
+        <span class="keyword">public class </span>CharacterByCharacterMatching &lbrace;
+            <span class="keyword">private static String </span>findLongestCommonPrefix(String[] strings) &lbrace;
+                <span class="keyword">if </span>(strings == null || strings.length == 0) &lbrace;
+                    <span class="keyword">return </span>"";
+                &rbrace;
+        
+                StringBuilder result = new StringBuilder();
+                <span class="keyword">for </span>(int i = 0; i &lt; strings[0].length(); i++) &lbrace;
+                    char prefix = strings[0].charAt(i);
+                    <span class="keyword">for </span>(int j = 1; j &lt; strings.length; j++) &lbrace;
+                        <span class="keyword">if </span>(i &gt;= strings[j].length() || strings[j].charAt(i) != prefix) &lbrace;
+                            <span class="keyword">return </span>result.toString();
+                        &rbrace;
+                    &rbrace;
+                    result.append(prefix);
+                &rbrace;
+                <span class="keyword">return </span>result.toString();
+            &rbrace;
+        
+            <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                String[] strings = &lbrace;"club", "clumsy", "cluster", "clue", "clutch"&rbrace;;
+                String prefix = findLongestCommonPrefix(strings);
+                System<span class="keyword1">.out.</span>println("Longest Common Prefix: " + prefix);
+            &rbrace;
+        &rbrace;
+        
+        
+        <span class="output">Output: </span>
+        Longest Common Prefix: clu
+          </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">def </span>find_longest_common_prefix(strings):
+    <span class="keyword">if </span><span class="variable">not </span>strings:
+        <span class="variable">return </span>""
+    
+    result = []
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(strings[0])):
+        char = strings[0][i]
+        <span class="keyword">for </span>string in strings[1:]:
+            <span class="keyword">if </span>i &gt;= len(string) or string[i] != char:
+                <span class="variable">return </span>"".join(result)
+        result.append(char)
+    <span class="variable">return </span>"".join(result)
+
+strings = ["club", "clumsy", "cluster", "clue", "clutch"]
+<span class="variable">print</span>("Longest Common Prefix:", find_longest_common_prefix(strings))
+
+
+<span class="output">Output: </span>
+Longest Common Prefix: clu
+            </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Outer Loop runs upto m times, where m is the length of the shortest string.</li>
+                    <li>Inner Loop runs n-1 times for each character in first string, where n is the no of strings.</li>
+                    <li>The Overall Time Complexity is: <b>O(n*m)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>The algorithm does not use any additional data structures, and the space used is constant (apart from the input and output):</li>
+                    <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+          </div><!--closing of apporach1-->
+    
+        </div><!--closing of card-->
+      </div><!--closing of six-->
+
     <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+              <span class="keyword">public class </span>CharacterByCharacterMatching &lbrace;
+                  <span class="keyword">private static String </span>findLongestCommonPrefix(String[] strings) &lbrace;
+                      <span class="keyword">if </span>(strings == null || strings.length == 0) &lbrace;
+                          <span class="keyword">return </span>"";
+                      &rbrace;
+              
+                      StringBuilder result = new StringBuilder();
+                      <span class="keyword">for </span>(int i = 0; i &lt; strings[0].length(); i++) &lbrace;
+                          char prefix = strings[0].charAt(i);
+                          <span class="keyword">for </span>(int j = 1; j &lt; strings.length; j++) &lbrace;
+                              <span class="keyword">if </span>(i &gt;= strings[j].length() || strings[j].charAt(i) != prefix) &lbrace;
+                                  <span class="keyword">return </span>result.toString();
+                              &rbrace;
+                          &rbrace;
+                          result.append(prefix);
+                      &rbrace;
+                      <span class="keyword">return </span>result.toString();
+                  &rbrace;
+              
+                  <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                      String[] strings = &lbrace;"club", "clumsy", "cluster", "clue", "clutch"&rbrace;;
+                      String prefix = findLongestCommonPrefix(strings);
+                      System<span class="keyword1">.out.</span>println("Longest Common Prefix: " + prefix);
+                  &rbrace;
+              &rbrace;
+              
+              
+              <span class="output">Output: </span>
+              Longest Common Prefix: clu
+                </code>
+              </pre>
         </div>
     </div>
+
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

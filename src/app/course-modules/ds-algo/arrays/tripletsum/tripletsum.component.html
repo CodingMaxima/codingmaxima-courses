@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Triplet Sum In Array</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Triplet Sum In Array</h1>
-            <div>
-              <span class="company-tag">Twitter</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Triplet Sum In Array</h1>
+        <div>
+          <span class="company-tag">Twitter</span>
               <span class="company-tag">Amazon</span>
               <span class="company-tag">Palantir Technologies</span>
               <span class="company-tag">Reddit</span>
@@ -28,41 +28,41 @@
               <span class="company-tag">Accolite</span>
               <span class="company-tag">CarWale</span>
               <span class="company-tag">Atlassian</span>
-            </div>
-            <br>
-            <p>The problem seeks to identify unique triplets within an array where the sum 'k' equals a specified target
-              value. Each triplet comprises three distinct elements from the array, and the task is to find all such
-              combinations efficiently.
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>The problem seeks to identify unique triplets within an array where the sum 'k' equals a specified target
+            value. Each triplet comprises three distinct elements from the array, and the task is to find all such
+            combinations efficiently.</p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The algorithm should aim for an efficient time complexity, preferably O(n^2) or better.</li>
+            <li>The solution should handle edge cases nicely, such as when the input array is empty or when no triplets satisfy the given condition.</li>
+            <li>The target sum can be frm ( -10^4 to 10^4 )</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [-1, 0, 1, 2, -1, -4] , k = 0<br>
+              <strong>Output: </strong>[[-1, 0, 1], [-1, -1, 2]]<br>
+              <strong>Output Explanation : </strong>In the given array, there are two unique triplets [-1, 0, 1] and [-1, -1, 2] whose sum equals 0.
             </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [-1, 0, 1, 2, -1, -4] , k = 0<br>
-                <strong>Output : </strong>[[-1, 0, 1], [-1, -1, 2]]<br>
-                <strong>Explanation : </strong>In the given array, there are two unique triplets [-1, 0, 1] and [-1, -1, 2] whose sum equals 0.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [1, 2, 3, 4, 5] , k = 10<br>
-                <strong>Output : </strong>[]<br>
-                <strong>Explanation : </strong>In the given array, there is no triplet whose sum equals 10.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The algorithm should aim for an efficient time complexity, preferably O(n^2) or better.</li>
-              <li>The solution should handle edge cases nicely, such as when the input array is empty or when no triplets satisfy the given condition.</li>
-              <li>The target sum can be frm ( -10^4 to 10^4 )</li>
-            </ul>
-
-
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 2, 3, 4, 5] , k = 10<br>
+              <strong>Output: </strong>[]<br>
+              <strong>Output Explanation : </strong>In the given array, there is no triplet whose sum equals 10.
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -91,26 +91,513 @@
               <p class="card-text">[[-2, -1, 3], [-2, 0, 2]]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Triplets In Array(BruteForce Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Iterate over every combination of three elements using three nested loops. If their sum equals the target, add it to the result set. It's simple but inefficient.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Declare a Set to store unique triplets.</li>
+            <li>Fix the first element in a triplet , by traversing the elements from index 0 to n-2 using for loop ,say i.</li>
+            <li>Use another loop from i+1 to n-1 , say j</li>
+            <li>Take another loop, to travrse the third element from k=j+1 to k=n.</li>
+            <li>Check if sum(arr[i]+arr[j]+arr[k]) is equals to target.</li>
+            <li>If equal , then make a list using these values.</li>
+            <li>Sort the list, to eliminate duplicate pairs.</li>
+            <li>Store this list in Set.</li>
+            <li>Return the Set as List.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import </span>java.util.*;
+<span class="keyword">public class</span> BruteForceTriplets &lbrace;
+    <span class="keyword">public static </span>List&lt;List&lt;Integer&gt;&gt; findTripletsBruteForce(int[] arr, <span class="keyword">int </span>x) &lbrace;
+        Set&lt;List&lt;Integer&gt;&gt; result = new HashSet&lt;&gt;();
+        <span class="keyword">int </span>n = arr.length;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n - 2; i++) &lbrace;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = i + 1; j &lt; n - 1; j++) &lbrace;
+                <span class="keyword">for </span>(<span class="keyword">int </span>k = j + 1; k &lt; n; k++) &lbrace;
+                    <span class="keyword">if </span>(arr[i] + arr[j] + arr[k] == x) &lbrace;
+                        List&lt;Integer&gt; triplet = Arrays.asList(arr[i], arr[j], arr[k]);
+                        Collections.sort(triplet);
+                        result.add(triplet);
+                    &rbrace;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>new ArrayList&lt;&gt;(result);
+    &rbrace;
+
+    <span class="keyword"><span class="keyword">public static </span>void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;-1, 0, 1, 2, -1, -4&rbrace;;
+        <span class="keyword">int </span>k = 0;
+        List&lt;List&lt;Integer&gt;&gt; triplets = findTripletsBruteForce(arr, k);
+        System<span class="keyword1">.out.</span>println("Triplets whose sum equals to "+k+" are: " + triplets);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Triplets whose sum equals to 0 are: 
+[-1 -1 2 ]
+[-1 0 1 ]
+      </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_triplets_brute_force(arr, x):
+    result = set()
+    n = len(arr)
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n - 2):
+        <span class="keyword">for </span>j <span class="variable">in </span><span class="variable">range</span>(i + 1, n - 1):
+            <span class="keyword">for </span>k <span class="variable">in </span><span class="variable">range</span>(j + 1, n):
+                <span class="keyword">if </span>arr[i] + arr[j] + arr[k] == x:
+                    triplet = tuple(sorted([arr[i], arr[j], arr[k]]))
+                    result.add(triplet)
+    <span class="variable">return </span>list(result)
+
+arr = [-1, 0, 1, 2, -1, -4]
+k = 0
+<span class="variable">print</span>("Triplets whose sum equals to ",k," are: ", find_triplets_brute_force(arr, k))
+
+
+<span class="output">Output: </span>
+Triplets whose sum equals to 0 are: 
+[-1 -1 2 ]
+[-1 0 1 ]
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Outer Loop runs n-2 times.</li>
+                <li>Second loop runs n-1-i times.</li>
+                <li>Inner loop runs n-2-j times.</li>
+                <li>Total Iterations will be n(n-1)(n-2)/6.</li>
+                <li>The Overall Time Complexity is: <b>O(n^3)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A HashSet to store unique triplets (O(k), where k is the number of unique triplets).</li>
+                <li>The Overall Space Complexity is: <b>O(k)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Triplets In Array(Hashing).</h4>
+          <h5>Intuition:</h5>
+          <p>Fix one element and find pairs that sum to the remaining target using a HashSet for fast lookups. This avoids rechecking combinations.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize an empty set result to store unique triplets.</li>
+            <li>Loop through the array with index i (outer loop):
+            </li>
+            <ul>
+              <li>Fix the element at arr[i].
+              </li>
+              <li>Compute the target as target=x−arr[i]</li>
+              <li>Initialize an empty HashSet called seen to store elements encountered in the inner loop.
+              </li>
+            </ul>
+            <li>Loop through the remaining elements with index j (inner loop starting from i + 1):
+            </li>
+            <ul>
+              <li>Calculate the complement as complement=target−arr[j]</li>
+              <li>If the complement exists in seen</li>
+              <ul>
+                <li>Add the triplet [arr[i],arr[j],complement] to result (sorted to avoid duplicates).</li>
+              </ul>
+              <li>Add arr[j] to seen.</li>
+            </ul>
+            <li>Convert the set result into a list and return it.
+            </li>
+          </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 2 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import </span>java.util.*;
+<span class="keyword">public class</span> HashingTriplets &lbrace;
+    <span class="keyword">public static </span>List&lt;List&lt;Integer&gt;&gt; findTripletsHashing(int[] arr, <span class="keyword">int </span>x) &lbrace;
+        Set&lt;List&lt;Integer&gt;&gt; result = new HashSet&lt;&gt;();
+        <span class="keyword">int </span>n = arr.length;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n - 2; i++) &lbrace;
+            <span class="keyword">int </span>target = x - arr[i];
+            Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = i + 1; j &lt; n; j++) &lbrace;
+                <span class="keyword">int </span>compliment = target - arr[j];
+                <span class="keyword">if </span>(seen.contains(compliment)) &lbrace;
+                    List&lt;Integer&gt; triplet = Arrays.asList(arr[i], arr[j], compliment);
+                    Collections.sort(triplet);
+                    result.add(triplet);
+                &rbrace;
+                seen.add(arr[j]);
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>new ArrayList&lt;&gt;(result);
+    &rbrace;
+
+    <span class="keyword"><span class="keyword">public static </span>void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;-1, 0, 1, 2, -1, -4&rbrace;;
+        <span class="keyword">int </span>k = 0;
+        List&lt;List&lt;Integer&gt;&gt; triplets = findTripletsHashing(arr, k);
+        System<span class="keyword1">.out.</span>println("Triplets whose sum equals to "+k+" are: " + triplets);
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Triplets whose sum equals to 0 are: 
+[-1 -1 2 ]
+[-1 0 1 ]
+      </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_triplets_hashing(arr, x):
+    result = set()
+    n = len(arr)
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n - 2):
+        target = x - arr[i]
+        seen = set()
+        <span class="keyword">for </span>j <span class="variable">in </span><span class="variable">range</span>(i + 1, n):
+            compliment = target - arr[j]
+            <span class="keyword">if </span>compliment <span class="variable">in </span>seen:
+                triplet = tuple(sorted([arr[i], arr[j], compliment]))
+                result.add(triplet)
+            seen.add(arr[j])
+    <span class="variable">return </span>list(result)
+
+<span class="variable">print</span>("Triplets whose sum equals to ",k," are: ", find_triplets_hashing(arr, k))
+
+
+
+<span class="output">Output: </span>
+Triplets whose sum equals to 0 are: 
+[-1 -1 2 ]
+[-1 0 1 ]
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Outer Loop runs n times.</li>
+                <li>Inner Loop : For each fixed element, processes the rest of the array using O(n).</li>
+                <ul>
+                  <li>Insertion and LoopUp into HashSet takes O(1).</li>
+                </ul>
+                <li>Total operations: O(n^2) for n elements, with  O(1) operations in the inner loop.</li>
+                <li>The Overall Time Complexity is: <b>O(n^2)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>HashSet to store O(n) inner loop elements.
+                </li>
+                <li>Result HashSet to store unique pairs takes O(k).</li>
+                <li>The Overall Space Complexity is: O(n+k).</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+      <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Triplets In Array(Optimal - Two Pointer.)</h4>
+          <h5>Intuition:</h5>
+          <p>Sort the array, fix one element, and use two pointers to find pairs summing to the remaining target. This efficiently skips duplicates.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Sort the array in ascending order.</li>
+            <li>Initialize an empty list to store unique triplets.</li>
+            <li>Loop through the array with an index:
+              <ul>
+                <li>Skip duplicates by checking if the current element is the same as the previous one.</li>
+                <li>Fix the current element and calculate the target as the desired sum minus the current element.</li>
+                <li>Initialize two pointers:
+                  <ul>
+                    <li>Left pointer starting at the next element.</li>
+                    <li>Right pointer starting at the last element of the array.</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>While the left pointer is less than the right pointer:
+              <ul>
+                <li>Calculate the sum of the elements at the left and right pointers.</li>
+                <li>If the sum is greater than the target, move the right pointer one step to the left.</li>
+                <li>If the sum is less than the target, move the left pointer one step to the right.</li>
+                <li>If the sum matches the target:
+                  <ul>
+                    <li>Add the triplet consisting of the fixed element, left pointer, and right pointer elements to the result list.</li>
+                    <li>Move both the left and right pointers to the next positions.</li>
+                    <li>Skip duplicate values for both the left and right pointers to avoid duplicate triplets.</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Return the list containing all unique triplets.</li>
+          </ul>          
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import </span>java.util.*;
+<span class="keyword">public class</span> TwoPointerTriplets &lbrace;
+    <span class="keyword">public static </span>List&lt;List&lt;Integer&gt;&gt; findTriplets(int[] arr, <span class="keyword">int </span>x) &lbrace;
+        List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
+        Arrays.sort(arr);
+        <span class="keyword">int </span>n = arr.length;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+            <span class="keyword">if </span>(i != 0 && arr[i] == arr[i - 1]) continue;
+            <span class="keyword">int </span>j = i + 1, k = n - 1;
+            <span class="keyword">while </span>(j &lt; k) &lbrace;
+                <span class="keyword">int </span>sum = arr[i] + arr[j] + arr[k];
+                <span class="keyword">if </span>(sum &gt; x) &lbrace;
+                    k--;
+                &rbrace; <span class="keyword">else </span><span class="keyword">if </span>(sum &lt; x) &lbrace;
+                    j++;
+                &rbrace; <span class="keyword">else </span>&lbrace;
+                    result.add(Arrays.asList(arr[i], arr[j], arr[k]));
+                    j++;
+                    k--;
+                    <span class="keyword">while </span>(j &lt; k && arr[j] == arr[j - 1]) j++;
+                    <span class="keyword">while </span>(j &lt; k && arr[k] == arr[k + 1]) k--;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>result;
+    &rbrace;
+
+    <span class="keyword"><span class="keyword">public static </span>void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;-1, 0, 1, 2, -1, -4&rbrace;;
+        <span class="keyword">int </span>k = 0;
+        List&lt;List&lt;Integer&gt;&gt; triplets = findTriplets(arr, k);
+        System<span class="keyword1">.out.</span>println("Triplets whose sum equals to "+k+" are: " + triplets);
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Triplets whose sum equals to 0 are: 
+[-1 -1 2 ]
+[-1 0 1 ]
+      </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_triplets(arr, x):
+    arr.sort()
+    result = []
+    n = len(arr)
+    <span class="keyword">for </span>i <span class="variable">in </span><span class="variable">range</span>(n):
+        <span class="keyword">if </span>i &gt; 0 and arr[i] == arr[i - 1]:
+            continue
+        j, k = i + 1, n - 1
+        <span class="keyword">while</span> j &lt; k:
+            total = arr[i] + arr[j] + arr[k]
+            <span class="keyword">if </span>total &gt; x:
+                k -= 1
+            <span class="keyword">elif </span>total &lt; x:
+                j += 1
+            <span class="keyword">else</span>:
+                result.append([arr[i], arr[j], arr[k]])
+                j += 1
+                k -= 1
+                <span class="keyword">while</span> j &lt; k and arr[j] == arr[j - 1]:
+                    j += 1
+                <span class="keyword">while</span> j &lt; k and arr[k] == arr[k + 1]:
+                    k -= 1
+    <span class="variable">return </span>result
+
+<span class="variable">print</span>("Triplets whose sum equals to ",k," are: ", find_triplets(arr, k))
+
+
+
+<span class="output">Output: </span>
+Triplets whose sum equals to 0 are: 
+[-1 -1 2 ]
+[-1 0 1 ]
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Sort the array takes O(n logn).</li>
+                <li>Outer loop runs n times to fix one element.</li>
+                <li>Two Pointers: For each fixed element, the two-pointer technique processes the remaining n−1 elements. This takes O(n) for each fixed element.</li>
+                <li>Total Operations for two pointers : </li>
+                <li>O(n) + O(n-1) + O(n-2) + O(n-3) + .... + O(1) = O(n^2)</li>
+                <li>The Overall Time Complexity is: <b>O(n logn) + O(n^2) = O(n^2).</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+              <li>Sorting Requires O(1) space for in-place sorting</li>
+                <li>An ArrayList to store O(k) unique triplets.</li>
+                <li>The Overall Space Complexity is: <b>O(k)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+  <span class="keyword">import </span>java.util.*;
+  <span class="keyword">public class</span> TwoPointerTriplets &lbrace;
+      <span class="keyword">public static </span>List&lt;List&lt;Integer&gt;&gt; findTriplets(int[] arr, <span class="keyword">int </span>x) &lbrace;
+          List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
+          Arrays.sort(arr);
+          <span class="keyword">int </span>n = arr.length;
+  
+          <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+              <span class="keyword">if </span>(i != 0 && arr[i] == arr[i - 1]) continue;
+              <span class="keyword">int </span>j = i + 1, k = n - 1;
+              <span class="keyword">while </span>(j &lt; k) &lbrace;
+                  <span class="keyword">int </span>sum = arr[i] + arr[j] + arr[k];
+                  <span class="keyword">if </span>(sum &gt; x) &lbrace;
+                      k--;
+                  &rbrace; <span class="keyword">else </span><span class="keyword">if </span>(sum &lt; x) &lbrace;
+                      j++;
+                  &rbrace; <span class="keyword">else </span>&lbrace;
+                      result.add(Arrays.asList(arr[i], arr[j], arr[k]));
+                      j++;
+                      k--;
+                      <span class="keyword">while </span>(j &lt; k && arr[j] == arr[j - 1]) j++;
+                      <span class="keyword">while </span>(j &lt; k && arr[k] == arr[k + 1]) k--;
+                  &rbrace;
+              &rbrace;
+          &rbrace;
+          <span class="keyword">return </span>result;
+      &rbrace;
+  
+      <span class="keyword"><span class="keyword">public static </span>void </span>main(String[] args) &lbrace;
+          int[] arr = &lbrace;-1, 0, 1, 2, -1, -4&rbrace;;
+          <span class="keyword">int </span>k = 0;
+          List&lt;List&lt;Integer&gt;&gt; triplets = findTriplets(arr, k);
+          System<span class="keyword1">.out.</span>println("Triplets whose sum equals to "+k+" are: " + triplets);
+      &rbrace;
+  &rbrace;
+  
+  
+  
+  <span class="output">Output: </span>
+  Triplets whose sum equals to 0 are: 
+  [-1 -1 2 ]
+  [-1 0 1 ]
+        </code>
+      </pre>
+    </div>
+  </div>
+
+  
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

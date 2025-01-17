@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Remove Duplicate Elements From Sorted Array</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Remove Duplicate Elements From Sorted Array</h1>
-            <div>
-              <span class="company-tag">IBM</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Remove Duplicate Elements From Sorted Array</h1>
+        <div>
+          <span class="company-tag">IBM</span>
               <span class="company-tag">Cisco</span>
               <span class="company-tag">Oracle</span>
               <span class="company-tag">SAP</span>
@@ -28,41 +28,41 @@
               <span class="company-tag">Airbnb</span>
               <span class="company-tag">Salesforce</span>
               <span class="company-tag">Dropbox</span>
-            </div>
-            <br>
-            <p>The problem involves modifying a sorted array in-place to remove any duplicate elements, ensuring that
-              each element appears only once in the resulting array. The goal is to achieve this without using
-              additional data structures and with the modified array retaining its sorted order.
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>The problem involves modifying a sorted array in-place to remove any duplicate elements, ensuring that
+            each element appears only once in the resulting array. The goal is to achieve this without using
+            additional data structures and with the modified array retaining its sorted order.</p>
+        </section><!--problem statement section-->
+
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The algorithm should aim for an efficient time complexity, preferably O(n) or better.</li>
+            <li>The solution should handle edge cases nicely, such as when the input array is empty or contains no duplicates.</li>
+            <li>The length of the resulting array after removing duplicates may be less than or equal to the length of the original array.</li>
+          </ul>
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]<br>
+              <strong>Output: </strong>[0, 1, 2, 3, 4]<br>
+              <strong>Output Explanation : </strong>In the given array, the duplicate elements are '0', '1', '2', and '3', each appearing twice. After removing duplicates, the modified array becomes [0, 1, 2, 3, 4], containing each element only once.
             </p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]<br>
-                <strong>Output : </strong>[0, 1, 2, 3, 4]<br>
-                <strong>Explanation : </strong>In the given array, the duplicate elements are '0', '1', '2', and '3', each appearing twice. After removing duplicates, the modified array becomes [0, 1, 2, 3, 4], containing each element only once.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [1, 2, 3]<br>
-                <strong>Output : </strong>[1,2,3]<br>
-                <strong>Explanation : </strong>In this scenario, there are no duplicate elements in the array. The modified array remains the same as the original sorted array.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The algorithm should aim for an efficient time complexity, preferably O(n) or better.</li>
-              <li>The solution should handle edge cases nicely, such as when the input array is empty or contains no duplicates.</li>
-              <li>The length of the resulting array after removing duplicates may be less than or equal to the length of the original array.</li>
-            </ul>
-
-
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 2, 3]<br>
+              <strong>Output: </strong>[1,2,3]<br>
+              <strong>Output Explanation : </strong>In this scenario, there are no duplicate elements in the array. The modified array remains the same as the original sorted array.
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -91,26 +91,212 @@
               <p class="card-text">[-1, 0, 3]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Remove Duplicate Elements In An Array</h4>
+          <h5>Intuition:</h5>
+          <p>Duplicate elements in a sorted array will always appear consecutively. By maintaining an index for the "unique" part of the array, we can overwrite duplicate elements in place while iterating through the array.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a variable index to 1, representing the next position to store unique elements.</li>
+            <li>Iterate through the array starting from the second element (index 1).</li>
+            <li>For each element, compare it with the previous element:
+                <ul>
+                    <li>If they are different, copy the current element to the position pointed by index.</li>
+                    <li>Increment the index to prepare for the next unique element.</li>
+                </ul>
+            </li>
+            <li>Once the iteration is complete, the first index elements in the array represent the modified array with unique elements.</li>
+            <li>Return index as the size of the modified array.</li>
+        </ul>        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>RemoveDuplicatesFromSortedArray 
+&lbrace;
+	<span class="keyword">private static <span class="keyword">int </span></span>RemoveDuplicates(int[] arr)
+	&lbrace;
+		<span class="keyword">int </span>index=1;
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=1;i&lt;arr.length;i++)
+		&lbrace;
+			<span class="keyword">if</span>(arr[i]!=arr[i-1])
+			&lbrace;
+				arr[index]=arr[i];
+				index++;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>index;
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr= &lbrace;-1, 0, 0, 0, 0, 3, 3&rbrace;;
+		
+		System<span class="keyword1">.out.</span>println("Given Array is: ");
+		<span class="keyword">for</span>(<span class="keyword">int </span>ele: arr)
+			System<span class="keyword1">.out.</span>print(ele+" ");
+		System<span class="keyword1">.out.</span>println();
+		
+		<span class="keyword">int </span>newSize=RemoveDuplicates(arr);
+		
+		System<span class="keyword1">.out.</span>println("Mod<span class="keyword">if</span>ied Array is: ");
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;newSize;i++)
+			System<span class="keyword1">.out.</span>print(arr[i]+" ");
+		System<span class="keyword1">.out.</span>println();
+	&rbrace;
+
+&rbrace;
+
+
+<span class="output">Output: </span>
+Given Array is: 
+-1 0 0 0 0 3 3 
+Modified Array is: 
+-1 0 3 
+      </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span><span class="output">remove_duplicates</span> (arr):
+    index = 1  
+    
+    <span class="keyword">for </span>i <span class="variable">in range</span>(1, len(arr)):
+        <span class="keyword">if </span>arr[i] != arr[i - 1]:  
+            arr[index] = arr[i]  
+            index += 1  
+    
+    <span class="variable">return </span>index  
+
+
+arr = [-1, 0, 0, 0, 0, 3, 3]
+
+<span class="variable">print</span>("Given Array is:")
+<span class="variable">print</span>(arr)
+
+new_size = remove_duplicates(arr)
+
+<span class="variable">print</span>("Modified Array is:")
+<span class="variable">print</span>(arr[:new_size])  
+
+
+<span class="output">Output: </span>
+Given Array is: 
+-1 0 0 0 0 3 3 
+Modified Array is: 
+-1 0 3 
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>The algorithm iterates through the array exactly once, performing constant-time operations for each element.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The algorithm modifies the array in place and uses only a few additional variables.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+  
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+  <span class="keyword">public class </span>RemoveDuplicatesFromSortedArray 
+  &lbrace;
+    <span class="keyword">private static <span class="keyword">int </span></span>RemoveDuplicates(int[] arr)
+    &lbrace;
+      <span class="keyword">int </span>index=1;
+      <span class="keyword">for</span>(<span class="keyword">int </span>i=1;i&lt;arr.length;i++)
+      &lbrace;
+        <span class="keyword">if</span>(arr[i]!=arr[i-1])
+        &lbrace;
+          arr[index]=arr[i];
+          index++;
+        &rbrace;
+      &rbrace;
+      
+      <span class="keyword">return </span>index;
+    &rbrace;
+  
+    <span class="keyword">public static void </span>main(String[] args) 
+    &lbrace;
+      int[] arr= &lbrace;-1, 0, 0, 0, 0, 3, 3&rbrace;;
+      
+      System<span class="keyword1">.out.</span>println("Given Array is: ");
+      <span class="keyword">for</span>(<span class="keyword">int </span>ele: arr)
+        System<span class="keyword1">.out.</span>print(ele+" ");
+      System<span class="keyword1">.out.</span>println();
+      
+      <span class="keyword">int </span>newSize=RemoveDuplicates(arr);
+      
+      System<span class="keyword1">.out.</span>println("Mod<span class="keyword">if</span>ied Array is: ");
+      <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;newSize;i++)
+        System<span class="keyword1">.out.</span>print(arr[i]+" ");
+      System<span class="keyword1">.out.</span>println();
+    &rbrace;
+  
+  &rbrace;
+  
+  
+  <span class="output">Output: </span>
+  Given Array is: 
+  -1 0 0 0 0 3 3 
+  Modified Array is: 
+  -1 0 3 
+        </code>
+      </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

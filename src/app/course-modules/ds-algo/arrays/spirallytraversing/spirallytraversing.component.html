@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Spirally Traversing Matrix</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Spirally Traversing Matrix</h1>
-            <div>
-              <span class="company-tag">Facebook</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Spirally Traversing Matrix</h1>
+        <div>
+          <span class="company-tag">Facebook</span>
               <span class="company-tag">Uber</span>
               <span class="company-tag">LinkedIn</span>
               <span class="company-tag">IBM</span>
@@ -28,41 +28,43 @@
               <span class="company-tag">Intel</span>
               <span class="company-tag">Cisco</span>
               <span class="company-tag">Qualcomm</span>
-            </div>
-            <br>
-            <p>Spirally traversing a matrix (m x n) involves visiting all elements of the matrix in a spiral order,
-              starting from the top-left corner and moving towards the center in a clockwise direction until all
-              elements are visited. This traversal pattern resembles the motion of a spiral.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]<br>
-                <strong>Output : </strong>[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]<br>
-                <strong>Explanation : </strong>Traverse the matrix in a clockwise spiral starting from the top-left
-                corner.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]<br>
-                <strong>Output : </strong>[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]<br>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Spirally traversing a matrix (m x n) involves visiting all elements of the matrix in a spiral order,
+            starting from the top-left corner and moving towards the center in a clockwise direction until all
+            elements are visited. This traversal pattern resembles the motion of a spiral.</p>
+        </section><!--problem statement section-->
 
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The matrix must contain at least one row and one column.</li>
-              <li>It should run in O(m*n) time, where m is the number of rows and n is the number of columns.</li>
-              <li>Matrices can be up to 10^5 elements.</li>
-            </ul>
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The matrix must contain at least one row and one column.</li>
+            <li>It should run in O(m*n) time, where m is the number of rows and n is the number of columns.</li>
+            <li>Matrices can be up to 10^5 elements.</li>
+          </ul>
+        </section><!--constraints section-->
 
-
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]<br>
+              <strong>Output: </strong>[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]<br>
+              <strong>Output Explanation : </strong>Traverse the matrix in a clockwise spiral starting from the top-left
+              corner.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]<br>
+              <strong>Output: </strong>[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]<br>
+              <strong>Output Explanation : </strong>Traverse the matrix in a clockwise spiral starting from the top-left
+              corner.
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -91,26 +93,359 @@
               <p class="card-text">[1, 2, 3, 4, 5, 10, 15, 14, 13, 12, 11, 6, 7, 8, 9]</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach">Approach</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Traversing Matrix in Spirally Form.</h4>
+          <h5>Intuition:</h5>
+          <ul>
+            <li>The algorithm simulates the spiral traversal of a matrix by processing the matrix in layers or "shells".The traversal begins with the outermost layer and moves inward layer by layer.</li>
+            <li>The order of traversal for each layer is as follows:</li>
+            <ul>
+              <li>Traverse the top row from left to right.</li>
+              <li>Traverse the right column from top to bottom.</li>
+              <li>If still within range, traverse the bottom row from right to left.</li>
+              <li>If still within range, traverse the left column from bottom to top.</li>
+            </ul>
+            <li>After each traversal, the boundaries (top, bottom, left, and right) are updated to move inward to the next layer.This process continues until all the elements of the matrix are traversed.</li>
+          </ul>
+          
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize boundaries: Define <i>top</i>, <i>bottom</i>, <i>left</i>, and <i>right</i> to represent the matrix boundaries.</li>
+            <li>Create an empty list, <i>result</i>, to store the elements in spiral order.</li>
+            <li>Use a <i>while</i> loop to traverse the matrix while the boundaries are valid (<i>top &le; bottom</i> and <i>left &le; right</i>):</li>
+            <ul>
+              <li>Traverse from left to right along the <i>top</i> row, then increment <i>top</i>.</li>
+              <li>Traverse from top to bottom along the <i>right</i> column, then decrement <i>right</i>.</li>
+              <li>If the <i>top</i> row is still valid, traverse from right to left along the <i>bottom</i> row, then decrement <i>bottom</i>.</li>
+              <li>If the <i>left</i> column is still valid, traverse from bottom to top along the <i>left</i> column, then increment <i>left</i>.</li>
+            </ul>
+            <li>Repeat the process until all elements have been added to <i>result</i>.</li>
+            <li>Return the <i>result</i> list containing the spiral order traversal of the matrix.</li>
+          </ul>                 
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.List;
+
+<span class="keyword">public class </span>SpiralTraversingInMatrix 
+&lbrace;
+	<span class="keyword">private static </span>List&lt;Integer&gt; printSpirally(int[][] matrix)
+	&lbrace;
+		<span class="keyword">int </span>rows=matrix.length;
+		<span class="keyword">int </span>cols=matrix[0].length;
+		
+		<span class="keyword">int </span>left=0,right=cols-1;
+		<span class="keyword">int </span>top=0,bottom=rows-1;
+		
+		List&lt;Integer&gt; result=new ArrayList&lt;&gt;();
+		
+		<span class="keyword">while</span>(left &lt;= right && top &lt;= bottom)
+		&lbrace;
+			<span class="comment">//traversing right</span>
+			<span class="keyword">for</span>(<span class="keyword">int </span>i=left;i&lt;=right;i++) &lbrace;
+				result.add(matrix[top][i]);
+			&rbrace;
+			top++;
+			
+			<span class="comment">//traversing down</span>
+			<span class="keyword">for</span>(<span class="keyword">int </span>i=top;i&lt;=bottom;i++) &lbrace;
+				result.add(matrix[i][right]);
+			&rbrace;
+			right--;
+			
+			<span class="comment">//traversing left</span>
+			<span class="keyword">if</span>(top&lt;=bottom) &lbrace; 
+				<span class="keyword">for</span>(<span class="keyword">int </span>i=right;i&gt;=left;i--) &lbrace;
+					result.add(matrix[bottom][i]);
+				&rbrace;
+				bottom--;
+			&rbrace;
+			
+			<span class="comment">//traversing top</span>
+			<span class="keyword">if</span>(left&lt;=right) &lbrace;
+				<span class="keyword">for</span>(<span class="keyword">int </span>i=bottom;i&gt;=top;i--) &lbrace;
+					result.add(matrix[i][left]);
+				&rbrace;
+				left++;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>result;
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+                <span class="keyword">matrix</span> = new int[3][3];  
+                matrix[0][0] = 1;
+                matrix[0][1] = 2;
+                matrix[0][2] = 3;
+
+                matrix[1][0] = 4;
+                matrix[1][1] = 5;
+                matrix[1][2] = 6;
+                      
+                matrix[2][0] = 7;
+                matrix[2][1] = 8;
+                matrix[2][2] = 9;
+              
+		System<span class="keyword1">.out.</span>println("Given Matrix is: ");
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;matrix.length;i++) &lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j=0;j&lt;matrix[i].length;j++) &lbrace;
+				System<span class="keyword1">.out.</span>print(matrix[i][j]+" ");
+			&rbrace;
+			System<span class="keyword1">.out.</span>println();
+		&rbrace;
+		System<span class="keyword1">.out.</span>println();
+		
+		List&lt;Integer&gt; nums = printSpirally(matrix);
+		
+		System<span class="keyword1">.out.</span>println("Given Matrix in Spiral Form is: ");
+		<span class="keyword">for</span>(Integer num : nums)
+			System<span class="keyword1">.out.</span>print(num + " ");
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Given Matrix is: 
+1 2 3 
+4 5 6 
+7 8 9 
+
+Given Matrix in Spiral From is: 
+1 2 3 6 9 8 7 4 5 
+      </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">from </span>typing <span class="keyword">import </span>List
+
+<span class="keyword">def </span>spiral_traversal(matrix: List[List[int]]) -&gt; List[int]:
+    
+    <span class="keyword">if not</span> matrix <span class="variable">or not</span> matrix[0]:
+        <span class="variable">return </span>[]
+    
+    rows, cols = len(matrix), len(matrix[0])
+    left, right = 0, cols - 1
+    top, bottom = 0, rows - 1
+    
+    result = []
+    
+    <span class="keyword">while </span>left &lt;= right and top &lt;= bottom:
+        <span class="comment"># Traverse left to right along the top row</span>
+        <span class="keyword">for </span>col <span class="variable">in range</span>(left, right + 1):
+            result.append(matrix[top][col])
+        top += 1
+        
+        <span class="comment"># Traverse top to bottom along the right column</span>
+        <span class="keyword">for </span>row <span class="variable">in range</span>(top, bottom + 1):
+            result.append(matrix[row][right])
+        right -= 1
+        
+        <span class="comment"># Traverse right to left along the bottom row</span>
+        <span class="keyword">if </span>top &lt;= bottom:
+            <span class="keyword">for </span>col <span class="variable">in range</span>(right, left - 1, -1):
+                result.append(matrix[bottom][col])
+            bottom -= 1
+        
+        <span class="comment"># Traverse bottom to top along the left column</span>
+        <span class="keyword">if </span>left &lt;= right:
+            <span class="keyword">for </span>row <span class="variable">in range</span>(bottom, top - 1, -1):
+                result.append(matrix[row][left])
+            left += 1
+    
+    <span class="variable">return </span>result
+
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    matrix = [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]
+    ]
+    
+    <span class="variable">print</span>("Original Matrix:")
+    <span class="keyword">for </span>row in matrix:
+        <span class="variable">print</span>(row)
+    
+    <span class="variable">print</span>("\nSpiral Traversal:")
+    result = spiral_traversal(matrix)
+    <span class="variable">print</span>(result)
+
+
+<span class="output">Output: </span>
+Original Matrix:
+[1, 2, 3]
+[4, 5, 6]
+[7, 8, 9]
+
+Spiral Traversal:
+[1, 2, 3, 6, 9, 8, 7, 4, 5]
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>The algorithm iterates through all the elements of the matrix exactly once.</li>
+                <li>Let 'n' be the no of rows and 'm' be the no of columns.</li>
+                <li>The Overall Time Complexity is: <b>O(n*m)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The result list is used to store the resultant spiral form elements which is nothing but all 
+                  the elements in the matrix.
+                </li>
+                <li>i.e, if n rows and m columns then total n*m elements will be stored in result list.</li>
+                <li>The Overall Space Complexity is: <b>O(n*m)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+  <span class="keyword">import </span>java.util.ArrayList;
+  <span class="keyword">import </span>java.util.List;
+  
+  <span class="keyword">public class </span>SpiralTraversingInMatrix 
+  &lbrace;
+    <span class="keyword">private static </span>List&lt;Integer&gt; printSpirally(int[][] matrix)
+    &lbrace;
+      <span class="keyword">int </span>rows=matrix.length;
+      <span class="keyword">int </span>cols=matrix[0].length;
+      
+      <span class="keyword">int </span>left=0,right=cols-1;
+      <span class="keyword">int </span>top=0,bottom=rows-1;
+      
+      List&lt;Integer&gt; result=new ArrayList&lt;&gt;();
+      
+      <span class="keyword">while</span>(left &lt;= right && top &lt;= bottom)
+      &lbrace;
+        <span class="comment">//traversing right</span>
+        <span class="keyword">for</span>(<span class="keyword">int </span>i=left;i&lt;=right;i++) &lbrace;
+          result.add(matrix[top][i]);
+        &rbrace;
+        top++;
+        
+        <span class="comment">//traversing down</span>
+        <span class="keyword">for</span>(<span class="keyword">int </span>i=top;i&lt;=bottom;i++) &lbrace;
+          result.add(matrix[i][right]);
+        &rbrace;
+        right--;
+        
+        <span class="comment">//traversing left</span>
+        <span class="keyword">if</span>(top&lt;=bottom) &lbrace; 
+          <span class="keyword">for</span>(<span class="keyword">int </span>i=right;i&gt;=left;i--) &lbrace;
+            result.add(matrix[bottom][i]);
+          &rbrace;
+          bottom--;
+        &rbrace;
+        
+        <span class="comment">//traversing top</span>
+        <span class="keyword">if</span>(left&lt;=right) &lbrace;
+          <span class="keyword">for</span>(<span class="keyword">int </span>i=bottom;i&gt;=top;i--) &lbrace;
+            result.add(matrix[i][left]);
+          &rbrace;
+          left++;
+        &rbrace;
+      &rbrace;
+      
+      <span class="keyword">return </span>result;
+    &rbrace;
+  
+    <span class="keyword">public static void </span>main(String[] args) 
+    &lbrace;
+                  <span class="keyword">matrix</span> = new int[3][3];  
+                  matrix[0][0] = 1;
+                  matrix[0][1] = 2;
+                  matrix[0][2] = 3;
+  
+                  matrix[1][0] = 4;
+                  matrix[1][1] = 5;
+                  matrix[1][2] = 6;
+                        
+                  matrix[2][0] = 7;
+                  matrix[2][1] = 8;
+                  matrix[2][2] = 9;
+                
+      System<span class="keyword1">.out.</span>println("Given Matrix is: ");
+      <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;matrix.length;i++) &lbrace;
+        <span class="keyword">for</span>(<span class="keyword">int </span>j=0;j&lt;matrix[i].length;j++) &lbrace;
+          System<span class="keyword1">.out.</span>print(matrix[i][j]+" ");
+        &rbrace;
+        System<span class="keyword1">.out.</span>println();
+      &rbrace;
+      System<span class="keyword1">.out.</span>println();
+      
+      List&lt;Integer&gt; nums = printSpirally(matrix);
+      
+      System<span class="keyword1">.out.</span>println("Given Matrix in Spiral Form is: ");
+      <span class="keyword">for</span>(Integer num : nums)
+        System<span class="keyword1">.out.</span>print(num + " ");
+    &rbrace;
+  &rbrace;
+  
+  
+  <span class="output">Output: </span>
+  Given Matrix is: 
+  1 2 3 
+  4 5 6 
+  7 8 9 
+  
+  Given Matrix in Spiral From is: 
+  1 2 3 6 9 8 7 4 5 
+        </code>
+      </pre>
+    </div>
+  </div>
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
