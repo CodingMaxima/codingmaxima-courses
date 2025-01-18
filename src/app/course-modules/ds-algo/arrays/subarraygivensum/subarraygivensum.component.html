@@ -1,26 +1,26 @@
 <div class="card card-body">
   <h3 class="global-component-heading">Subarray With Given Sum</h3>
   <div class="global-tab-title global-tab-slide-effect">
-    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
       data-hover="Problem Statement">Problem Statement</span>
-    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
       data-hover="Program">Program</span>
-    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
       data-hover="Animation Video">Animation Video</span>
-    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
       data-hover="Test Cases">Test Cases</span>
-    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
       data-hover="Practice">Practice</span>
   </div>
 
   <div *ngIf="elementId=='one'">
-    <div class="card-body">
-      <div class="card border-warning" style="border: 2px solid;">
-        <div class="card" style="margin: 5px;">
-          <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-            <h1>Subarray With Given Sum</h1>
-            <div>
-              <span class="company-tag">IBM</span>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Subarray With Given Sum</h1>
+        <div>
+          <span class="company-tag">IBM</span>
               <span class="company-tag">Cisco</span>
               <span class="company-tag">Oracle</span>
               <span class="company-tag">SAP</span>
@@ -28,41 +28,43 @@
               <span class="company-tag">Airbnb</span>
               <span class="company-tag">Salesforce</span>
               <span class="company-tag">Dropbox</span>
-            </div>
-            <br>
-            <p>Finding a consecutive subarray within an array of integers that adds up to a given target sum. We need to
-              determine the starting and ending indices of this subarray efficiently.</p>
-            <hr />
-            <div class="example">
-              <h4>Example 1 :-</h4>
-              <p><strong>Input : </strong>nums = [1, 1, 1] , k = 2<br>
-                <strong>Output : </strong>Starting index: 1, Ending index: 2<br>
-                <strong>Explanation : </strong>In this case, the given array contains all elements as 1, and the target
-                sum k is 2. We need to find subarray whose sum equals 2 which is in this case start from index = 1 and
-                end at index = 2.
-              </p>
-            </div>
-            <hr />
-            <div class="example">
-              <h4>Example 2 :-</h4>
-              <p><strong>Input : </strong>nums = [1, 4, 20, 3, 10, 5] , k = 33<br>
-                <strong>Output : </strong>Starting index: 2, Ending index: 4<br>
-                <strong>Explanation : </strong>In the given array, the subarray [20, 3, 10] has the sum 33.
-              </p>
-            </div>
-            <hr>
-            <h4>Constraints :-</h4>
-            <ul>
-              <li>The number of elements can be till 10^4</li>
-              <li>It should run in O(n) time complexity, where n is the number of elements in the input array.</li>
-              <li>The target sum can be frm ( -10^7 to 10^7 )</li>
-            </ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given an array of integers and a target sum k, the task is to identify a contiguous subarray within the array whose elements sum up to  k. If such a subarray exists, the program should output the starting and ending indices of the subarray; otherwise, it should indicate that no such subarray exists. The solution should be efficient and adaptable to arrays containing both positive and negative numbers.<br>
+          <b>Note: </b>Use 1 based Indexing.
+          </p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of elements can be till 10^4</li>
+            <li>It should run in O(n) time complexity, where n is the number of elements in the input array.</li>
+            <li>The target sum can be frm ( -10^7 to 10^7 )</li>
+          </ul>
+        </section><!--constraints section-->
 
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 1, 1] , k = 2<br>
+              <strong>Output: </strong>Starting index: 1, Ending index: 2<br>
+              <strong>Output Explanation : </strong>In this case, the given array contains all elements as 1, and the target
+              sum k is 2. We need to find subarray whose sum equals 2 which is in this case start from index = 1 and
+              end at index = 2.
+            </p>
           </div>
-        </div>
 
-        <!-- Starting of examples-->
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p><strong>Input : </strong>nums = [1, 4, 20, 3, 10, 5] , k = 33<br>
+              <strong>Output: </strong>Starting index: 3, Ending index: 5<br>
+              <strong>Output Explanation : </strong>In the given array, the subarray [20, 3, 10] has the sum 33.
+          </div>
+        </section><!--examples-->
+
         <div class="card-group">
           <div class="card border-primary" style="border: 2px solid; margin: 10px;">
             <div class="card-header text-center"><b>Example - 3</b></div>
@@ -74,7 +76,7 @@
 
               <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
               <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-              <p class="card-text">Starting index: 3, Ending index: 6</p>
+              <p class="card-text">Starting index: 5, Ending index: 7</p>
             </div>
           </div>
 
@@ -91,26 +93,414 @@
               <p class="card-text">Starting index: 3, Ending index: 4</p>
             </div>
           </div>
-
-          <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                  <div class="card-header text-center"><b>Example - 3</b></div>
-                  <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                    <p class="card-text">Enter a number</p>
-                    <p style="margin-top: -20px;" class="card-text">85</p>
-                    <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                    <p class="card-text">85 is odd number.</p>
-                  </div>
-                </div> -->
         </div>
-      </div>
-    </div><!-- Ending of problem statement card body-->
+
+      </div><!--closing of card-body-->
+    </div><!--closing of card-->
   </div>
-  <div *ngIf="elementId=='two'">
-    <div class="card-body border border-warning">
-      <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+      <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Subarray With Given Sum(BruteForce)</h4>
+          <h5>Intuition:</h5>
+          <p>Check every possible subarray by iterating through all start and end indices. Calculate the sum for each subarray and compare it with the target sum.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Iterate over the start index of the subarray , say i</li> 
+            <li>Iterate over the array from i to end of array.</li> 
+            <li>Calculate the sum of the current subarray.</li> 
+            <li>If the sum matches the target, print the indices and return.</li> 
+            <li>If no subarray is found after all iterations, print "No Sub Array Found".</li> 
+          </ul>       
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>SubArrayWithGivenSum_BruteForce &lbrace;
+
+    <span class="keyword">private static void </span>findSubArrayWithGivenSum(int[] arr, <span class="keyword">int </span>k) &lbrace;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            <span class="keyword">int </span>sum = 0;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = i; j &lt; arr.length; j++) &lbrace;
+                sum += arr[j];
+                <span class="keyword">if </span>(sum == k) &lbrace;
+                    System<span class="keyword1">.out.</span>println("Starting Index is: " + (i + 1) + " Ending Index is: " + (j + 1));
+                    return;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("No Sub Array Found");
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;15, 2, 4, 8, 9, 5, 10, 23&rbrace;;
+        <span class="keyword">int </span>k = 23;
+        findSubArrayWithGivenSum(arr, k);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Starting Index is: 2 Ending Index is: 5
+      </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_subarray_with_given_sum(arr, k):
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(arr)):
+        total = 0
+        <span class="keyword">for </span>j <span class="variable">in range</span>(i, len(arr)):
+            total += arr[j]
+            <span class="keyword">if </span>total == k:
+                <span class="variable">print</span>(f"Starting Index is: &lbrace;i + 1&rbrace;, Ending Index is: &lbrace;j + 1&rbrace;")
+                <span class="variable">return </span>
+    <span class="variable">print</span>("No Sub Array Found")
+
+arr = [15, 2, 4, 8, 9, 5, 10, 23]
+k = 23
+find_subarray_with_given_sum(arr, k)
+
+
+<span class="output">Output: </span>
+Starting Index is: 2 Ending Index is: 5
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Outer loop runs n times (one iteration for each start index).</li>
+                <li>Inner loop runs approximately n/2 times on average for each start index (worst case  n iterations for the first start index,  n−1 for the second, and so on).</li>
+                <li>Total Iterations of the sub array takes 1+2+3+....(n-1)+n = (n*(n+1))/2.</li>
+                <li>The Overall Time Complexity is: <b>O(n<sup>2</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
     </div>
   </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+
+      <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Subarray With Given Sum(Sliding Window)</h4>
+          <h5>Intuition:</h5>
+          <p>Use two pointers to dynamically adjust a window. Expand the window to include more elements until the sum is greater than or equal to the target, then shrink it from the left to maintain the desired sum.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Initialize two pointers, start and end, and a variable to track the sum.</li> 
+            <li>Expand the window by adding elements to the sum as the end pointer moves right.</li> 
+            <li>When the sum exceeds the target, shrink the window by moving the start pointer right and subtracting elements.</li> 
+            <li>If the sum matches the target, print the indices and return.</li> 
+            <li>If no subarray is found, print "No Sub Array Found".</li> 
+          </ul>      
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>SubArrayWithGivenSum_SlidingWindow &lbrace;
+
+    <span class="keyword">private static void </span>findSubArraySumSlidingWindow(int[] arr, <span class="keyword">int </span>k) &lbrace;
+        <span class="keyword">int </span>sum = 0, start = 0;
+        <span class="keyword">for </span>(<span class="keyword">int </span>end = 0; end &lt; arr.length; end++) &lbrace;
+            sum += arr[end];
+            <span class="keyword">while </span>(sum &gt; k && start &lt;= end) &lbrace;
+                sum -= arr[start];
+                start++;
+            &rbrace;
+            <span class="keyword">if </span>(sum == k) &lbrace;
+                System<span class="keyword1">.out.</span>println("Starting Index is: " + (start + 1) + " Ending Index is: " + (end + 1));
+                return;
+            &rbrace;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("No Sub Array Found");
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;15, 2, 4, 8, 9, 5, 10, 23&rbrace;;
+        <span class="keyword">int </span>k = 23;
+        findSubArraySumSlidingWindow(arr, k);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Starting Index is: 2 Ending Index is: 5
+      </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_subarray_sum_sliding_window(arr, k):
+    total, start = 0, 0
+    <span class="keyword">for </span>end <span class="variable">in range</span>(len(arr)):
+        total += arr[end]
+        <span class="keyword">while </span>total &gt; k and start &lt;= end:
+            total -= arr[start]
+            start += 1
+        <span class="keyword">if </span>total == k:
+            <span class="variable">print</span>(f"Starting Index is: &lbrace;start + 1&rbrace;, Ending Index is: &lbrace;end + 1&rbrace;")
+            <span class="variable">return </span>
+    <span class="variable">print</span>("No Sub Array Found")
+
+arr = [15, 2, 4, 8, 9, 5, 10, 23]
+k = 23
+find_subarray_sum_sliding_window(arr, k)
+
+
+<span class="output">Output: </span>
+Starting Index is: 2 Ending Index is: 5
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>The end pointer traverses the entire array once (n iterations).</li>
+                <li>The start pointer also traverses each element of the array at most once during shrinking.</li>
+                <li>Total Operations n + n.</li>
+                <li><b>Limitation:</b> Does not handle negative numbers properly.</li>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No additional data structures are used.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+      <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find Subarray With Given Sum(Hashing)</h4>
+          <h5>Intuition:</h5>
+          <p>Use a hashmap to store cumulative sums. For each element, calculate the cumulative sum, and check if there’s a previous cumulative sum that satisfies the equation current_sum - target = previous_sum.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Initialize a hashmap to store cumulative sums and their indices.</li> 
+            <li>Iterate through the array, calculating the cumulative sum.</li> 
+            <li>Check if the difference between the current sum and the target exists in the hashmap.</li> 
+            <li>If it exists, retrieve the indices, print them, and return.</li> 
+            <li>Store the current sum and its index in the hashmap.</li> 
+            <li>If no subarray is found, print "No Sub Array Found".</li> 
+          </ul>      
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import </span>java.util.HashMap;
+
+<span class="keyword">public class </span>SubArrayWithGivenSum_Hashing &lbrace;
+
+    <span class="keyword">private static void </span>findSubArraySumHashing(int[] arr, <span class="keyword">int </span>k) &lbrace;
+        HashMap&lt;Integer, Integer&gt; prefixSumMap = new HashMap&lt;&gt;();
+        <span class="keyword">int </span>sum = 0;
+        prefixSumMap.put(0, 0);
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            sum += arr[i];
+            <span class="keyword">if </span>(prefixSumMap.containsKey(sum - k)) &lbrace;
+                <span class="keyword">int </span>start = prefixSumMap.get(sum - k) + 1;
+                <span class="keyword">int </span>end = i + 1;
+                System<span class="keyword1">.out.</span>println("Starting Index is: " + start + " Ending Index is: " + end);
+                return;
+            &rbrace;
+            prefixSumMap.put(sum, i + 1);
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("No Sub Array Found");
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;15, 2, 4, 8, 9, 5, 10, 23&rbrace;;
+        <span class="keyword">int </span>k = 23;
+        findSubArraySumHashing(arr, k);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Starting Index is: 2 Ending Index is: 5
+      </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_subarray_sum_hashing(arr, k):
+    prefix_sum_map = &lbrace;0: 0&rbrace;
+    total = 0
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(arr)):
+        total += arr[i]
+        <span class="keyword">if </span>total - k in prefix_sum_map:
+            start = prefix_sum_map[total - k] + 1
+            end = i + 1
+            <span class="variable">print</span>(f"Starting Index is: &lbrace;start&rbrace;, Ending Index is: &lbrace;end&rbrace;")
+            <span class="variable">return </span>
+        prefix_sum_map[total] = i + 1
+    <span class="variable">print</span>("No Sub Array Found")
+
+arr = [15, 2, 4, 8, 9, 5, 10, 23]
+k = 23
+find_subarray_sum_hashing(arr, k)
+
+
+<span class="output">Output: </span>
+Starting Index is: 2 Ending Index is: 5
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Single loop traverses the array (n iterations).</li>
+                <li>For Each Element: </li>
+                <ul>
+                  <li>Calculating cumulative sum and checking the hashmap both take O(1) on average.</li>
+                  <li>Updating the hashmap also takes O(1) on average</li>
+                </ul>
+                <li>The Overall Time Complexity is: <b>O(n)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Hashmap stores at most n+1 cumulative sums (including the initial sum of 0).</li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+
+        </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <pre>
+        <code>
+  <span class="keyword">import </span>java.util.HashMap;
+  
+  <span class="keyword">public class </span>SubArrayWithGivenSum_Hashing &lbrace;
+  
+      <span class="keyword">private static void </span>findSubArraySumHashing(int[] arr, <span class="keyword">int </span>k) &lbrace;
+          HashMap&lt;Integer, Integer&gt; prefixSumMap = new HashMap&lt;&gt;();
+          <span class="keyword">int </span>sum = 0;
+          prefixSumMap.put(0, 0);
+  
+          <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+              sum += arr[i];
+              <span class="keyword">if </span>(prefixSumMap.containsKey(sum - k)) &lbrace;
+                  <span class="keyword">int </span>start = prefixSumMap.get(sum - k) + 1;
+                  <span class="keyword">int </span>end = i + 1;
+                  System<span class="keyword1">.out.</span>println("Starting Index is: " + start + " Ending Index is: " + end);
+                  return;
+              &rbrace;
+              prefixSumMap.put(sum, i + 1);
+          &rbrace;
+          System<span class="keyword1">.out.</span>println("No Sub Array Found");
+      &rbrace;
+  
+      <span class="keyword">public static void </span>main(String[] args) &lbrace;
+          int[] arr = &lbrace;15, 2, 4, 8, 9, 5, 10, 23&rbrace;;
+          <span class="keyword">int </span>k = 23;
+          findSubArraySumHashing(arr, k);
+      &rbrace;
+  &rbrace;
+  
+  
+  <span class="output">Output: </span>
+  Starting Index is: 2 Ending Index is: 5
+        </code>
+      </pre>
+    </div>
+  </div><!--closing of two-->
+
+
   <div *ngIf="elementId=='three'">
     <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
       <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

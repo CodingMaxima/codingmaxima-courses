@@ -1,121 +1,589 @@
 <div class="card card-body">
     <h3 class="global-component-heading">Kth Largest Element</h3>
     <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
+        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+          data-hover="Problem Statement">Problem Statement</span>
+        <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+          data-hover="Solutions">Solutions</span>
+        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+          data-hover="Program">Program</span>
+        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+          data-hover="Animation Video">Animation Video</span>
+        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+          data-hover="Test Cases">Test Cases</span>
+        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+          data-hover="Practice">Practice</span>
     </div>
 
     <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Kth Largest Element</h1>
-                        <div>
-                            <span class="company-tag">Google</span>
-                            <span class="company-tag">Facebook</span>
-                            <span class="company-tag">Amazon</span>
-                            <span class="company-tag">Microsoft</span>
-                            <span class="company-tag">Adobe</span>
-                            <span class="company-tag">Goldman Sachs</span>
-                            <span class="company-tag">Uber</span>
-                            <span class="company-tag">LinkedIn</span>
-                            <span class="company-tag">Apple</span>
-                            <span class="company-tag">Intel</span>
-                        </div>
-                        <br>
-                        <p>The problem involves finding the Kth largest element in an unsorted array. The solution
-                            requires determining the element that would be at the Kth position if the array were sorted
-                            in non-decreasing order.
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong>nums = [3, 2, 1, 5, 6, 4] , k = 2<br>
-                                <strong>Output : </strong>5<br>
-                                <strong>Explanation : </strong>In the given array, the second largest element is 5.
-                            </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong>nums = [[3, 2, 3, 1, 2, 4, 5, 5, 6] , k = 4<br>
-                                <strong>Output : </strong>4<br>
-                                <strong>Explanation : </strong>In this case, the fourth largest element is 4.
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The problem requires finding the Kth largest element, where K is an integer value within
-                                the range of valid indices of the array.</li>
-                            <li>The algorithm should aim for an efficient time complexity, preferably O(n) or better.
-                            </li>
-                            <li>The solution should handle edge cases gracefully, such as when the input array is empty
-                                or when K is outside the valid range.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text"> Array element :<br>
-                                nums = [7, 6, 5, 4, 3, 2, 1] , k = 3
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">5</p>
-                        </div>
-                    </div>
-
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text"> Array element :<br>
-                                nums = [1] , k = 1
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">1</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Kth Largest Element</h1>
+            <div>
+                <span class="company-tag">Google</span>
+                <span class="company-tag">Facebook</span>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Microsoft</span>
+                <span class="company-tag">Adobe</span>
+                <span class="company-tag">Goldman Sachs</span>
+                <span class="company-tag">Uber</span>
+                <span class="company-tag">LinkedIn</span>
+                <span class="company-tag">Apple</span>
+                <span class="company-tag">Intel</span>
+            </div><!--close of company-tags-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>Given an unsorted array that may contain duplicate elements, determine the k-th largest element. The k-th largest element is defined as the element that would appear in the k -th position if the array were sorted in descending order.</p>
+            </section><!--problem statement section-->
+    
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                <li>The problem requires finding the Kth largest element, where K is an integer value within
+                    the range of valid indices of the array.</li>
+                <li>The algorithm should aim for an efficient time complexity, preferably O(n) or better.
+                </li>
+                <li>The solution should handle edge cases gracefully, such as when the input array is empty
+                    or when K is outside the valid range.</li>
+            </ul>
+            </section><!--constraints section-->
+    
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>nums = [3, 2, 1, 5, 6, 4] , k = 2<br>
+                  <strong>Output: </strong>5<br>
+                  <strong>Output Explanation : </strong>In the given array, the second largest element is 5.
+                </p>
+              </div>
+    
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>nums = [3, 2, 3, 1, 2, 4, 5, 5, 6] , k = 4<br>
+                  <strong>Output: </strong>4<br>
+                  <strong>Output Explanation : </strong>In this case, the fourth largest element is 4.
+              </div>
+            </section><!--examples-->
+    
+            <div class="card-group">
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
                     <div class="card-header text-center"><b>Example - 3</b></div>
                     <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text"> Array element :<br>
+                            nums = [7, 6, 5, 4, 3, 2, 1] , k = 3
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">5</p>
                     </div>
-                  </div> -->
+                </div>
+
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                    <div class="card-header text-center "><b>Example - 4</b></div>
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text"> Array element :<br>
+                            nums = [1] , k = 1
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">1</p>
+                    </div>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
+    
+          </div><!--closing of card-body-->
+        </div><!--closing of card-->
     </div>
+
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+          <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+          <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find Kth Largest Element In An Array(Using Sorting).</h4>
+              <h5>Intuition:</h5>
+              <p>The simplest method: Sort the array in non-decreasing order and select the element at the n-k position, where n is the length of the array. This guarantees finding the k-th largest element.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Sort the given array in increasing order.</li>
+                <li>Return the element at position n - k.</li>
+              </ul>                     
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>KthLargestElementInArraySorting &lbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>findKthLargest(int[] arr, <span class="keyword">int </span>k) &lbrace;
+        Arrays.sort(arr);
+        <span class="keyword">int </span>n = arr.length;
+        <span class="keyword">return </span>arr[n - k];
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;3, 2, 3, 1, 2, 4, 5, 5, 6&rbrace;;
+        <span class="keyword">int </span>k = 4;
+
+        <span class="keyword">int </span>kthLargest = findKthLargest(arr, k);
+        System<span class="keyword1">.out.</span>println(k+"th Largest Element in the Given Array is: " + kthLargest);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+4th Largest Element in the Given Array is: 4
+          </code>
+        </pre>
+    </div><!--closing of java-->
+    
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">def </span>find_kth_largest(arr, k):
+    arr.sort()
+    <span class="variable">return </span>arr[-k]
+
+arr = [3, 2, 3, 1, 2, 4, 5, 5, 6]
+k = 4
+kth_largest = find_kth_largest(arr, k)
+<span class="variable">print</span>(k,"th Largest Element in the Given Array is:", kth_largest)
+
+
+<span class="output">Output: </span>
+4th Largest Element in the Given Array is:4
+            </code>
+        </pre>
+    </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Sorting the array is the major step, which takes O(n*logn).</li>
+                    <li>The Overall Time Complexity is: <b>O(n*logn)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>O(1) for the in-place sorting (if using algorithms like QuickSort) or O(n) if auxiliary space is required.
+                    </li>
+                    <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+
+        <div *ngIf="elementId2=='approach2'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find Kth Largest Element In An Array(Using MaxHeap).</h4>
+              <h5>Intuition:</h5>
+              <p>This method maintains a max heap that stores the largest elements. After pushing all elements into the heap, we pop elements until we reach the k-th largest element, which will be at the root of the heap.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Create a max heap.</li>
+                <li>Insert all elements into the heap.</li>
+                <li>Pop k-1 elements.</li>
+                <li>Return the root of the heap.</li>
+              </ul>                                   
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.PriorityQueue;
+
+<span class="keyword">public class </span>KthLargestElementInArrayMaxHeap &lbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>findKthLargest(int[] arr, <span class="keyword">int </span>k) &lbrace;
+        PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;((a, b) -&gt; b - a);
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; arr.length; i++) &lbrace;
+            maxHeap.offer(arr[i]);
+        &rbrace;
+
+        <span class="keyword">int </span>target = k - 1;
+        <span class="keyword">while </span>(target &gt; 0) &lbrace;
+            maxHeap.poll();
+            target--;
+        &rbrace;
+
+        <span class="keyword">return </span>maxHeap.peek();
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;3, 2, 3, 1, 2, 4, 5, 5, 6&rbrace;;
+        <span class="keyword">int </span>k = 4;
+
+        <span class="keyword">int </span>kthLargest = findKthLargest(arr, k);
+        System<span class="keyword1">.out.</span>println(k+"th Largest Element in the Given Array is: " + kthLargest);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+4th Largest Element in the Given Array is: 4
+          </code>
+        </pre>
+    </div><!--closing of java-->
+    
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">import</span> heapq
+
+<span class="keyword">def </span>find_kth_largest(arr, k):
+    max_heap = []
+    <span class="keyword">for </span>num <span class="variable">in </span>arr:
+        heapq.heappush(max_heap, -num)  <span class="comment"># Invert to simulate a max heap</span>
+    
+    <span class="keyword">for </span>_ <span class="variable">in range</span>(k - 1):
+        heapq.heappop(max_heap)
+    
+    <span class="variable">return </span>-max_heap[0]
+
+arr = [3, 2, 3, 1, 2, 4, 5, 5, 6]
+k = 4
+kth_largest = find_kth_largest(arr, k)
+<span class="variable">print</span>(k,"th Largest Element in the Given Array is:", kth_largest)
+
+
+<span class="output">Output: </span>
+4th Largest Element in the Given Array is:4
+            </code>
+        </pre>
+    </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Building the Max-Heap takes O(n*logn).</li>
+                    <li>Extracting the k elements takes O(k*logn)</li>
+                    <li>The Overall Time Complexity is: <b>O(n*logn)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>MaxHeap is used to store the elements.
+                    </li>
+                    <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach2-->
+
+        <div *ngIf="elementId2=='approach3'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find Kth Largest Element In An Array(Using QuickSelect Algorithm).</h4>
+              <h5>Intuition:</h5>
+              <p>This is an optimized version of QuickSort. The array is partitioned using a pivot, and we recursively select the left or right subarray depending on the position of the pivot relative to k. It avoids sorting the entire array, making it more efficient.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li><strong>Step 1: Preprocessing</strong>
+                  <ul>
+                    <li>Convert <em>k</em> to the corresponding index of the <em>k</em>-th smallest element in a 0-based array:</li>
+                    <li><em>k = n - k</em> (This converts the problem of finding the <em>k</em>-th largest element to finding the <em>k</em>-th smallest element.)</li>
+                  </ul>
+                </li>
+              
+                <li><strong>Step 2: Partitioning</strong>
+                  <ul>
+                    <li>Randomly select a pivot index between <em>left</em> and <em>right</em> (inclusive) in the current subarray: <em>pivotIndex = left + rand.nextInt(right - left + 1)</em>.</li>
+                    <li>Swap the element at the randomly selected pivot index with the element at the <em>right</em> index to move the pivot to the end of the array for partitioning.</li>
+                    <li>Partition the array around the pivot such that all elements less than the pivot go to the left of the pivot and all elements greater than the pivot go to the right of the pivot.</li>
+                    <li>After partitioning, place the pivot at its correct position and return the index of the pivot <em>pivotLoc</em>.</li>
+                  </ul>
+                </li>
+              
+                <li><strong>Step 3: Recursive or Iterative Search</strong>
+                  <ul>
+                    <li>If <em>pivotLoc == k</em>, return <em>arr[pivotLoc]</em>, as this is the <em>k</em>-th smallest element (which corresponds to the <em>k</em>-th largest element).</li>
+                    <li>If <em>pivotLoc < k</em>, search the right half of the array by setting <em>left = pivotLoc + 1</em>.</li>
+                    <li>If <em>pivotLoc > k</em>, search the left half of the array by setting <em>right = pivotLoc - 1</em>.</li>
+                  </ul>
+                </li>
+              
+                <li><strong>Step 4: Termination</strong>
+                  <ul>
+                    <li>The process continues until <em>pivotLoc == k</em>, at which point the <em>k</em>-th largest element is found and returned.</li>
+                  </ul>
+                </li>
+              </ul>                                                
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 3 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.Random;
+
+<span class="keyword">public class </span>KthLargestElementInArrayQuickSelect &lbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>partition(int[] arr, <span class="keyword">int </span>left, <span class="keyword">int </span>right) &lbrace;
+        Random rand = new Random();
+        <span class="keyword">int </span>pivotIndex = left + rand.nextInt(right - left + 1);
+        <span class="keyword">int </span>temp1 = arr[right];
+        arr[right] = arr[pivotIndex];
+        arr[pivotIndex] = temp1;
+
+        <span class="keyword">int </span>pivotElement = arr[right];
+        <span class="keyword">int </span>pivotLoc = left;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = left; i &lt; right; i++) &lbrace;
+            <span class="keyword">if </span>(arr[i] &lt; pivotElement) &lbrace;
+                <span class="keyword">int </span>temp = arr[i];
+                arr[i] = arr[pivotLoc];
+                arr[pivotLoc] = temp;
+                pivotLoc++;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">int </span>temp = arr[right];
+        arr[right] = arr[pivotLoc];
+        arr[pivotLoc] = temp;
+
+        <span class="keyword">return </span>pivotLoc;
+    &rbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>findKthLargest(int[] arr, <span class="keyword">int </span>k) &lbrace;
+        <span class="keyword">int </span>left = 0, right = arr.length - 1;
+        k = arr.length - k;
+
+        <span class="keyword">while </span>(left &lt;= right) &lbrace;
+            <span class="keyword">int </span>idx = partition(arr, left, right);
+            <span class="keyword">if </span>(idx == k) &lbrace;
+                <span class="keyword">return </span>arr[idx];
+            &rbrace; <span class="keyword">else </span><span class="keyword">if </span>(idx &lt; k) &lbrace;
+                left = idx + 1;
+            &rbrace; <span class="keyword">else </span>&lbrace;
+                right = idx - 1;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>-1;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;3, 2, 3, 1, 2, 4, 5, 5, 6&rbrace;;
+        <span class="keyword">int </span>k = 4;
+
+        <span class="keyword">int </span>kthLargest = findKthLargest(arr, k);
+        System<span class="keyword1">.out.</span>println(k+"th Largest Element in the Given Array is: " + kthLargest);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+4th Largest Element in the Given Array is: 4
+          </code>
+        </pre>
+    </div><!--closing of java-->
+    
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">import</span> random
+
+<span class="keyword">def </span>partition(arr, left, right):
+    pivot_index = random.randint(left, right)
+    arr[right], arr[pivot_index] = arr[pivot_index], arr[right]
+    pivot = arr[right]
+    pivot_loc = left
+    
+    <span class="keyword">for </span>i <span class="variable">in </span>range(left, right):
+        <span class="keyword">if </span>arr[i] &lt; pivot:
+            arr[i], arr[pivot_loc] = arr[pivot_loc], arr[i]
+            pivot_loc += 1
+    
+    arr[right], arr[pivot_loc] = arr[pivot_loc], arr[right]
+    <span class="variable">return </span>pivot_loc
+
+<span class="keyword">def </span>find_kth_largest(arr, k):
+    left, right = 0, len(arr) - 1
+    k = len(arr) - k
+    
+    <span class="keyword">while </span>left &lt;= right:
+        pivot_index = partition(arr, left, right)
+        <span class="keyword">if </span>pivot_index == k:
+            <span class="variable">return </span>arr[pivot_index]
+        <span class="keyword">el<span class="keyword">if </span></span>pivot_index &lt; k:
+            left = pivot_index + 1
+        <span class="keyword">else</span>:
+            right = pivot_index - 1
+
+    <span class="variable">return </span>-1
+
+arr = [3, 2, 3, 1, 2, 4, 5, 5, 6]
+k = 4
+kth_largest = find_kth_largest(arr, k)
+<span class="variable">print</span>(k,"th Largest Element in the Given Array is:", kth_largest)
+
+<span class="output">Output: </span>
+4th Largest Element in the Given Array is:4
+            </code>
+        </pre>
+    </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>O(n) on average, as only one partition step is needed per iteration.</li>
+                    <li>Worst-case is O(n^2) if poor pivots are chosen.</li>
+                    <li>To Avoid Chances of worst-case we use technique called Randomized-Partitioning.</li>
+                    <li>The Overall Time Complexity is: <b>O(n)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>If the partitioning is done in-place..
+                    </li>
+                    <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach3-->
+    
+        </div><!--closing of card-->
+    </div><!--closing of six-->
+
     <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+      <span class="keyword">import </span>java.util.Random;
+      
+      <span class="keyword">public class </span>KthLargestElementInArrayQuickSelect &lbrace;
+      
+          <span class="keyword">private static <span class="keyword">int </span></span>partition(int[] arr, <span class="keyword">int </span>left, <span class="keyword">int </span>right) &lbrace;
+              Random rand = new Random();
+              <span class="keyword">int </span>pivotIndex = left + rand.nextInt(right - left + 1);
+              <span class="keyword">int </span>temp1 = arr[right];
+              arr[right] = arr[pivotIndex];
+              arr[pivotIndex] = temp1;
+      
+              <span class="keyword">int </span>pivotElement = arr[right];
+              <span class="keyword">int </span>pivotLoc = left;
+      
+              <span class="keyword">for </span>(<span class="keyword">int </span>i = left; i &lt; right; i++) &lbrace;
+                  <span class="keyword">if </span>(arr[i] &lt; pivotElement) &lbrace;
+                      <span class="keyword">int </span>temp = arr[i];
+                      arr[i] = arr[pivotLoc];
+                      arr[pivotLoc] = temp;
+                      pivotLoc++;
+                  &rbrace;
+              &rbrace;
+      
+              <span class="keyword">int </span>temp = arr[right];
+              arr[right] = arr[pivotLoc];
+              arr[pivotLoc] = temp;
+      
+              <span class="keyword">return </span>pivotLoc;
+          &rbrace;
+      
+          <span class="keyword">private static <span class="keyword">int </span></span>findKthLargest(int[] arr, <span class="keyword">int </span>k) &lbrace;
+              <span class="keyword">int </span>left = 0, right = arr.length - 1;
+              k = arr.length - k;
+      
+              <span class="keyword">while </span>(left &lt;= right) &lbrace;
+                  <span class="keyword">int </span>idx = partition(arr, left, right);
+                  <span class="keyword">if </span>(idx == k) &lbrace;
+                      <span class="keyword">return </span>arr[idx];
+                  &rbrace; <span class="keyword">else </span><span class="keyword">if </span>(idx &lt; k) &lbrace;
+                      left = idx + 1;
+                  &rbrace; <span class="keyword">else </span>&lbrace;
+                      right = idx - 1;
+                  &rbrace;
+              &rbrace;
+              <span class="keyword">return </span>-1;
+          &rbrace;
+      
+          <span class="keyword">public static void </span>main(String[] args) &lbrace;
+              int[] arr = &lbrace;3, 2, 3, 1, 2, 4, 5, 5, 6&rbrace;;
+              <span class="keyword">int </span>k = 4;
+      
+              <span class="keyword">int </span>kthLargest = findKthLargest(arr, k);
+              System<span class="keyword1">.out.</span>println(k+"th Largest Element in the Given Array is: " + kthLargest);
+          &rbrace;
+      &rbrace;
+      
+      
+      <span class="output">Output: </span>
+      4th Largest Element in the Given Array is: 4
+                </code>
+              </pre>
         </div>
     </div>
+
+
     <div *ngIf="elementId=='three'">
-        <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
         </div>
     </div>
