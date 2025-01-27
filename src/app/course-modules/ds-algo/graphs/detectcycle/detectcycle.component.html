@@ -1,1 +1,804 @@
-<p>detectcycle works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Detect a Cycle In Directed Graph</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Detect a Cycle In Directed Graph</h1>
+          <div>
+            <span class="company-tag">Flipkart</span>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Mircosoft</span>
+                <span class="company-tag">Oracle</span>
+                <span class="company-tag">MakeMyTrip</span>
+                <span class="company-tag">Goldman Sachs</span>
+                <span class="company-tag">Adobe</span>
+                <span class="company-tag">Samsung</span>
+                <span class="company-tag">BankBazaar</span>
+                <span class="company-tag">Rockstand</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given a directed graph consisting of V vertices and E edges, your task is to determine whether the graph contains a cycle. The graph is represented as an adjacency list, where each vertex is identified by an integer ranging from 0 to  V−1. Implement an efficient algorithm to detect cycles, ensuring it is optimized for large-scale inputs.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+              <li>1 <= V <= 10^5 (no of vertices)</li>
+              <li>0 <= E <= 2*10^5 (no of Edges)</li>
+              <li>Each edge is directed, with no duplicate edges between the same pair of vertices.</li>
+              <li>The graph may contain isolated vertices.</li>
+              <li>The solution should have a time complexity of O(V+E) and space complexity of O(V).</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>AdjList = [[1,2],[3],[4,6],[5],[7],[],[5],[2]]<br>
+                <strong>Output: </strong>Cycle Detected<br>
+                <strong>Output Explanation : </strong>A cycle exists in the graph: 2 → 6 → 5 → 2.
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>AdjList = [[1],[2],[3],[],[0]]<br>
+                <strong>Output: </strong>No Cycle Detected<br>
+                <strong>Output Explanation : </strong>The graph is acyclic, with no back edges forming a loop.
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Adjacency List:<br>
+                    AdjList = [[1],[2],[0],[],[5],[6],[4]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">Cycle Detected</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Adjacency List:<br>
+                    AdjList = [[],[],[],[]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text"> No Cycle Detected</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+          <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Detect a Cycle In Directed Graph(Using DFS)</h4>
+              <h5>Intuition:</h5>
+              <p>The idea is to track the nodes visited during the current path of the DFS (using the pathVisited array). If during traversal, we revisit a node already marked in the current path, it indicates the presence of a cycle. Separately, the visited array ensures we don’t process nodes already explored, optimizing performance. The pathVisited array is reset when backtracking occurs, ensuring that nodes are only flagged within their current DFS path.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul> 
+                <li>Initialize two boolean arrays : visited (to track all visited nodes), and pathVisited (to track nodes visited in the current dfs path).</li> 
+                <li>Iterate through all nodes of the graph:</li> 
+                <ul> 
+                    <li>If a node is unvisited, start a DFS from it.</li> 
+                    <li>During DFS, mark the current node as visited and in both visited and pathVisited arrays.</li> 
+                    <li>For each neighbor of the current node
+                    </li>
+                    <ul>
+                        <li>If the neighbor is unvisited, recursively call DFS on it.</li>
+                        <li>If the neighbor is already visited and also part of the current path, a cycle is detected. so return true.</li>
+                    </ul>
+                    <li>Backtrack by marking the node as no longer part of the current path.
+                    </li> 
+                    <li>If any DFS detects a cycle, return true. Otherwise, return false</li>
+                </ul> 
+            </ul>           
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.List;
+
+<span class="keyword">public class </span>CycleDetectionInDirectedGraphUsingDFS 
+&lbrace;
+	<span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list,<span class="keyword">int </span>i,<span class="keyword">int </span>j)
+	&lbrace;
+		list.get(i).add(j);
+	&rbrace;
+	
+	<span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list)
+	&lbrace;
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;list.size();i++)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(i+" : ");
+			<span class="keyword">for</span>(Integer ele : list.get(i))
+			&lbrace;
+				System<span class="keyword1">.out.</span>print(ele+" ");
+			&rbrace;
+			System<span class="keyword1">.out.</span>println();
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">boolean</span> </span>detectCycle(List&lt;List&lt;Integer&gt;&gt; adjList,<span class="keyword">int </span>node,<span class="keyword">boolean</span>[] visited,<span class="keyword">boolean</span>[] pathVisited)
+	&lbrace;
+		visited[node]=<span class="keyword1">true</span>;
+		pathVisited[node]=<span class="keyword1">true</span>;
+		
+		<span class="keyword">for</span>(Integer ele : adjList.get(node))
+		&lbrace;
+			<span class="keyword">if</span>(!visited[ele])
+			&lbrace;
+				<span class="keyword">if</span>(detectCycle(adjList,ele,visited,pathVisited)) &lbrace;
+					<span class="keyword">return </span><span class="keyword1">true</span>;
+				&rbrace;
+			&rbrace;
+			<span class="keyword">else </span><span class="keyword">if</span>(pathVisited[ele])
+			&lbrace;
+				<span class="keyword">return </span><span class="keyword1">true</span>;
+			&rbrace;
+		&rbrace;
+		
+		pathVisited[node]=<span class="keyword1">false</span>;
+		<span class="keyword">return </span><span class="keyword1">false</span>;
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">boolean</span> </span>isCycleDetected(List&lt;List&lt;Integer&gt;&gt; adjList)
+	&lbrace;
+		<span class="keyword">boolean</span>[] visited=new <span class="keyword">boolean</span>[adjList.size()];
+		<span class="keyword">boolean</span>[] pathVisited=new <span class="keyword">boolean</span>[adjList.size()];
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+		&lbrace;
+			<span class="keyword">if</span>(!visited[i])
+			&lbrace;
+				<span class="keyword">if</span>(detectCycle(adjList,i,visited,pathVisited))
+				&lbrace;
+					<span class="keyword">return </span><span class="keyword1">true</span>;
+				&rbrace;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword1">false</span>;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword">int </span>v=8;
+		List&lt;List&lt;Integer&gt;&gt; list=new ArrayList&lt;&gt;();
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;v;i++)
+		&lbrace;
+			list.add(new ArrayList&lt;&gt;());
+		&rbrace;
+		
+		//directed graph construction - adjacencyList.
+		addEdge(list,0,1);
+		addEdge(list,0,2);
+		addEdge(list,1,3);
+		addEdge(list,2,4);
+		addEdge(list,2,6);
+		addEdge(list,3,5);
+		addEdge(list,4,7);
+		addEdge(list,6,5);
+		addEdge(list,7,2);
+		
+		System<span class="keyword1">.out.</span>println("Given Adjacency List: ");
+		displayList(list);
+		
+		<span class="keyword">if</span>(isCycleDetected(list))
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Cycle Detected In Given Directed Graph");
+		&rbrace;else
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("No Cycle Detected In Given Directed Graph");
+		&rbrace;
+
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Given Adjacency List: 
+0 : 1 2 
+1 : 3 
+2 : 4 6 
+3 : 5 
+4 : 7 
+5 : 
+6 : 5 
+7 : 2 
+Cycle Detected In Given Directed Graph
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">from </span><span class="keyword1">collections</span> <span class="keyword">import </span><span class="keyword1">defaultdict</span>
+
+<span class="keyword">def </span>add_edge(adj_list, u, v):
+    adj_list[u].append(v)
+
+<span class="keyword">def </span>display_list(adj_list):
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(adj_list)):
+        <span class="variable">print</span>(f"&lbrace;i&rbrace; : &lbrace;' '.join(map(str, adj_list[i]))&rbrace;")
+
+<span class="keyword">def </span>detect_cycle(adj_list, node, visited, path_visited):
+    visited[node] = <span class="output">True</span>
+    path_visited[node] = <span class="output">True</span>
+
+    <span class="keyword">for </span>neighbor in adj_list[node]:
+        <span class="keyword"><span class="keyword">if </span>not</span>visited[neighbor]:
+            <span class="keyword">if </span>detect_cycle(adj_list, neighbor, visited, path_visited):
+                <span class="variable">return </span><span class="output">True</span>
+        <span class="keyword">el<span class="keyword">if </span></span>path_visited[neighbor]:
+            <span class="variable">return </span><span class="output">True</span>
+
+    path_visited[node] = <span class="output">False</span>
+    <span class="variable">return </span><span class="output">False</span>
+
+<span class="keyword">def </span>is_cycle_detected(adj_list):
+    n = len(adj_list)
+    visited = [<span class="output">False</span>] * n
+    path_visited = [<span class="output">False</span>] * n
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n):
+        <span class="keyword"><span class="keyword">if </span>not</span>visited[i]:
+            <span class="keyword">if </span>detect_cycle(adj_list, i, visited, path_visited):
+                <span class="variable">return </span><span class="output">True</span>
+    <span class="variable">return </span><span class="output">False</span>
+
+# Main function
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    v = 8
+    adj_list = <span class="keyword1">defaultdict</span>(list)
+
+    # Directed graph construction - adjacency list
+    add_edge(adj_list, 0, 1)
+    add_edge(adj_list, 0, 2)
+    add_edge(adj_list, 1, 3)
+    add_edge(adj_list, 2, 4)
+    add_edge(adj_list, 2, 6)
+    add_edge(adj_list, 3, 5)
+    add_edge(adj_list, 4, 7)
+    add_edge(adj_list, 6, 5)
+    add_edge(adj_list, 7, 2)
+
+    <span class="variable">print</span>("Given Adjacency List:")
+    display_list(adj_list)
+
+    <span class="keyword">if </span>is_cycle_detected(adj_list):
+        <span class="variable">print</span>("Cycle Detected In Given Directed Graph")
+    <span class="keyword">else</span>:
+        <span class="variable">print</span>("No Cycle Detected In Given Directed Graph")
+
+
+<span class="output">Output: </span>
+Given Adjacency List: 
+0 : 1 2 
+1 : 3 
+2 : 4 6 
+3 : 5 
+4 : 7 
+5 : 
+6 : 5 
+7 : 2 
+Cycle Detected In Given Directed Graph
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Each node and edge is processed at most once during the traversal.</li>
+                    <li>The Overall Time Complexity is: <b>O(V+E)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Two arrays visited and pathVisited, each of size V, take  O(V) space.</li>
+                    <li>The maximum depth of the recursive stack is O(V) in the worst case</li>
+                    <li>The Overall Space Complexity is: <b>O(V)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+
+        <div *ngIf="elementId2=='approach2'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Detect a Cycle In Directed Graph(Using BFS/Topological Sort/Kahn's Algorithm.)</h4>
+              <h5>Intuition:</h5>
+              <p>This approach detects cycles in a directed graph using Topological Sorting (Topo Sort). A topological sort of a directed acyclic graph (DAG) is an ordering of its vertices such that for every directed edge from vertex u to vertex v, u comes before v. The algorithm uses Kahn's Algorithm, which works by:</p> 
+              <ul>
+                <li>Calculating the indegree (number of incoming edges) for each node.
+                </li>
+                <li>Placing all nodes with zero indegree in a queue (these nodes have no dependencies).
+                </li>
+                <li>Iteratively removing nodes from the queue, updating the indegree of their neighbors, and adding any newly reachable nodes with zero indegree to the queue.
+                </li>
+                <li>If all nodes are processed, it means the graph has no cycles. Otherwise, a cycle exists.
+                </li>
+              </ul>
+              <p>The presence of a cycle is determined by checking if the number of processed nodes matches the total number of nodes. If they don't match, a cycle exists.
+              </p>
+              <br>
+              <h5>Algorithm:</h5>
+              <ul> 
+                <li>Initialize an array indegree to store the number of incoming edges for each node.</li> 
+                <li>Calculate the indegree for each node by iterating over the adjacency list.
+                </li> 
+                <li>Add all nodes with zero indegree to a queue (these are independent nodes).</li>
+                <li>Process nodes in the queue:
+                </li>
+                <ul> 
+                    <li>Dequeue a node and increment a counter (count).
+                    </li> 
+                    <li>Decrease the indegree of its neighbors.
+                    </li> 
+                    <li>If a neighbor's indegree becomes zero, add it to the queue.
+                    </li>
+                </ul> 
+                <li>After processing all nodes, if the count of processed nodes equals the total number of nodes in the graph, there is no cycle. Otherwise, a cycle is detected.</li>
+            </ul>           
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.LinkedList;
+<span class="keyword">import </span>java.util.List;
+<span class="keyword">import </span>java.util.Queue;
+
+<span class="keyword">public class </span>CycleDetectionInDirectedGraphUsingTopoSort 
+&lbrace;
+	<span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list,<span class="keyword">int </span>i,<span class="keyword">int </span>j)
+	&lbrace;
+		list.get(i).add(j);
+	&rbrace;
+	
+	<span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list)
+	&lbrace;
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;list.size();i++)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(i+" : ");
+			<span class="keyword">for</span>(Integer ele : list.get(i))
+			&lbrace;
+				System<span class="keyword1">.out.</span>print(ele+" ");
+			&rbrace;
+			System<span class="keyword1">.out.</span>println();
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">boolean</span> </span>isCycleDetected(List&lt;List&lt;Integer&gt;&gt; adjList)
+	&lbrace;
+		Queue&lt;Integer&gt; queue=new LinkedList&lt;&gt;();
+		int[] indegree=new int[adjList.size()];
+		<span class="keyword">int </span>count=0;
+		
+		//finding indegree
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+		&lbrace;
+			<span class="keyword">for</span>(Integer ele:adjList.get(i))
+			&lbrace;
+				indegree[ele]++;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+		&lbrace;
+			<span class="keyword">if</span>(indegree[i]==0)
+				queue.add(i);
+		&rbrace;
+		
+		<span class="keyword">while</span>(!queue.isEmpty())
+		&lbrace;
+			Integer node=queue.poll();
+			count++;
+			
+			<span class="keyword">for</span>(<span class="keyword">int </span>ele:adjList.get(node))
+			&lbrace;
+				indegree[ele]-=1;
+				
+				<span class="keyword">if</span>(indegree[ele]==0)
+					queue.add(ele);
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>count==adjList.size();//If No cycle then count and adjList size will be same(since all vertices are counted in topo sort).
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword">int </span>v=8;
+		List&lt;List&lt;Integer&gt;&gt; list=new ArrayList&lt;&gt;();
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;v;i++)
+			list.add(new ArrayList&lt;&gt;());
+		
+		//directed graph construction - adjacencyList.
+				addEdge(list,0,1);
+				addEdge(list,0,2);
+				addEdge(list,1,3);
+				addEdge(list,2,4);
+				addEdge(list,2,6);
+				addEdge(list,3,5);
+				addEdge(list,4,7);
+				addEdge(list,6,5);
+				addEdge(list,7,2);
+				
+		System<span class="keyword1">.out.</span>println("Given Adjacency List is: ");
+		displayList(list);
+		
+		<span class="keyword">if</span>(!isCycleDetected(list)) 
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Cycle Detected In Given Graph");
+		&rbrace;else
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("No Cycle Detected In Given Graph");
+		&rbrace;
+
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Given Adjacency List: 
+0 : 1 2 
+1 : 3 
+2 : 4 6 
+3 : 5 
+4 : 7 
+5 : 
+6 : 5 
+7 : 2 
+Cycle Detected In Given Directed Graph
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">from </span><span class="keyword1">collections</span> <span class="keyword">import </span><span class="keyword1">deque</span>
+
+<span class="keyword">def </span>add_edge(adj_list, u, v):
+    adj_list[u].append(v)
+
+<span class="keyword">def </span>display_list(adj_list):
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(adj_list)):
+        <span class="variable">print</span>(f"&lbrace;i&rbrace; : &lbrace;' '.join(map(str, adj_list[i]))&rbrace;")
+
+<span class="keyword">def </span>is_cycle_detected(adj_list):
+    indegree = [0] * len(adj_list)
+    count = 0
+
+    # Calculate indegree <span class="keyword">for </span>each node
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(adj_list)):
+        <span class="keyword">for </span>neighbor in adj_list[i]:
+            indegree[neighbor] += 1
+
+    # Queue <span class="keyword">for </span>nodes with zero indegree
+    queue = <span class="keyword1">deque</span>([i <span class="keyword">for </span>i <span class="variable">in range</span>(len(adj_list)) <span class="keyword">if </span>indegree[i] == 0])
+
+    <span class="keyword">while </span>queue:
+        node = queue.popleft()
+        count += 1
+
+        <span class="keyword">for </span>neighbor in adj_list[node]:
+            indegree[neighbor] -= 1
+            <span class="keyword">if </span>indegree[neighbor] == 0:
+                queue.append(neighbor)
+
+    # If count equals number of nodes, no cycle is detected
+    <span class="variable">return </span>count != len(adj_list)
+
+# Main function
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    v = 8
+    adj_list = [[] <span class="keyword">for </span>_ <span class="variable">in range</span>(v)]
+
+    # Directed graph construction - adjacency list
+    add_edge(adj_list, 0, 1)
+    add_edge(adj_list, 0, 2)
+    add_edge(adj_list, 1, 3)
+    add_edge(adj_list, 2, 4)
+    add_edge(adj_list, 2, 6)
+    add_edge(adj_list, 3, 5)
+    add_edge(adj_list, 4, 7)
+    add_edge(adj_list, 6, 5)
+    add_edge(adj_list, 7, 2)
+
+    <span class="variable">print</span>("Given Adjacency List is:")
+    display_list(adj_list)
+
+    <span class="keyword">if </span>is_cycle_detected(adj_list):
+        <span class="variable">print</span>("Cycle Detected In Given Graph")
+    <span class="keyword">else</span>:
+        <span class="variable">print</span>("No Cycle Detected In Given Graph")
+
+
+
+<span class="output">Output: </span>
+Given Adjacency List: 
+0 : 1 2 
+1 : 3 
+2 : 4 6 
+3 : 5 
+4 : 7 
+5 : 
+6 : 5 
+7 : 2 
+Cycle Detected In Given Directed Graph
+
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Indegree Calculation: Iterating through all edges takes O(E), where E is the number of edges.</li>
+                    <li>Queue Processing: Each node is processed once, and for each node, its neighbors are processed (which is also O(E)).</li>
+                    <li>The Overall Time Complexity is: <b>O(V+E)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Indegree Array: The indegree array takes O(V) space.</li>
+                    <li>Queue: The queue can hold up to O(V) nodes at once in the worst case.</li>
+                    <li>The Overall Space Complexity is: <b>O(V)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+          </div><!--closing of apporach2-->
+  
+        </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+                <span class="keyword">import </span>java.util.ArrayList;
+                <span class="keyword">import </span>java.util.LinkedList;
+                <span class="keyword">import </span>java.util.List;
+                <span class="keyword">import </span>java.util.Queue;
+                
+                <span class="keyword">public class </span>CycleDetectionInDirectedGraphUsingTopoSort 
+                &lbrace;
+                    <span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list,<span class="keyword">int </span>i,<span class="keyword">int </span>j)
+                    &lbrace;
+                        list.get(i).add(j);
+                    &rbrace;
+                    
+                    <span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list)
+                    &lbrace;
+                        <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;list.size();i++)
+                        &lbrace;
+                            System<span class="keyword1">.out.</span>print(i+" : ");
+                            <span class="keyword">for</span>(Integer ele : list.get(i))
+                            &lbrace;
+                                System<span class="keyword1">.out.</span>print(ele+" ");
+                            &rbrace;
+                            System<span class="keyword1">.out.</span>println();
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">private static <span class="keyword">boolean</span> </span>isCycleDetected(List&lt;List&lt;Integer&gt;&gt; adjList)
+                    &lbrace;
+                        Queue&lt;Integer&gt; queue=new LinkedList&lt;&gt;();
+                        int[] indegree=new int[adjList.size()];
+                        <span class="keyword">int </span>count=0;
+                        
+                        //finding indegree
+                        <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+                        &lbrace;
+                            <span class="keyword">for</span>(Integer ele:adjList.get(i))
+                            &lbrace;
+                                indegree[ele]++;
+                            &rbrace;
+                        &rbrace;
+                        
+                        <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+                        &lbrace;
+                            <span class="keyword">if</span>(indegree[i]==0)
+                                queue.add(i);
+                        &rbrace;
+                        
+                        <span class="keyword">while</span>(!queue.isEmpty())
+                        &lbrace;
+                            Integer node=queue.poll();
+                            count++;
+                            
+                            <span class="keyword">for</span>(<span class="keyword">int </span>ele:adjList.get(node))
+                            &lbrace;
+                                indegree[ele]-=1;
+                                
+                                <span class="keyword">if</span>(indegree[ele]==0)
+                                    queue.add(ele);
+                            &rbrace;
+                        &rbrace;
+                        
+                        <span class="keyword">return </span>count==adjList.size();//If No cycle then count and adjList size will be same(since all vertices are counted in topo sort).
+                    &rbrace;
+                    
+                    <span class="keyword">public static void </span>main(String[] args) 
+                    &lbrace;
+                        <span class="keyword">int </span>v=8;
+                        List&lt;List&lt;Integer&gt;&gt; list=new ArrayList&lt;&gt;();
+                        <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;v;i++)
+                            list.add(new ArrayList&lt;&gt;());
+                        
+                        //directed graph construction - adjacencyList.
+                                addEdge(list,0,1);
+                                addEdge(list,0,2);
+                                addEdge(list,1,3);
+                                addEdge(list,2,4);
+                                addEdge(list,2,6);
+                                addEdge(list,3,5);
+                                addEdge(list,4,7);
+                                addEdge(list,6,5);
+                                addEdge(list,7,2);
+                                
+                        System<span class="keyword1">.out.</span>println("Given Adjacency List is: ");
+                        displayList(list);
+                        
+                        <span class="keyword">if</span>(!isCycleDetected(list)) 
+                        &lbrace;
+                            System<span class="keyword1">.out.</span>println("Cycle Detected In Given Graph");
+                        &rbrace;else
+                        &lbrace;
+                            System<span class="keyword1">.out.</span>println("No Cycle Detected In Given Graph");
+                        &rbrace;
+                
+                    &rbrace;
+                &rbrace;
+                
+                
+                
+                <span class="output">Output: </span>
+                Given Adjacency List: 
+                0 : 1 2 
+                1 : 3 
+                2 : 4 6 
+                3 : 5 
+                4 : 7 
+                5 : 
+                6 : 5 
+                7 : 2 
+                Cycle Detected In Given Directed Graph
+            </code>
+       </pre>
+      </div>
+    </div>
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+

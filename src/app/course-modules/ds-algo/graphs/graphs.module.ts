@@ -32,7 +32,7 @@ import { WordSsearchComponent } from './word-ssearch/word-ssearch.component';
     CommonModule,
     SharedModule,
     RouterModule.forRoot([
-      {path:"ds-algo/graph/bfSofgraph", component:BfSofgraphComponent},
+      {path:"ds-algo/graph/bf-sofgraph", component:BfSofgraphComponent},
       {path:"ds-algo/graph/bipartite-graph", component:BipartiteGraphComponent},
       {path:"ds-algo/graph/dfssofgraph", component:DfssofgraphComponent},
       {path:"ds-algo/graph/detectcycle", component:DetectcycleComponent},
@@ -42,10 +42,6 @@ import { WordSsearchComponent } from './word-ssearch/word-ssearch.component';
       {path:"ds-algo/graph/wordboggle", component:WordboggleComponent},
       {path:"ds-algo/graph/word-boggle", component:WordBoggleComponent},
       {path:"ds-algo/graph/word-ssearch", component:WordSsearchComponent},
-      
-      
-      
-      
     ])
   ]
 })

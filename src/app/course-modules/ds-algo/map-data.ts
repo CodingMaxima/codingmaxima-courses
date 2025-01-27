@@ -119,7 +119,7 @@ export class DsAlgoMapData {
     {
       name: "Graphs",
       lessons: [
-        { name: "BFS Of Graph", url:"ds-algo/linked-list/" },
+        { name: "BFS Of Graph", url:"ds-algo/graph/bf-sofgraph" },
         { name: "Bipartite Graph", url:"ds-algo/graph/bipartite-graph" },
         { name: "DFS of Graph", url:"ds-algo/graph/dfssofgraph" },
         { name: "Detect cycle in a directed graph", url:"ds-algo/graph/detectcycle" },
