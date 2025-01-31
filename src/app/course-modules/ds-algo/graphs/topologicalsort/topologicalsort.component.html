@@ -1,1 +1,734 @@
-<p>topologicalsort works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Topological Sort</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Topological Sort</h1>
+          <div>
+                <span class="company-tag">Moonfrog Labs</span>
+                <span class="company-tag">Flipkart</span>
+                <span class="company-tag">Accolite</span>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Morgan Stanley</span>
+                <span class="company-tag">Microsoft</span>
+                <span class="company-tag">Samsung</span>
+                <span class="company-tag">Visa</span>
+                <span class="company-tag">D-E-Shaw</span>
+                <span class="company-tag">OYO Rooms</span>
+          </div><!--close of company-tags-->
+          
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>You are given a Directed Acyclic Graph (DAG) with N nodes and M directed edges. Your task is to perform a Topological Sort of the graph.<br>
+                A <b>Topological Sort</b> is an ordering of the vertices such that for every directed edge (U, V), vertex U appears before vertex V in the ordering.<br>
+                
+                You need to return a valid topological ordering of the graph. If multiple valid orderings exist, return any one of them.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li><strong>1 ≤ N ≤ 100000</strong> (Number of nodes)</li>
+                <li><strong>0 ≤ M ≤ 200000</strong> (Number of edges)</li>
+                <li>The graph is a <strong>Directed Acyclic Graph (DAG)</strong> (i.e., it has no cycles).</li>
+                <li>Each node is labeled from <strong>0 to N-1</strong>.</li>
+                <li>The output order should be <strong>one of the valid topological sorts</strong>.</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>adjList = [[], [], [3], [1], [0, 1], [0, 2]]<br>
+                <strong>Output: </strong>5 4 2 3 1 0<br>
+                <strong>Output Explanation : </strong>Nodes 5 and 4 have no dependencies and can be placed first.<br>
+                Node 2 depends on nothing and comes next.<br>
+                Node 3 depends on 2, so it follows.<br>
+                Node 1 depends on 3, so it comes after.<br>
+                Nodes 0 depend on 4 and 5, so it is placed last.<br>
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>adjList = [[1, 2], [3], [3], [4], []]<br>
+                <strong>Output: </strong>0 1 2 3 4<br>
+                <strong>Output Explanation : </strong>Node 0 has edges to 1 and 2, so it comes first.<br>
+                Nodes 1 and 2 both lead to 3, so they follow.<br>
+                Node 3 leads to 4, so it comes before 4.<br>
+                Node 4 has no dependencies, so it is placed last.<br>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Adjacency List:<br>
+                    adjList = [[1], [2], [3], [], [0, 1]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">4 0 1 2 3</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Adjacency List:<br>
+                    adjList = [[2, 3], [3], [4], [4], []]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">0 1 2 3 4</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+        <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+  
+      </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+  
+    <div *ngIf="elementId2=='approach1'">      
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Find Topological Sort of Given Graph(Using BFS/Kahn's Algorithm)</h4>
+            <h5>Intuition:</h5>
+            <p>The BFS-based approach processes nodes with zero in-degree first, ensuring that each node appears after all its prerequisites in the topological order. It uses a queue to iteratively remove nodes and update in-degrees.</p> 
+            <br>
+            <h5>Algorithm:</h5>
+            <ul>
+                <li>Initialize an in-degree array of size equal to the number of vertices.</li>
+                <li>Compute the in-degree of each node by iterating through the adjacency list.</li>
+                <li>Enqueue all nodes with zero in-degree.</li>
+                <li>Process nodes from the queue one by one:</li>
+                <ul>
+                    <li>Remove the front node from the queue.</li>
+                    <li>Append it to the topological sort result.</li>
+                    <li>Decrease the in-degree of its adjacent nodes.</li>
+                    <li>If any adjacent node’s in-degree becomes zero, enqueue it.</li>
+                </ul>
+                <li>If all nodes are processed, print the topological order.</li>
+                <li>If any nodes remain unprocessed, the graph is not a DAG.</li>
+            </ul>                                 
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.LinkedList;
+<span class="keyword">import </span>java.util.List;
+<span class="keyword">import </span>java.util.Queue;
+
+<span class="keyword">public class </span>TopologicalSortUsingBFS &lbrace;
+	<span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list, <span class="keyword">int </span>i, <span class="keyword">int </span>j) &lbrace;
+		list.get(i).add(j);
+	&rbrace;
+
+	<span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list) &lbrace;
+		<span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; list.size(); i++) &lbrace;
+			System<span class="keyword1">.out.</span>print(i + " : ");
+			<span class="keyword"><span class="keyword">for</span> </span>(Integer ele : list.get(i)) &lbrace;
+				System<span class="keyword1">.out.</span>print(ele + " ");
+			&rbrace;
+			System<span class="keyword1">.out.</span>println();
+		&rbrace;
+	&rbrace;
+
+	<span class="keyword">private static void </span>toposortBFS(List&lt;List&lt;Integer&gt;&gt; adjList) &lbrace;
+		int[] toposort = new int[adjList.size()];
+		int[] indegree = new int[adjList.size()];
+
+		<span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; adjList.size(); i++) &lbrace;
+			<span class="keyword"><span class="keyword">for</span> </span>(Integer neighbor : adjList.get(i))
+				indegree[neighbor]++;
+		&rbrace;
+
+		Queue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();
+		<span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; indegree.length; i++) &lbrace;
+			<span class="keyword"><span class="keyword">if</span> </span>(indegree[i] == 0)
+				queue.add(i);
+		&rbrace;
+
+		<span class="keyword">int </span>count = 0, index = 0;
+
+		<span class="keyword"><span class="keyword">while</span> </span>(!queue.isEmpty()) &lbrace;
+			Integer node = queue.poll();
+			toposort[index++] = node;
+			count++;
+
+			<span class="keyword"><span class="keyword">for</span> </span>(Integer neighbor : adjList.get(node)) &lbrace;
+				indegree[neighbor]--;
+
+				<span class="keyword"><span class="keyword">if</span> </span>(indegree[neighbor] == 0)
+					queue.add(neighbor);
+			&rbrace;
+		&rbrace;
+
+		<span class="keyword"><span class="keyword">if</span> </span>(count == adjList.size()) &lbrace;
+			System<span class="keyword1">.out.</span>println("Topological Sorting of Given Graph is: ");
+			<span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; toposort.length; i++) &lbrace;
+				System<span class="keyword1">.out.</span>print(toposort[i] + " ");
+			&rbrace;
+			<span class="keyword">return</span>;
+		&rbrace;
+
+		System<span class="keyword1">.out.</span>println("Given Graph May be not DAG & Toposort is not possible");
+	&rbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		<span class="keyword">int </span>v = 6;
+		List&lt;List&lt;Integer&gt;&gt; list = new ArrayList&lt;&gt;();
+
+		<span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; v; i++)
+			list.add(new ArrayList&lt;&gt;());
+
+		
+		  addEdge(list,2,3); 
+		  addEdge(list,3,1); 
+		  addEdge(list,4,0); 
+		  addEdge(list,4,1);
+		  addEdge(list,5,0); 
+		  addEdge(list,5,2);
+		 
+
+		System<span class="keyword1">.out.</span>println("Given Adjacency List is: ");
+		displayList(list);
+
+		toposortBFS(list);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Given Adjacency List is: 
+0 : 
+1 : 
+2 : 3 
+3 : 1 
+4 : 0 1 
+5 : 0 2 
+
+Topological Sorting of Given Graph is: 
+4 5 0 2 3 1
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+           <code>
+<span class="keyword">from </span><span class="keyword1">collections</span> <span class="keyword">import </span><span class="keyword1">deque</span>
+
+<span class="keyword">def </span>add_edge(adj_list, i, j):
+    adj_list[i].append(j)
+
+<span class="keyword">def </span>display_list(adj_list):
+    <span class="keyword">for </span>i, neighbors in enumerate(adj_list):
+        <span class="variable">print</span>(f"&lbrace;i&rbrace; :", " ".join(map(str, neighbors)))
+
+<span class="keyword">def </span>toposort_bfs(adj_list):
+    V = len(adj_list)
+    toposort = []
+    indegree = [0] * V
+
+    <span class="keyword">for </span>node <span class="variable">in range</span>(V):
+        <span class="keyword">for </span>neighbor in adj_list[node]:
+            indegree[neighbor] += 1
+
+    queue = <span class="keyword1">deque</span>([i <span class="keyword">for </span>i <span class="variable">in range</span>(V) <span class="keyword">if </span>indegree[i] == 0])
+    count = 0
+
+    <span class="keyword">while </span>queue:
+        node = queue.popleft()
+        toposort.append(node)
+        count += 1
+
+        <span class="keyword">for </span>neighbor in adj_list[node]:
+            indegree[neighbor] -= 1
+            <span class="keyword">if </span>indegree[neighbor] == 0:
+                queue.append(neighbor)
+
+    <span class="keyword">if </span>count == V:
+        <span class="variable">print</span>("Topological Sorting of Given Graph is:")
+        <span class="variable">print</span>(" ".join(map(str, toposort)))
+    <span class="keyword">else</span>:
+        <span class="variable">print</span>("Given Graph May Not Be a DAG & Toposort is Not Possible")
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    V = 6
+    adj_list = [[] <span class="keyword">for </span>_ <span class="variable">in range</span>(V)]
+
+    add_edge(adj_list, 2, 3)
+    add_edge(adj_list, 3, 1)
+    add_edge(adj_list, 4, 0)
+    add_edge(adj_list, 4, 1)
+    add_edge(adj_list, 5, 0)
+    add_edge(adj_list, 5, 2)
+
+    <span class="variable">print</span>("Given Adjacency List is:")
+    display_list(adj_list)
+
+    toposort_bfs(adj_list)
+
+
+<span class="output">Output: </span>
+Given Adjacency List is: 
+0 : 
+1 : 
+2 : 3 
+3 : 1 
+4 : 0 1 
+5 : 0 2 
+
+Topological Sorting of Given Graph is: 
+4 5 0 2 3 1
+           </code>
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                  <li>O(V + E) (Each node and edge is processed once)</li>
+                  <li>The Overall Time Complexity is: <b>O(V+E)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                  <li>O(V) (Queue and in-degree array)</li>
+                  <li>The Overall Space Complexity is: <b>O(V)</b>.</li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find Topological Sort of Given Graph(Using DFS)</h4>
+              <h5>Intuition:</h5>
+              <p>The DFS-based approach explores nodes deeply before backtracking. Each node is pushed to a stack after visiting all its dependencies. Popping elements from the stack gives a valid topological order.
+              </p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize a visited array and an empty stack.</li>
+                <li>For each unvisited node, perform a DFS traversal:</li>
+                <ul>
+                    <li>Mark the node as visited.</li>
+                    <li>Recursively visit all its unvisited neighbors.</li>
+                    <li>Once all its neighbors are visited, push the node onto the stack.</li>
+                </ul>
+                <li>After traversing all nodes, pop elements from the stack to get the topological order.</li>
+                <li>If all nodes are processed, print the order; otherwise, the graph is not a DAG.</li>
+            </ul>                                
+        </div>
+        <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.List;
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">public class </span>TopologicalSortUsingDFS 
+&lbrace;
+	<span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list, <span class="keyword">int </span>i, <span class="keyword">int </span>j) &lbrace;
+		list.get(i).add(j);
+	&rbrace;
+
+	<span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list) &lbrace;
+		<span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; list.size(); i++) &lbrace;
+			System<span class="keyword1">.out.</span>print(i + " : ");
+			<span class="keyword"><span class="keyword">for</span> </span>(Integer ele : list.get(i)) &lbrace;
+				System<span class="keyword1">.out.</span>print(ele + " ");
+			&rbrace;
+			System<span class="keyword1">.out.</span>println();
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">private static void </span>dfs(<span class="keyword">int </span>node,Stack&lt;Integer&gt; stack,<span class="keyword">boolean</span>[] visited,List&lt;List&lt;Integer&gt;&gt; adjList)
+	&lbrace;
+		visited[node]=true;
+		
+		<span class="keyword">for</span>(Integer neighbor:adjList.get(node))
+		&lbrace;
+			<span class="keyword">if</span>(!visited[neighbor]) &lbrace;
+				dfs(neighbor,stack,visited,adjList);
+			&rbrace;
+		&rbrace;
+		stack.push(node);
+	&rbrace;
+	
+	<span class="keyword">private static void </span>toposortDFS(List&lt;List&lt;Integer&gt;&gt; adjList)
+	&lbrace;
+		<span class="keyword">boolean</span>[] visited=new <span class="keyword">boolean</span>[adjList.size()];
+		Stack&lt;Integer&gt; stack=new Stack&lt;&gt;();
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+		&lbrace;
+			<span class="keyword">if</span>(!visited[i])
+			&lbrace;
+				dfs(i,stack,visited,adjList);
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">if</span>(stack.size() == adjList.size()) &lbrace;
+			System<span class="keyword1">.out.</span>println("Topological Sorting of Given Graph is: ");
+			<span class="keyword">while</span>(!stack.isEmpty()) &lbrace;
+				System<span class="keyword1">.out.</span>print(stack.pop()+" ");
+			&rbrace;
+			<span class="keyword">return</span>;
+		&rbrace;
+		
+		System<span class="keyword1">.out.</span>println("Given Graph May be not DAG & Toposort is not possible");
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword">int </span>v = 6;
+		List&lt;List&lt;Integer&gt;&gt; list = new ArrayList&lt;&gt;();
+
+		<span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; v; i++)
+			list.add(new ArrayList&lt;&gt;());
+
+		
+		addEdge(list,2,3); 
+		addEdge(list,3,1); 
+		addEdge(list,4,0); 
+		addEdge(list,4,1);
+		addEdge(list,5,0); 
+		addEdge(list,5,2);
+		 
+
+		System<span class="keyword1">.out.</span>println("Given Adjacency List is: ");
+		displayList(list);
+		
+		toposortDFS(list);
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Given Adjacency List is: 
+0 : 
+1 : 
+2 : 3 
+3 : 1 
+4 : 0 1 
+5 : 0 2 
+
+Topological Sorting of Given Graph is: 
+5 4 2 3 1 0 
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">def </span>add_edge(adj_list, i, j):
+    adj_list[i].append(j)
+
+<span class="keyword">def </span>display_list(adj_list):
+    <span class="keyword">for </span>i, neighbors in enumerate(adj_list):
+        <span class="variable">print</span>(f"&lbrace;i&rbrace; :", " ".join(map(str, neighbors)))
+
+<span class="keyword">def </span>dfs(node, visited, stack, adj_list):
+    visited[node] = <span class="output"><span class="output">True</span></span>
+    <span class="keyword">for </span>neighbor in adj_list[node]:
+        <span class="keyword">if </span>not visited[neighbor]:
+            dfs(neighbor, visited, stack, adj_list)
+    stack.append(node)
+
+<span class="keyword">def </span>toposort_dfs(adj_list):
+    V = len(adj_list)
+    visited = [<span class="output">False</span>] * V
+    stack = []
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(V):
+        <span class="keyword">if </span>not visited[i]:
+            dfs(i, visited, stack, adj_list)
+
+    <span class="keyword">if </span>len(stack) == V:
+        <span class="variable">print</span>("Topological Sorting of Given Graph is:")
+        <span class="variable">print</span>(" ".join(map(str, stack[::-1])))
+    <span class="keyword">else</span>:
+        <span class="variable">print</span>("Given Graph May Not Be a DAG & Toposort is Not Possible")
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    V = 6
+    adj_list = [[] <span class="keyword">for </span>_ <span class="variable">in range</span>(V)]
+
+    add_edge(adj_list, 2, 3)
+    add_edge(adj_list, 3, 1)
+    add_edge(adj_list, 4, 0)
+    add_edge(adj_list, 4, 1)
+    add_edge(adj_list, 5, 0)
+    add_edge(adj_list, 5, 2)
+
+    <span class="variable">print</span>("Given Adjacency List is:")
+    display_list(adj_list)
+
+    toposort_dfs(adj_list)
+
+
+<span class="output">Output: </span>
+Given Adjacency List is: 
+0 : 
+1 : 
+2 : 3 
+3 : 1 
+4 : 0 1 
+5 : 0 2 
+
+Topological Sorting of Given Graph is: 
+5 4 2 3 1 0 
+
+            </code>
+        </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>O(V + E) (Each node and edge is processed once)</li>
+                    <li>The Overall Time Complexity is: <b>O(V+E)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>O(V) (Stack and recursion stack)</li>
+                    <li>The Overall Space Complexity is: <b>O(V)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+                <span class="keyword">import </span>java.util.ArrayList;
+                <span class="keyword">import </span>java.util.LinkedList;
+                <span class="keyword">import </span>java.util.List;
+                <span class="keyword">import </span>java.util.Queue;
+                
+                <span class="keyword">public class </span>TopologicalSortUsingBFS &lbrace;
+                    <span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list, <span class="keyword">int </span>i, <span class="keyword">int </span>j) &lbrace;
+                        list.get(i).add(j);
+                    &rbrace;
+                
+                    <span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list) &lbrace;
+                        <span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; list.size(); i++) &lbrace;
+                            System<span class="keyword1">.out.</span>print(i + " : ");
+                            <span class="keyword"><span class="keyword">for</span> </span>(Integer ele : list.get(i)) &lbrace;
+                                System<span class="keyword1">.out.</span>print(ele + " ");
+                            &rbrace;
+                            System<span class="keyword1">.out.</span>println();
+                        &rbrace;
+                    &rbrace;
+                
+                    <span class="keyword">private static void </span>toposortBFS(List&lt;List&lt;Integer&gt;&gt; adjList) &lbrace;
+                        int[] toposort = new int[adjList.size()];
+                        int[] indegree = new int[adjList.size()];
+                
+                        <span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; adjList.size(); i++) &lbrace;
+                            <span class="keyword"><span class="keyword">for</span> </span>(Integer neighbor : adjList.get(i))
+                                indegree[neighbor]++;
+                        &rbrace;
+                
+                        Queue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();
+                        <span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; indegree.length; i++) &lbrace;
+                            <span class="keyword"><span class="keyword">if</span> </span>(indegree[i] == 0)
+                                queue.add(i);
+                        &rbrace;
+                
+                        <span class="keyword">int </span>count = 0, index = 0;
+                
+                        <span class="keyword"><span class="keyword">while</span> </span>(!queue.isEmpty()) &lbrace;
+                            Integer node = queue.poll();
+                            toposort[index++] = node;
+                            count++;
+                
+                            <span class="keyword"><span class="keyword">for</span> </span>(Integer neighbor : adjList.get(node)) &lbrace;
+                                indegree[neighbor]--;
+                
+                                <span class="keyword"><span class="keyword">if</span> </span>(indegree[neighbor] == 0)
+                                    queue.add(neighbor);
+                            &rbrace;
+                        &rbrace;
+                
+                        <span class="keyword"><span class="keyword">if</span> </span>(count == adjList.size()) &lbrace;
+                            System<span class="keyword1">.out.</span>println("Topological Sorting of Given Graph is: ");
+                            <span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; toposort.length; i++) &lbrace;
+                                System<span class="keyword1">.out.</span>print(toposort[i] + " ");
+                            &rbrace;
+                            <span class="keyword">return</span>;
+                        &rbrace;
+                
+                        System<span class="keyword1">.out.</span>println("Given Graph May be not DAG & Toposort is not possible");
+                    &rbrace;
+                
+                    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                        <span class="keyword">int </span>v = 6;
+                        List&lt;List&lt;Integer&gt;&gt; list = new ArrayList&lt;&gt;();
+                
+                        <span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt; v; i++)
+                            list.add(new ArrayList&lt;&gt;());
+                
+                        
+                          addEdge(list,2,3); 
+                          addEdge(list,3,1); 
+                          addEdge(list,4,0); 
+                          addEdge(list,4,1);
+                          addEdge(list,5,0); 
+                          addEdge(list,5,2);
+                         
+                
+                        System<span class="keyword1">.out.</span>println("Given Adjacency List is: ");
+                        displayList(list);
+                
+                        toposortBFS(list);
+                    &rbrace;
+                &rbrace;
+                
+                
+                <span class="output">Output: </span>
+                Given Adjacency List is: 
+                0 : 
+                1 : 
+                2 : 3 
+                3 : 1 
+                4 : 0 1 
+                5 : 0 2 
+                
+                Topological Sorting of Given Graph is: 
+                4 5 0 2 3 1
+            </code>
+        </pre>
+      </div>
+    </div>
+    
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
+

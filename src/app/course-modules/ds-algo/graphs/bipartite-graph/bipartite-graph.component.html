@@ -1,0 +1,760 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Bipartite Graph</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Check for Bipartite Graph</h1>
+          <div>
+                <span class="company-tag">Samsung</span>
+                <span class="company-tag">Flipkart</span>
+                <span class="company-tag">Microsoft</span>
+                <span class="company-tag">Uber</span>
+                <span class="company-tag">Walmart</span>
+                <span class="company-tag">Qualcomm</span>
+          </div><!--close of company-tags-->
+          
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given an adjacency list adj of a graph with V vertices and E Edges, determine whether the graph is bipartite or not. <br> 
+
+            <strong>Bipartite Graph :</strong> graph is bipartite if it is possible to color its vertices using two colors such that no two adjacent vertices share the same color. If such a coloring is possible, return true; otherwise, return false.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li><strong>1 ≤ V ≤ 10⁵</strong> → The number of vertices in the graph.</li>
+                <li><strong>0 ≤ E ≤ V * (V - 1) / 2</strong> → Number of edges in the graph.</li>
+                <li><strong>Graph may be disconnected</strong> → All components must be checked.</li>
+                <li><strong>Graph is given as an adjacency list</strong> → adj[i] contains adjacent vertices.</li>
+                <li><strong>Time Complexity: O(V + E)</strong> → BFS or DFS traversal required.</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>adjList = [[1,2], [0,3], [0,4], [1,5], [2,5], [3,4,6], [5]]<br>
+                <strong>Output: </strong>Valid Bipartite Graph<br>
+                <strong>Output Explanation : </strong>The graph can be colored using two colors as follows:<br>
+                Set 1: [0, 3, 4, 6]<br>
+                Set 2: [1, 2, 5]<br>
+                No two adjacent nodes share the same color, so the graph is bipartite.
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>adjList = [[1,3], [0,2], [1,3], [0,2,4], [3,5], [4,6,7], [5,7], [5,6]]<br>
+                <strong>Output: </strong>Not Bipartite Graph<br>
+                <strong>Output Explanation : </strong>If we attempt to color the graph with two colors, a cycle of odd length (5-6-7-5) is found.<br>
+                Since odd-length cycles prevent bipartiteness, the graph is not bipartite.
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Adjacency List:<br>
+                    adjList = [[1], [0,2], [1], [4], [3,5], [4]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">Valid Bipartite Graph</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Adjacency List:<br>
+                    adjList = [[1], [0,2], [1,3], [2,3]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">Not Bipartite Graph</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+        <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+  
+      </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+  
+    <div *ngIf="elementId2=='approach1'">      
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Check for Bipartite Graph(Using BFS)</h4>
+            <h5>Intuition:</h5>
+            <p>Uses a queue to perform level-wise traversal. If a node is colored with one color, its adjacent nodes must be colored with the opposite color. Any contradiction (neighbor having the same color) means the graph is not bipartite.</p> 
+            <br>
+            <h5>Algorithm:</h5>
+            <ul>
+                <li>Create a queue and initialize colors for all nodes as uncolored (-1).</li>
+                <li>Start from any uncolored node, color it with 0, and push it into the queue.</li>
+                <li>While the queue is not empty:
+                    <ul>
+                        <li>Dequeue a node and check all its neighbors.</li>
+                        <li>If a neighbor is uncolored, assign it the opposite color and enqueue it.</li>
+                        <li>If a neighbor has the same color as the current node, return false.</li>
+                    </ul>
+                </li>
+                <li>Repeat for all disconnected components of the graph.</li>
+                <li>If no conflicts are found, return true.</li>
+            </ul>                      
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.LinkedList;
+<span class="keyword">import </span>java.util.List;
+<span class="keyword">import </span>java.util.Queue;
+
+<span class="keyword">public class </span>BipartiteCheckUsingBFS 
+&lbrace;
+	<span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list,<span class="keyword">int </span>i,<span class="keyword">int </span>j)
+	&lbrace;
+		list.get(i).add(j);
+		list.get(j).add(i);
+	&rbrace;
+	
+	<span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list)
+	&lbrace;
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;list.size();i++)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(i+" : ");
+			<span class="keyword">for</span>(Integer ele:list.get(i))
+				System<span class="keyword1">.out.</span>print(ele+" ");
+			System<span class="keyword1">.out.</span>println();
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>check(<span class="keyword">int </span>node,<span class="keyword">int </span>color,List&lt;List&lt;Integer&gt;&gt; adjList,int[] colors)
+	&lbrace;
+		Queue&lt;Integer&gt; queue=new LinkedList&lt;&gt;();
+		queue.add(node);
+		colors[node]=color;
+		
+		<span class="keyword">while</span>(!queue.isEmpty())
+		&lbrace;
+			<span class="keyword">int </span>element = queue.poll();
+			
+			<span class="keyword">for</span>(<span class="keyword">int </span>neighbor : adjList.get(element))
+			&lbrace;
+				<span class="keyword">if</span>(colors[neighbor]==-1)
+				&lbrace;
+					queue.add(neighbor);
+					colors[neighbor]=1-colors[element];
+				&rbrace;
+				<span class="keyword"><span class="keyword">else</span> </span><span class="keyword">if</span>(colors[neighbor]==colors[element])
+					<span class="keyword">return </span><span class="keyword1">false</span>;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword1">true</span>;
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>isBipartite(List&lt;List&lt;Integer&gt;&gt; adjList)
+	&lbrace;
+		int[] colors=new int[adjList.size()];
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;colors.length;i++)
+			colors[i]=-1;
+		
+		<span class="keyword">int </span>color=0;//consider 0&1 are two colors and starting with 0
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+		&lbrace;
+			<span class="keyword">if</span>(colors[i]==-1)
+			&lbrace;
+				<span class="keyword">if</span>(check(i,color,adjList,colors)==<span class="keyword1">false</span>)
+					<span class="keyword">return </span><span class="keyword1">false</span>;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword1">true</span>;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword">int </span>v=8;
+		List&lt;List&lt;Integer&gt;&gt; list=new ArrayList&lt;&gt;();
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;v;i++)
+			list.add(new ArrayList&lt;&gt;());
+		
+		addEdge(list,0,1);
+		addEdge(list,1,2);
+		addEdge(list,1,6);
+		addEdge(list,2,3);
+		addEdge(list,3,4);
+		addEdge(list,3,7);
+		addEdge(list,4,5);
+		addEdge(list,6,7);
+
+		System<span class="keyword1">.out.</span>println("Given Adjacency List is: ");
+		displayList(list);
+		
+		<span class="keyword">if</span>(isBipartite(list))
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Given Graph is a Valid Bipartite Graph");
+		&rbrace;
+		<span class="keyword">else</span>
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Given Graph is not a Bipartite Graph");
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Given Adjacency List is: 
+0 : 1 
+1 : 0 2 6 
+2 : 1 3 
+3 : 2 4 7 
+4 : 3 5 
+5 : 4 
+6 : 1 7 
+7 : 3 6 
+Given Graph is not a Bipartite Graph
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+           <code>
+<span class="keyword">from </span><span class="keyword">collections </span><span class="keyword">import </span><span class="keyword">deque</span>
+
+<span class="keyword">def </span>add_edge(graph, u, v):
+    graph[u].append(v)
+    graph[v].append(u)
+
+<span class="keyword">def </span>display_graph(graph):
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(graph)):
+        <span class="variable">print</span>(i, ":", " ".join(map(str, graph[i])))
+
+<span class="keyword">def </span>is_bipartite_bfs(graph):
+    colors = [-1] * len(graph)
+
+    <span class="keyword">def </span>bfs(start):
+        queue = <span class="keyword">deque</span>([start])
+        colors[start] = 0
+
+        <span class="keyword">while </span>queue:
+            node = queue.popleft()
+            <span class="keyword">for </span>neighbor in graph[node]:
+                <span class="keyword">if </span>colors[neighbor] == -1:
+                    colors[neighbor] = 1 - colors[node]
+                    queue.append(neighbor)
+                <span class="keyword">el<span class="keyword">if </span></span>colors[neighbor] == colors[node]:
+                    <span class="variable">return </span><span class="output">False</span>
+        <span class="variable">return </span><span class="output">True</span>
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(graph)):
+        <span class="keyword">if </span>colors[i] == -1 and not bfs(i):
+            <span class="variable">return </span><span class="output">False</span>
+    <span class="variable">return </span><span class="output">True</span>
+
+v = 8
+graph = [[] <span class="keyword">for </span>_ <span class="variable">in range</span>(v)]
+
+add_edge(graph, 0, 1)
+add_edge(graph, 1, 2)
+add_edge(graph, 1, 6)
+add_edge(graph, 2, 3)
+add_edge(graph, 3, 4)
+add_edge(graph, 3, 7)
+add_edge(graph, 4, 5)
+add_edge(graph, 6, 7)
+
+<span class="variable">print</span>("Given Adjacency List is:")
+display_graph(graph)
+
+<span class="keyword">if </span>is_bipartite_bfs(graph):
+    <span class="variable">print</span>("Given Graph is a Valid Bipartite Graph")
+<span class="keyword">else</span>:
+    <span class="variable">print</span>("Given Graph is not a Bipartite Graph")
+
+<span class="output">Output: </span>
+Given Adjacency List is: 
+0 : 1 
+1 : 0 2 6 
+2 : 1 3 
+3 : 2 4 7 
+4 : 3 5 
+5 : 4 
+6 : 1 7 
+7 : 3 6 
+Given Graph is not a Bipartite Graph
+           </code>
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                  <li>O(V + E) (Each node and edge are visited once)</li>
+                  <li>The Overall Time Complexity is: <b>O(V+E)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                  <li>O(V + E) (Adjacency list storage + queue space)</li>
+                  <li>The Overall Space Complexity is: <b>O(V+E)</b>.</li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Check for Bipartite Graph(Using DFS)</h4>
+              <h5>Intuition:</h5>
+              <p>Uses recursion to traverse depth-wise. A node is assigned a color, and a recursive call ensures its neighbors get the opposite color. If any neighbor has the same color as the current node, the graph is not bipartite.
+              </p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize colors for all nodes as uncolored (-1).</li>
+                <li>For each uncolored node, assign a starting color (0) and start DFS.</li>
+                <li>During DFS:
+                    <ul>
+                        <li>Assign the node a color.</li>
+                        <li>For each adjacent node:
+                            <ul>
+                                <li>If uncolored, recursively assign the opposite color.</li>
+                                <li>If already colored and same as the current node, return false.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li>Repeat for all disconnected components.</li>
+                <li>If no conflicts occur, return true.</li>
+            </ul>                     
+        </div>
+        <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.List;
+
+<span class="keyword">public class </span>BipartiteCheckUsingDFS 
+&lbrace;
+	<span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list,<span class="keyword">int </span>i,<span class="keyword">int </span>j)
+	&lbrace;
+		list.get(i).add(j);
+		list.get(j).add(i);
+	&rbrace;
+	
+	<span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list)
+	&lbrace;
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;list.size();i++)
+		&lbrace;
+			System<span class="keyword1">.out.</span>print(i+" : ");
+			<span class="keyword">for</span>(Integer ele : list.get(i))
+			&lbrace;
+				System<span class="keyword1">.out.</span>print(ele+" ");
+			&rbrace;
+			System<span class="keyword1">.out.</span>println();
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>check(<span class="keyword">int </span>node,<span class="keyword">int </span>color,List&lt;List&lt;Integer&gt;&gt; adjList,int[] colors)
+	&lbrace;
+		colors[node]=color;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>neighbor : adjList.get(node))
+		&lbrace;
+			<span class="keyword">if</span>(colors[neighbor]==-1)
+			&lbrace;
+				<span class="keyword">if</span>(check(neighbor,1-color,adjList,colors)==<span class="keyword1">false</span>)
+					<span class="keyword">return </span><span class="keyword1">false</span>;
+			&rbrace;
+			<span class="keyword"><span class="keyword">else</span> </span><span class="keyword">if</span>(colors[neighbor]==color)
+			&lbrace;
+				<span class="keyword">return </span><span class="keyword1">false</span>;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword1">true</span>;
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>isBipartite(List&lt;List&lt;Integer&gt;&gt; adjList)
+	&lbrace;
+		int[] colors=new int[adjList.size()];
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;colors.length;i++)
+			colors[i]=-1;
+		
+		<span class="keyword">int </span>color=0;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+		&lbrace;
+			<span class="keyword">if</span>(colors[i]==-1)
+			&lbrace;
+				<span class="keyword">if</span>(check(i,color,adjList,colors)==<span class="keyword1">false</span>)
+					<span class="keyword">return </span><span class="keyword1">false</span>;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span><span class="keyword1">true</span>;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword">int </span>v=7;
+		List&lt;List&lt;Integer&gt;&gt; list=new ArrayList&lt;&gt;();
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;v;i++)
+			list.add(new ArrayList&lt;&gt;());
+		
+		addEdge(list,0,1);
+		addEdge(list,0,2);
+		addEdge(list,1,3);
+		addEdge(list,2,4);
+		addEdge(list,3,5);
+		addEdge(list,4,5);
+		addEdge(list,5,6);
+
+		System<span class="keyword1">.out.</span>println("Given Adjacency List is: ");
+		displayList(list);
+		
+		<span class="keyword">if</span>(isBipartite(list))
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Given Graph is a Valid Bipartite Graph");
+		&rbrace;
+		<span class="keyword">else</span>
+		&lbrace;
+			System<span class="keyword1">.out.</span>println("Given Graph is not Bipartite Graph");
+		&rbrace;
+		
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Given Adjacency List is: 
+0 : 1 2 
+1 : 0 3 
+2 : 0 4 
+3 : 1 5 
+4 : 2 5 
+5 : 3 4 6 
+6 : 5 
+Given Graph is a Valid Bipartite Graph
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">def </span>add_edge(graph, u, v):
+    graph[u].append(v)
+    graph[v].append(u)
+
+<span class="keyword">def </span>display_graph(graph):
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(graph)):
+        <span class="variable">print</span>(i, ":", " ".join(map(str, graph[i])))
+
+<span class="keyword">def </span>is_bipartite_dfs(graph):
+    colors = [-1] * len(graph)
+
+    <span class="keyword">def </span>dfs(node, color):
+        colors[node] = color
+        <span class="keyword">for </span>neighbor in graph[node]:
+            <span class="keyword">if </span>colors[neighbor] == -1:
+                <span class="keyword">if </span>not dfs(neighbor, 1 - color):
+                    <span class="variable">return </span><span class="output">False</span>
+            <span class="keyword">el<span class="keyword">if </span></span>colors[neighbor] == color:
+                <span class="variable">return </span><span class="output">False</span>
+        <span class="variable">return </span><span class="output">True</span>
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(len(graph)):
+        <span class="keyword">if </span>colors[i] == -1 and not dfs(i, 0):
+            <span class="variable">return </span><span class="output">False</span>
+    <span class="variable">return </span><span class="output">True</span>
+
+v = 7
+graph = [[] <span class="keyword">for </span>_ <span class="variable">in range</span>(v)]
+
+add_edge(graph, 0, 1)
+add_edge(graph, 0, 2)
+add_edge(graph, 1, 3)
+add_edge(graph, 2, 4)
+add_edge(graph, 3, 5)
+add_edge(graph, 4, 5)
+add_edge(graph, 5, 6)
+
+<span class="variable">print</span>("Given Adjacency List is:")
+display_graph(graph)
+
+<span class="keyword">if </span>is_bipartite_dfs(graph):
+    <span class="variable">print</span>("Given Graph is a Valid Bipartite Graph")
+<span class="keyword">else</span>:
+    <span class="variable">print</span>("Given Graph is not a Bipartite Graph")
+
+
+<span class="output">Output: </span>
+Given Adjacency List is: 
+0 : 1 2 
+1 : 0 3 
+2 : 0 4 
+3 : 1 5 
+4 : 2 5 
+5 : 3 4 6 
+6 : 5 
+Given Graph is a Valid Bipartite Graph
+            </code>
+        </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>O(V + E) (Each node and edge are visited once)</li>
+                    <li>The Overall Time Complexity is: <b>O(V+E)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>O(V + E) (Adjacency list storage + recursion stack)</li>
+                    <li>The Overall Space Complexity is: <b>O(V+E)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+                <span class="keyword">import </span>java.util.ArrayList;
+                <span class="keyword">import </span>java.util.List;
+                
+                <span class="keyword">public class </span>BipartiteCheckUsingDFS 
+                &lbrace;
+                    <span class="keyword">private static void </span>addEdge(List&lt;List&lt;Integer&gt;&gt; list,<span class="keyword">int </span>i,<span class="keyword">int </span>j)
+                    &lbrace;
+                        list.get(i).add(j);
+                        list.get(j).add(i);
+                    &rbrace;
+                    
+                    <span class="keyword">private static void </span>displayList(List&lt;List&lt;Integer&gt;&gt; list)
+                    &lbrace;
+                        <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;list.size();i++)
+                        &lbrace;
+                            System<span class="keyword1">.out.</span>print(i+" : ");
+                            <span class="keyword">for</span>(Integer ele : list.get(i))
+                            &lbrace;
+                                System<span class="keyword1">.out.</span>print(ele+" ");
+                            &rbrace;
+                            System<span class="keyword1">.out.</span>println();
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">private static boolean </span>check(<span class="keyword">int </span>node,<span class="keyword">int </span>color,List&lt;List&lt;Integer&gt;&gt; adjList,int[] colors)
+                    &lbrace;
+                        colors[node]=color;
+                        
+                        <span class="keyword">for</span>(<span class="keyword">int </span>neighbor : adjList.get(node))
+                        &lbrace;
+                            <span class="keyword">if</span>(colors[neighbor]==-1)
+                            &lbrace;
+                                <span class="keyword">if</span>(check(neighbor,1-color,adjList,colors)==<span class="keyword1">false</span>)
+                                    <span class="keyword">return </span><span class="keyword1">false</span>;
+                            &rbrace;
+                            <span class="keyword"><span class="keyword">else</span> </span><span class="keyword">if</span>(colors[neighbor]==color)
+                            &lbrace;
+                                <span class="keyword">return </span><span class="keyword1">false</span>;
+                            &rbrace;
+                        &rbrace;
+                        
+                        <span class="keyword">return </span><span class="keyword1">true</span>;
+                    &rbrace;
+                    
+                    <span class="keyword">private static boolean </span>isBipartite(List&lt;List&lt;Integer&gt;&gt; adjList)
+                    &lbrace;
+                        int[] colors=new int[adjList.size()];
+                        <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;colors.length;i++)
+                            colors[i]=-1;
+                        
+                        <span class="keyword">int </span>color=0;
+                        
+                        <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;adjList.size();i++)
+                        &lbrace;
+                            <span class="keyword">if</span>(colors[i]==-1)
+                            &lbrace;
+                                <span class="keyword">if</span>(check(i,color,adjList,colors)==<span class="keyword1">false</span>)
+                                    <span class="keyword">return </span><span class="keyword1">false</span>;
+                            &rbrace;
+                        &rbrace;
+                        <span class="keyword">return </span><span class="keyword1">true</span>;
+                    &rbrace;
+                    
+                    <span class="keyword">public static void </span>main(String[] args) 
+                    &lbrace;
+                        <span class="keyword">int </span>v=7;
+                        List&lt;List&lt;Integer&gt;&gt; list=new ArrayList&lt;&gt;();
+                        <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;v;i++)
+                            list.add(new ArrayList&lt;&gt;());
+                        
+                        addEdge(list,0,1);
+                        addEdge(list,0,2);
+                        addEdge(list,1,3);
+                        addEdge(list,2,4);
+                        addEdge(list,3,5);
+                        addEdge(list,4,5);
+                        addEdge(list,5,6);
+                
+                        System<span class="keyword1">.out.</span>println("Given Adjacency List is: ");
+                        displayList(list);
+                        
+                        <span class="keyword">if</span>(isBipartite(list))
+                        &lbrace;
+                            System<span class="keyword1">.out.</span>println("Given Graph is a Valid Bipartite Graph");
+                        &rbrace;
+                        <span class="keyword">else</span>
+                        &lbrace;
+                            System<span class="keyword1">.out.</span>println("Given Graph is not Bipartite Graph");
+                        &rbrace;
+                        
+                    &rbrace;
+                &rbrace;
+                
+                
+                <span class="output">Output: </span>
+                Given Adjacency List is: 
+                0 : 1 2 
+                1 : 0 3 
+                2 : 0 4 
+                3 : 1 5 
+                4 : 2 5 
+                5 : 3 4 6 
+                6 : 5 
+                Given Graph is a Valid Bipartite Graph
+            </code>
+        </pre>
+      </div>
+    </div>
+    
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
