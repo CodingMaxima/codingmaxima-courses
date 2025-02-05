@@ -1,0 +1,879 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Minimum Cost Spanning Tree</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Minimum Cost Spanning Tree</h1>
+          <div>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Mircosoft</span>
+                <span class="company-tag">Cisco</span>
+                <span class="company-tag">TCS</span>
+                <span class="company-tag">Wells Fargo</span>
+                <span class="company-tag">Naspers</span>
+                <span class="company-tag">Amdocs</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given an undirected, connected, weighted graph with V vertices and E edges, the objective is to construct a Minimum Spanning Tree (MST) using Prim’s and Kruskal’s algorithms. The MST is a subset of edges that connects all vertices with minimal total edge weight, ensuring no cycles.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+              <li>1 <= V,E <= 10^5 </li>
+              <li>Edge weights are positive integers.</li>
+              <li>The graph is connected.</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>V = 4, Edges = [(0,1,1), (1,2,3), (0,2,2), (2,3,4)]<br>
+                <strong>Output: </strong>MST = [(0,1,1), (0,2,2), (2,3,4)], Total Weight = 7<br>
+                <strong>Output Explanation : </strong> Minimum edges are selected ensuring no cycles.
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>V = 5, Edges = [(0,1,2), (0,3,6), (1,3,8), (1,4,5), (1,2,3), (2,4,7)]<br>
+                <strong>Output: </strong>MST = [(0,1,2), (1,2,3), (1,4,5), (0,3,6)], Total Weight = 16<br>
+                <strong>Output Explanation : </strong>The MST should connect all 5 vertices with the minimum cost.<br>
+                The edges (0,1,2), (1,2,3), (1,4,5), and (0,3,6) are selected while ensuring no cycles.<br>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Adjacency List:<br>
+                    V = 6  
+Edges = [(0,1,4), (0,2,3), (1,2,1), (1,3,2), (2,3,4), (3,4,2), (4,5,6)]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">MST = [(1,2,1), (1,3,2), (3,4,2), (0,2,3), (4,5,6)], Total Weight = 14</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Adjacency List:<br>
+                    V = 7  
+Edges = [(0,1,2), (0,3,1), (1,2,3), (1,3,4), (2,3,5), (2,4,8), (3,4,7), (4,5,6), (4,6,9), (5,6,5)]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">MST = [(0,3,1), (0,1,2), (1,2,3), (4,5,6), (5,6,5), (2,3,5)], Total Weight = 22
+                </p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+          <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Determine the Minimum Cost Spanning Tree(Using Prims's Algorithm)</h4>
+              <h5>Intuition:</h5>
+              <p><b>Prim's Algorithm</b> starts from an arbitrary vertex and grows the MST one edge at a time by selecting the minimum-weight edge that connects a visited vertex to an unvisited one. This ensures that the growing tree remains connected at all times.</p>
+              <p><b>Prim’s uses Adjacency List + Priority Queue</b></p>
+              <p>Prim’s works efficiently with adjacency lists using a priority queue (best for dense graphs)</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize a priority queue to select edges with the minimum weight.</li>
+                <li>Create an array to store the minimum edge weight for each vertex and set all values to infinity (except the starting vertex).</li>
+                <li>Maintain an array to track the parent of each node in the MST.</li>
+                <li>Start from any vertex, add it to the priority queue with weight 0.</li>
+                <li>While the priority queue is not empty:
+                  <ul>
+                    <li>Extract the vertex with the smallest edge weight.</li>
+                    <li>Mark it as visited and include it in the MST.</li>
+                    <li>Update its neighboring nodes in the priority queue if they can be reached with a smaller weight.</li>
+                  </ul>
+                </li>
+                <li>Continue until all vertices are included in the MST.</li>
+              </ul>                        
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.Arrays;
+<span class="keyword">import </span>java.util.PriorityQueue;
+
+<span class="keyword">class </span>Pair &lbrace;
+    <span class="keyword">int </span>node, weight;
+
+    Pair(<span class="keyword">int </span>node, <span class="keyword">int </span>weight) &lbrace;
+        this.node = node;
+        this.weight = weight;
+    &rbrace;
+&rbrace;
+
+<span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>PrimsMinCostSpanningTree &lbrace;
+    
+    <span class="keyword"><span class="keyword">private static </span>void </span>addWeightedEdge(ArrayList&lt;ArrayList&lt;Pair&gt;&gt; graph, <span class="keyword">int </span>u, <span class="keyword">int </span>v, <span class="keyword">int </span>w) &lbrace;
+        graph.get(u).add(new Pair(v, w));
+        graph.get(v).add(new Pair(u, w));
+    &rbrace;
+
+    <span class="keyword"><span class="keyword">private static </span>void </span>printGraph(ArrayList&lt;ArrayList&lt;Pair&gt;&gt; graph) &lbrace;
+        System<span class="keyword1">.out.</span>println("Original Graph (Adjacency List):");
+        System<span class="keyword1">.out.</span>println("--------------------------------");
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; graph.size(); i++) &lbrace;
+            System<span class="keyword1">.out.</span>print("Vertex " + i + " -&gt; ");
+            <span class="keyword">for </span>(Pair edge : graph.get(i)) &lbrace;
+                System<span class="keyword1">.out.</span>print("[" + edge.node + ", " + edge.weight + "] ");
+            &rbrace;
+            System<span class="keyword1">.out.</span>println();
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("--------------------------------\n");
+    &rbrace;
+
+    <span class="keyword">private static </span>ArrayList&lt;int[]&gt; getMinimumSpanningTree(<span class="keyword">int </span>v, ArrayList&lt;ArrayList&lt;Pair&gt;&gt; graph) &lbrace;
+        PriorityQueue&lt;Pair&gt; pq = new PriorityQueue&lt;&gt;((p1, p2) -&gt; Integer.compare(p1.weight, p2.weight));
+        boolean[] visited = new boolean[v];
+        int[] parent = new int[v]; 
+        int[] key = new int[v];
+        Arrays.fill(key, Integer.MAX_VALUE);
+        Arrays.fill(parent, -1);
+        
+        key[0] = 0;
+        pq.add(new Pair(0, 0));
+        <span class="keyword">int </span>sum = 0;
+        ArrayList&lt;int[]&gt; resultTree = new ArrayList&lt;&gt;();
+
+        <span class="keyword">while </span>(!pq.isEmpty()) &lbrace;
+            Pair current = pq.poll();
+            <span class="keyword">int </span>node = current.node;
+
+            <span class="keyword">if </span>(visited[node]) continue;
+            visited[node] = true;
+            sum += current.weight;
+
+            <span class="keyword">if </span>(parent[node] != -1) &lbrace;
+                resultTree.add(new int[]&lbrace;parent[node], node, current.weight&rbrace;);
+            &rbrace;
+
+            <span class="keyword">for </span>(Pair edge : graph.get(node)) &lbrace;
+                <span class="keyword">if </span>(!visited[edge.node] && edge.weight &lt; key[edge.node]) &lbrace;
+                    key[edge.node] = edge.weight;
+                    parent[edge.node] = node;
+                    pq.add(new Pair(edge.node, edge.weight));
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        System<span class="keyword1">.out.</span>println("\nTotal Weight of Minimum Spanning Tree: " + sum);
+        <span class="keyword">return </span>resultTree;
+    &rbrace;
+
+    <span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>vertices = 5;
+        int[][] edges = &lbrace;
+            &lbrace;0, 1, 2&rbrace;, &lbrace;0, 2, 1&rbrace;, &lbrace;1, 2, 1&rbrace;, &lbrace;2, 3, 2&rbrace;, &lbrace;3, 4, 1&rbrace;, &lbrace;4, 2, 2&rbrace;
+        &rbrace;;
+
+        ArrayList&lt;ArrayList&lt;Pair&gt;&gt; graph = new ArrayList&lt;&gt;();
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; vertices; i++)
+            graph.add(new ArrayList&lt;&gt;());
+
+        <span class="keyword">for </span>(int[] edge : edges) &lbrace;
+            addWeightedEdge(graph, edge[0], edge[1], edge[2]);
+        &rbrace;
+
+        printGraph(graph);
+
+        ArrayList&lt;int[]&gt; resultTree = getMinimumSpanningTree(vertices, graph);
+        System<span class="keyword1">.out.</span>println("\nMinimum Spanning Tree Edges:");
+        System<span class="keyword1">.out.</span>println("----------------------------");
+        System<span class="keyword1">.out.</span>println("Parent - (Weight) - Child");
+        <span class="keyword">for </span>(int[] edge : resultTree) &lbrace;
+            System<span class="keyword1">.out.</span>println(edge[0] + " --(" + edge[2] + ")--&gt; " + edge[1]);
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original Graph (Adjacency List):
+--------------------------------
+Vertex 0 -&gt; [1, 2] [2, 1] 
+Vertex 1 -&gt; [0, 2] [2, 1] 
+Vertex 2 -&gt; [0, 1] [1, 1] [3, 2] [4, 2] 
+Vertex 3 -&gt; [2, 2] [4, 1] 
+Vertex 4 -&gt; [3, 1] [2, 2] 
+--------------------------------
+Total Weight of Minimum Spanning Tree: 5
+
+Minimum Spanning Tree Edges:
+----------------------------
+Parent - (Weight) - Child
+0 --(1)--&gt; 2
+2 --(1)--&gt; 1
+2 --(2)--&gt; 4
+4 --(1)--&gt; 3
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">import </span>heapq
+
+<span class="keyword">class </span>Pair:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, node, weight):
+        self.node = node
+        self.weight = weight
+    
+    <span class="keyword">def </span>__lt__(self, other):
+        <span class="variable">return </span>self.weight &lt; other.weight
+
+<span class="keyword">def </span>add_weighted_edge(graph, u, v, w):
+    graph[u].append(Pair(v, w))
+    graph[v].append(Pair(u, w))
+
+<span class="keyword">def </span>print_graph(graph):
+    <span class="variable">print</span>("Original Graph (Adjacency List):")
+    <span class="variable">print</span>("--------------------------------")
+    <span class="keyword">for </span>i, edges <span class="variable">in </span>enumerate(graph):
+        <span class="variable">print</span>(f"Vertex &lbrace;i&rbrace; -&gt;", end=" ")
+        <span class="keyword">for </span>edge <span class="variable">in </span>edges:
+            <span class="variable">print</span>(f"[&lbrace;edge.node&rbrace;, &lbrace;edge.weight&rbrace;]", end=" ")
+        <span class="variable">print</span>()
+    <span class="variable">print</span>("--------------------------------\n")
+
+<span class="keyword">def </span>get_minimum_spanning_tree(v, graph):
+    pq = []
+    visited = [False] * v
+    parent = [-1] * v
+    key = [float('inf')] * v
+    key[0] = 0
+    heapq.heappush(pq, Pair(0, 0))
+    sum_weight = 0
+    result_tree = []
+    
+    <span class="keyword">while </span>pq:
+        current = heapq.heappop(pq)
+        node = current.node
+        
+        <span class="keyword">if </span>visited[node]:
+            continue
+        visited[node] = True
+        sum_weight += current.weight
+        
+        <span class="keyword">if </span>parent[node] != -1:
+            result_tree.append((parent[node], node, current.weight))
+        
+        <span class="keyword">for </span>edge <span class="variable">in </span>graph[node]:
+            <span class="keyword">if </span>not visited[edge.node] and edge.weight &lt; key[edge.node]:
+                key[edge.node] = edge.weight
+                parent[edge.node] = node
+                heapq.heappush(pq, edge)
+    
+    <span class="variable">print</span>(f"\nTotal Weight of Minimum Spanning Tree: &lbrace;sum_weight&rbrace;")
+    <span class="variable">return </span>result_tree
+
+<span class="keyword">def </span>prims_algorithm():
+    vertices = 5
+    edges = [(0, 1, 2), (0, 2, 1), (1, 2, 1), (2, 3, 2), (3, 4, 1), (4, 2, 2)]
+    
+    graph = [[] <span class="keyword">for </span>_ <span class="variable">in range</span>(vertices)]
+    <span class="keyword">for </span>u, v, w <span class="variable">in </span>edges:
+        add_weighted_edge(graph, u, v, w)
+    
+    <span class="variable">print</span>_graph(graph)
+    
+    result_tree = get_minimum_spanning_tree(vertices, graph)
+    <span class="variable">print</span>("\nMinimum Spanning Tree Edges:")
+    <span class="variable">print</span>("----------------------------")
+    <span class="variable">print</span>("Parent - (Weight) - Child")
+    <span class="keyword">for </span>u, v, w <span class="variable">in </span>result_tree:
+        <span class="variable">print</span>(f"&lbrace;u&rbrace; --(&lbrace;w&rbrace;)--&gt; &lbrace;v&rbrace;")
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment"> "__main__"</span>:
+    prims_algorithm()
+
+
+<span class="output">Output: </span>
+Original Graph (Adjacency List):
+--------------------------------
+Vertex 0 -> [1, 2] [2, 1] 
+Vertex 1 -> [0, 2] [2, 1] 
+Vertex 2 -> [0, 1] [1, 1] [3, 2] [4, 2] 
+Vertex 3 -> [2, 2] [4, 1] 
+Vertex 4 -> [3, 1] [2, 2] 
+--------------------------------
+Total Weight of Minimum Spanning Tree: 5
+
+Minimum Spanning Tree Edges:
+----------------------------
+Parent - (Weight) - Child
+0 --(1)--> 2
+2 --(1)--> 1
+2 --(2)--> 4
+4 --(1)--> 3
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>The priority queue operations takes O(log V)</li>
+                    <li>And since each edge is processed once.</li>
+                    <li>The Overall Time Complexity is: <b>O(E logV)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Adjacency List + Priority Queue</li>
+                    <li>The Overall Space Complexity is: <b>O(V+E)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+
+        <div *ngIf="elementId2=='approach2'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Determine the Minimum Cost Spanning Tree(Using Kruskal’s Algorithm)</h4>
+              <h5>Intuition:</h5>
+              <p><b>Kruskal's Algorithm</b> sorts all edges by weight and selects the smallest edges while avoiding cycles, building the MST in a forest-growing fashion. It uses the Disjoint Set Union (DSU) data structure to efficiently detect and merge connected components.</p> 
+              <p><b>Kruskal’s uses Sorting + Union-Find</b></p>
+              <p>Kruskal’s is optimal when edges are sorted and is preferable for sparse graphs.</p>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Sort all edges of the graph in non-decreasing order of weight.</li>
+                <li>Initialize a Disjoint Set Union (DSU) structure to keep track of connected components.</li>
+                <li>Iterate through the sorted edges:
+                  <ul>
+                    <li>For each edge (u, v), check if they belong to the same connected component using DSU.</li>
+                    <li>If they are in different components, add the edge to the MST and merge the sets.</li>
+                    <li>Repeat until the MST contains exactly (V - 1) edges.</li>
+                  </ul>
+                </li>
+              </ul>                        
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.Collections;
+<span class="keyword">import </span>java.util.Comparator;
+
+<span class="keyword">class </span>Node &lbrace;
+    private final <span class="keyword">int </span>u;
+    private final <span class="keyword">int </span>v;
+    private final <span class="keyword">int </span>weight;
+
+    Node(<span class="keyword">int </span>u, <span class="keyword">int </span>v, <span class="keyword">int </span>weight) &lbrace;
+        this.u = u;
+        this.v = v;
+        this.weight = weight;
+    &rbrace;
+    
+    <span class="keyword">public </span><span class="keyword">int </span>getU() &lbrace;
+        <span class="keyword">return </span>u;
+    &rbrace;
+
+    <span class="keyword">public </span><span class="keyword">int </span>getV() &lbrace;
+        <span class="keyword">return </span>v;
+    &rbrace;
+
+    <span class="keyword">public </span><span class="keyword">int </span>getWeight() &lbrace;
+        <span class="keyword">return </span>weight;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">class </span>SortComparator <span class="keyword1"><span class="keyword1">implements </span></span>Comparator&lt;Node&gt; &lbrace;
+    @Override
+    <span class="keyword">public </span><span class="keyword">int </span>compare(Node node1, Node node2) &lbrace;
+        <span class="keyword">return </span>Integer.compare(node1.getWeight(), node2.getWeight());
+    &rbrace;
+&rbrace;
+
+<span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>KrushkalsMinCostSpanningTree &lbrace;
+    static <span class="keyword">int </span>cost;
+
+    <span class="keyword">private static </span><span class="keyword">int </span>findParent(<span class="keyword">int </span>u, int[] parent) &lbrace;
+        <span class="keyword">if </span>(u != parent[u]) &lbrace;
+            parent[u] = findParent(parent[u], parent); // Path Compression
+        &rbrace;
+        <span class="keyword">return </span>parent[u];
+    &rbrace;
+
+    <span class="keyword"><span class="keyword">private static </span>void </span>union(<span class="keyword">int </span>u, <span class="keyword">int </span>v, int[] parent, int[] rank) &lbrace;
+        <span class="keyword">int </span>rootU = findParent(u, parent);
+        <span class="keyword">int </span>rootV = findParent(v, parent);
+
+        <span class="keyword">if </span>(rootU != rootV) &lbrace;
+            <span class="keyword">if </span>(rank[rootU] &lt; rank[rootV]) &lbrace;
+                parent[rootU] = rootV;
+            &rbrace; <span class="keyword1">else </span><span class="keyword">if </span>(rank[rootV] &lt; rank[rootU]) &lbrace;
+                parent[rootV] = rootU;
+            &rbrace; <span class="keyword1">else </span>&lbrace;
+                parent[rootV] = rootU;
+                rank[rootU]++;
+            &rbrace;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">private static </span>ArrayList&lt;Node&gt; krushkalsMST(<span class="keyword">int </span>v, ArrayList&lt;Node&gt; list) &lbrace;
+    	Collections.sort(list, new SortComparator());
+        int[] parent = new int[v];
+        int[] rank = new int[v];
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; v; i++) &lbrace;
+            parent[i] = i;
+            rank[i] = 0;
+        &rbrace;
+
+        cost = 0;
+        ArrayList&lt;Node&gt; mst = new ArrayList&lt;&gt;();
+        <span class="keyword">for </span>(Node node : list) &lbrace;
+            <span class="keyword">if </span>(findParent(node.getU(), parent) != findParent(node.getV(), parent)) &lbrace;
+                cost += node.getWeight();
+                mst.add(node);
+                union(node.getU(), node.getV(), parent, rank);
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>mst;
+    &rbrace;
+
+    <span class="keyword"><span class="keyword">private static </span>void </span>printOriginalGraph(ArrayList&lt;Node&gt; list) &lbrace;
+        System<span class="keyword1">.out.</span>println("Original Graph:");
+        System<span class="keyword1">.out.</span>println("--------------");
+        <span class="keyword">for </span>(Node edge : list) &lbrace;
+            System<span class="keyword1">.out.</span>println(edge.getU() + " --(" + edge.getWeight() + ")--&gt; " + edge.getV());
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("-------------------------\n");
+    &rbrace;
+
+    <span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>v = 5;
+        ArrayList&lt;Node&gt; list = new ArrayList&lt;&gt;();
+
+        list.add(new Node(0, 1, 2));
+        list.add(new Node(0, 2, 1));
+        list.add(new Node(1, 2, 1));
+        list.add(new Node(2, 3, 2));
+        list.add(new Node(3, 4, 1));
+        list.add(new Node(4, 2, 2));
+
+        printOriginalGraph(list);
+
+        ArrayList&lt;Node&gt; resultTree = krushkalsMST(v, list);
+
+        System<span class="keyword1">.out.</span>println("Sum of Weights of MST is: " + cost);
+        System<span class="keyword1">.out.</span>println("\nMinimum Spanning Tree Edges:");
+        System<span class="keyword1">.out.</span>println("Parent - (Weight) - Child");
+        <span class="keyword">for </span>(Node edge : resultTree) &lbrace;
+            System<span class="keyword1">.out.</span>println(edge.getU() + " --(" + edge.getWeight() + ")--&gt; " + edge.getV());
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Original Graph:
+--------------
+0 --(2)--> 1
+0 --(1)--> 2
+1 --(1)--> 2
+2 --(2)--> 3
+3 --(1)--> 4
+4 --(2)--> 2
+-------------------------
+Sum of Weights of MST is: 5
+
+Minimum Spanning Tree Edges:
+Parent - (Weight) - Child
+0 --(1)--> 2
+1 --(1)--> 2
+3 --(1)--> 4
+2 --(2)--> 3
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, u, v, weight):
+        self.u = u
+        self.v = v
+        self.weight = weight
+    
+    <span class="keyword">def </span>__lt__(self, other):
+        <span class="variable">return </span>self.weight &lt; other.weight
+
+<span class="keyword">def </span>find_parent(u, parent):
+    <span class="keyword">if </span>u != parent[u]:
+        parent[u] = find_parent(parent[u], parent)  # Path compression
+    <span class="variable">return </span>parent[u]
+
+<span class="keyword">def </span>union(u, v, parent, rank):
+    root_u = find_parent(u, parent)
+    root_v = find_parent(v, parent)
+    
+    <span class="keyword">if </span>root_u != root_v:
+        <span class="keyword">if </span>rank[root_u] &lt; rank[root_v]:
+            parent[root_u] = root_v
+        <span class="keyword">elif </span>rank[root_v] &lt; rank[root_u]:
+            parent[root_v] = root_u
+        <span class="keyword">else</span>:
+            parent[root_v] = root_u
+            rank[root_u] += 1
+
+<span class="keyword">def </span>kruskals_mst(v, edges):
+    edges.sort(key=lambda x: x.weight)
+    parent = list(range(v))
+    rank = [0] * v
+    mst = []
+    global cost
+    cost = 0
+    
+    <span class="keyword">for </span>edge <span class="variable">in </span>edges:
+        <span class="keyword">if </span>find_parent(edge.u, parent) != find_parent(edge.v, parent):
+            cost += edge.weight
+            mst.append(edge)
+            union(edge.u, edge.v, parent, rank)
+    
+    <span class="variable">return </span>mst
+
+<span class="keyword">def </span>kruskals_algorithm():
+    v = 5
+    edges = [Node(0, 1, 2), Node(0, 2, 1), Node(1, 2, 1), Node(2, 3, 2), Node(3, 4, 1), Node(4, 2, 2)]
+    
+    <span class="variable">print</span>("Original Graph:")
+    <span class="variable">print</span>("--------------")
+    <span class="keyword">for </span>edge <span class="variable">in </span>edges:
+        <span class="variable">print</span>(f"&lbrace;edge.u&rbrace; --(&lbrace;edge.weight&rbrace;)--&gt; &lbrace;edge.v&rbrace;")
+    <span class="variable">print</span>("-------------------------\n")
+    
+    result_tree = kruskals_mst(v, edges)
+    <span class="variable">print</span>(f"Sum of Weights of MST is: &lbrace;cost&rbrace;")
+    <span class="variable">print</span>("\nMinimum Spanning Tree Edges:")
+    <span class="variable">print</span>("Parent - (Weight) - Child")
+    <span class="keyword">for </span>edge <span class="variable">in </span>result_tree:
+        <span class="variable">print</span>(f"&lbrace;edge.u&rbrace; --(&lbrace;edge.weight&rbrace;)--&gt; &lbrace;edge.v&rbrace;")
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment"> "__main__"</span>:
+    kruskals_algorithm()
+
+
+<span class="output">Output: </span>
+Original Graph:
+--------------
+0 --(2)--> 1
+0 --(1)--> 2
+1 --(1)--> 2
+2 --(2)--> 3
+3 --(1)--> 4
+4 --(2)--> 2
+-------------------------
+Sum of Weights of MST is: 5
+
+Minimum Spanning Tree Edges:
+Parent - (Weight) - Child
+0 --(1)--> 2
+1 --(1)--> 2
+3 --(1)--> 4
+2 --(2)--> 3
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Sorting edges takes O(E logE)</li>
+                    <li>using Union-Find (with path compression) ensures nearly constant time merging, giving O(ElogV)</li>
+                    <li>The Overall Time Complexity is: <b>O(E logV)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Edge List + DSU</li>
+                    <li>The Overall Space Complexity is: <b>O(V+E)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach2-->
+  
+        </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+                <span class="keyword">import </span>java.util.ArrayList;
+                <span class="keyword">import </span>java.util.Collections;
+                <span class="keyword">import </span>java.util.Comparator;
+                
+                <span class="keyword">class </span>Node &lbrace;
+                    private final <span class="keyword">int </span>u;
+                    private final <span class="keyword">int </span>v;
+                    private final <span class="keyword">int </span>weight;
+                
+                    Node(<span class="keyword">int </span>u, <span class="keyword">int </span>v, <span class="keyword">int </span>weight) &lbrace;
+                        this.u = u;
+                        this.v = v;
+                        this.weight = weight;
+                    &rbrace;
+                    
+                    <span class="keyword">public </span><span class="keyword">int </span>getU() &lbrace;
+                        <span class="keyword">return </span>u;
+                    &rbrace;
+                
+                    <span class="keyword">public </span><span class="keyword">int </span>getV() &lbrace;
+                        <span class="keyword">return </span>v;
+                    &rbrace;
+                
+                    <span class="keyword">public </span><span class="keyword">int </span>getWeight() &lbrace;
+                        <span class="keyword">return </span>weight;
+                    &rbrace;
+                &rbrace;
+                
+                <span class="keyword">class </span>SortComparator <span class="keyword1"><span class="keyword1">implements </span></span>Comparator&lt;Node&gt; &lbrace;
+                    @Override
+                    <span class="keyword">public </span><span class="keyword">int </span>compare(Node node1, Node node2) &lbrace;
+                        <span class="keyword">return </span>Integer.compare(node1.getWeight(), node2.getWeight());
+                    &rbrace;
+                &rbrace;
+                
+                <span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>KrushkalsMinCostSpanningTree &lbrace;
+                    static <span class="keyword">int </span>cost;
+                
+                    <span class="keyword">private static </span><span class="keyword">int </span>findParent(<span class="keyword">int </span>u, int[] parent) &lbrace;
+                        <span class="keyword">if </span>(u != parent[u]) &lbrace;
+                            parent[u] = findParent(parent[u], parent); // Path Compression
+                        &rbrace;
+                        <span class="keyword">return </span>parent[u];
+                    &rbrace;
+                
+                    <span class="keyword"><span class="keyword">private static </span>void </span>union(<span class="keyword">int </span>u, <span class="keyword">int </span>v, int[] parent, int[] rank) &lbrace;
+                        <span class="keyword">int </span>rootU = findParent(u, parent);
+                        <span class="keyword">int </span>rootV = findParent(v, parent);
+                
+                        <span class="keyword">if </span>(rootU != rootV) &lbrace;
+                            <span class="keyword">if </span>(rank[rootU] &lt; rank[rootV]) &lbrace;
+                                parent[rootU] = rootV;
+                            &rbrace; <span class="keyword1">else </span><span class="keyword">if </span>(rank[rootV] &lt; rank[rootU]) &lbrace;
+                                parent[rootV] = rootU;
+                            &rbrace; <span class="keyword1">else </span>&lbrace;
+                                parent[rootV] = rootU;
+                                rank[rootU]++;
+                            &rbrace;
+                        &rbrace;
+                    &rbrace;
+                
+                    <span class="keyword">private static </span>ArrayList&lt;Node&gt; krushkalsMST(<span class="keyword">int </span>v, ArrayList&lt;Node&gt; list) &lbrace;
+                        Collections.sort(list, new SortComparator());
+                        int[] parent = new int[v];
+                        int[] rank = new int[v];
+                
+                        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; v; i++) &lbrace;
+                            parent[i] = i;
+                            rank[i] = 0;
+                        &rbrace;
+                
+                        cost = 0;
+                        ArrayList&lt;Node&gt; mst = new ArrayList&lt;&gt;();
+                        <span class="keyword">for </span>(Node node : list) &lbrace;
+                            <span class="keyword">if </span>(findParent(node.getU(), parent) != findParent(node.getV(), parent)) &lbrace;
+                                cost += node.getWeight();
+                                mst.add(node);
+                                union(node.getU(), node.getV(), parent, rank);
+                            &rbrace;
+                        &rbrace;
+                        <span class="keyword">return </span>mst;
+                    &rbrace;
+                
+                    <span class="keyword"><span class="keyword">private static </span>void </span>printOriginalGraph(ArrayList&lt;Node&gt; list) &lbrace;
+                        System<span class="keyword1">.out.</span>println("Original Graph:");
+                        System<span class="keyword1">.out.</span>println("--------------");
+                        <span class="keyword">for </span>(Node edge : list) &lbrace;
+                            System<span class="keyword1">.out.</span>println(edge.getU() + " --(" + edge.getWeight() + ")--&gt; " + edge.getV());
+                        &rbrace;
+                        System<span class="keyword1">.out.</span>println("-------------------------\n");
+                    &rbrace;
+                
+                    <span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args) &lbrace;
+                        <span class="keyword">int </span>v = 5;
+                        ArrayList&lt;Node&gt; list = new ArrayList&lt;&gt;();
+                
+                        list.add(new Node(0, 1, 2));
+                        list.add(new Node(0, 2, 1));
+                        list.add(new Node(1, 2, 1));
+                        list.add(new Node(2, 3, 2));
+                        list.add(new Node(3, 4, 1));
+                        list.add(new Node(4, 2, 2));
+                
+                        printOriginalGraph(list);
+                
+                        ArrayList&lt;Node&gt; resultTree = krushkalsMST(v, list);
+                
+                        System<span class="keyword1">.out.</span>println("Sum of Weights of MST is: " + cost);
+                        System<span class="keyword1">.out.</span>println("\nMinimum Spanning Tree Edges:");
+                        System<span class="keyword1">.out.</span>println("Parent - (Weight) - Child");
+                        <span class="keyword">for </span>(Node edge : resultTree) &lbrace;
+                            System<span class="keyword1">.out.</span>println(edge.getU() + " --(" + edge.getWeight() + ")--&gt; " + edge.getV());
+                        &rbrace;
+                    &rbrace;
+                &rbrace;
+                
+                
+                <span class="output">Output: </span>
+                Original Graph:
+                --------------
+                0 --(2)--> 1
+                0 --(1)--> 2
+                1 --(1)--> 2
+                2 --(2)--> 3
+                3 --(1)--> 4
+                4 --(2)--> 2
+                -------------------------
+                Sum of Weights of MST is: 5
+                
+                Minimum Spanning Tree Edges:
+                Parent - (Weight) - Child
+                0 --(1)--> 2
+                1 --(1)--> 2
+                3 --(1)--> 4
+                2 --(2)--> 3
+            </code>
+       </pre>
+      </div>
+    </div>
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
+

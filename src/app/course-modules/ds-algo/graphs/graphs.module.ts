@@ -12,6 +12,7 @@ import { TopologicalsortComponent } from './topologicalsort/topologicalsort.comp
 import { WordboggleComponent } from './wordboggle/wordboggle.component';
 import { WordBoggleComponent } from './word-boggle/word-boggle.component';
 import { WordSsearchComponent } from './word-ssearch/word-ssearch.component';
+import { MinimumspanningtreeComponent } from './minimumspanningtree/minimumspanningtree.component';
 
 
 
@@ -26,7 +27,8 @@ import { WordSsearchComponent } from './word-ssearch/word-ssearch.component';
     TopologicalsortComponent,
     WordboggleComponent,
     WordBoggleComponent,
-    WordSsearchComponent
+    WordSsearchComponent,
+    MinimumspanningtreeComponent
   ],
   imports: [
     CommonModule,
@@ -38,6 +40,7 @@ import { WordSsearchComponent } from './word-ssearch/word-ssearch.component';
       {path:"ds-algo/graph/detectcycle", component:DetectcycleComponent},
       {path:"ds-algo/graph/detectcycleundirected", component:DetectcycleundirectedComponent},
       {path:"ds-algo/graph/distancefromtheSource", component:DistancefromtheSourceComponent},
+      {path:"ds-algo/graph/minimumspanningtree",component:MinimumspanningtreeComponent},
       {path:"ds-algo/graph/topologicalsort", component:TopologicalsortComponent},
       {path:"ds-algo/graph/wordboggle", component:WordboggleComponent},
       {path:"ds-algo/graph/word-boggle", component:WordBoggleComponent},

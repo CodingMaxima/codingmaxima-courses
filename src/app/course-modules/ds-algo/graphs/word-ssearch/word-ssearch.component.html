@@ -1,1 +1,421 @@
-<p>word-ssearch works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Word Search</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Word Search</h1>
+          <div>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Microsoft</span>
+                <span class="company-tag">Apple</span>
+                <span class="company-tag">Intuit</span>
+          </div><!--close of company-tags-->
+          
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given a 2D board of characters and a word, return true if the word exists in the grid. The word can be formed by sequentially adjacent letters (horizontally or vertically), but the same letter cell cannot be reused more than once.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li><strong>Matrix Size:</strong> 1 ≤ m, n ≤ 200</li>
+                <li><strong>Word Length:</strong> 1 ≤ word.length ≤ 1000</li>
+                <li><strong>Allowed Moves:</strong> Up, Down, Left, Right (No diagonal moves)</li>
+                <li><strong>Each cell contains:</strong> Uppercase English letters (A-Z)</li>
+                <li><strong>Cell Usage:</strong> A cell cannot be used more than once per path</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong></p>
+                <pre>
+                [
+                  ['A', 'B', 'C', 'E'],
+                  ['S', 'F', 'C', 'S'],
+                  ['A', 'D', 'E', 'E']
+                ]
+                word = "ABCCED"
+                </pre><br>
+                <strong>Output: </strong>true<br>
+                <p><strong>Output Explanation : </strong>The word "ABCCED" is found in the path: A → B → C → C → E → D.</p>
+            </div>
+  
+            <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong></p>
+                <pre class="matrix">
+                    [
+                      ['A', 'B', 'C', 'E'],
+                      ['S', 'F', 'C', 'S'],
+                      ['A', 'D', 'E', 'E']
+                    ]
+                    word = "ABCB"
+                </pre><br>
+                  <strong>Output: </strong>false<br>
+                  <p><strong>Output Explanation : </strong>The word "ABCB" is not found because the second 'B' cannot be reached without reusing a cell.</p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text">Matrix:</p>
+    <pre>
+                    [
+                      ['A', 'B', 'C', 'D', 'E']
+                    ]
+                    word = "ABCDE"
+    </pre>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">true</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text">Matrix:</p>
+    <pre>
+                    [
+                      ['A'],
+                      ['B'],
+                      ['C'],
+                      ['D'],
+                      ['E']
+                    ]
+                    word = "ACD"
+    </pre>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">false</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+  
+      </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+  
+    <div *ngIf="elementId2=='approach1'">      
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Find Whether Given Word can be Formed in Matrix(Using DFS & Backtracking)</h4>
+            <h5>Intuition:</h5>
+            <p>The approach uses **DFS with Backtracking** to explore all possible paths starting from each matching character in the grid. At each step, we mark the cell as visited, recursively check adjacent cells, and backtrack if needed. This ensures all valid paths are explored efficiently while preventing cell reuse.</p> 
+            <br>
+            <h5>Algorithm:</h5>
+            <ul>
+                <li><b>Iterate through the board:</b> Start from each cell and try forming the word.
+                </li>
+                <li><b>Perform DFS:</b></li>
+                <ul>
+                    <li>If the current cell matches the first letter of the word, explore all four possible directions.
+                    </li>
+                    <li>Mark the cell as visited to avoid revisiting it.
+                    </li>
+                    <li>Move to the next character recursively.
+                    </li>
+                    <li>If the word is found, return true.
+                    </li>
+                    <li>If the path does not work, backtrack (restore the original cell value).
+                    </li>
+                </ul>
+                <li>If DFS never finds the word, return false.
+                </li>
+            </ul>                                 
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">public class</span> WordSearch &lbrace;
+    <span class="keyword">public <span class="keyword">boolean </span></span>exist(char[][] board, String word) &lbrace;
+        <span class="keyword">int </span>rows = board.length;
+        <span class="keyword">int </span>cols = board[0].length;
+        
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; rows; i++) &lbrace;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = 0; j &lt; cols; j++) &lbrace;
+                <span class="keyword">if </span>(board[i][j] == word.charAt(0) && dfs(board, i, j, word, 0)) &lbrace;
+                    <span class="keyword">return </span><span class="keyword1">true</span>;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span><span class="keyword1">false</span>;
+    &rbrace;
+
+    <span class="keyword">private <span class="keyword">boolean </span></span>dfs(char[][] board, <span class="keyword">int </span>r, <span class="keyword">int </span>c, String word, <span class="keyword">int </span>index) &lbrace;
+        <span class="keyword">if </span>(index == word.length()) &lbrace; // Word completely found
+            <span class="keyword">return </span><span class="keyword1">true</span>;
+        &rbrace;
+
+        <span class="keyword">if </span>(r &lt; 0 || r &gt;= board.length || c &lt; 0 || c &gt;= board[0].length || board[r][c] != word.charAt(index)) &lbrace;
+            <span class="keyword">return </span><span class="keyword1">false</span>;
+        &rbrace;
+
+        // Mark as visited
+        <span class="keyword">char </span>temp = board[r][c];
+        board[r][c] = '#';
+
+        // Explore all four directions
+        <span class="keyword">boolean </span>found = dfs(board, r + 1, c, word, index + 1) ||
+                        dfs(board, r - 1, c, word, index + 1) ||
+                        dfs(board, r, c + 1, word, index + 1) ||
+                        dfs(board, r, c - 1, word, index + 1);
+
+        // Restore cell (Backtrack)
+        board[r][c] = temp;
+
+        <span class="keyword">return </span>found;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        WordSearch ws = new WordSearch();
+        char[][] board = &lbrace;
+            &lbrace;'A', 'B', 'C', 'E'&rbrace;,
+            &lbrace;'S', 'F', 'C', 'S'&rbrace;,
+            &lbrace;'A', 'D', 'E', 'E'&rbrace;
+        &rbrace;;
+        String word = "ABCCED";
+        System<span class="keyword1">.out.</span>println(ws.exist(board, word));  
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span> true
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+           <code>
+<span class="keyword">def </span>exist(board, word):
+    rows, cols = len(board), len(board[0])
+    
+    <span class="keyword">def </span>dfs(r, c, index):
+        <span class="keyword">if </span>index == len(word):  # All characters matched
+            <span class="variable">return </span><span class="output">True</span>
+        
+        <span class="keyword">if </span>r &lt; 0 or r &gt;= rows or c &lt; 0 or c &gt;= cols or board[r][c] != word[index]:
+            <span class="variable">return </span><span class="output">False</span>
+
+        temp, board[r][c] = board[r][c], '#'  # Mark as visited
+        
+        # Explore in all 4 directions
+        found = (dfs(r+1, c, index+1) or
+                 dfs(r-1, c, index+1) or
+                 dfs(r, c+1, index+1) or
+                 dfs(r, c-1, index+1))
+        
+        board[r][c] = temp  # Backtrack
+        
+        <span class="variable">return </span>found
+
+    <span class="keyword">for </span>i <span class="variable">in range </span>(rows):
+        <span class="keyword">for </span>j <span class="variable">in range </span>(cols):
+            <span class="keyword">if </span>board[i][j] == word[0] and dfs(i, j, 0):
+                <span class="variable">return </span><span class="output">True</span>
+                
+    <span class="variable">return </span><span class="output">False</span>
+
+board = [
+    ['A', 'B', 'C', 'E'],
+    ['S', 'F', 'C', 'S'],
+    ['A', 'D', 'E', 'E']
+]
+word = "ABCCED"
+<span class="variable">print</span>(exist(board, word))  
+
+
+<span class="output">Output: </span>True
+           </code>
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                  <li>m * n for iterating over the board.</li>
+                  <li>4^L recursive calls (where L is the word Length)</li>
+                  <li>The Overall Time Complexity is: <b>O(m*n*4^L)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                  <li>O(L) for recursion depth</li>
+                  <li>The Overall Space Complexity is: <b>O(L)</b>.</li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+                <span class="keyword">public class</span> WordSearch &lbrace;
+                    <span class="keyword">public <span class="keyword">boolean </span></span>exist(char[][] board, String word) &lbrace;
+                        <span class="keyword">int </span>rows = board.length;
+                        <span class="keyword">int </span>cols = board[0].length;
+                        
+                        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; rows; i++) &lbrace;
+                            <span class="keyword">for </span>(<span class="keyword">int </span>j = 0; j &lt; cols; j++) &lbrace;
+                                <span class="keyword">if </span>(board[i][j] == word.charAt(0) && dfs(board, i, j, word, 0)) &lbrace;
+                                    <span class="keyword">return </span><span class="keyword1">true</span>;
+                                &rbrace;
+                            &rbrace;
+                        &rbrace;
+                        <span class="keyword">return </span><span class="keyword1">false</span>;
+                    &rbrace;
+                
+                    <span class="keyword">private <span class="keyword">boolean </span></span>dfs(char[][] board, <span class="keyword">int </span>r, <span class="keyword">int </span>c, String word, <span class="keyword">int </span>index) &lbrace;
+                        <span class="keyword">if </span>(index == word.length()) &lbrace; // Word completely found
+                            <span class="keyword">return </span><span class="keyword1">true</span>;
+                        &rbrace;
+                
+                        <span class="keyword">if </span>(r &lt; 0 || r &gt;= board.length || c &lt; 0 || c &gt;= board[0].length || board[r][c] != word.charAt(index)) &lbrace;
+                            <span class="keyword">return </span><span class="keyword1">false</span>;
+                        &rbrace;
+                
+                        // Mark as visited
+                        <span class="keyword">char </span>temp = board[r][c];
+                        board[r][c] = '#';
+                
+                        // Explore all four directions
+                        <span class="keyword">boolean </span>found = dfs(board, r + 1, c, word, index + 1) ||
+                                        dfs(board, r - 1, c, word, index + 1) ||
+                                        dfs(board, r, c + 1, word, index + 1) ||
+                                        dfs(board, r, c - 1, word, index + 1);
+                
+                        // Restore cell (Backtrack)
+                        board[r][c] = temp;
+                
+                        <span class="keyword">return </span>found;
+                    &rbrace;
+                
+                    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                        WordSearch ws = new WordSearch();
+                        char[][] board = &lbrace;
+                            &lbrace;'A', 'B', 'C', 'E'&rbrace;,
+                            &lbrace;'S', 'F', 'C', 'S'&rbrace;,
+                            &lbrace;'A', 'D', 'E', 'E'&rbrace;
+                        &rbrace;;
+                        String word = "ABCCED";
+                        System<span class="keyword1">.out.</span>println(ws.exist(board, word));  
+                    &rbrace;
+                &rbrace;
+                
+                
+                <span class="output">Output: </span> true
+            </code>
+        </pre>
+      </div>
+    </div>
+    
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
+
+
+
