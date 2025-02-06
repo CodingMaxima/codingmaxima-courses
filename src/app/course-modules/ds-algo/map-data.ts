@@ -125,7 +125,7 @@ export class DsAlgoMapData {
         { name: "Detect cycle in a directed graph", url:"ds-algo/graph/detectcycle" },
         { name: "Detect cycle in an undirected graph", url:"ds-algo/graph/detectcycleundirected" },
         { name: "Distance from the Source (Bellman-Ford Algorithm)", url:"ds-algo/graph/distancefromtheSource" },
-        { name: "Minimum Spanning Tree", url:"ds-algo/graph/minimum-spanning-tree" },
+        { name: "Minimum Spanning Tree", url:"ds-algo/graph/minimumspanningtree" },
         { name: "Topological sort", url:"ds-algo/graph/topologicalsort" },
         { name: "Word Boggle II", url:"ds-algo/graph/wordboggle" },
         { name: "Word Boggle", url:"ds-algo/graph/word-boggle" },

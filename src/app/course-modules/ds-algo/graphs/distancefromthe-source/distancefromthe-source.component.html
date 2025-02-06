@@ -1,1 +1,401 @@
-<p>distancefromthe-source works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Distance From the Source(Bellman-Ford Algorithm)</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Distance From the Source(Bellman-Ford)</h1>
+          <div>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Mircosoft</span>
+                <span class="company-tag">Qualcomm</span>
+                <span class="company-tag">Directi</span>
+                <span class="company-tag">ShareChat</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given a directed, weighted graph with V vertices and E edges, find the shortest distance from a given source vertex to all other vertices using the Bellman-Ford algorithm. The graph may contain negative weight edges, and the algorithm should also detect negative weight cycles. If a negative cycle is detected, return [-1]. Otherwise, return an array of shortest distances from the source.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>1 ≤ V ≤ 1000 (Number of vertices)</li>
+                <li>1 ≤ E ≤ 10000 (Number of edges)</li>
+                <li>-10,000 ≤ Weight of each edge ≤ 10,000</li>
+                <li>Negative weight edges are allowed</li>
+                <li>No self-loops or multiple edges between the same pair of vertices</li>
+                <li>If a negative weight cycle exists, return [-1]</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>edges = [[3,2,6], [5,3,1], [0,1,5], [1,5,-3], [1,2,-2], [3,4,-2], [2,4,3]], vertices = 6, source =0<br>
+                <strong>Output: </strong>[0, 5, 3, 4, 6, 2]<br>
+                <strong>Output Explanation : </strong>The shortest path from source 0 to 1 is 5.<br>
+                From 0 to 2, the path 0 → 1 → 2 gives a cost of 3.<br>
+                From 0 to 3, the path 0 → 1 → 2 → 3 gives a cost of 5.<br>
+                From 0 to 4, the path 0 → 1 → 2 → 4 gives a cost of 6.<br>
+                From 0 to 5, the path 0 → 1 → 5 gives a cost of 2.</p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>edges = [[1,3,2], [4,3,-1], [2,4,1], [1,2,1], [0,1,5]], vertices = 5, source = 0<br>
+                <strong>Output: </strong>[0, 5, 6, 8, 7]<br>
+                <strong>Output Explanation : </strong>The shortest path from source 0 to 1 is 5.<br>
+                From 0 to 2, the path 0 → 1 → 2 gives a cost of 6.<br>
+                From 0 to 3, the path 0 → 1 → 2 → 3 gives a cost of 8.<br>
+                From 0 to 4, the path 0 → 1 → 2 → 4 gives a cost of 7.</p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Edges List:<br>
+                    edges = [[0,1,4], [0,2,5], [1,2,-2], [1,3,6], [2,3,1]], vertices = 4, source = 0
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">[0, 4, 2, 3]</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> EdgesList:<br>
+                    edges = [[0,1,3], [1,2,8], [2,3,-4], [3,1,-2]], vertices = 4, source = 0
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">[-1]
+                </p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Distance From the Source(Bellman-Ford's Algorithm)</h4>
+              <h5>Intuition:</h5>
+              <p>The Bellman-Ford algorithm finds the shortest paths from a single source to all vertices in a graph, even with negative weight edges. It iteratively relaxes edges V−1 times, updating shortest distances. A final check detects negative weight cycles—if further relaxation is possible, a cycle exists.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize the distance array:
+                  <ul>
+                    <li>Set all values to a very large number (infinity), except the source vertex which is set to 0.</li>
+                  </ul>
+                </li>
+                <li>Iterate <strong>V-1</strong> times (where <strong>V</strong> is the number of vertices) to update distance values by relaxing each edge.</li>
+                <li>For each edge <strong>(u, v, w)</strong>:
+                  <ul>
+                    <li>If the current distance of <strong>u</strong> is not infinity and <strong>distance[u] + weight</strong> of the edge is less than <strong>distance[v]</strong>, update <strong>distance[v]</strong>.</li>
+                  </ul>
+                </li>
+                <li>Perform an additional iteration over all edges to detect negative weight cycles.</li>
+                <li>If any edge can still be relaxed:
+                  <ul>
+                    <li>Return an array with a single value <strong>[-1]</strong> indicating a negative weight cycle.</li>
+                  </ul>
+                </li>
+                <li>Otherwise, return the computed shortest distances from the source.</li>
+              </ul>                                      
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>  
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.List;
+
+<span class="keyword">public class </span>BellmanFordAlgorithm &lbrace;
+    <span class="keyword">private static int</span>[] bellmanFord(<span class="keyword">int </span>vertices, List&lt;int[]&gt; edgesList, <span class="keyword">int </span>source) &lbrace;
+        int[] distances = new int[vertices];
+        java.util.Arrays.fill(distances, Integer.MAX_VALUE);
+        distances[source] = 0;
+
+        <span class="comment">// Relax all edges (V - 1) times</span>
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; vertices - 1; i++) &lbrace;
+            <span class="keyword">for </span>(int[] edge : edgesList) &lbrace;
+                <span class="keyword">int </span>u = edge[0], v = edge[1], w = edge[2];
+
+                <span class="keyword">if </span>(distances[u] != Integer.MAX_VALUE && distances[u] + w &lt; distances[v]) &lbrace;
+                    distances[v] = distances[u] + w;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        <span class="comment">// Check for negative weight cycle</span>
+        <span class="keyword">for </span>(int[] edge : edgesList) &lbrace;
+            <span class="keyword">int </span>u = edge[0], v = edge[1], w = edge[2];
+
+            <span class="keyword">if </span>(distances[u] != Integer.MAX_VALUE && distances[u] + w &lt; distances[v]) &lbrace;
+                <span class="keyword">return </span>new int[]&lbrace;-1&rbrace;; <span class="comment">// Negative weight cycle detected</span>
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return </span>distances;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>vertices = 5;
+        <span class="keyword">int </span>[][] edges = <span class="keyword1">new </span> <span class="keyword">int </span>[5][3];
+        edges[0] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;1, 3, 2&rbrace;;
+        edges[1] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;4, 3, -1&rbrace;;
+        edges[2] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;2, 4, 1&rbrace;;
+        edges[3] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;1, 2, 1&rbrace;;
+        edges[4] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;0, 1, 5&rbrace;;
+        <span class="keyword">int </span>source = 0;
+
+        List&lt;int[]&gt; edgeList = new ArrayList&lt;&gt;();
+        <span class="keyword">for </span>(int[] edge : edges) &lbrace;
+            edgeList.add(edge);
+        &rbrace;
+
+        int[] minDistances = bellmanFord(vertices, edgeList, source);
+        System<span class="keyword1">.out.</span>println("Minimum Distances from source to all other vertices is: ");
+        <span class="keyword">for </span>(<span class="keyword">int </span>dist : minDistances) &lbrace;
+            System<span class="keyword1">.out.</span>print(dist + " ");
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Minimum Distances from source to all other vertices is: 
+0 5 6 6 7 
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">def </span>bellman_ford(vertices, edges_list, source):
+    distances = [float('<span class="keyword1">inf</span>')] * vertices
+    distances[source] = 0
+
+    <span class="comment"># Relax all edges (V - 1) times</span>
+    <span class="keyword">for </span>_ <span class="variable"><span class="variable">in </span>range</span>(vertices - 1):
+        <span class="keyword">for </span>u, v, w <span class="variable">in </span>edges_list:
+            <span class="keyword">if </span>distances[u] != float('<span class="keyword1">inf</span>') <span class="variable">and </span>distances[u] + w &lt; distances[v]:
+                distances[v] = distances[u] + w
+
+    <span class="comment"># Check for negative weight cycle</span>
+    <span class="keyword">for </span>u, v, w <span class="variable">in </span>edges_list:
+        <span class="keyword">if </span>distances[u] != float('<span class="keyword1">inf</span>') <span class="variable">and </span>distances[u] + w &lt; distances[v]:
+            return [-1]  <span class="comment"># Negative weight cycle detected</span>
+
+    return distances
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    vertices = 5
+    edges = [[1, 3, 2], [4, 3, -1], [2, 4, 1], [1, 2, 1], [0, 1, 5]]
+    source = 0
+
+    min_distances = bellman_ford(vertices, edges, source)
+    <span class="variable">print</span>("distances from source to all other edges is: ",min_distances)
+
+<span class="output">Output: </span>
+Minimum Distances from source to all other vertices is: 
+0 5 6 6 7 
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>V is the number of vertices and E is the number of edges.</li>
+                    <li>The algorithm iterates V−1 times over all edges and performs another iteration to detect negative weight cycles.</li>
+                    <li>The Overall Time Complexity is: <b>O(V*E)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>we store the distances for each vertex in an array.</li>
+                    <li>The Overall Space Complexity is: <b>O(V)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+  
+        </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>  
+                <span class="keyword">import </span>java.util.ArrayList;
+                <span class="keyword">import </span>java.util.List;
+                
+                <span class="keyword">public class </span>BellmanFordAlgorithm &lbrace;
+                    <span class="keyword">private static int</span>[] bellmanFord(<span class="keyword">int </span>vertices, List&lt;int[]&gt; edgesList, <span class="keyword">int </span>source) &lbrace;
+                        int[] distances = new int[vertices];
+                        java.util.Arrays.fill(distances, Integer.MAX_VALUE);
+                        distances[source] = 0;
+                
+                        <span class="comment">// Relax all edges (V - 1) times</span>
+                        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; vertices - 1; i++) &lbrace;
+                            <span class="keyword">for </span>(int[] edge : edgesList) &lbrace;
+                                <span class="keyword">int </span>u = edge[0], v = edge[1], w = edge[2];
+                
+                                <span class="keyword">if </span>(distances[u] != Integer.MAX_VALUE && distances[u] + w &lt; distances[v]) &lbrace;
+                                    distances[v] = distances[u] + w;
+                                &rbrace;
+                            &rbrace;
+                        &rbrace;
+                
+                        <span class="comment">// Check for negative weight cycle</span>
+                        <span class="keyword">for </span>(int[] edge : edgesList) &lbrace;
+                            <span class="keyword">int </span>u = edge[0], v = edge[1], w = edge[2];
+                
+                            <span class="keyword">if </span>(distances[u] != Integer.MAX_VALUE && distances[u] + w &lt; distances[v]) &lbrace;
+                                <span class="keyword">return </span>new int[]&lbrace;-1&rbrace;; <span class="comment">// Negative weight cycle detected</span>
+                            &rbrace;
+                        &rbrace;
+                
+                        <span class="keyword">return </span>distances;
+                    &rbrace;
+                
+                    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                        <span class="keyword">int </span>vertices = 5;
+                        <span class="keyword">int </span>[][] edges = <span class="keyword1">new </span> <span class="keyword">int </span>[5][3];
+                        edges[0] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;1, 3, 2&rbrace;;
+                        edges[1] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;4, 3, -1&rbrace;;
+                        edges[2] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;2, 4, 1&rbrace;;
+                        edges[3] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;1, 2, 1&rbrace;;
+                        edges[4] = <span class="keyword1">new </span> <span class="keyword">int </span>[] &lbrace;0, 1, 5&rbrace;;
+                        <span class="keyword">int </span>source = 0;
+                
+                        List&lt;int[]&gt; edgeList = new ArrayList&lt;&gt;();
+                        <span class="keyword">for </span>(int[] edge : edges) &lbrace;
+                            edgeList.add(edge);
+                        &rbrace;
+                
+                        int[] minDistances = bellmanFord(vertices, edgeList, source);
+                        System<span class="keyword1">.out.</span>println("Minimum Distances from source to all other vertices is: ");
+                        <span class="keyword">for </span>(<span class="keyword">int </span>dist : minDistances) &lbrace;
+                            System<span class="keyword1">.out.</span>print(dist + " ");
+                        &rbrace;
+                    &rbrace;
+                &rbrace;
+                
+                
+                <span class="output">Output: </span>
+                Minimum Distances from source to all other vertices is: 
+                0 5 6 6 7 
+            </code>
+       </pre>
+      </div>
+    </div>
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
+
+
