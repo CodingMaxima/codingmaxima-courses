@@ -1,1 +1,471 @@
-<p>word-boggle works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Word Boggle</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Word Boggle</h1>
+          <div>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Mircosoft</span>
+                <span class="company-tag">Facebook</span>
+                <span class="company-tag">Directi</span>
+                <span class="company-tag">Google</span>
+                <span class="company-tag">Yahoo</span>
+                <span class="company-tag">Nvidia</span>
+                <span class="company-tag">MakeMyTrip</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given a 2D board of characters and a list of words from a dictionary, find all words that can be formed by traversing the board horizontally, vertically, or diagonally in any of the 8 possible directions. Each letter cell can only be used once per word. The goal is to return all valid words that can be constructed from the board while adhering to these constraints.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>1 ≤ M, N ≤ 50 (Grid dimensions should be reasonably small to ensure efficient DFS traversal).</li>
+                <li>1 ≤ D ≤ 5000 (Dictionary size, assuming a large set of words to check).</li>
+                <li>1 ≤ Length of each word ≤ 10 (Ensuring DFS does not recurse deeply).</li>
+                <li>Each character in the board is an uppercase English letter (A-Z).</li>
+                <li>A word can be found in **any of 8 possible directions** but cannot reuse a cell within a single word search.</li>
+            </ul>            
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>board = [['C', 'A', 'T'],<br>
+                ['D', 'O', 'G'],<br>
+                ['M', 'O', 'O']]<br>
+                dictionary = ["CAT", "DOG", "MOOD", "ACT"]<br>
+                <strong>Output: </strong>["CAT", "DOG", "MOOD"]<br>
+                <strong>Explanation : </strong>"CAT" is found along row 0, "DOG" is found along row 1, and "MOOD" is formed using M → O → O → D.
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>board = [['A', 'B', 'C', 'E'],<br>
+                ['S', 'F', 'C', 'S'],<br>
+                ['A', 'D', 'E', 'E']]<br>
+                dictionary = ["ABCCED", "SEE", "ASF"]<br>
+                <strong>Output: </strong>["ABCCED", "SEE", "ASF"]<br>
+                <strong>Output Explanation : </strong>"ABCCED" follows a path from A → B → C → C → E → D, "SEE" is formed using S → E → E, and "ASF" is found using A → S → F.
+
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text">Board :<br>
+                    board = [['T', 'H', 'I', 'S'],<br>
+         ['W', 'A', 'T', 'S'],<br>
+         ['O', 'A', 'H', 'G'],<br>
+         ['F', 'G', 'D', 'T']]<br>
+         dictionary = ["THIS", "WHAT", "GOD", "FAT"]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">["THIS", "WHAT", "FAT"]</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text">Board :<br>
+                    board = [['S', 'N', 'A', 'K'], <br> 
+         ['E', 'T', 'A', 'E'],  <br>
+         ['I', 'D', 'E', 'L'],  <br>
+         ['S', 'S', 'E', 'N']]<br>
+         dictionary = ["SNAKE", "TIDE", "SALE", "NET", "SENT"]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">["SNAKE", "TIDE", "SALE", "NET", "SENT"]
+                </p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Word Boggle</h4>
+              <h5>Intuition:</h5>
+              <p>The approach leverages Depth-First Search (DFS) to explore all possible sequences of adjacent letters in the board and check if they form words present in the given dictionary. Starting from each cell, DFS attempts to form words by traversing in 8 possible directions while ensuring that a cell is not revisited within the same search path. By marking visited cells and backtracking when necessary, the algorithm efficiently explores all valid words.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize a result set to store valid words found in the board.</li>
+                <li>Iterate through each word in the dictionary:</li>
+                <ul>
+                    <li>For each word, iterate over every cell (i, j) in the board.</li>
+                    <li>If board[i][j] matches the first letter of the word, initiate a DFS search.</li>
+                </ul>
+                <li>Define a recursive dfs function that:</li>
+                <ul>
+                    <li>Checks if the current cell is out of bounds or already visited.</li>
+                    <li>If the current character does not match the corresponding letter in the word, return `false`.</li>
+                    <li>If the last character is reached successfully, return true (word found).</li>
+                    <li>Mark the cell as visited and explore all 8 possible directions recursively.</li>
+                    <li>Backtrack by unmarking the cell before returning.</li>
+                </ul>
+                <li>Store found words in the result set and print them.</li>
+              </ul>                                              
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>     
+<span class="keyword">import </span>java.util.HashSet;
+<span class="keyword">import </span>java.util.Set;
+
+<span class="keyword">public class </span>WordBoggle1 &lbrace;
+
+    <span class="keyword">private static <span class="keyword">boolean</span> </span>dfs(<span class="keyword">char</span>[][] board, <span class="keyword">boolean</span>[][] visited, String s, <span class="keyword">int </span>i, <span class="keyword">int </span>j, <span class="keyword">int </span>rows, <span class="keyword">int </span>cols, <span class="keyword">int </span>idx) &lbrace;
+        <span class="keyword">if </span>(i &lt; 0 || i &gt;= rows || j &lt; 0 || j &gt;= cols || visited[i][j] || board[i][j] != s.<span class="keyword">char</span>At(idx)) &lbrace;
+            <span class="keyword">return </span><span class="output">false</span>;
+        &rbrace;
+
+        <span class="keyword">if </span>(idx == s.length() - 1) &lbrace;
+            <span class="keyword">return </span><span class="output">true</span>;
+        &rbrace;
+
+        visited[i][j] = <span class="output">true</span>; // Mark as visited
+
+        // All 8 possible movements (right, left, down, up, diagonals)
+        int[] rowMoves = &lbrace;0, 0, 1, -1, 1, -1, 1, -1&rbrace;;
+        int[] colMoves = &lbrace;1, -1, 0, 0, 1, 1, -1, -1&rbrace;;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>d = 0; d &lt; 8; d++) &lbrace;
+            <span class="keyword">if </span>(dfs(board, visited, s, i + rowMoves[d], j + colMoves[d], rows, cols, idx + 1)) &lbrace;
+                visited[i][j] = <span class="output">false</span>; // Unmark before returning
+                <span class="keyword">return </span><span class="output">true</span>;
+            &rbrace;
+        &rbrace;
+
+        visited[i][j] = <span class="output">false</span>; // Unmark <span class="keyword">for </span>backtracking
+        <span class="keyword">return </span><span class="output">false</span>;
+    &rbrace;
+
+    <span class="keyword">private static void </span>wordBoggle(<span class="keyword">char</span>[][] board, String[] dictionary) &lbrace;
+        <span class="keyword">int </span>rows = board.length;
+        <span class="keyword">int </span>cols = board[0].length;
+        Set&lt;String&gt; result = new HashSet&lt;&gt;();
+
+        <span class="keyword">boolean</span>[][] visited = new <span class="keyword">boolean</span>[rows][cols]; // Visited array to track path
+
+        <span class="keyword">for </span>(String s : dictionary) &lbrace;
+            <span class="keyword">char</span> firstChar = s.<span class="keyword">char</span>At(0);
+            <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; rows; i++) &lbrace;
+                <span class="keyword">for </span>(<span class="keyword">int </span>j = 0; j &lt; cols; j++) &lbrace;
+                    <span class="keyword">if </span>(board[i][j] == firstChar && dfs(board, visited, s, i, j, rows, cols, 0)) &lbrace;
+                        result.add(s);
+                    &rbrace;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        StringBuilder sb = new StringBuilder();
+        <span class="keyword">for </span>(String s : result) &lbrace;
+            sb.append(s).append(" ");
+        &rbrace;
+        System<span class="keyword1">.out.</span>println(sb.toString().trim());
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">char</span>[][] boggle = &lbrace;
+            &lbrace;'C', 'A', 'T'&rbrace;,
+            &lbrace;'D', 'O', 'G'&rbrace;,
+            &lbrace;'M', 'O', 'O'&rbrace;
+        &rbrace;;
+
+        String[] dictionary = &lbrace;"CAT", "DOG", "MOOD", "GOAT","ACT"&rbrace;;
+
+        System<span class="keyword1">.out.</span>println("The following words are present in boggle:");
+        wordBoggle(boggle, dictionary);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+The following words are present in boggle:
+MOOD CAT GOAT DOG
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">from </span><span class="keyword1">typing </span><span class="keyword">import </span><span class="keyword1">List </span>, <span class="keyword1">Set</span>
+
+<span class="keyword">def </span>dfs(board: <span class="keyword1">List </span>[<span class="keyword1">List </span>[str]], visited: <span class="keyword1">List </span>[<span class="keyword1">List </span>[bool]], word: str, i: int, j: int, idx: int) -&gt; bool:
+    rows, cols = len(board), len(board[0])
+
+    <span class="keyword">if </span>i &lt; 0 or i &gt;= rows or j &lt; 0 or j &gt;= cols or visited[i][j] or board[i][j] != word[idx]:
+        <span class="keyword">return </span><span class="output">False</span>
+
+    <span class="keyword">if </span>idx == len(word) - 1:
+        <span class="keyword">return </span><span class="output">True</span>
+
+    visited[i][j] = <span class="output">True</span>  
+
+    # 8 possible directions
+    directions = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)]
+    
+    <span class="keyword">for </span>dx, dy in directions:
+        <span class="keyword">if </span>dfs(board, visited, word, i + dx, j + dy, idx + 1):
+            visited[i][j] = <span class="output">False</span>  # Unmark before returning
+            <span class="keyword">return </span><span class="output">True</span>
+
+    # Unmark <span class="keyword">for </span>backtracking
+    visited[i][j] = <span class="output">False</span>
+    <span class="keyword">return </span><span class="output">False</span>
+
+<span class="keyword">def </span>word_boggle(board: <span class="keyword1">List </span>[<span class="keyword1">List </span>[str]], dictionary: <span class="keyword1">List </span>[str]) -&gt; <span class="keyword1">Set</span>[str]:
+    rows, cols = len(board), len(board[0])
+    result = set()
+
+    visited = [[<span class="output">False</span>] * cols <span class="keyword">for </span>_ <span class="variable">in range</span>(rows)] 
+
+    <span class="keyword">for </span>word in dictionary:
+        first_char = word[0]
+        <span class="keyword">for </span>i <span class="variable">in range</span>(rows):
+            <span class="keyword">for </span>j <span class="variable">in range</span>(cols):
+                <span class="keyword">if </span>board[i][j] == first_char and dfs(board, visited, word, i, j, 0):
+                    result.add(word)
+
+    <span class="keyword">return </span>result
+
+boggle = [
+    ['C', 'A', 'T'],
+    ['D', 'O', 'G'],
+    ['M', 'O', 'O']
+]
+
+dictionary = ["CAT", "DOG", "MOOD", "GOAT", "ACT"]
+
+<span class="output">print</span>("The following words are present in boggle:")
+<span class="output">print</span>(" ".join(word_boggle(boggle, dictionary)))
+
+
+<span class="output">Output: </span>
+The following words are present in boggle:
+MOOD CAT GOAT DOG
+
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Let M × N be the board size and L be the longest word length.</li>
+                    <li>DFS has a branching factor of 8 (since each cell has 8 possible movements).</li>
+                    <li>In the worst case, DFS explores up to O(8^L) paths for each word.</li>
+                    <li>If there are D words in the dictionary, and each word starts DFS from all board positions, then:</li>
+                    <li>The Overall Time Complexity is: <b>O(D*M*N*8^L)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>The recursive DFS stack can go up to depth O(L) (longest word length).</li>
+                    <li>The visited array uses O(M × N) space.</li>
+                    <li>The result set stores at most O(D) words.</li>
+                    <li>The Overall Space Complexity is: <b>O(M*N+L)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+  
+        </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>     
+                <span class="keyword">import </span>java.util.HashSet;
+                <span class="keyword">import </span>java.util.Set;
+                
+                <span class="keyword">public class </span>WordBoggle1 &lbrace;
+                
+                    <span class="keyword">private static <span class="keyword">boolean</span> </span>dfs(<span class="keyword">char</span>[][] board, <span class="keyword">boolean</span>[][] visited, String s, <span class="keyword">int </span>i, <span class="keyword">int </span>j, <span class="keyword">int </span>rows, <span class="keyword">int </span>cols, <span class="keyword">int </span>idx) &lbrace;
+                        <span class="keyword">if </span>(i &lt; 0 || i &gt;= rows || j &lt; 0 || j &gt;= cols || visited[i][j] || board[i][j] != s.<span class="keyword">char</span>At(idx)) &lbrace;
+                            <span class="keyword">return </span><span class="output">false</span>;
+                        &rbrace;
+                
+                        <span class="keyword">if </span>(idx == s.length() - 1) &lbrace;
+                            <span class="keyword">return </span><span class="output">true</span>;
+                        &rbrace;
+                
+                        visited[i][j] = <span class="output">true</span>; // Mark as visited
+                
+                        // All 8 possible movements (right, left, down, up, diagonals)
+                        int[] rowMoves = &lbrace;0, 0, 1, -1, 1, -1, 1, -1&rbrace;;
+                        int[] colMoves = &lbrace;1, -1, 0, 0, 1, 1, -1, -1&rbrace;;
+                
+                        <span class="keyword">for </span>(<span class="keyword">int </span>d = 0; d &lt; 8; d++) &lbrace;
+                            <span class="keyword">if </span>(dfs(board, visited, s, i + rowMoves[d], j + colMoves[d], rows, cols, idx + 1)) &lbrace;
+                                visited[i][j] = <span class="output">false</span>; // Unmark before returning
+                                <span class="keyword">return </span><span class="output">true</span>;
+                            &rbrace;
+                        &rbrace;
+                
+                        visited[i][j] = <span class="output">false</span>; // Unmark <span class="keyword">for </span>backtracking
+                        <span class="keyword">return </span><span class="output">false</span>;
+                    &rbrace;
+                
+                    <span class="keyword">private static void </span>wordBoggle(<span class="keyword">char</span>[][] board, String[] dictionary) &lbrace;
+                        <span class="keyword">int </span>rows = board.length;
+                        <span class="keyword">int </span>cols = board[0].length;
+                        Set&lt;String&gt; result = new HashSet&lt;&gt;();
+                
+                        <span class="keyword">boolean</span>[][] visited = new <span class="keyword">boolean</span>[rows][cols]; // Visited array to track path
+                
+                        <span class="keyword">for </span>(String s : dictionary) &lbrace;
+                            <span class="keyword">char</span> firstChar = s.<span class="keyword">char</span>At(0);
+                            <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; rows; i++) &lbrace;
+                                <span class="keyword">for </span>(<span class="keyword">int </span>j = 0; j &lt; cols; j++) &lbrace;
+                                    <span class="keyword">if </span>(board[i][j] == firstChar && dfs(board, visited, s, i, j, rows, cols, 0)) &lbrace;
+                                        result.add(s);
+                                    &rbrace;
+                                &rbrace;
+                            &rbrace;
+                        &rbrace;
+                
+                        StringBuilder sb = new StringBuilder();
+                        <span class="keyword">for </span>(String s : result) &lbrace;
+                            sb.append(s).append(" ");
+                        &rbrace;
+                        System<span class="keyword1">.out.</span>println(sb.toString().trim());
+                    &rbrace;
+                
+                    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                        <span class="keyword">char</span>[][] boggle = &lbrace;
+                            &lbrace;'C', 'A', 'T'&rbrace;,
+                            &lbrace;'D', 'O', 'G'&rbrace;,
+                            &lbrace;'M', 'O', 'O'&rbrace;
+                        &rbrace;;
+                
+                        String[] dictionary = &lbrace;"CAT", "DOG", "MOOD", "GOAT","ACT"&rbrace;;
+                
+                        System<span class="keyword1">.out.</span>println("The following words are present in boggle:");
+                        wordBoggle(boggle, dictionary);
+                    &rbrace;
+                &rbrace;
+                
+                
+                <span class="output">Output: </span>
+                The following words are present in boggle:
+                MOOD CAT GOAT DOG
+            </code>
+       </pre>
+      </div>
+    </div>
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
+
+
+
