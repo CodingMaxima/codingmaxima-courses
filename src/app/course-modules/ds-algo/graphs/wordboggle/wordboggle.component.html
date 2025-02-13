@@ -1,1 +1,532 @@
-<p>wordboggle works!</p>
+<div class="card card-body">
+    <h3 class="global-component-heading">Word Boggle II</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Word Boggle II</h1>
+          <div>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">Mircosoft</span>
+                <span class="company-tag">Facebook</span>
+                <span class="company-tag">Directi</span>
+                <span class="company-tag">Google</span>
+                <span class="company-tag">Yahoo</span>
+                <span class="company-tag">Nvidia</span>
+                <span class="company-tag">MakeMyTrip</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given a Boggle board (2D character grid) and a dictionary of words, find all words present in the grid using adjacent letters (horizontally, vertically, or diagonally). Each letter can be used only once per word. Optimize the search using the Trie data structure for efficient prefix lookup and Backtracking for word exploration.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li><strong>1 ≤ R, C ≤ 10:</strong> The board dimensions are limited to a maximum of 10x10.</li>
+                <li><strong>1 ≤ N ≤ 1000:</strong> The dictionary can contain up to 1000 words.</li>
+                <li><strong>1 ≤ L ≤ 10:</strong> The length of each word does not exceed 10 characters.</li>
+                <li><strong>Characters:</strong> Each boggle cell contains an uppercase letter ('A'-'Z').</li>
+                <li><strong>Cell Reuse:</strong> The same cell cannot be used more than once in a single word formation.</li>
+                <li><strong>Word Validity:</strong> A word is valid only if it exists in the given dictionary.</li>
+            </ul>                       
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>
+                board = [['C', 'A', 'T'],<br>
+                ['D', 'O', 'G'],<br>
+                ['M', 'O', 'O']]<br>
+                dictionary = ["CAT", "DOG", "MOOD", "ACT"]<br>
+                <strong>Output: </strong>["CAT", "DOG", "MOOD"]<br>
+                <strong>Explanation : </strong>- "CAT" is found starting from (0,0).<br>
+                - "DOG" is found from (1,0).<br>
+                - "MOOD" is found from (2,1).<br>
+                - "ACT" is formed diagonally from (0,1).
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>board = [['A', 'B', 'C', 'E'],<br>
+                ['S', 'F', 'C', 'S'],<br>
+                ['A', 'D', 'E', 'E']]<br>
+                dictionary = ["ABCCED", "SEE", "ASF"]<br>
+                <strong>Output: </strong>["ABCCED", "SEE", "ASF"]<br>
+                <strong>Output Explanation : </strong>"ABCCED" follows a path from A → B → C → C → E → D, "SEE" is formed using S → E → E, and "ASF" is found using A → S → F.
+
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text">Board :<br>
+                    board = [['T', 'H', 'I', 'S'],<br>
+         ['W', 'A', 'T', 'S'],<br>
+         ['O', 'A', 'H', 'G'],<br>
+         ['F', 'G', 'D', 'T']]<br>
+         dictionary = ["THIS", "WHAT", "GOD", "FAT"]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">["THIS", "WHAT", "FAT"]</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text">Board :<br>
+                    board = [['S', 'N', 'A', 'K'], <br> 
+         ['E', 'T', 'A', 'E'],  <br>
+         ['I', 'D', 'E', 'L'],  <br>
+         ['S', 'S', 'E', 'N']]<br>
+         dictionary = ["SNAKE", "TIDE", "SALE", "NET", "SENT"]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">["SNAKE", "TIDE", "SALE", "NET", "SENT"]
+                </p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Word Boggle</h4>
+              <h5>Intuition:</h5>
+              <p>By inserting dictionary words into a Trie, the search is optimized as it avoids unnecessary computations when a prefix is not found. The backtracking technique explores all 8 possible directions to form words while marking visited cells to prevent repetition. Additionally, the leaf flag in Trie prevents duplicate printing of words.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li><strong>Step 1:</strong> Insert all dictionary words into a Trie.</li>
+                <li><strong>Step 2:</strong> Initialize a boolean `visited[][]` to track visited cells.</li>
+                <li><strong>Step 3:</strong> Iterate through all cells in the Boggle board.</li>
+                <li><strong>Step 4:</strong> If a character matches the Trie root’s child, start backtracking.</li>
+                <li><strong>Step 5:</strong> In backtracking:
+                    <ul>
+                        <li>Mark the current cell as visited.</li>
+                        <li>Check if the Trie node represents a complete word, print it and mark as found.</li>
+                        <li>Explore all 8 possible directions recursively for the next character.</li>
+                        <li>Backtrack by marking the current cell as unvisited.</li>
+                    </ul>
+                </li>
+                <li><strong>Step 6:</strong> Continue searching until all possibilities are explored.</li>
+            </ul>
+                                                         
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">public class </span>WordBoggle2 &lbrace;
+<span class="keyword">static final <span class="keyword">int </span></span>SIZE = 26;
+<span class="keyword">static <span class="keyword">int </span></span>rows, cols;
+
+<span class="keyword">static class </span>TrieNode &lbrace;
+    TrieNode[] childs = new TrieNode[SIZE];
+    boolean leaf;
+
+    public TrieNode() &lbrace;
+        leaf = false;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; SIZE; i++)
+            childs[i] = null;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public static void </span>insertIntoTrie(TrieNode root, String word) &lbrace;
+    TrieNode pChild = root;
+    <span class="keyword">for </span>(char ch : word.toCharArray()) &lbrace;
+        <span class="keyword">int </span>index = ch - 'A';
+        <span class="keyword">if </span>(pChild.childs[index] == null) &lbrace;
+            pChild.childs[index] = new TrieNode();
+        &rbrace;
+        pChild = pChild.childs[index];
+    &rbrace;
+    pChild.leaf = true;
+&rbrace;
+
+<span class="keyword">public static boolean </span>isSafe(<span class="keyword">int </span>i, <span class="keyword">int </span>j, boolean[][] visited) &lbrace;
+    <span class="keyword">return </span>i &gt;= 0 && i &lt; rows && j &gt;= 0 && j &lt; cols && !visited[i][j];
+&rbrace;
+
+<span class="keyword">public static void </span>searchWord(TrieNode root, char[][] boggle, <span class="keyword">int </span>i, <span class="keyword">int </span>j, boolean[][] visited, String str) &lbrace;
+    <span class="keyword">if </span>(root.leaf) &lbrace;
+        System<span class="keyword1">.out.</span>println(str);
+        root.leaf = false;  // Prevent duplicate prints
+    &rbrace;
+
+    visited[i][j] = true;
+
+    int[] rowDir = &lbrace;-1, -1, -1, 0, 1, 1, 1, 0&rbrace;;
+    int[] colDir = &lbrace;-1, 0, 1, 1, 1, 0, -1, -1&rbrace;;
+
+    <span class="keyword">for </span>(<span class="keyword">int </span>k = 0; k &lt; SIZE; k++) &lbrace;
+        <span class="keyword">if </span>(root.childs[k] != null) &lbrace;
+            char ch = (char) (k + 'A');
+
+            <span class="keyword">for </span>(<span class="keyword">int </span>d = 0; d &lt; 8; d++) &lbrace;
+                <span class="keyword">int </span>newRow = i + rowDir[d];
+                <span class="keyword">int </span>newCol = j + colDir[d];
+
+                <span class="keyword">if </span>(isSafe(newRow, newCol, visited) && boggle[newRow][newCol] == ch) &lbrace;
+                    searchWord(root.childs[k], boggle, newRow, newCol, visited, str + ch);
+                &rbrace;
+            &rbrace;
+        &rbrace;
+    &rbrace;
+
+    visited[i][j] = false;
+&rbrace;
+
+<span class="keyword">public static void </span>findWords(char[][] boggle, TrieNode root) &lbrace;
+    rows = boggle.length;
+    cols = boggle[0].length;
+    boolean[][] visited = new boolean[rows][cols];
+
+    <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; rows; i++) &lbrace;
+        <span class="keyword">for </span>(<span class="keyword">int </span>j = 0; j &lt; cols; j++) &lbrace;
+            <span class="keyword">int </span>index = boggle[i][j] - 'A';
+            <span class="keyword">if </span>(root.childs[index] != null) &lbrace;
+                searchWord(root.childs[index], boggle, i, j, visited, "" + boggle[i][j]);
+            &rbrace;
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public static void </span>main(String[] args) &lbrace;
+    char[][] boggle = &lbrace;
+            &lbrace;'C', 'A', 'T'&rbrace;,
+            &lbrace;'D', 'O', 'G'&rbrace;,
+            &lbrace;'M', 'O', 'O'&rbrace;
+    &rbrace;;
+
+    TrieNode root = new TrieNode();
+    String[] dictionary = &lbrace;"CAT", "DOG", "MOOD", "GOAT", "ACT"&rbrace;;
+
+    <span class="keyword">for </span>(String word : dictionary) &lbrace;
+        insertIntoTrie(root, word);
+    &rbrace;
+
+    findWords(boggle, root);
+&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+CAT
+DOG
+GOAT
+MOOD
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>TrieNode:
+    <span class="keyword">def </span>__init__(self):
+        self.childs = [None] * 26
+        self.leaf = <span class="output">False</span>
+
+<span class="keyword">def </span>insert_into_trie(root, word):
+    p_child = root
+    <span class="keyword">for </span>ch <span class="variable">in </span>word:
+        index = ord(ch) - ord('A')
+        <span class="keyword">if </span>not p_child.childs[index]:
+            p_child.childs[index] = TrieNode()
+        p_child = p_child.childs[index]
+    p_child.leaf = <span class="output">True</span>
+
+<span class="keyword">def </span>is_safe(i, j, visited):
+    <span class="variable">return </span>0 &lt;= i &lt; rows and 0 &lt;= j &lt; cols and not visited[i][j]
+
+<span class="keyword">def </span>search_word(root, boggle, i, j, visited, word):
+    <span class="keyword">if </span>root.leaf:
+        print(word)
+        root.leaf = <span class="output">False</span>  
+
+    visited[i][j] = <span class="output">True</span>
+    row_dir = [-1, -1, -1, 0, 1, 1, 1, 0]
+    col_dir = [-1, 0, 1, 1, 1, 0, -1, -1]
+
+    <span class="keyword">for </span>k <span class="variable"><span class="variable">in </span>range</span>(26):
+        <span class="keyword">if </span>root.childs[k]:
+            ch = chr(k + ord('A'))
+            <span class="keyword">for </span>d <span class="variable"><span class="variable">in </span>range</span>(8):
+                new_row, new_col = i + row_dir[d], j + col_dir[d]
+                <span class="keyword">if </span>is_safe(new_row, new_col, visited) and boggle[new_row][new_col] == ch:
+                    search_word(root.childs[k], boggle, new_row, new_col, visited, word + ch)
+
+    visited[i][j] = <span class="output">False</span>
+
+<span class="keyword">def </span>find_words(boggle, root):
+    global rows, cols
+    rows, cols = len(boggle), len(boggle[0])
+    visited = [[<span class="output">False</span>] * cols <span class="keyword">for </span>_ <span class="variable"><span class="variable">in </span>range</span>(rows)]
+
+    <span class="keyword">for </span>i <span class="variable"><span class="variable">in </span>range</span>(rows):
+        <span class="keyword">for </span>j <span class="variable"><span class="variable">in </span>range</span>(cols):
+            index = ord(boggle[i][j]) - ord('A')
+            <span class="keyword">if </span>root.childs[index]:
+                search_word(root.childs[index], boggle, i, j, visited, boggle[i][j])
+
+boggle = [['C', 'A', 'T'],
+          ['D', 'O', 'G'],
+          ['M', 'O', 'O']]
+
+dictionary = ["CAT", "DOG", "MOOD", "GOAT", "ACT"]
+
+root = TrieNode()
+<span class="keyword">for </span>word <span class="variable">in </span>dictionary:
+    insert_into_trie(root, word)
+
+find_words(boggle, root)
+
+
+<span class="output">Output: </span>
+CAT
+DOG
+GOAT
+MOOD
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Trie construction takes O(N.L) , where N is the number of words and L is the average length of words.</li>
+                    <li>Boggle Traversal takes O(M.N) , where M and N are grid dimensions.</li>
+                    <li>In the worst case, BackTracking explores up to O(8^L) paths for each word.</li>
+                    <li>The Overall Time Complexity is: <b>O(NL + MN . 8^L)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Only Trie Storage and visited matrix</li>
+                    <li>The Overall Space Complexity is: <b>O(MN + NL)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+  
+        </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+                <span class="keyword">public class </span>WordBoggle2 &lbrace;
+                <span class="keyword">static final <span class="keyword">int </span></span>SIZE = 26;
+                <span class="keyword">static <span class="keyword">int </span></span>rows, cols;
+                
+                <span class="keyword">static class </span>TrieNode &lbrace;
+                    TrieNode[] childs = new TrieNode[SIZE];
+                    boolean leaf;
+                
+                    public TrieNode() &lbrace;
+                        leaf = false;
+                        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; SIZE; i++)
+                            childs[i] = null;
+                    &rbrace;
+                &rbrace;
+                
+                <span class="keyword">public static void </span>insertIntoTrie(TrieNode root, String word) &lbrace;
+                    TrieNode pChild = root;
+                    <span class="keyword">for </span>(char ch : word.toCharArray()) &lbrace;
+                        <span class="keyword">int </span>index = ch - 'A';
+                        <span class="keyword">if </span>(pChild.childs[index] == null) &lbrace;
+                            pChild.childs[index] = new TrieNode();
+                        &rbrace;
+                        pChild = pChild.childs[index];
+                    &rbrace;
+                    pChild.leaf = true;
+                &rbrace;
+                
+                <span class="keyword">public static boolean </span>isSafe(<span class="keyword">int </span>i, <span class="keyword">int </span>j, boolean[][] visited) &lbrace;
+                    <span class="keyword">return </span>i &gt;= 0 && i &lt; rows && j &gt;= 0 && j &lt; cols && !visited[i][j];
+                &rbrace;
+                
+                <span class="keyword">public static void </span>searchWord(TrieNode root, char[][] boggle, <span class="keyword">int </span>i, <span class="keyword">int </span>j, boolean[][] visited, String str) &lbrace;
+                    <span class="keyword">if </span>(root.leaf) &lbrace;
+                        System<span class="keyword1">.out.</span>println(str);
+                        root.leaf = false;  // Prevent duplicate prints
+                    &rbrace;
+                
+                    visited[i][j] = true;
+                
+                    int[] rowDir = &lbrace;-1, -1, -1, 0, 1, 1, 1, 0&rbrace;;
+                    int[] colDir = &lbrace;-1, 0, 1, 1, 1, 0, -1, -1&rbrace;;
+                
+                    <span class="keyword">for </span>(<span class="keyword">int </span>k = 0; k &lt; SIZE; k++) &lbrace;
+                        <span class="keyword">if </span>(root.childs[k] != null) &lbrace;
+                            char ch = (char) (k + 'A');
+                
+                            <span class="keyword">for </span>(<span class="keyword">int </span>d = 0; d &lt; 8; d++) &lbrace;
+                                <span class="keyword">int </span>newRow = i + rowDir[d];
+                                <span class="keyword">int </span>newCol = j + colDir[d];
+                
+                                <span class="keyword">if </span>(isSafe(newRow, newCol, visited) && boggle[newRow][newCol] == ch) &lbrace;
+                                    searchWord(root.childs[k], boggle, newRow, newCol, visited, str + ch);
+                                &rbrace;
+                            &rbrace;
+                        &rbrace;
+                    &rbrace;
+                
+                    visited[i][j] = false;
+                &rbrace;
+                
+                <span class="keyword">public static void </span>findWords(char[][] boggle, TrieNode root) &lbrace;
+                    rows = boggle.length;
+                    cols = boggle[0].length;
+                    boolean[][] visited = new boolean[rows][cols];
+                
+                    <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt; rows; i++) &lbrace;
+                        <span class="keyword">for </span>(<span class="keyword">int </span>j = 0; j &lt; cols; j++) &lbrace;
+                            <span class="keyword">int </span>index = boggle[i][j] - 'A';
+                            <span class="keyword">if </span>(root.childs[index] != null) &lbrace;
+                                searchWord(root.childs[index], boggle, i, j, visited, "" + boggle[i][j]);
+                            &rbrace;
+                        &rbrace;
+                    &rbrace;
+                &rbrace;
+                
+                <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                    char[][] boggle = &lbrace;
+                            &lbrace;'C', 'A', 'T'&rbrace;,
+                            &lbrace;'D', 'O', 'G'&rbrace;,
+                            &lbrace;'M', 'O', 'O'&rbrace;
+                    &rbrace;;
+                
+                    TrieNode root = new TrieNode();
+                    String[] dictionary = &lbrace;"CAT", "DOG", "MOOD", "GOAT", "ACT"&rbrace;;
+                
+                    <span class="keyword">for </span>(String word : dictionary) &lbrace;
+                        insertIntoTrie(root, word);
+                    &rbrace;
+                
+                    findWords(boggle, root);
+                &rbrace;
+                &rbrace;
+                
+                
+                <span class="output">Output: </span>
+                CAT
+                DOG
+                GOAT
+                MOOD
+            </code>
+       </pre>
+      </div>
+    </div>
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
+
+
+
+
