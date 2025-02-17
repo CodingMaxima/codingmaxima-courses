@@ -1,131 +1,901 @@
 <div class="card card-body">
     <h3 class="global-component-heading">Delete Node From BST</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
-    </div>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
 
-    <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Delete Node From BST</h1>
-                        <div>
-                            <span class="company-tag">Bloomberg</span>
-                            <span class="company-tag">Goldman Sachs</span>
-                            <span class="company-tag">Cisco</span>
-                            <span class="company-tag">Facebook</span>
-                            <span class="company-tag">VMware</span>
-                            <span class="company-tag">IBM</span>
-                            <span class="company-tag">Square</span>
-                            <span class="company-tag">Adobe</span>
-                        </div>
-                        <br>
-                        <p>You are given a binary search tree (BST) and a value to be deleted from the tree a key. The goal is
-                            to remove the node containing the specified value from the tree and return the root of the
-                            modified BST.
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 5
-                                / \
-                               3   7
-                            </pre>
-                            <p>
-                                root = [5,3,7], key = 3<br>
-                                <strong>Output : </strong>[5, 7]<br>
-                                <strong>Explanation : </strong>We want to delete the node with value 3. Since 3 is a leaf node, we can simply remove it</p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                5
-                               / \
-                              3   6
-                             / \   \
-                            2   4   7
-                            </pre>
-                            <p>
-                                root = [5,3,6,2,4,null,7], key = 3<br>
-                                <strong>Output : </strong>[5,4,6,2,null,null,7]<br>
-                                <strong>Explanation : </strong>We want to delete the node with value 3. Node 3 has two children. We replace it with its in-order successor, which is 4.</p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The number of nodes in a tree can range from 0 to 10^4</li>
-                            <li>Each node can have value ranging from -10^5 <= Node.val <= 10^5</li>
-                            <li>The value of key can range from -10^5 <= key <= 10^5</li>
-                            <li>Should aim for the time complexity O(Height of BST) and space complexity O(Height of BST)</li>
-                        </ul>
+  <div *ngIf="elementId=='one'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Delete Node From BST</h1>
+        <div>
+            <span class="company-tag">Bloomberg</span>
+            <span class="company-tag">Goldman Sachs</span>
+            <span class="company-tag">Cisco</span>
+            <span class="company-tag">Facebook</span>
+            <span class="company-tag">VMware</span>
+            <span class="company-tag">IBM</span>
+            <span class="company-tag">Square</span>
+            <span class="company-tag">Adobe</span>
+        </div>
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given a Binary Search Tree (BST) and a target node value, implement an algorithm to delete the node while maintaining BST properties. If the node has two children, replace it with its InOrder Successor or Predecessor and adjust the tree accordingly.</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The BST should not contain duplicate values.</li>
+            <li>Deletion should maintain the properties of a BST.</li>
+            <li>0 ≤ Number of nodes ≤ 10^5</li>
+            <li>Node values are distinct and within the range -10^9 to 10^9.</li>
+            <li>Should aim for the time complexity O(Height of BST) and space complexity O(Height of BST)</li>
+        </ul>                                         
+        </section><!--constraints section-->
 
-                    </div>
-                </div>
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <pre>
+                5
+               / \
+              3   7
+           </pre>
+            <p><strong>Input : </strong>root = [5,3,7], key = 3<br>
+              <strong>Output: </strong>[5, 7]<br>
+              <strong>Explanation : </strong>We want to delete the node with value 3. Since 3 is a leaf node, we can simply remove it
+          </div>
 
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text"> Array element :<br>
-                                root = [5, 3, 7], key = 5
-                            </p>
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <pre>
+                5
+               / \
+              3   6
+             / \   \
+            2   4   7
+            </pre>
+            <p><strong>Input : </strong>root = [5,3,6,2,4,null,7], key = 3<br>
+              <strong>Output: </strong>[5,4,6,2,null,null,7]<br>
+              <strong>Output Explanation : </strong>We want to delete the node with value 3. Node 3 has two children. We replace it with its in-order successor, which is 4.
+          </div>
+        </section><!--examples-->
 
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">[7, 3]</p>
-                        </div>
-                    </div>
+        <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center"><b>Example - 3</b></div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                    <p class="card-text"> Array element :<br>
+                        root = [5, 3, 7], key = 5
+                    </p>
 
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text"> Array element :<br>
-                                root = [5, 3, 7], key = 8
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">[5, 3, 7]</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                    <div class="card-header text-center"><b>Example - 3</b></div>
-                    <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
-                    </div>
-                  </div> -->
+                    <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                    <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                    <p class="card-text">[7, 3]</p>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
+
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center "><b>Example - 4</b></div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                    <p class="card-text"> Array element :<br>
+                        root = [5, 3, 7], key = 8
+                    </p>
+
+                    <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                    <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                    <p class="card-text">[5, 3, 7]</p>
+                </div>
+            </div>
+        </div>
+      </div>
     </div>
-    <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Delete Node From BST(Using Recursion - InOrderSuccessor)</h4>
+          <h5>Intuition:</h5>
+          <p>When deleting a node with two children, replace it with the smallest node in its right subtree (InOrder Successor). Then, delete that successor from the right subtree. This ensures the BST properties are maintained.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+        <ul>
+            <li>If the tree is empty, return null.</li>
+            <li>Recursively search for the node to delete.</li>
+            <li>If the node has only one child, return the non-null child.</li>
+            <li>If the node has two children:
+                <ul>
+                    <li>Find the InOrder Successor (leftmost node in the right subtree).</li>
+                    <li>Replace the node’s value with the successor’s value.</li>
+                    <li>Recursively delete the successor.</li>
+                </ul>
+            </li>
+            <li>Return the updated tree.</li>
+        </ul>
+                         
+                                                    
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class </span><span class="keyword1">Node </span>
+&lbrace;
+	<span class="keyword">int </span>data;
+	<span class="keyword1">Node </span>left,right;
+	
+	<span class="keyword">public </span>Node(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.left=this.right=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>DeletionUsingInOrderSuccessor 
+&lbrace;
+	<span class="keyword"><span class="keyword">private static </span>void </span>inOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == null) <span class="keyword">return</span>;
+		inOrder(root.left);
+		System<span class="keyword1">.out.</span>print(root.data+" ");
+		inOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword"><span class="keyword">private static </span><span class="keyword1">Node </span></span>deleteNodeRecursive(<span class="keyword1">Node </span>root,<span class="keyword">int </span>value)
+	&lbrace;
+		<span class="keyword">if</span>(root == null) <span class="keyword">return</span> null;
+		
+		<span class="keyword">if</span>(root.data &gt; value) &lbrace;
+			root.left = deleteNodeRecursive(root.left,value);
+		&rbrace; 
+		<span class="keyword"><span class="keyword">else</span> </span><span class="keyword">if</span>(root.data &lt; value) &lbrace;
+			root.right = deleteNodeRecursive(root.right, value);
+		&rbrace;
+		<span class="keyword">else</span>
+		&lbrace;
+			//<span class="keyword1">Node </span>with only one child or no child
+			
+			<span class="keyword">if</span>(root.left == null) <span class="keyword">return</span> root.right;
+			<span class="keyword"><span class="keyword">else</span> </span><span class="keyword">if</span>(root.right == null) <span class="keyword">return</span> root.left;
+			
+			//<span class="keyword1">Node </span>with Both Childs -&gt; find InOrder Successor
+			root.data = findInOrderSuccessor(root.right);
+			
+			//Delete the Inorder successor
+			root.right = deleteNodeRecursive(root.right, root.data);
+		&rbrace;
+		
+		<span class="keyword">return</span> root;
+	&rbrace;
+	
+	<span class="keyword">private static </span><span class="keyword">int </span>findInOrderSuccessor(<span class="keyword1">Node </span>node)
+	&lbrace;
+		<span class="keyword">int </span>val = node.data;
+		<span class="keyword">while</span>(node.left != null)
+		&lbrace;
+			val = node.left.data;
+			node = node.left;
+		&rbrace;
+		
+		<span class="keyword">return</span> val;
+	&rbrace;
+	
+	<span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args)
+	&lbrace;
+		<span class="keyword1">Node </span>root = new Node(50);
+		root.left = new Node(30);
+		root.right = new Node(70);
+		root.left.left = new Node(20);
+		root.left.right = new Node(40);
+		root.right.left = new Node(60);
+		root.right.right = new Node(80);
+		
+		System<span class="keyword1">.out.</span>println("InOrder Traversal Before Deletion: ");
+		inOrder(root);
+		
+		<span class="keyword">int </span>value = 50;
+		<span class="keyword1">Node </span>newRoot = deleteNodeRecursive(root,value); 
+		System<span class="keyword1">.out.</span>println("\nInOrder Traversal After Deletion: ");
+		inOrder(newRoot);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal Before Deletion: 
+20 30 40 50 60 70 80 
+InOrder Traversal After Deletion: 
+20 30 40 60 70 80 
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">class </span><span class="keyword1">Node</span>:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>in_order(root):
+    <span class="keyword">if </span>root:
+        in_order(root.left)
+        <span class="variable">print</span>(root.data, end=" ")
+        in_order(root.right)
+
+<span class="keyword">def </span>find_inorder_successor(node):
+    <span class="keyword">while </span>node.left:
+        node = node.left
+    <span class="variable">return </span>node.data
+
+<span class="keyword">def </span>delete_node_recursive(root, value):
+    <span class="keyword">if </span><span class="keyword">not </span>root:
+        <span class="variable">return </span>None
+    
+    <span class="keyword">if </span>value &lt; root.data:
+        root.left = delete_node_recursive(root.left, value)
+    <span class="keyword">el<span class="keyword">if </span></span>value &gt; root.data:
+        root.right = delete_node_recursive(root.right, value)
+    <span class="keyword">else</span>:
+        <span class="keyword">if </span><span class="keyword">not </span>root.left:
+            <span class="variable">return </span>root.right
+        <span class="keyword">el<span class="keyword">if </span></span><span class="keyword">not </span>root.right:
+            <span class="variable">return </span>root.left
+        
+        root.data = find_inorder_successor(root.right)
+        root.right = delete_node_recursive(root.right, root.data)
+    
+    <span class="variable">return </span>root
+
+root = <span class="keyword1">Node</span>(50)
+root.left = <span class="keyword1">Node</span>(30)
+root.right = <span class="keyword1">Node</span>(70)
+root.left.left = <span class="keyword1">Node</span>(20)
+root.left.right = <span class="keyword1">Node</span>(40)
+root.right.left = <span class="keyword1">Node</span>(60)
+root.right.right = <span class="keyword1">Node</span>(80)
+
+<span class="variable">print</span>("InOrder Before Deletion:")
+in_order(root)
+
+root = delete_node_recursive(root, 50)
+<span class="variable">print</span>("\nInOrder After Deletion:")
+in_order(root)
+
+
+<span class="output">Output: </span>
+InOrder Traversal Before Deletion: 
+20 30 40 50 60 70 80 
+InOrder Traversal After Deletion: 
+20 30 40 60 70 80 
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Let h be the height of the BST</li>
+                <li>The Overall Time Complexity is: <b>O(h)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Recursion Stack Space is used</li>
+                <li>The Overall Space Complexity is: <b>O(h)</b>.</li>
+            </ul>
         </div>
     </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Insert Node From BST(Using Recursion - InOrder Predecessor)</h4>
+        <h5>Intuition:</h5>
+        <p>Instead of using the InOrder Successor, replace the node with the largest node in its left subtree (InOrder Predecessor) and then delete the predecessor. This approach is an alternative to maintain BST properties.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+            <li>If the tree is empty, return null.</li>
+            <li>Recursively search for the node to delete.</li>
+            <li>If the node has only one child, return the non-null child.</li>
+            <li>If the node has two children:
+                <ul>
+                    <li>Find the InOrder Predecessor (rightmost node in the left subtree).</li>
+                    <li>Replace the node’s value with the predecessor’s value.</li>
+                    <li>Recursively delete the predecessor.</li>
+                </ul>
+            </li>
+            <li>Return the updated tree.</li>
+        </ul>
+                                                           
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">class </span><span class="keyword1">Node </span>
+&lbrace;
+	<span class="keyword">int </span>data;
+	<span class="keyword1">Node </span>left,right;
+	
+	<span class="keyword">public </span>Node(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.left=this.right=null;
+	&rbrace;
+&rbrace;
+
+
+<span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>DeletionUsingInOrderPredecessor 
+&lbrace;
+	<span class="keyword"><span class="keyword">private static </span>void </span>inOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == null) <span class="keyword">return</span>;
+		inOrder(root.left);
+		System<span class="keyword1">.out.</span>print(root.data+" ");
+		inOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword"><span class="keyword">private static </span><span class="keyword1">Node </span></span>deleteNodeRecursive(<span class="keyword1">Node </span>root,<span class="keyword">int </span>value)
+	&lbrace;
+		<span class="keyword">if</span>(root == null) <span class="keyword">return</span> null;
+		
+		<span class="keyword">if</span>(root.data &gt; value) &lbrace;
+			root.left = deleteNodeRecursive(root.left, value);
+		&rbrace;
+		<span class="keyword"><span class="keyword">else</span> </span><span class="keyword">if</span>(root.data &lt; value) &lbrace;
+			root.right = deleteNodeRecursive(root.right, value);
+		&rbrace;
+		<span class="keyword">else</span>
+		&lbrace;
+			//with only one child or no childs
+			<span class="keyword">if</span>(root.left == null) <span class="keyword">return</span> root.right;
+			<span class="keyword"><span class="keyword">else</span> </span><span class="keyword">if</span>(root.right == null) <span class="keyword">return</span> root.left;
+			
+			//with Both childs -&gt; find InOrder Predecessor
+			root.data = findInOrderPredecessor(root.left);
+			
+			root.left = deleteNodeRecursive(root.left, root.data);
+		&rbrace;
+		
+		<span class="keyword">return</span> root;
+	&rbrace;
+	
+	<span class="keyword">private static </span><span class="keyword">int </span>findInOrderPredecessor(<span class="keyword1">Node </span>node)
+	&lbrace;
+		<span class="keyword">while</span>(node.right != null)
+		&lbrace;
+			node = node.right;
+		&rbrace;
+		
+		<span class="keyword">return</span> node.data;
+	&rbrace;
+	
+	<span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args)
+	&lbrace;
+		<span class="keyword1">Node </span>root = new Node(50);
+		root.left = new Node(30);
+		root.right = new Node(70);
+		root.left.left = new Node(20);
+		root.left.right = new Node(40);
+		root.right.left = new Node(60);
+		root.right.right = new Node(80);
+		
+		System<span class="keyword1">.out.</span>println("InOrder Traversal Before Deletion: ");
+		inOrder(root);
+		
+		<span class="keyword">int </span>value = 50;
+		<span class="keyword1">Node </span>newRoot = deleteNodeRecursive(root,value); 
+		System<span class="keyword1">.out.</span>println("\nInOrder Traversal After Deletion: ");
+		inOrder(newRoot);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal Before Deletion: 
+20 30 40 50 60 70 80 
+InOrder Traversal After Deletion: 
+20 30 40 60 70 80 
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">class </span><span class="keyword1">Node</span>:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>in_order(root):
+    <span class="keyword">if </span>root:
+        in_order(root.left)
+        <span class="variable">print</span>(root.data, end=" ")
+        in_order(root.right)
+
+<span class="keyword">def </span>find_inorder_predecessor(node):
+    <span class="keyword">while </span>node.right:
+        node = node.right
+    <span class="variable">return </span>node.data
+
+<span class="keyword">def </span>delete_node_recursive_predecessor(root, value):
+    <span class="keyword">if </span><span class="keyword">not </span>root:
+        <span class="variable">return </span>None
+    
+    <span class="keyword">if </span>value &lt; root.data:
+        root.left = delete_node_recursive_predecessor(root.left, value)
+    <span class="keyword">el<span class="keyword">if </span></span>value &gt; root.data:
+        root.right = delete_node_recursive_predecessor(root.right, value)
+    <span class="keyword">else</span>:
+        <span class="keyword">if </span><span class="keyword">not </span>root.left:
+            <span class="variable">return </span>root.right
+        <span class="keyword">el<span class="keyword">if </span></span><span class="keyword">not </span>root.right:
+            <span class="variable">return </span>root.left
+        
+        root.data = find_inorder_predecessor(root.left)
+        root.left = delete_node_recursive_predecessor(root.left, root.data)
+    
+    <span class="variable">return </span>root
+
+
+root = <span class="keyword1">Node</span>(50)
+root.left = <span class="keyword1">Node</span>(30)
+root.right = <span class="keyword1">Node</span>(70)
+root.left.left = <span class="keyword1">Node</span>(20)
+root.left.right = <span class="keyword1">Node</span>(40)
+root.right.left = <span class="keyword1">Node</span>(60)
+root.right.right = <span class="keyword1">Node</span>(80)
+
+<span class="variable">print</span>("InOrder Before Deletion:")
+in_order(root)
+
+root = delete_node_recursive(root, 50)
+<span class="variable">print</span>("\nInOrder After Deletion:")
+in_order(root)
+
+
+<span class="output">Output: </span>
+InOrder Traversal Before Deletion: 
+20 30 40 50 60 70 80 
+InOrder Traversal After Deletion: 
+20 30 40 60 70 80 
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Let h be the height of the BST</li>
+              <li>The Overall Time Complexity is: <b>O(h)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>No Extra Space is Used</li>
+              <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+          </ul>
+      </div>
+  </div>
+    </div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Insert Node From BST(Using Iterative - InOrder Successor)</h4>
+          <h5>Intuition:</h5>
+          <p>Instead of recursion, this approach iteratively searches for the node to delete and adjusts references in the parent node. It replaces the node with its InOrder Successor if it has two children or directly connects the parent with the single child (if present).</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize `parent` as null and search for the node iteratively.</li>
+            <li>If the node is found:
+                <ul>
+                    <li>If it has at most one child, connect the parent to the child.</li>
+                    <li>If it has two children:
+                        <ul>
+                            <li>Find the InOrder Successor.</li>
+                            <li>Replace the node’s value with the successor’s value.</li>
+                            <li>Delete the successor.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>Return the updated tree.</li>
+        </ul>
+        
+                                                             
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+  
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class </span><span class="keyword1">Node </span>
+&lbrace;
+	<span class="keyword">int </span>data;
+	<span class="keyword1">Node </span>left,right;
+	
+	<span class="keyword">public </span>Node(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.left=this.right=null;
+	&rbrace;
+&rbrace;
+
+<span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>BSTDeletionIterative 
+&lbrace;
+	<span class="keyword"><span class="keyword">private static </span>void </span>inOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == null) <span class="keyword">return</span>;
+		inOrder(root.left);
+		System<span class="keyword1">.out.</span>print(root.data+" ");
+		inOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword"><span class="keyword">private static </span><span class="keyword1">Node </span></span>deleteNodeIterative(<span class="keyword1">Node </span>root,<span class="keyword">int </span>value)
+	&lbrace;
+		<span class="keyword1">Node </span>parent = null;
+		<span class="keyword1">Node </span>curr = root;
+		
+		<span class="keyword">while</span>(curr != <span class="keyword1">null</span>&& curr.data != value)
+		&lbrace;
+			parent = curr;
+			
+			<span class="keyword">if</span>(curr.data &gt; value) &lbrace;
+				curr = curr.left;
+			&rbrace;<span class="keyword"><span class="keyword">else</span> </span>&lbrace;
+				curr = curr.right;
+			&rbrace;	
+		&rbrace;
+		
+		<span class="keyword">if</span>(curr == null) <span class="keyword">return</span> root; //key not found
+		
+		//<span class="keyword1">Node </span>with one child or no child
+		<span class="keyword">if</span>(curr.left == <span class="keyword1">null</span>|| curr.right == null)
+		&lbrace;
+			<span class="keyword1">Node </span>child = (curr.left != null) ? curr.left : curr.right;
+			
+			<span class="keyword">if</span>(parent == null) <span class="keyword">return</span> child; //deletion of root node
+			
+			<span class="keyword">if</span>(parent.left == curr) parent.left = child;
+			<span class="keyword"><span class="keyword">else</span> </span>parent.right = child;
+		&rbrace;
+		<span class="keyword"><span class="keyword">else</span> </span>//<span class="keyword1">Node </span>with Both childs -&gt; find InOrder Successor
+		&lbrace;
+			<span class="keyword1">Node </span>sucessorParent = curr;
+			<span class="keyword1">Node </span>sucessor = curr.right;
+			
+			<span class="keyword">while</span>(sucessor.left != null) &lbrace;
+				sucessorParent = sucessor;
+				sucessor = sucessor.left;
+			&rbrace;
+			
+			curr.data = sucessor.data;//replace with sucessor data
+			<span class="keyword">if</span>(sucessorParent.left == sucessor) &lbrace;
+				sucessorParent.left = sucessor.right;
+			&rbrace;
+			<span class="keyword">else</span>
+			&lbrace;
+				sucessorParent.right = sucessor.right;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return</span> root;
+	&rbrace;
+	
+	<span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword1">Node </span>root = new Node(50);
+		root.left = new Node(30);
+		root.right = new Node(70);
+		root.left.left = new Node(20);
+		root.left.right = new Node(40);
+		root.right.left = new Node(60);
+		root.right.right = new Node(80);
+		
+		System<span class="keyword1">.out.</span>println("InOrder Traversal Before Deletion: ");
+		inOrder(root);
+		
+		<span class="keyword">int </span>value = 50;
+		<span class="keyword1">Node </span>newRoot = deleteNodeIterative(root,value); 
+		System<span class="keyword1">.out.</span>println("\nInOrder Traversal After Deletion: ");
+		inOrder(newRoot);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal Before Deletion: 
+20 30 40 50 60 70 80 
+InOrder Traversal After Deletion: 
+20 30 40 60 70 80 
+        </code>
+    </pre>
+  </div><!--closing of java-->
+  
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">class </span><span class="keyword1">Node</span>:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>in_order(root):
+    <span class="keyword">if </span>root:
+        in_order(root.left)
+        <span class="variable">print</span>(root.data, end=" ")
+        in_order(root.right)
+
+<span class="keyword">def </span>delete_node_iterative(root, value):
+    parent = None
+    curr = root
+    
+    <span class="keyword">while </span>curr and curr.data != value:
+        parent = curr
+        <span class="keyword">if </span>value &lt; curr.data:
+            curr = curr.left
+        <span class="keyword">else</span>:
+            curr = curr.right
+    
+    <span class="keyword">if </span><span class="keyword">not </span>curr:
+        <span class="variable">return </span>root  # Key not found
+    
+    <span class="keyword">if </span><span class="keyword">not </span>curr.left or <span class="keyword">not </span>curr.right:
+        child = curr.left <span class="keyword">if </span>curr.left <span class="keyword">else</span> curr.right
+        <span class="keyword">if </span><span class="keyword">not </span>parent:
+            <span class="variable">return </span>child  # If deleting root
+        <span class="keyword">if </span>parent.left == curr:
+            parent.left = child
+        <span class="keyword">else</span>:
+            parent.right = child
+    <span class="keyword">else</span>:
+        successor_parent = curr
+        successor = curr.right
+        
+        <span class="keyword">while </span>successor.left:
+            successor_parent = successor
+            successor = successor.left
+        
+        curr.data = successor.data
+        <span class="keyword">if </span>successor_parent.left == successor:
+            successor_parent.left = successor.right
+        <span class="keyword">else</span>:
+            successor_parent.right = successor.right
+    
+    <span class="variable">return </span>root
+
+
+root = <span class="keyword1">Node</span>(50)
+root.left = <span class="keyword1">Node</span>(30)
+root.right = <span class="keyword1">Node</span>(70)
+root.left.left = <span class="keyword1">Node</span>(20)
+root.left.right = <span class="keyword1">Node</span>(40)
+root.right.left = <span class="keyword1">Node</span>(60)
+root.right.right = <span class="keyword1">Node</span>(80)
+
+<span class="variable">print</span>("InOrder Before Deletion:")
+in_order(root)
+
+root = delete_node_recursive(root, 50)
+<span class="variable">print</span>("\nInOrder After Deletion:")
+in_order(root)
+
+
+<span class="output">Output: </span>
+InOrder Traversal Before Deletion: 
+20 30 40 50 60 70 80 
+InOrder Traversal After Deletion: 
+20 30 40 60 70 80 
+         </code>
+      </pre>
+  </div><!--closing of python-->
+  
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Let h be the height of the BST</li>
+                <li>The Overall Time Complexity is: <b>O(h)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No Extra Space is Used</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+      </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach3-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre >
+                <code>
+        <span class="keyword">class </span><span class="keyword1">Node </span>
+        &lbrace;
+            <span class="keyword">int </span>data;
+            <span class="keyword1">Node </span>left,right;
+            
+            <span class="keyword">public </span>Node(<span class="keyword">int </span>data)
+            &lbrace;
+                this.data=data;
+                this.left=this.right=null;
+            &rbrace;
+        &rbrace;
+        
+        <span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>BSTDeletionIterative 
+        &lbrace;
+            <span class="keyword"><span class="keyword">private static </span>void </span>inOrder(<span class="keyword1">Node </span>root)
+            &lbrace;
+                <span class="keyword">if</span>(root == null) <span class="keyword">return</span>;
+                inOrder(root.left);
+                System<span class="keyword1">.out.</span>print(root.data+" ");
+                inOrder(root.right);
+            &rbrace;
+            
+            <span class="keyword"><span class="keyword">private static </span><span class="keyword1">Node </span></span>deleteNodeIterative(<span class="keyword1">Node </span>root,<span class="keyword">int </span>value)
+            &lbrace;
+                <span class="keyword1">Node </span>parent = null;
+                <span class="keyword1">Node </span>curr = root;
+                
+                <span class="keyword">while</span>(curr != <span class="keyword1">null</span>&& curr.data != value)
+                &lbrace;
+                    parent = curr;
+                    
+                    <span class="keyword">if</span>(curr.data &gt; value) &lbrace;
+                        curr = curr.left;
+                    &rbrace;<span class="keyword"><span class="keyword">else</span> </span>&lbrace;
+                        curr = curr.right;
+                    &rbrace;	
+                &rbrace;
+                
+                <span class="keyword">if</span>(curr == null) <span class="keyword">return</span> root; //key not found
+                
+                //<span class="keyword1">Node </span>with one child or no child
+                <span class="keyword">if</span>(curr.left == <span class="keyword1">null</span>|| curr.right == null)
+                &lbrace;
+                    <span class="keyword1">Node </span>child = (curr.left != null) ? curr.left : curr.right;
+                    
+                    <span class="keyword">if</span>(parent == null) <span class="keyword">return</span> child; //deletion of root node
+                    
+                    <span class="keyword">if</span>(parent.left == curr) parent.left = child;
+                    <span class="keyword"><span class="keyword">else</span> </span>parent.right = child;
+                &rbrace;
+                <span class="keyword"><span class="keyword">else</span> </span>//<span class="keyword1">Node </span>with Both childs -&gt; find InOrder Successor
+                &lbrace;
+                    <span class="keyword1">Node </span>sucessorParent = curr;
+                    <span class="keyword1">Node </span>sucessor = curr.right;
+                    
+                    <span class="keyword">while</span>(sucessor.left != null) &lbrace;
+                        sucessorParent = sucessor;
+                        sucessor = sucessor.left;
+                    &rbrace;
+                    
+                    curr.data = sucessor.data;//replace with sucessor data
+                    <span class="keyword">if</span>(sucessorParent.left == sucessor) &lbrace;
+                        sucessorParent.left = sucessor.right;
+                    &rbrace;
+                    <span class="keyword">else</span>
+                    &lbrace;
+                        sucessorParent.right = sucessor.right;
+                    &rbrace;
+                &rbrace;
+                
+                <span class="keyword">return</span> root;
+            &rbrace;
+            
+            <span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args) 
+            &lbrace;
+                <span class="keyword1">Node </span>root = new Node(50);
+                root.left = new Node(30);
+                root.right = new Node(70);
+                root.left.left = new Node(20);
+                root.left.right = new Node(40);
+                root.right.left = new Node(60);
+                root.right.right = new Node(80);
+                
+                System<span class="keyword1">.out.</span>println("InOrder Traversal Before Deletion: ");
+                inOrder(root);
+                
+                <span class="keyword">int </span>value = 50;
+                <span class="keyword1">Node </span>newRoot = deleteNodeIterative(root,value); 
+                System<span class="keyword1">.out.</span>println("\nInOrder Traversal After Deletion: ");
+                inOrder(newRoot);
+            &rbrace;
+        &rbrace;
+        
+        
+        <span class="output">Output: </span>
+        InOrder Traversal Before Deletion: 
+        20 30 40 50 60 70 80 
+        InOrder Traversal After Deletion: 
+        20 30 40 60 70 80 
+                </code>
+            </pre>
+        </div>
+  </div>
+
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

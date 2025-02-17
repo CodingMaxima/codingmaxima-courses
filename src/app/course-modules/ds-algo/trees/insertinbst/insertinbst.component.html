@@ -1,132 +1,614 @@
 <div class="card card-body">
     <h3 class="global-component-heading">Insert A Node In BST</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
-    </div>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
 
-    <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Insert A Node In BST</h1>
-                        <div>
-                            <span class="company-tag">Qualcom</span>
-                            <span class="company-tag">Intuit</span>
-                            <span class="company-tag">PayPal</span>
-                            <span class="company-tag">Salesforce</span>
-                            <span class="company-tag">Capital One</span>
-                            <span class="company-tag">Walmart Labs</span>
-                            <span class="company-tag">Snapchat</span>
-                        </div>
-                        <br>
-                        <p>You are given a binary search tree (BST) and an integer val. Your task is to insert a new
-                            node with the value val into the BST while maintaining its properties. Return the root of
-                            the BST after the insertion.
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 5
-                                / \
-                               3   7
-                              / \
-                             2   4
-                            </pre>
-                            <p>
-                                root = [5, 3, 7, 2, 4], val = 6<br>
-                                <strong>Output : </strong>[5, 3, 7, 2, 4, 6]<br>
-                                <strong>Explanation : </strong>Here we start at 5 and move to 7 (since 6 > 5). Then insert 6 as the left child of 7 (since 6 < 7).
-                            </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 10
-                                /  \
-                               5   15
-                              / \
-                             3   7
-                            </pre>
-                            <p>
-                                root = [10, 5, 15, 3, 7], val = 8<br>
-                                <strong>Output : </strong>[10, 5, 15, 3, 7, null, null, null, null, null, 8]<br>
-                                <strong>Explanation : </strong>Here we start at 10 and move to 5 (since 8 < 10). Then move to 7 (since 8 > 5). Now insert 8 as the right child of 7 (since 8 > 7).
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The number of nodes in a tree can range from 1 to 10^4</li>
-                            <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
-                            <li>Should aim for the time complexity O(height of tree) and space complexity O(1)</li>
-                        </ul>
+  <div *ngIf="elementId=='one'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Insert A Node In BST</h1>
+        <div>
+            <span class="company-tag">Qualcom</span>
+            <span class="company-tag">Intuit</span>
+            <span class="company-tag">PayPal</span>
+            <span class="company-tag">Salesforce</span>
+            <span class="company-tag">Capital One</span>
+            <span class="company-tag">Walmart Labs</span>
+            <span class="company-tag">Snapchat</span>
+        </div>
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given a Binary Search Tree (BST) and a key, implement an efficient algorithm to insert the key into the BST while maintaining its properties. If the key already exists, the tree remains unchanged. Implement both recursive and iterative approaches.</p>
+        </section><!--problem statement section-->
 
-                    </div>
-                </div>
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The tree follows the properties of a Binary Search Tree (BST).</li>
+            <li>The values in the BST are unique (no duplicate insertions).</li>
+            <li>1 ≤ Number of nodes ≤ 10⁵</li>
+            <li>-10⁹ ≤ Node value ≤ 10⁹</li>
+            <li>Insertion should maintain the BST property.</li>
+            <li>The function should handle both balanced and skewed BSTs.</li>
+          </ul>                                 
+        </section><!--constraints section-->
 
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [8, 3, 10, 1, 6], val = 9
-                            </p>
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <pre>
+                5
+               / \
+              3   7
+             / \
+            2   4
+           </pre>
+            <p><strong>Input : </strong>root = [5, 3, 7, 2, 4], val = 6<br>
+              <strong>Output: </strong>[5, 3, 7, 2, 4, 6]<br>
+              <strong>Explanation : </strong>Here we start at 5 and move to 7 (since 6 &gt; 5). Then insert 6 as the left child of 7 (since 6 &lt; 7).
+          </div>
 
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">[8, 3, 10, 1, 6, 9]</p>
-                        </div>
-                    </div>
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <pre>
+                10
+               /  \
+              5   15
+             / \
+            3   7
+           </pre>
+            <p><strong>Input : </strong> root = [10, 5, 15, 3, 7], val = 8<br>
+              <strong>Output: </strong>[10, 5, 15, 3, 7, null, null, null, null, null, 8]<br>
+              <strong>Output Explanation : </strong>Here we start at 10 and move to 5 (since 8 < 10). Then move to 7 (since 8 > 5). Now insert 8 as the right child of 7 (since 8 > 7).
+          </div>
+        </section><!--examples-->
 
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [20, 9, 25, 5, 12], key = 30
-                            </p>
+        <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center"><b>Example - 3</b></div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                    <p class="card-text">Tree nodes element :<br>
+                        root = [8, 3, 10, 1, 6], val = 9
+                    </p>
 
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">[20, 9, 25, 5, 12, null, 30]</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                    <div class="card-header text-center"><b>Example - 3</b></div>
-                    <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
-                    </div>
-                  </div> -->
+                    <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                    <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                    <p class="card-text">[8, 3, 10, 1, 6, 9]</p>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
+
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center "><b>Example - 4</b></div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                    <p class="card-text">Tree nodes element :<br>
+                        root = [20, 9, 25, 5, 12], key = 30
+                    </p>
+
+                    <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                    <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                    <p class="card-text">[20, 9, 25, 5, 12, null, 30]</p>
+                </div>
+            </div>
+        </div>
+      </div>
     </div>
-    <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Insert A Node Into BST(Using Recursion)</h4>
+          <h5>Intuition:</h5>
+          <p>If the root is null, a new node is created. Otherwise, the function navigates left or right recursively based on the value to be inserted.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>If the root is null, create a new node with the given value and return it.</li>
+            <li>If the root's value is equal to the given value, return the root (duplicate values are ignored).</li>
+            <li>If the given value is less than the root's value:
+              <ul>
+                <li>Recursively call the function for the left subtree.</li>
+                <li>Assign the returned value to root.left.</li>
+              </ul>
+            </li>
+            <li>Else (if the given value is greater than the root's value):
+              <ul>
+                <li>Recursively call the function for the right subtree.</li>
+                <li>Assign the returned value to root.right.</li>
+              </ul>
+            </li>
+            <li>Return the root node after insertion.</li>
+        </ul>                 
+                                                    
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class </span>Node
+&lbrace;
+	<span class="keyword">int </span>data;
+	<span class="keyword1">Node </span>left,right;
+	
+	<span class="keyword">public Node</span>(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.left=this.right=<span class="keyword1">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>InsertionOfNodeRecursive 
+&lbrace;
+	<span class="keyword">private static </span><span class="keyword1">Node </span>insertNodeToBST(<span class="keyword1">Node </span>root,<span class="keyword">int </span>value)
+	&lbrace;	
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) 
+			<span class="keyword">return </span>new Node(value);
+		
+		<span class="keyword">if</span>(root.data == value)
+			<span class="keyword">return </span>root;
+		
+		<span class="keyword">if</span>(value &lt; root.data)
+			root.left = insertNodeToBST(root.left,value);
+		<span class="keyword">else</span>
+			root.right = insertNodeToBST(root.right,value);
+		
+		<span class="keyword">return </span>root;
+	&rbrace;
+	
+	<span class="keyword">private static void</span> inOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root != <span class="keyword1">null</span>)
+		&lbrace;
+			inOrder(root.left);
+			System<span class="keyword1">.out.</span>print(root.data+" ");
+			inOrder(root.right);
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args)
+	&lbrace;
+		<span class="keyword1">Node </span>root=new Node(5);
+		root.left=new Node(3);
+		root.right=new Node(7);
+		root.left.left=new Node(2);
+		root.left.right=new Node(4);
+		
+		System<span class="keyword1">.out.</span>println("BST Before inserting the given value is: ");
+		inOrder(root);
+		
+		<span class="keyword">int </span>value=6;
+		
+		<span class="keyword1">Node </span>newRoot = insertNodeToBST(root,value);
+		
+		System<span class="keyword1">.out.</span>println("\nBST After inserting the given value is: ");
+		inOrder(newRoot);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+BST Before inserting the given value is: 
+2 3 4 5 7 
+BST After inserting the given value is: 
+2 3 4 5 6 7 
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>insert_node_recursive(root, value):
+    <span class="keyword">if not</span> root:
+        <span class="variable">return </span>Node(value)
+    <span class="keyword">if </span>root.data == value:
+        <span class="variable">return </span>root
+    <span class="keyword">if </span>value &lt; root.data:
+        root.left = insert_node_recursive(root.left, value)
+    <span class="keyword">else</span>:
+        root.right = insert_node_recursive(root.right, value)
+    <span class="variable">return </span>root
+
+<span class="keyword">def </span>inorder(root):
+    <span class="keyword">if </span>root:
+        inorder(root.left)
+        <span class="variable">print</span>(root.data, end=" ")
+        inorder(root.right)
+
+root = Node(5)
+root.left = Node(3)
+root.right = Node(7)
+root.left.left = Node(2)
+root.left.right = Node(4)
+
+<span class="variable">print</span>("BST Before inserting the given value is:")
+inorder(root)
+
+value = 6
+new_root = insert_node_recursive(root, value)
+
+<span class="variable">print</span>("\nBST After inserting the given value is:")
+inorder(new_root)
+
+
+<span class="output">Output: </span>
+BST Before inserting the given value is: 
+2 3 4 5 7 
+BST After inserting the given value is: 
+2 3 4 5 6 7 
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Let h be the height of the BST</li>
+                <li>The Overall Time Complexity is: <b>O(h)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Recursion Stack Space is used</li>
+                <li>The Overall Space Complexity is: <b>O(h)</b>.</li>
+            </ul>
         </div>
     </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Insert A Node Into BST(Using Iterative Approach)</h4>
+        <h5>Intuition:</h5>
+        <p>This method eliminates recursion and uses a while loop to traverse the tree iteratively. Starting from the root, it moves left or right until it finds the appropriate position for the new node and inserts it without recursive calls.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+            <li>Create a new node with the given value.</li>
+            <li>If the root is null, return the new node.</li>
+            <li>Initialize a pointer (current) to the root.</li>
+            <li>Iterate while the correct position is not found:
+              <ul>
+                <li>If the given value is greater than or equal to the current node's value:
+                  <ul>
+                    <li>Move to the right child if it exists, otherwise, set the right child to the new node and break.</li>
+                  </ul>
+                </li>
+                <li>Else:
+                  <ul>
+                    <li>Move to the left child if it exists, otherwise, set the left child to the new node and break.</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Return the root after insertion.</li>
+          </ul>
+                       
+                                                   
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">class </span>Node
+&lbrace;
+	<span class="keyword">int </span>data;
+	<span class="keyword1">Node </span>left,right;
+	
+	<span class="keyword">public Node</span>(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data=data;
+		this.left=this.right=<span class="keyword1">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>InsertionOfNodeIterative 
+&lbrace;
+	<span class="keyword">private static </span><span class="keyword1">Node </span>insertNodeToBST(<span class="keyword1">Node </span>root,<span class="keyword">int </span>value)
+	&lbrace;
+		<span class="keyword1">Node </span>node = new Node(value);
+		
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return </span>node;
+		
+		<span class="keyword1">Node </span>current = root;
+		while(true)
+		&lbrace;
+			<span class="keyword">if</span>(current.data &lt;= value)
+			&lbrace;
+				<span class="keyword">if</span>(current.right != <span class="keyword1">null</span>)
+					current=current.right;
+				<span class="keyword">else</span> 
+				&lbrace;
+					current.right=node;
+					break;
+				&rbrace;
+			&rbrace;
+			<span class="keyword">else</span>
+			&lbrace;
+				<span class="keyword">if</span>(current.left != <span class="keyword1">null</span>)
+					current=current.left;
+				<span class="keyword">else</span>
+				&lbrace;
+					current.left=node;
+					break;
+				&rbrace;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>root;
+	&rbrace;
+	
+	<span class="keyword">private static void</span> inOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+		
+		inOrder(root.left);
+		System<span class="keyword1">.out.</span>print(root.data+" ");
+		inOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword1">Node </span>root=new Node(5);
+		root.left=new Node(3);
+		root.right=new Node(7);
+		root.left.left=new Node(2);
+		root.left.right=new Node(4);
+		
+		System<span class="keyword1">.out.</span>println("BST Before inserting the given value is: ");
+		inOrder(root);
+		
+		<span class="keyword">int </span>value=6;
+		
+		<span class="keyword1">Node </span>newRoot = insertNodeToBST(root,value);
+		
+		System<span class="keyword1">.out.</span>println("\nBST After inserting the given value is: ");
+		inOrder(newRoot);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+BST Before inserting the given value is: 
+2 3 4 5 7 
+BST After inserting the given value is: 
+2 3 4 5 6 7 
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>insert_node_iterative(root, value):
+    node = Node(value)
+    <span class="keyword">if </span>not root:
+        <span class="variable">return </span>node
+    
+    current = root
+    <span class="keyword">while</span> True:
+        <span class="keyword">if </span>current.data &lt;= value:
+            <span class="keyword">if </span>current.right:
+                current = current.right
+            <span class="keyword">else</span>:
+                current.right = node
+                <span class="keyword1">break</span>
+        <span class="keyword">else</span>:
+            <span class="keyword">if </span>current.left:
+                current = current.left
+            <span class="keyword">else</span>:
+                current.left = node
+                <span class="keyword1">break</span>
+    <span class="variable">return </span>root
+
+<span class="keyword">def </span>inorder(root):
+    <span class="keyword">if </span>root:
+        inorder(root.left)
+        <span class="variable">print</span>(root.data, end=" ")
+        inorder(root.right)
+
+root = Node(5)
+root.left = Node(3)
+root.right = Node(7)
+root.left.left = Node(2)
+root.left.right = Node(4)
+
+<span class="variable">print</span>("BST Before inserting the given value is:")
+inorder(root)
+
+value = 6
+new_root = insert_node_iterative(root, value)
+
+<span class="variable">print</span>("\nBST After inserting the given value is:")
+inorder(new_root)
+
+
+<span class="output">Output: </span>
+BST Before inserting the given value is: 
+2 3 4 5 7 
+BST After inserting the given value is: 
+2 3 4 5 6 7 
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+    <div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Let h be the height of the BST</li>
+              <li>The Overall Time Complexity is: <b>O(h)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>No Extra Space is Used</li>
+              <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+          </ul>
+      </div>
+  </div>
+    </div>
+      </div><!--closing of code-->
+  </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+          <span class="keyword">class </span>Node
+          &lbrace;
+              <span class="keyword">int </span>data;
+              <span class="keyword1">Node </span>left,right;
+              
+              <span class="keyword">public Node</span>(<span class="keyword">int </span>data)
+              &lbrace;
+                  this.data=data;
+                  this.left=this.right=<span class="keyword1">null</span>;
+              &rbrace;
+          &rbrace;
+          
+          <span class="keyword">public class </span>InsertionOfNodeIterative 
+          &lbrace;
+              <span class="keyword">private static </span><span class="keyword1">Node </span>insertNodeToBST(<span class="keyword1">Node </span>root,<span class="keyword">int </span>value)
+              &lbrace;
+                  <span class="keyword1">Node </span>node = new Node(value);
+                  
+                  <span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return </span>node;
+                  
+                  <span class="keyword1">Node </span>current = root;
+                  while(true)
+                  &lbrace;
+                      <span class="keyword">if</span>(current.data &lt;= value)
+                      &lbrace;
+                          <span class="keyword">if</span>(current.right != <span class="keyword1">null</span>)
+                              current=current.right;
+                          <span class="keyword">else</span> 
+                          &lbrace;
+                              current.right=node;
+                              break;
+                          &rbrace;
+                      &rbrace;
+                      <span class="keyword">else</span>
+                      &lbrace;
+                          <span class="keyword">if</span>(current.left != <span class="keyword1">null</span>)
+                              current=current.left;
+                          <span class="keyword">else</span>
+                          &lbrace;
+                              current.left=node;
+                              break;
+                          &rbrace;
+                      &rbrace;
+                  &rbrace;
+                  
+                  <span class="keyword">return </span>root;
+              &rbrace;
+              
+              <span class="keyword">private static void</span> inOrder(<span class="keyword1">Node </span>root)
+              &lbrace;
+                  <span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+                  
+                  inOrder(root.left);
+                  System<span class="keyword1">.out.</span>print(root.data+" ");
+                  inOrder(root.right);
+              &rbrace;
+              
+              <span class="keyword">public static void </span>main(String[] args) 
+              &lbrace;
+                  <span class="keyword1">Node </span>root=new Node(5);
+                  root.left=new Node(3);
+                  root.right=new Node(7);
+                  root.left.left=new Node(2);
+                  root.left.right=new Node(4);
+                  
+                  System<span class="keyword1">.out.</span>println("BST Before inserting the given value is: ");
+                  inOrder(root);
+                  
+                  <span class="keyword">int </span>value=6;
+                  
+                  <span class="keyword1">Node </span>newRoot = insertNodeToBST(root,value);
+                  
+                  System<span class="keyword1">.out.</span>println("\nBST After inserting the given value is: ");
+                  inOrder(newRoot);
+              &rbrace;
+          &rbrace;
+          
+          
+          <span class="output">Output: </span>
+          BST Before inserting the given value is: 
+          2 3 4 5 7 
+          BST After inserting the given value is: 
+          2 3 4 5 6 7 
+                </code>
+            </pre>
+        </div>
+  </div>
+
+
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
