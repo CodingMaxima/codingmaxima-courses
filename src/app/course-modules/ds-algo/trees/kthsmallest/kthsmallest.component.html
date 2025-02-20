@@ -1,138 +1,579 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Kth Smallest Element In BST</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
-    </div>
+    <h3 class="global-component-heading">Kth Smallest Element in BST</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
 
-    <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Kth Smallest Element In BST</h1>
-                        <div>
-                            <span class="company-tag">Qualcom</span>
-                            <span class="company-tag">Intuit</span>
-                            <span class="company-tag">PayPal</span>
-                            <span class="company-tag">Salesforce</span>
-                            <span class="company-tag">Capital One</span>
-                            <span class="company-tag">Walmart Labs</span>
-                            <span class="company-tag">Snapchat</span>
-                        </div>
-                        <br>
-                        <p>You are given the root of a binary search tree (BST) and an integer k. Your task is to find
-                            the k-th smallest element in the BST. A BST is a tree where for every node, the left subtree
-                            contains values smaller than the node's value, and the right subtree contains values greater
-                            than the node's value.
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 3
-                                / \
-                               1   4
-                                \
-                                 2
-                            </pre>
-                            <p>
-                                root = [3, 1, 4, null, 2], k = 1<br>
-                                <strong>Output : </strong>1<br>
-                                <strong>Explanation : </strong>The node elements in ascending order are [1, 2, 3, 4].
-                                Hence the 1st smallest element is 1.
-                            </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 5
-                                / \
-                               3   6
-                              / \
-                             2   4
-                            /
-                           1
-                            </pre>
-                            <p>
-                                root = [5, 3, 6, 2, 4, null, null, 1], k = 3<br>
-                                <strong>Output : </strong>3<br>
-                                <strong>Explanation : </strong>The node elements in ascending order are [1, 2, 3, 4, 5,
-                                6]. Hence the 3rd smallest element is 3.
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The number of nodes in a tree can range from 1 to 10^4</li>
-                            <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
-                            <li>The integer k is between 1 and the number of nodes in the tree.</li>
-                            <li>Should aim for the time complexity O(k) and space complexity O(height of tree)</li>
-                        </ul>
+  <div *ngIf="elementId=='one'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Kth Smallest Element in BST</h1>
+        <div>
+            <span class="company-tag">Qualcom</span>
+            <span class="company-tag">Intuit</span>
+            <span class="company-tag">PayPal</span>
+            <span class="company-tag">Salesforce</span>
+            <span class="company-tag">Capital One</span>
+            <span class="company-tag">Walmart Labs</span>
+            <span class="company-tag">Snapchat</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given a Binary Search Tree (BST) and an integer k, find the k-th smallest element in the BST. The tree follows the BST property, where left subtree nodes are smaller, and right subtree nodes are larger. Return -1 if k is invalid.</p>
+        </section><!--problem statement section-->
 
-                    </div>
-                </div>
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in a tree can range from 1 to 10^4</li>
+            <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
+            <li>The integer k is between 1 and the number of nodes in the tree.</li>
+            <li>Should aim for the time complexity O(k) and space complexity O(height of tree)</li>
+        </ul>                                
+        </section><!--constraints section-->
 
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [8, 3, 10, 1, 6, 9], k = 2
-                            </p>
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <pre>
+                3
+               / \
+              1   4
+               \
+                2
+           </pre>
+            <p><strong>Input : </strong>root = [3, 1, 4, null, 2], k = 1<br>
+              <strong>Output: </strong>1<br>
+              <strong>Explanation : </strong>The node elements in ascending order are [1, 2, 3, 4].<br>
+              Hence the 1st smallest element is 1.
+          </div>
 
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">3</p>
-                        </div>
-                    </div>
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <pre>
+                5
+               / \
+              3   6
+             / \
+            2   4
+           /
+          1
+           </pre>
+            <p><strong>Input : </strong>root = [5, 3, 6, 2, 4, null, null, 1], k = 3<br>
+              <strong>Output: </strong>3<br>
+              <strong>Output Explanation : </strong>The node elements in ascending order are [1, 2, 3, 4, 5,
+              6]. <br>Hence the 3rd smallest element is 3.
+          </div>
+        </section><!--examples-->
 
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [20, 9, 25, 5, 12], k = 3
-                            </p>
+        <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center"><b>Example - 3</b></div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                    <p class="card-text">Tree nodes element :<br>
+                        root = [8, 3, 10, 1, 6, 9], k = 2
+                    </p>
 
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">12</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                    <div class="card-header text-center"><b>Example - 3</b></div>
-                    <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
-                    </div>
-                  </div> -->
+                    <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                    <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                    <p class="card-text">3</p>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
+
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center "><b>Example - 4</b></div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                    <p class="card-text">Tree nodes element :<br>
+                        root = [20, 9, 25, 5, 12], k = 3
+                    </p>
+
+                    <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                    <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                    <p class="card-text">12</p>
+                </div>
+            </div>
+        </div>
+      </div>
     </div>
-    <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Kth Smallest Element in BST(Using Recursive InOrder-Traversal)</h4>
+          <h5>Intuition:</h5>
+          <p>This method follows an in-order traversal (Left-Root-Right) while keeping track of the number of elements visited. Once the k-th smallest element is found, the traversal stops.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a global counter `count = 0` and `result = -1`.</li>
+            <li>Perform an in-order traversal recursively:
+              <ul>
+                <li>Traverse the left subtree.</li>
+                <li>Increment the counter when visiting a node.</li>
+                <li>If the counter equals `k`, store the node’s value in `result` and return.</li>
+                <li>Traverse the right subtree.</li>
+              </ul>
+            </li>
+            <li>Return the `result` after the traversal completes.</li>
+          </ul>
+                  
+                                                     
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class </span>Node
+&lbrace;
+	<span class="keyword">int </span>data;
+	Node left,right;
+	
+	<span class="keyword">public Node</span>(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data = data;
+		this.left=this.right=<span class="keyword1">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public <span class="keyword">class </span></span>KthSmallestElement2 
+&lbrace;
+	<span class="keyword">private static <span class="keyword">int </span></span>count = 0;
+	<span class="keyword">private static <span class="keyword">int </span></span>result = -1;
+	
+	<span class="keyword">private static void </span>printInOrder(Node root)
+	&lbrace;
+		<span class="keyword">if</span>(root != <span class="keyword1">null</span>)
+		&lbrace;
+			printInOrder(root.left);
+			System<span class="keyword1">.out.</span>print(root.data+" ");
+			printInOrder(root.right);
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findKthSmallest(Node root, <span class="keyword">int </span>k)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword"><span class="keyword">return</span> </span>-1;
+		
+		inOrder(root,k);
+		
+		<span class="keyword"><span class="keyword">return</span> </span>result;
+	&rbrace;
+	
+	<span class="keyword">private static void </span>inOrder(Node root , <span class="keyword">int </span>k)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return</span>;
+		
+		inOrder(root.left,k);
+		
+		count++;
+		<span class="keyword">if</span>(count == k) &lbrace;
+			result = root.data;
+			<span class="keyword">return</span>;
+		&rbrace;
+		
+		inOrder(root.right,k);
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		Node root = <span class="keyword">new </span>Node(50);
+		root.left = <span class="keyword">new </span>Node(30);
+		root.right = <span class="keyword">new </span>Node(70);
+		root.left.left = <span class="keyword">new </span>Node(20);
+		root.left.right = <span class="keyword">new </span>Node(40);
+		root.right.left = <span class="keyword">new </span>Node(60);
+		root.right.right = <span class="keyword">new </span>Node(80);
+		
+		System<span class="keyword1">.out.</span>println("In-Order Traversal of Given BST is: ");
+		printInOrder(root);
+		System<span class="keyword1">.out.</span>println();
+		
+		<span class="keyword">int </span>k=3;
+		System<span class="keyword1">.out.</span>println(k+"th smallest Element in the BST is: " + findKthSmallest(root, k));
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+In-Order Traversal of Given BST is: 
+20 30 40 50 60 70 80 
+3th smallest Element in the BST is: 40
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(<span class="keyword1">self</span>, data):
+        <span class="keyword1">self</span>.data = data
+        <span class="keyword1">self</span>.left = <span class="keyword1">self</span>.right = None
+
+<span class="keyword">class </span>KthSmallestElement2:
+    count = 0
+    result = -1
+
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>findKthSmallest(root, k):
+        <span class="keyword">if </span><span class="keyword">not </span>root:
+            <span class="variable"><span class="variable">return</span> </span>-1
+        KthSmallestElement2.inOrder(root, k)
+        <span class="variable"><span class="variable">return</span> </span>KthSmallestElement2.result
+
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>inOrder(root, k):
+        <span class="keyword">if </span><span class="keyword">not </span>root:
+            <span class="variable">return</span>
+        KthSmallestElement2.inOrder(root.left, k)
+        KthSmallestElement2.count += 1
+        <span class="keyword">if </span>KthSmallestElement2.count == k:
+            KthSmallestElement2.result = root.data
+            <span class="variable">return</span>
+        KthSmallestElement2.inOrder(root.right, k)
+
+root = Node(50)
+root.left = Node(30)
+root.right = Node(70)
+root.left.left = Node(20)
+root.left.right = Node(40)
+root.right.left = Node(60)
+root.right.right = Node(80)
+
+k = 3
+<span class="variable">print</span>(f"&lbrace;k&rbrace;th smallest Element in the BST is: &lbrace;KthSmallestElement2.findKthSmallest(root, k)&rbrace;")
+
+
+<span class="output">Output: </span>
+In-Order Traversal of Given BST is: 
+20 30 40 50 60 70 80 
+3th smallest Element in the BST is: 40
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>If k is small and found early in traversal then O(k)</li>
+                <li>If k is large and at worst case we travers N nodes i.e total nodes in BST i.e O(N)</li>
+                <li>The Overall Time Complexity is: <b>O(K)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Recursion depth is tree height which is O(log N) for balanced and O(N) for skewed.</li>
+                <li>In worst case i.e highly unbalanced tree, the recursive call stack goes upto N functional calls.</li>
+                <li>The Overall Space Complexity is: <b>O(h)</b>.</li>
+            </ul>
         </div>
     </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Kth Smallest Element in BST(Using Iterative InOrder-Traversal)</h4>
+        <h5>Intuition:</h5>
+        <p>This method uses an explicit stack to perform an in-order traversal iteratively. It keeps pushing left nodes onto the stack and processes elements in sorted order while decrementing k until the k-th smallest element is found.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+            <li>Initialize an empty stack and set `current = root`.</li>
+            <li>While `current` is not null or the stack is not empty:
+              <ul>
+                <li>Push all left nodes onto the stack.</li>
+                <li>Pop the top node from the stack and decrement `k`.</li>
+                <li>If `k == 0`, return the node’s value.</li>
+                <li>Move to the right subtree.</li>
+              </ul>
+            </li>
+            <li>If traversal completes without finding `k` elements, return `-1`.</li>
+        </ul>
+                                                           
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import</span> java.util.Stack;
+
+<span class="keyword">class </span>Node
+&lbrace;
+	<span class="keyword">int </span>data;
+	Node left,right;
+	
+	<span class="keyword">public Node</span>(<span class="keyword">int </span>data)
+	&lbrace;
+		this.data = data;
+		this.left=this.right=<span class="keyword1">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public <span class="keyword">class </span></span>KthSmallestElement3 
+&lbrace;
+	<span class="keyword">private static void </span>printInOrder(Node root)
+	&lbrace;
+		<span class="keyword">if</span>(root != <span class="keyword1">null</span>)
+		&lbrace;
+			printInOrder(root.left);
+			System<span class="keyword1">.out.</span>print(root.data+" ");
+			printInOrder(root.right);
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findKthSmallest(Node root,<span class="keyword">int </span>k)
+	&lbrace;
+		Stack&lt;Node&gt; stack = <span class="keyword">new </span>Stack&lt;&gt;();
+		Node current = root;
+		
+		<span class="keyword">while</span>(current!=<span class="keyword1">null</span> || !stack.isEmpty())
+		&lbrace;
+			<span class="keyword">while</span>(current != <span class="keyword1">null</span>) &lbrace;
+				stack.push(current);
+				current = current.left;
+			&rbrace;
+			
+			current = stack.pop();
+			k--;
+			<span class="keyword">if</span>(k == 0) <span class="keyword"><span class="keyword">return</span> </span>current.data;
+			
+			current = current.right;
+		&rbrace;
+		
+		<span class="keyword"><span class="keyword">return</span> </span>-1;
+	&rbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		Node root = <span class="keyword">new </span>Node(50);
+		root.left = <span class="keyword">new </span>Node(30);
+		root.right = <span class="keyword">new </span>Node(70);
+		root.left.left = <span class="keyword">new </span>Node(20);
+		root.left.right = <span class="keyword">new </span>Node(40);
+		root.right.left = <span class="keyword">new </span>Node(60);
+		root.right.right = <span class="keyword">new </span>Node(80);
+		
+		System<span class="keyword1">.out.</span>println("In-Order Traversal of Given BST is: ");
+		printInOrder(root);
+		System<span class="keyword1">.out.</span>println();
+		
+		<span class="keyword">int </span>k=3;
+		System<span class="keyword1">.out.</span>println(k+"th smallest Element in the BST is: " + findKthSmallest(root, k));
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+In-Order Traversal of Given BST is: 
+20 30 40 50 60 70 80 
+3th smallest Element in the BST is: 40
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(<span class="keyword1">self</span>, data):
+        <span class="keyword1">self</span>.data = data
+        <span class="keyword1">self</span>.left = <span class="keyword1">self</span>.right = None
+
+<span class="keyword">class </span>KthSmallestElement3:
+    <span class="keyword1">@staticmethod</span>
+    <span class="keyword">def </span>findKthSmallest(root, k):
+        stack = []
+        current = root
+        <span class="keyword">while </span>current <span class="keyword">or </span>stack:
+            <span class="keyword">while </span>current:
+                stack.append(current)
+                current = current.left
+            current = stack.pop()
+            k -= 1
+            <span class="keyword">if </span>k == 0:
+                <span class="variable"><span class="variable">return</span> </span>current.data
+            current = current.right
+        <span class="variable"><span class="variable">return</span> </span>-1
+
+root = Node(50)
+root.left = Node(30)
+root.right = Node(70)
+root.left.left = Node(20)
+root.left.right = Node(40)
+root.right.left = Node(60)
+root.right.right = Node(80)
+
+k = 3
+<span class="variable">print</span>(f"&lbrace;k&rbrace;th smallest Element in the BST is: &lbrace;KthSmallestElement3.findKthSmallest(root, k)&rbrace;")
+
+
+<span class="output">Output: </span>
+In-Order Traversal of Given BST is: 
+20 30 40 50 60 70 80 
+3th smallest Element in the BST is: 40
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+    <div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Every node is pushed into the stack once (when moving left) and popped once (when visiting).
+            </li>
+            <li>Since we stop at the k-th element, we do not traverse the entire tree.
+            </li>
+              <li>The Overall Time Complexity is: <b>O(K)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>We use an explicit stack to store nodes.
+            </li>
+            <li>At most, h nodes are stored in the stack at any time (in the worst case).
+            </li>
+              <li>The Overall Space Complexity is: <b>O(h)</b>.</li>
+          </ul>
+      </div>
+  </div>
+    </div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+          <span class="keyword">import</span> java.util.Stack;
+          
+          <span class="keyword">class </span>Node
+          &lbrace;
+              <span class="keyword">int </span>data;
+              Node left,right;
+              
+              <span class="keyword">public Node</span>(<span class="keyword">int </span>data)
+              &lbrace;
+                  this.data = data;
+                  this.left=this.right=<span class="keyword1">null</span>;
+              &rbrace;
+          &rbrace;
+          
+          <span class="keyword">public <span class="keyword">class </span></span>KthSmallestElement3 
+          &lbrace;
+              <span class="keyword">private static void </span>printInOrder(Node root)
+              &lbrace;
+                  <span class="keyword">if</span>(root != <span class="keyword1">null</span>)
+                  &lbrace;
+                      printInOrder(root.left);
+                      System<span class="keyword1">.out.</span>print(root.data+" ");
+                      printInOrder(root.right);
+                  &rbrace;
+              &rbrace;
+              
+              <span class="keyword">private static <span class="keyword">int </span></span>findKthSmallest(Node root,<span class="keyword">int </span>k)
+              &lbrace;
+                  Stack&lt;Node&gt; stack = <span class="keyword">new </span>Stack&lt;&gt;();
+                  Node current = root;
+                  
+                  <span class="keyword">while</span>(current!=<span class="keyword1">null</span> || !stack.isEmpty())
+                  &lbrace;
+                      <span class="keyword">while</span>(current != <span class="keyword1">null</span>) &lbrace;
+                          stack.push(current);
+                          current = current.left;
+                      &rbrace;
+                      
+                      current = stack.pop();
+                      k--;
+                      <span class="keyword">if</span>(k == 0) <span class="keyword"><span class="keyword">return</span> </span>current.data;
+                      
+                      current = current.right;
+                  &rbrace;
+                  
+                  <span class="keyword"><span class="keyword">return</span> </span>-1;
+              &rbrace;
+              <span class="keyword">public static void </span>main(String[] args) 
+              &lbrace;
+                  Node root = <span class="keyword">new </span>Node(50);
+                  root.left = <span class="keyword">new </span>Node(30);
+                  root.right = <span class="keyword">new </span>Node(70);
+                  root.left.left = <span class="keyword">new </span>Node(20);
+                  root.left.right = <span class="keyword">new </span>Node(40);
+                  root.right.left = <span class="keyword">new </span>Node(60);
+                  root.right.right = <span class="keyword">new </span>Node(80);
+                  
+                  System<span class="keyword1">.out.</span>println("In-Order Traversal of Given BST is: ");
+                  printInOrder(root);
+                  System<span class="keyword1">.out.</span>println();
+                  
+                  <span class="keyword">int </span>k=3;
+                  System<span class="keyword1">.out.</span>println(k+"th smallest Element in the BST is: " + findKthSmallest(root, k));
+              &rbrace;
+          &rbrace;
+          
+          
+          <span class="output">Output: </span>
+          In-Order Traversal of Given BST is: 
+          20 30 40 50 60 70 80 
+          3th smallest Element in the BST is: 40
+                </code>
+            </pre>
+        </div>
+  </div>
+
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

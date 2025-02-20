@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ArraytoBSTComponent } from './arrayto-bst.component';
+import { ArraytobstComponent } from './arraytobst.component';
 
-describe('ArraytoBSTComponent', () => {
-  let component: ArraytoBSTComponent;
-  let fixture: ComponentFixture<ArraytoBSTComponent>;
+describe('ArraytobstComponent', () => {
+  let component: ArraytobstComponent;
+  let fixture: ComponentFixture<ArraytobstComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ArraytoBSTComponent ]
+      declarations: [ ArraytobstComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ArraytoBSTComponent);
+    fixture = TestBed.createComponent(ArraytobstComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

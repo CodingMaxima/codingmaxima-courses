@@ -1,11 +1,12 @@
-import { Component, OnInit} from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-arrayto-bst',
-  templateUrl: './arrayto-bst.component.html',
-  styleUrls: ['./arrayto-bst.component.scss']
+  selector: 'app-arraytobst',
+  templateUrl: './arraytobst.component.html',
+  styleUrls: ['./arraytobst.component.scss']
 })
-export class ArraytoBSTComponent implements OnInit {
+export class ArraytobstComponent {
+
   elementId:string;
   elementId2:string;
   constructor() { this.elementId = "one";
@@ -41,4 +42,5 @@ export class ArraytoBSTComponent implements OnInit {
     var video = <HTMLMediaElement>document.getElementById('play');
     video.playbackRate = speed;
   }
+
 }

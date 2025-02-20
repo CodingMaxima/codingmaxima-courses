@@ -136,7 +136,7 @@ export class DsAlgoMapData {
     {
       name: "Trees",
       lessons: [
-        { name: "Array to BST", url: "ds-algo/trees/arrayto-bst" },
+        { name: "Array to BST", url: "ds-algo/trees/arraytobst" },
         { name: "Array Subset of another array", url: "ds-algo/trees/arraysubset" },
         { name: "Check for BST", url: "ds-algo/trees/checkforbst" },
         { name: "Delete a node from BST", url: "ds-algo/trees/deletebst" },

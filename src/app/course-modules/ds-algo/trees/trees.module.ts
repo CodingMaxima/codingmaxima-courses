@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from 'src/app/shared-module/shared.module';
-import { ArraytoBSTComponent } from './arrayto-bst/arrayto-bst.component';
 import { ArraysubsetComponent } from './arraysubset/arraysubset.component';
 import { CheckforbstComponent } from './checkforbst/checkforbst.component';
 import { DeletebstComponent } from './deletebst/deletebst.component';
@@ -14,6 +13,7 @@ import { LowestcommanacesterComponent } from './lowestcommanacester/lowestcomman
 import { PretopostComponent } from './pretopost/pretopost.component';
 import { TopviewoftreeComponent } from './topviewoftree/topviewoftree.component';
 import { KthsmallestComponent } from './kthsmallest/kthsmallest.component';
+import { ArraytobstComponent } from './arraytobst/arraytobst.component';
 
 
 
@@ -29,13 +29,14 @@ import { KthsmallestComponent } from './kthsmallest/kthsmallest.component';
     LowestcommanacesterComponent,
     PretopostComponent,
     TopviewoftreeComponent,
-    KthsmallestComponent
+    KthsmallestComponent,
+    ArraytobstComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
     RouterModule.forRoot([
-      {path:"ds-algo/trees/arrayto-bst", component:ArraytoBSTComponent},
+      {path:"ds-algo/trees/arraytobst", component:ArraytobstComponent},
       {path:"ds-algo/trees/arraysubset", component:ArraysubsetComponent},
       {path:"ds-algo/trees/checkforbst", component:CheckforbstComponent},
       {path:"ds-algo/trees/deletebst", component:DeletebstComponent},

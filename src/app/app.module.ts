@@ -12,9 +12,10 @@ import {
   HashLocationStrategy, LocationStrategy 
 } from '@angular/common';
 import { GroupLogInModule } from './group-log-in-module/group-log-in.module';
+
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
   ],
   imports: [
     CourseCmModule,

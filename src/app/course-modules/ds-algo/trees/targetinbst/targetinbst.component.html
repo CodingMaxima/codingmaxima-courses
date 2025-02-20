@@ -1,25 +1,25 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Find A Pair With Given Target In BST</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">Find A Pair With Given Target In BST</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
 
     <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Find A Pair With Given Target In BST</h1>
-                        <div>
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Find A Pair With Given Target In BST</h1>
+        <div>
                             <span class="company-tag">Google</span>
                             <span class="company-tag">Flipkart</span>
                             <span class="company-tag">Cisco</span>
@@ -27,112 +27,811 @@
                             <span class="company-tag">Adobe</span>
                             <span class="company-tag">IBM</span>
                             <span class="company-tag">Bloomberg</span>
-                        </div>
-                        <br>
-                        <p>You are given a binary search tree (BST) and a target integer k. Your task is to determine
-                            whether there exist two distinct nodes in the BST whose values sum up to k. If such a pair
-                            exists, return true; otherwise, return false.
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 15
-                                /  \
-                              10    20
-                             / \    / \
-                            8  12  16  25
-                            </pre>
-                            <p>
-                                root = [15, 10, 20, 8, 12, 16, 25], key = 28<br>
-                                <strong>Output : </strong>true<br>
-                                <strong>Explanation : </strong>There is a pair of distinct nodes available, The pair (12, 16) sums up to 28.
-                            </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                5
-                               / \
-                              3   8
-                             / \   \
-                            2   4   10
-                            </pre>
-                            <p>
-                                root = [5, 3, 8, 2, 4, null, 10], key = 9<br>
-                                <strong>Output : </strong>true<br>
-                                <strong>Explanation : </strong>There is a pair of distinct nodes available, The pair (5, 4) sums up to 9.
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The number of nodes in a tree can range from 0 to 10^5</li>
-                            <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
-                            <li>The target sum k is an integer within the range -10^4 to 10^4</li>
-                            <li>Should aim for the time complexity O(n) and space complexity O(n)</li>
-                        </ul>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given a Binary Search Tree (BST) and a target sum, determine if there exists a pair of distinct nodes whose sum is equal to the target. Implement efficient solutions using different approaches such as HashSet, Two-Pointer, and Stack traversal.</p>
+        </section><!--problem statement section-->
 
-                    </div>
-                </div>
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>The number of nodes in a tree can range from 0 to 10^5</li>
+            <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
+            <li>The target sum k is an integer within the range -10^4 to 10^4</li>
+            <li>Should aim for the time complexity O(n) and space complexity O(n)</li>
+        </ul>                                
+        </section><!--constraints section-->
 
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [5, 3, 8, 2, 4, null, 10], key = 18
-                            </p>
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <pre>
+                15
+               /  \
+             10    20
+            / \    / \
+           8  12  16  25
+           </pre>
+            <p><strong>Input : </strong>root = [15, 10, 20, 8, 12, 16, 25], key = 28<br>
+              <strong>Output: </strong>true<br>
+              <strong>Explanation : </strong>There is a pair of distinct nodes available, The pair (12, 16) sums up to 28.
+          </div>
 
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">true</p>
-                        </div>
-                    </div>
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <pre>
+                5
+               / \
+              3   8
+             / \   \
+            2   4   10
+            </pre>
+            <p><strong>Input : </strong>root = [5, 3, 8, 2, 4, null, 10], key = 9<br>
+              <strong>Output: </strong>true<br>
+              <strong>Output Explanation : </strong>There is a pair of distinct nodes available, The pair (5, 4) sums up to 9.
+          </div>
+        </section><!--examples-->
 
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [5, 3, 7], key = 10
-                            </p>
+        <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center"><b>Example - 3</b></div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                    <p class="card-text">Tree nodes element :<br>
+                        root = [5, 3, 8, 2, 4, null, 10], key = 18
+                    </p>
 
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">true</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                    <div class="card-header text-center"><b>Example - 3</b></div>
-                    <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
-                    </div>
-                  </div> -->
+                    <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                    <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                    <p class="card-text">true</p>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
+
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                <div class="card-header text-center "><b>Example - 4</b></div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                    <p class="card-text">Tree nodes element :<br>
+                        root = [5, 3, 7], key = 10
+                    </p>
+
+                    <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                    <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                    <p class="card-text">true</p>
+                </div>
+            </div>
+        </div>
+      </div>
     </div>
+    </div>
+
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+          <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+          <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find A Pair With Given Target In BST(Using HashSet)</h4>
+              <h5>Intuition:</h5>
+              <p>This approach leverages a HashSet to store visited node values while performing an in-order traversal. As we traverse, we check if the complement of the current node value (target - current value) exists in the HashSet. If it does, we return the pair; otherwise, we continue.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize an empty HashSet.</li>
+                <li>Perform an in-order traversal of the BST.</li>
+                <li>For each node:
+                  <ul>
+                    <li>Check if `target - node.data` exists in the HashSet.</li>
+                    <li>If yes, print the pair and return `true`.</li>
+                    <li>Otherwise, add `node.data` to the HashSet.</li>
+                  </ul>
+                </li>
+                <li>Continue traversal until a pair is found or all nodes are visited.</li>
+              </ul>                                                      
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+           <code>
+<span class="keyword">import </span>java.util.HashSet;
+
+<span class="keyword">public class </span><span class="keyword1">Node </span>
+&lbrace;
+    <span class="keyword">int </span>data;
+    <span class="keyword1">Node </span>left,right;
+    
+    <span class="keyword1">public Node</span>(<span class="keyword">int </span>data)
+    &lbrace;
+    	this.data=data;
+    	this.left=this.right=<span class="keyword1">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>FindPairUsingHashSet 
+&lbrace;
+	<span class="keyword">private static void </span>printInOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+		
+		printInOrder(root.left);
+		System<span class="keyword">.out.</span>print(root.data+" ");
+		printInOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>findPair(<span class="keyword1">Node </span>root , <span class="keyword">int </span>target)
+	&lbrace;
+		HashSet&lt;Integer&gt; set = <span class="keyword1">new </span>HashSet&lt;&gt;();
+		<span class="keyword">return </span>inOrderTraversal(root, set , target);
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>inOrderTraversal(<span class="keyword1">Node </span>node,HashSet&lt;Integer&gt; set,<span class="keyword">int </span>target)
+	&lbrace;
+		<span class="keyword">if</span>(node == <span class="keyword1">null</span>) <span class="keyword">return </span>false;
+		
+		<span class="keyword">if</span>(inOrderTraversal(node.left, set, target)) <span class="keyword">return </span>true;
+		
+		<span class="keyword">if</span>(set.contains(target - node.data)) &lbrace;
+			System<span class="keyword">.out.</span>println("\nPair found: (" + (target - node.data) + ", " + node.data + ")");
+			<span class="keyword">return </span>true;
+		&rbrace;
+		
+		set.add(node.data);
+		
+		<span class="keyword">return </span>inOrderTraversal(node.right,set,target);
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword1">Node </span>root = <span class="keyword1">new </span>Node(15);
+		root.left = <span class="keyword1">new </span>Node(10);
+		root.right = <span class="keyword1">new </span>Node(20);
+		root.left.left = <span class="keyword1">new </span>Node(8);
+		root.left.right = <span class="keyword1">new </span>Node(12);
+		root.right.left = <span class="keyword1">new </span>Node(16);
+		root.right.right = <span class="keyword1">new </span>Node(25);
+		
+		System<span class="keyword">.out.</span>println("InOrder Traversal of BST: ");
+		printInOrder(root);
+		
+		<span class="keyword">int </span>target = 28;
+		<span class="keyword">if</span>(!findPair(root,target)) &lbrace;
+			System<span class="keyword">.out.</span>println("\nNo Pair Found");
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal of BST: 
+8 10 12 15 16 20 25 
+Pair found: (12, 16)
+           </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>find_pair(root, target, node_set=set()):
+    <span class="keyword"><span class="keyword">if </span>not </span>root:
+        <span class="variable">return </span><span class="output">False</span>
+    <span class="keyword">if </span>find_pair(root.left, target, node_set):
+        <span class="variable">return </span><span class="output">True</span>
+    <span class="keyword">if </span>target - root.data <span class="keyword">in </span>node_set:
+        <span class="variable">print</span>(f"\nPair found: (&lbrace;target - root.data&rbrace;, &lbrace;root.data&rbrace;)")
+        <span class="variable">return </span><span class="output">True</span>
+    node_set.add(root.data)
+    <span class="variable">return </span>find_pair(root.right, target, node_set)
+
+root = Node(15)
+root.left = Node(10)
+root.right = Node(20)
+root.left.left = Node(8)
+root.left.right = Node(12)
+root.right.left = Node(16)
+root.right.right = Node(25)
+
+target = 28
+<span class="keyword"><span class="keyword">if </span>not </span>find_pair(root, target):
+    <span class="variable">print</span>("\nNo Pair Found")
+
+
+<span class="output">Output: </span>
+InOrder Traversal of BST: 
+8 10 12 15 16 20 25 
+Pair found: (12, 16)
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>The function performs an in-order traversal of the BST, which takes O(n) time.</li>
+                    <li>For each node, we check if (target - node.data) exists in the HashSet in O(1) time (on average, assuming good hash function performance).</li>
+                    <li>The Overall Time Complexity is: <b>O(n)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>The HashSet stores at most n elements in the worst case.</li>
+                    <li>The recursion depth in an in-order traversal is O(h), where h is the height of the BST.</li>
+                    <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+    
+        <div *ngIf="elementId2=='approach2'">      
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Find A Pair With Given Target In BST(Using Two-Pointers)</h4>
+            <h5>Intuition:</h5>
+            <p>This approach first stores the BST’s elements in a sorted list using an in-order traversal. Then, it applies the two-pointer technique to find the pair whose sum equals the target. The two-pointer method efficiently finds pairs in sorted arrays.</p> 
+            <br>
+            <h5>Algorithm:</h5>
+            <ul>
+                <li>Perform an in-order traversal and store elements in a sorted list.</li>
+                <li>Initialize two pointers: one at the start and one at the end of the list.</li>
+                <li>Repeat until the two pointers meet:
+                  <ul>
+                    <li>Calculate the sum of elements at the two pointers.</li>
+                    <li>If the sum equals the target, print the pair and return `true`.</li>
+                    <li>If the sum is less than the target, move the left pointer forward.</li>
+                    <li>If the sum is greater than the target, move the right pointer backward.</li>
+                  </ul>
+                </li>
+              </ul>                                              
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+    
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.List;
+
+<span class="keyword">public class </span><span class="keyword1">Node </span>
+&lbrace;
+    <span class="keyword">int </span>data;
+    <span class="keyword1">Node </span>left,right;
+    
+    <span class="keyword1">public Node</span>(<span class="keyword">int </span>data)
+    &lbrace;
+    	this.data=data;
+    	this.left=this.right=<span class="keyword1">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>FindPairUsingTwoPointers 
+&lbrace;
+	<span class="keyword">private static void </span>printInOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+		
+		printInOrder(root.left);
+		System<span class="keyword">.out.</span>print(root.data+" ");
+		printInOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword">private static void </span>inOrderTraversal(<span class="keyword1">Node </span>root,List&lt;Integer&gt; list)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+		
+		inOrderTraversal(root.left, list);
+		list.add(root.data);
+		inOrderTraversal(root.right, list);
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>findPair(<span class="keyword1">Node </span>root , <span class="keyword">int </span>target)
+	&lbrace;
+		List&lt;Integer&gt; list = <span class="keyword1">new </span>ArrayList&lt;&gt;();
+		inOrderTraversal(root, list);
+		
+		<span class="keyword">int </span>left = 0 , right = list.size()-1;
+		
+		<span class="keyword">while</span>(left &lt; right)
+		&lbrace;
+			<span class="keyword">int </span>sum = list.get(left) + list.get(right);
+			
+			<span class="keyword">if</span>(sum == target) &lbrace;
+                System<span class="keyword">.out.</span>println("\nPair found: (" + list.get(left) + ", " + list.get(right) + ")");
+                <span class="keyword">return </span>true;
+			&rbrace;
+			<span class="keyword">else </span><span class="keyword">if</span>(sum &lt; target) &lbrace;
+				left++;
+			&rbrace;
+			<span class="keyword">else </span>&lbrace;
+				right--;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span>false;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword1">Node </span>root = <span class="keyword1">new </span>Node(15);
+		root.left = <span class="keyword1">new </span>Node(10);
+		root.right = <span class="keyword1">new </span>Node(20);
+		root.left.left = <span class="keyword1">new </span>Node(8);
+		root.left.right = <span class="keyword1">new </span>Node(12);
+		root.right.left = <span class="keyword1">new </span>Node(16);
+		root.right.right = <span class="keyword1">new </span>Node(25);
+		
+		System<span class="keyword">.out.</span>println("InOrder Traversal of BST: ");
+		printInOrder(root);
+		
+		<span class="keyword">int </span>target = 28;
+		<span class="keyword">if</span>(!findPair(root,target)) &lbrace;
+			System<span class="keyword">.out.</span>println("\nNo Pair Found");
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal of BST: 
+8 10 12 15 16 20 25 
+Pair found: (8, 20)
+          </code>
+      </pre>
+    </div><!--closing of java-->
+    
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+           <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>in_order_traversal(root, lst):
+    <span class="keyword">if </span>root:
+        in_order_traversal(root.left, lst)
+        lst.append(root.data)
+        in_order_traversal(root.right, lst)
+
+<span class="keyword">def </span>find_pair(root, target):
+    lst = []
+    in_order_traversal(root, lst)
+    left, right = 0, len(lst) - 1
+    <span class="keyword">while </span>left &lt; right:
+        sum_value = lst[left] + lst[right]
+        <span class="keyword">if </span>sum_value == target:
+            <span class="variable">print</span>(f"\nPair found: (&lbrace;lst[left]&rbrace;, &lbrace;lst[right]&rbrace;)")
+            <span class="variable">return </span><span class="output">True</span>
+        <span class="keyword">elif </span>sum_value &lt; target:
+            left += 1
+        <span class="keyword">else</span>:
+            right -= 1
+    <span class="variable">return </span><span class="output">False</span>
+
+root = Node(15)
+root.left = Node(10)
+root.right = Node(20)
+root.left.left = Node(8)
+root.left.right = Node(12)
+root.right.left = Node(16)
+root.right.right = Node(25)
+
+target = 28
+<span class="keyword"><span class="keyword">if </span>not </span>find_pair(root, target):
+    <span class="variable">print</span>("\nNo Pair Found")
+
+
+<span class="output">Output: </span>
+InOrder Traversal of BST: 
+8 10 12 15 16 20 25 
+Pair found: (8, 20)
+           </code>
+        </pre>
+    </div><!--closing of python-->
+    
+        <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                  <li>First, we perform an in-order traversal to store BST elements in a sorted list, which takes O(n) time.
+                </li>
+                <li>Then, we use the two-pointer approach to find the sum, which runs in O(n) time (each pointer moves at most n times).
+                </li>
+                  <li>The Overall Time Complexity is: <b>O(n)+O(n) = O(n)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                  <li>The sorted list stores all n elements, requiring O(n) space.
+                </li>
+                <li>The recursion depth of in-order traversal is O(h), but since we already account for O(n) space in the list, it does not add extra space overhead.
+                </li>
+                  <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+              </ul>
+          </div>
+      </div>
+        </div>
+          </div><!--closing of code-->
+        </div><!--closing of apporach2-->
+        
+        <div *ngIf="elementId2=='approach3'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find A Pair With Given Target In BST(Using Two-Stacks)</h4>
+              <h5>Intuition:</h5>
+              <p>This approach uses two stacks to traverse the BST simultaneously from the smallest (leftmost) and largest (rightmost) values. It mimics the two-pointer approach but operates directly on the BST, avoiding additional space for storing all elements in a list.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize two stacks: one for leftmost traversal and one for rightmost traversal.</li>
+                <li>Push leftmost nodes into the left stack and rightmost nodes into the right stack.</li>
+                <li>Until stacks are empty or pointers meet:
+                  <ul>
+                    <li>Get the sum of the top elements from both stacks.</li>
+                    <li>If the sum equals the target, print the pair and return `true`.</li>
+                    <li>If the sum is less than the target, move to the right subtree of the left stack’s top element.</li>
+                    <li>If the sum is greater than the target, move to the left subtree of the right stack’s top element.</li>
+                  </ul>
+                </li>
+              </ul>                                                           
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+      
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+           <code>
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">public class </span><span class="keyword1">Node </span>
+&lbrace;
+    <span class="keyword">int </span>data;
+    <span class="keyword1">Node </span>left,right;
+    
+    <span class="keyword1">public Node</span>(<span class="keyword">int </span>data)
+    &lbrace;
+    	this.data=data;
+    	this.left=this.right=<span class="keyword1">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>FindPairUsingStacks 
+&lbrace;
+	<span class="keyword">private static void </span>printInOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+		
+		printInOrder(root.left);
+		System<span class="keyword">.out.</span>print(root.data+" ");
+		printInOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>findPair(<span class="keyword1">Node </span>root , <span class="keyword">int </span>target)
+	&lbrace;
+		Stack&lt;Node&gt; leftStack = <span class="keyword1">new </span>Stack&lt;&gt;();
+		Stack&lt;Node&gt; rightStack = <span class="keyword1">new </span>Stack&lt;&gt;();
+		
+		<span class="keyword1">Node </span>left = root , right = root;
+		
+		<span class="keyword">while</span>(left != <span class="keyword1">null</span>)
+		&lbrace;
+			leftStack.push(left);
+			left = left.left;
+		&rbrace;
+		
+		<span class="keyword">while</span>(right != <span class="keyword1">null</span>)
+		&lbrace;
+			rightStack.push(right);
+			right = right.right;
+		&rbrace;
+		
+		<span class="keyword">while</span>(!leftStack.isEmpty() && !rightStack.isEmpty() && leftStack.peek()!=rightStack.peek())
+		&lbrace;
+			<span class="keyword">int </span>sum = leftStack.peek().data + rightStack.peek().data;
+			
+			<span class="keyword">if</span>(sum == target) &lbrace;
+				System<span class="keyword">.out.</span>println("\nPair found: (" + leftStack.peek().data + ", " + rightStack.peek().data + ")");
+                <span class="keyword">return </span>true;
+			&rbrace;
+			<span class="keyword">else </span><span class="keyword">if</span>(sum &lt; target) &lbrace;
+				left = leftStack.pop().right;
+				
+				<span class="keyword">while</span>(left != <span class="keyword1">null</span>) &lbrace;
+					leftStack.push(left);
+					left=left.left;
+				&rbrace;
+			&rbrace;
+			<span class="keyword">else </span>&lbrace;
+				right = rightStack.pop().left;
+				
+				<span class="keyword">while</span>(right != <span class="keyword1">null</span>) &lbrace;
+					rightStack.push(right);
+					right = right.right;
+				&rbrace;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>false;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword1">Node </span>root = <span class="keyword1">new </span>Node(15);
+		root.left = <span class="keyword1">new </span>Node(10);
+		root.right = <span class="keyword1">new </span>Node(20);
+		root.left.left = <span class="keyword1">new </span>Node(8);
+		root.left.right = <span class="keyword1">new </span>Node(12);
+		root.right.left = <span class="keyword1">new </span>Node(16);
+		root.right.right = <span class="keyword1">new </span>Node(25);
+		
+		System<span class="keyword">.out.</span>println("InOrder Traversal of BST: ");
+		printInOrder(root);
+		
+		<span class="keyword">int </span>target = 28;
+		<span class="keyword">if</span>(!findPair(root,target)) &lbrace;
+			System<span class="keyword">.out.</span>println("\nNo Pair Found");
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal of BST: 
+8 10 12 15 16 20 25 
+Pair found: (8, 20)
+           </code>
+        </pre>
+      </div><!--closing of java-->
+      
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>find_pair(root, target):
+    left_stack, right_stack = [], []
+    left, right = root, root
+    
+    <span class="keyword">while </span>left:
+        left_stack.append(left)
+        left = left.left
+    <span class="keyword">while </span>right:
+        right_stack.append(right)
+        right = right.right
+
+    <span class="keyword">while </span>left_stack and right_stack and left_stack[-1] != right_stack[-1]:
+        sum_value = left_stack[-1].data + right_stack[-1].data
+        <span class="keyword">if </span>sum_value == target:
+            <span class="variable">print</span>(f"\nPair found: (&lbrace;left_stack[-1].data&rbrace;, &lbrace;right_stack[-1].data&rbrace;)")
+            <span class="variable">return </span><span class="output">True</span>
+        <span class="keyword">elif </span>sum_value &lt; target:
+            left = left_stack.pop().right
+            <span class="keyword">while </span>left:
+                left_stack.append(left)
+                left = left.left
+        <span class="keyword">else</span>:
+            right = right_stack.pop().left
+            <span class="keyword">while </span>right:
+                right_stack.append(right)
+                right = right.right
+
+    <span class="variable">return </span><span class="output">False</span>
+
+root = Node(15)
+root.left = Node(10)
+root.right = Node(20)
+root.left.left = Node(8)
+root.left.right = Node(12)
+root.right.left = Node(16)
+root.right.right = Node(25)
+
+target = 28
+<span class="keyword"><span class="keyword">if </span>not </span>find_pair(root, target):
+    <span class="variable">print</span>("\nNo Pair Found")
+
+
+<span class="output">Output: </span>
+InOrder Traversal of BST: 
+8 10 12 15 16 20 25 
+Pair found: (8, 20)
+             </code>
+          </pre>
+      </div><!--closing of python-->
+      
+          <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Left stack (stores nodes during leftmost traversal) & Right stack (stores nodes during rightmost traversal).
+                  </li>
+                  <li>In the worst case, each node is pushed and popped once, so the total operations are O(n).
+                  </li>
+                    <li>The Overall Time Complexity is: <b>O(n)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Balanced BST: Each stack holds at most O(log n) elements.
+                  </li>
+                  <li>Skewed BST: Each stack holds O(n) elements in the worst case.
+                  </li>
+                    <li>The Overall Space Complexity is: <b>O(h)</b>.</li>
+                </ul>
+            </div>
+        </div>
+          </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach3-->
+
+        </div><!--closing of card-->
+      </div><!--closing of six-->
+
     <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+     <span class="keyword">import </span>java.util.Stack;
+     
+     <span class="keyword">public class </span><span class="keyword1">Node </span>
+     &lbrace;
+         <span class="keyword">int </span>data;
+         <span class="keyword1">Node </span>left,right;
+         
+         <span class="keyword1">public Node</span>(<span class="keyword">int </span>data)
+         &lbrace;
+             this.data=data;
+             this.left=this.right=<span class="keyword1">null</span>;
+         &rbrace;
+     &rbrace;
+     
+     <span class="keyword">public class </span>FindPairUsingStacks 
+     &lbrace;
+         <span class="keyword">private static void </span>printInOrder(<span class="keyword1">Node </span>root)
+         &lbrace;
+             <span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+             
+             printInOrder(root.left);
+             System<span class="keyword">.out.</span>print(root.data+" ");
+             printInOrder(root.right);
+         &rbrace;
+         
+         <span class="keyword">private static boolean </span>findPair(<span class="keyword1">Node </span>root , <span class="keyword">int </span>target)
+         &lbrace;
+             Stack&lt;Node&gt; leftStack = <span class="keyword1">new </span>Stack&lt;&gt;();
+             Stack&lt;Node&gt; rightStack = <span class="keyword1">new </span>Stack&lt;&gt;();
+             
+             <span class="keyword1">Node </span>left = root , right = root;
+             
+             <span class="keyword">while</span>(left != <span class="keyword1">null</span>)
+             &lbrace;
+                 leftStack.push(left);
+                 left = left.left;
+             &rbrace;
+             
+             <span class="keyword">while</span>(right != <span class="keyword1">null</span>)
+             &lbrace;
+                 rightStack.push(right);
+                 right = right.right;
+             &rbrace;
+             
+             <span class="keyword">while</span>(!leftStack.isEmpty() && !rightStack.isEmpty() && leftStack.peek()!=rightStack.peek())
+             &lbrace;
+                 <span class="keyword">int </span>sum = leftStack.peek().data + rightStack.peek().data;
+                 
+                 <span class="keyword">if</span>(sum == target) &lbrace;
+                     System<span class="keyword">.out.</span>println("\nPair found: (" + leftStack.peek().data + ", " + rightStack.peek().data + ")");
+                     <span class="keyword">return </span>true;
+                 &rbrace;
+                 <span class="keyword">else </span><span class="keyword">if</span>(sum &lt; target) &lbrace;
+                     left = leftStack.pop().right;
+                     
+                     <span class="keyword">while</span>(left != <span class="keyword1">null</span>) &lbrace;
+                         leftStack.push(left);
+                         left=left.left;
+                     &rbrace;
+                 &rbrace;
+                 <span class="keyword">else </span>&lbrace;
+                     right = rightStack.pop().left;
+                     
+                     <span class="keyword">while</span>(right != <span class="keyword1">null</span>) &lbrace;
+                         rightStack.push(right);
+                         right = right.right;
+                     &rbrace;
+                 &rbrace;
+             &rbrace;
+             
+             <span class="keyword">return </span>false;
+         &rbrace;
+         
+         <span class="keyword">public static void </span>main(String[] args) 
+         &lbrace;
+             <span class="keyword1">Node </span>root = <span class="keyword1">new </span>Node(15);
+             root.left = <span class="keyword1">new </span>Node(10);
+             root.right = <span class="keyword1">new </span>Node(20);
+             root.left.left = <span class="keyword1">new </span>Node(8);
+             root.left.right = <span class="keyword1">new </span>Node(12);
+             root.right.left = <span class="keyword1">new </span>Node(16);
+             root.right.right = <span class="keyword1">new </span>Node(25);
+             
+             System<span class="keyword">.out.</span>println("InOrder Traversal of BST: ");
+             printInOrder(root);
+             
+             <span class="keyword">int </span>target = 28;
+             <span class="keyword">if</span>(!findPair(root,target)) &lbrace;
+                 System<span class="keyword">.out.</span>println("\nNo Pair Found");
+             &rbrace;
+         &rbrace;
+     &rbrace;
+     
+     
+     <span class="output">Output: </span>
+     InOrder Traversal of BST: 
+     8 10 12 15 16 20 25 
+     Pair found: (8, 20)
+                </code>
+             </pre>
         </div>
     </div>
+
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
         </div>
     </div>
+
     <div *ngIf="elementId=='four'">
         <div class="card-body">
 
@@ -171,6 +870,7 @@
 
         </div>
     </div>
+
     <div *ngIf="elementId=='five'">
         <div class="card-body">
             <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
