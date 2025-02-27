@@ -1,25 +1,25 @@
 <div class="card card-body">
     <h3 class="global-component-heading">Largest BST</h3>
     <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
     </div>
 
     <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Largest BST</h1>
-                        <div>
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Largest BST</h1>
+            <div>
                             <span class="company-tag">Google</span>
                             <span class="company-tag">Adobe</span>
                             <span class="company-tag">Amazon</span>
@@ -27,123 +27,603 @@
                             <span class="company-tag">Walmart Labs</span>
                             <span class="company-tag">Bloomberg</span>
                             <span class="company-tag">Oracle</span>
-                        </div>
-                        <br>
-                        <p>You are given a binary tree. Your task is to find the size of the largest subtree which is a
-                            binary search tree (BST). A BST is a binary tree in which for every node:
-                            <li>The left subtree's values are less than the node's value.</li>
-                            <li>The right subtree's values are greater than the node's value.</li>
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 1
-                                / \
-                               4   4              
-                              / \ 
-                             6   8
-                            </pre>
-                            <p>
-                                <br>
-                                <strong>Output : </strong>1<br>
-                                <strong>Explanation : </strong>There's no sub-tree with size greater than 1 which forms
-                                a BST means that there is no BST present in this that have more then 1 node in it. All
-                                the leaf Nodes are the BSTs with size equal to 1.
-                            </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 6
-                               /   \
-                              6     2              
-                               \   / \
-                                2 1   3
-                            </pre>
-                            <p>
-                                <br>
-                                <strong>Output : </strong>3<br>
-                                <strong>Explanation : </strong>Here is a BST sub-tree present of size 3 :  2
-                                                                                                          / \ 
-                                                                                                         1   3
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The number of nodes in a tree can range from 1 to 10^4</li>
-                            <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
-                            <li>Should aim for the time complexity O(n) and space complexity O(height of tree)</li>
-                        </ul>
-
-                    </div>
-                </div>
-
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                            </p>
-                            <pre>
-                                10
-                               /  \
-                              5    15
-                             / \     \
-                            5   4     7
-                            </pre>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">3</p>
-                        </div>
-                    </div>
-
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                            </p>
-                            <pre>
-                                10
-                               /  \
-                              5    15
-                             / \   / \
-                            1   7 12  30
-                            </pre>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">7</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            </div><!--close of company-tags-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>Given a binary tree, determine the size of the largest subtree that forms a valid Binary Search Tree (BST). The function should return the maximum number of nodes that satisfy BST properties in any subtree of the given tree.</p>
+            </section><!--problem statement section-->
+    
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                <li>The number of nodes in a tree can range from 1 to 10^4</li>
+                <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
+                <li>Should aim for the time complexity O(n) and space complexity O(height of tree)</li>
+            </ul>                                          
+            </section><!--constraints section-->
+    
+            <section class="content-section">
+              <div class="example">
+                <pre>
+                    1
+                   / \
+                  4   4              
+                 / \ 
+                6   8
+               </pre>
+                <h5><strong>Example 1</strong></h5>
+                <p>
+                  <strong>Output: </strong>1<br>
+                  <strong>Explanation : </strong>There's no sub-tree with size greater than 1 which forms
+                  a BST means that there is no BST present in this that have more then 1 node in it. All
+                  the leaf Nodes are the BSTs with size equal to 1.
+              </div>
+    
+              <div class="example">
+                <pre>
+                    6
+                  /   \
+                 6     2              
+                  \   / \
+                   2 1   3
+               </pre>
+                <h5><strong>Example 2</strong></h5>
+                <p>
+                  <strong>Output: </strong>3<br>
+                  <strong>Output Explanation : </strong>Here is a BST sub-tree present of size 3 : 
+                  <pre> 
+                   2
+                  / \ 
+                 1   3
+                 </pre>
+              </div>
+            </section><!--examples-->
+    
+            <div class="card-group">
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
                     <div class="card-header text-center"><b>Example - 3</b></div>
                     <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text">Tree nodes element :<br>
+                        </p>
+                        <pre>
+                            10
+                           /  \
+                          5    15
+                         / \   / \
+                        2   4 12  17
+                        </pre>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">3</p>
                     </div>
-                  </div> -->
+                </div>
+
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                    <div class="card-header text-center "><b>Example - 4</b></div>
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text">Tree nodes element :<br>
+                        </p>
+                        <pre>
+                            10
+                           /  \
+                          5    15
+                         / \   / \
+                        1   7 12  30
+                        </pre>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">7</p>
+                    </div>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+          </div>
         </div>
     </div>
+
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+          <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Largest BST in Binary Tree(Brute-Force Approach)</h4>
+              <h5>Intuition:</h5>
+              <p> The idea is to check every subtree to determine if it is a valid BST. If a subtree is a BST, count its nodes; otherwise, recursively check the left and right subtrees for the largest BST. This method repeatedly verifies BST properties for overlapping nodes, leading to inefficiency.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Define a function to check whether a given subtree is a BST.</li>
+                <li>Define a function to count the number of nodes in a subtree.</li>
+                <li>Implement a recursive function to find the largest BST:</li>
+                <ul>
+                  <li>Base case: If the node is null, return 0.</li>
+                  <li>If the subtree rooted at the current node is a BST, return its node count.</li>
+                  <li>Otherwise, recursively check the left and right subtrees.</li>
+                  <li>Return the maximum size of BST found in left or right subtree.</li>
+                </ul>
+              </ul>                                                                  
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code> 
+<span class="keyword">class </span>Node
+&lbrace;
+	<span class="keyword">int </span>data;
+	Node left,right;
+	
+	<span class="keyword">public Node</span>(<span class="keyword">int </span>data) &lbrace;
+		this.data = data;
+		this.left = this.right = <span class="keyword1">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public <span class="keyword">class </span></span>LargestBSTBruteForce 
+&lbrace;
+	<span class="keyword">private static void </span>printInOrder(Node root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+		
+		printInOrder(root.left);
+		System<span class="keyword1">.out.</span>print(root.data+" ");
+		printInOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findLargestBST(Node root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return </span>0;
+		
+		<span class="keyword">if</span>(checkForBST(root,Long.MIN_VALUE,Long.MAX_VALUE)) &lbrace;
+			<span class="keyword">return </span>countNodes(root);
+		&rbrace;
+		
+		<span class="keyword">return </span>Math.max(findLargestBST(root.left), findLargestBST(root.right));
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>checkForBST(Node node,long min,long max)
+	&lbrace;
+		<span class="keyword">if</span>(node == <span class="keyword1">null</span>) <span class="keyword">return </span>true;
+		
+		<span class="keyword">if</span>(node.data &lt;= min || node.data &gt;= max) <span class="keyword">return </span>false;
+		
+		<span class="keyword">return </span>checkForBST(node.left,min,node.data) && checkForBST(node.right,node.data,max);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>countNodes(Node root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return </span>0;
+		<span class="keyword">return </span>countNodes(root.left) + countNodes(root.right) + 1;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		Node root = new Node(10);
+		root.left = new Node(5);
+		root.right = new Node(15);
+		root.left.left = new Node(1);
+		root.left.right = new Node(7);
+		root.right.left = new Node(12);
+		root.right.right = new Node(30);
+		
+		System<span class="keyword1">.out.</span>println("InOrder Traversal of Given Binary Tree is: ");
+		printInOrder(root);
+		
+		System<span class="keyword1">.out.</span>println("\nLength of the Largest BST is: " + findLargestBST(root));
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal of Given Binary Tree is: 
+1 5 7 10 12 15 30 
+Length of the Largest BST is: 7
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span><span class="variable">print</span>_in_order(root):
+    <span class="keyword">if </span>root <span class="variable">is </span>None:
+        return
+    <span class="variable">print</span>_in_order(root.left)
+    <span class="variable">print</span>(root.data, end=" ")
+    <span class="variable">print</span>_in_order(root.right)
+
+<span class="keyword">def </span>find_largest_bst(root):
+    <span class="keyword">if </span>root <span class="variable">is </span>None:
+        <span class="variable">return </span>0
+    <span class="keyword">if </span>check_for_bst(root, float('-inf'), float('inf')):
+        <span class="variable">return </span>count_nodes(root)
+    <span class="variable">return </span>max(find_largest_bst(root.left), find_largest_bst(root.right))
+
+<span class="keyword">def </span>check_for_bst(node, min_val, max_val):
+    <span class="keyword">if </span>node <span class="variable">is </span>None:
+        <span class="variable">return </span><span class="output">True</span>
+    <span class="keyword">if </span>node.data &lt;= min_val or node.data &gt;= max_val:
+        <span class="variable">return </span><span class="output">False</span>
+    <span class="variable">return </span>check_for_bst(node.left, min_val, node.data) and check_for_bst(node.right, node.data, max_val)
+
+<span class="keyword">def </span>count_nodes(root):
+    <span class="keyword">if </span>root <span class="variable">is </span>None:
+        <span class="variable">return </span>0
+    <span class="variable">return </span>count_nodes(root.left) + count_nodes(root.right) + 1
+
+root = Node(10)
+root.left = Node(5)
+root.right = Node(15)
+root.left.left = Node(1)
+root.left.right = Node(7)
+root.right.left = Node(12)
+root.right.right = Node(30)
+
+<span class="variable">print</span>("InOrder Traversal of Given Binary Tree:")
+<span class="variable">print</span>_in_order(root)
+<span class="variable">print</span>("\nLength of the Largest BST:", find_largest_bst(root))
+
+
+<span class="output">Output: </span>
+InOrder Traversal of Given Binary Tree is: 
+1 5 7 10 12 15 30 
+Length of the Largest BST is: 7
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Checking if a subtree is a BST takes O(N), and counting nodes takes O(N).</li>
+                    <li>With recursion exploring all nodes, the worst-case complexity is O(N²).</li>
+                    <li>The Overall Time Complexity is: <b>O(N<sup>2</sup>)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Recursive Stack Space takes O(H) , where H is the height of the Binary Tree</li>
+                    <li>The Overall Space Complexity is: <b>O(H)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+
+        <div *ngIf="elementId2=='approach2'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Largest BST in Binary Tree(Optimal Approach)</h4>
+              <h5>Intuition:</h5>
+              <p>This uses a bottom-up approach with a helper structure (NodeValue) to store the minimum, maximum, and size of the largest BST found in a subtree. This avoids redundant BST checks and allows efficient propagation of BST properties up the tree.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Create a helper class (`NodeValue`) to store the minimum node, maximum node, and maximum BST size.</li>
+                <li>Implement a recursive function that:</li>
+                <ul>
+                  <li>Returns an initial valid BST state for null nodes.</li>
+                  <li>Recursively computes left and right subtree information.</li>
+                  <li>Checks if the current node can form a BST with its left and right subtrees.</li>
+                  <li>If yes, update the BST size and return a valid BST state.</li>
+                  <li>If no, propagate the largest BST found in either subtree.</li>
+                </ul>
+              </ul>                                                                               
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">class </span>Node
+&lbrace;
+	<span class="keyword">int </span>data;
+	Node left,right;
+	
+	<span class="keyword">public Node</span>(<span class="keyword">int </span>data) &lbrace;
+		this.data = data;
+		this.left = this.right = <span class="keyword1">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">class </span>NodeValue
+&lbrace;
+	<span class="keyword">int </span>minNode , maxNode , maxSize;
+	
+	<span class="keyword">public NodeValue</span>(<span class="keyword">int </span>minNode , <span class="keyword">int </span>maxNode , <span class="keyword">int </span>maxSize) &lbrace;
+		this.minNode = minNode;
+		this.maxNode = maxNode;
+		this.maxSize = maxSize;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public <span class="keyword">class </span></span>LargestBSTOptimal 
+&lbrace;
+	<span class="keyword">private static void </span>printInOrder(Node root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+		
+		printInOrder(root.left);
+		System<span class="keyword1">.out.</span>print(root.data+" ");
+		printInOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findLargestBST(Node root) &lbrace;
+		<span class="keyword">return </span>LargestBSTSubTree(root).maxSize;
+	&rbrace;
+	
+	private static NodeValue LargestBSTSubTree(Node root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) &lbrace;
+			<span class="keyword">return </span>new NodeValue(Integer.MAX_VALUE,Integer.MIN_VALUE,0);
+		&rbrace;
+		
+		NodeValue left = LargestBSTSubTree(root.left);
+		NodeValue right = LargestBSTSubTree(root.right);
+		
+		<span class="keyword">if</span>(left.maxNode &lt; root.data && right.minNode &gt; root.data)
+		&lbrace;
+			<span class="keyword">return </span>new NodeValue(
+					Math.min(root.data, left.minNode),
+					Math.max(root.data, right.maxNode),
+					left.maxSize + right.maxSize + 1
+			);
+		&rbrace;
+		
+		<span class="keyword">return </span>new NodeValue(Integer.MIN_VALUE,Integer.MAX_VALUE,Math.max(left.maxSize,right.maxSize));
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		Node root = new Node(20);
+		root.left = new Node(15);
+		root.right = new Node(40);
+		root.left.left = new Node(14);
+		root.left.right = new Node(18);
+		root.left.left.right = new Node(17);
+		root.left.right.left = new Node(16);
+		root.left.right.right = new Node(19);
+		root.right.left = new Node(30);
+		root.right.right = new Node(60);
+		root.right.right.left = new Node(50);
+		
+		System<span class="keyword1">.out.</span>println("InOrder Traversal of Given Binary Tree is: ");
+		printInOrder(root);
+		
+		System<span class="keyword1">.out.</span>println("\nLength of the Largest BST is: " + findLargestBST(root));
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal of Given Binary Tree is: 
+14 17 15 16 18 19 20 30 40 50 60 
+Length of the Largest BST is: 4
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">class </span>NodeValue:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, min_node, max_node, max_size):
+        self.min_node = min_node
+        self.max_node = max_node
+        self.max_size = max_size
+
+<span class="keyword">def </span><span class="variable">print</span>_in_order(root):
+    <span class="keyword">if </span>root <span class="variable">is </span>None:
+        return
+    <span class="variable">print</span>_in_order(root.left)
+    <span class="variable">print</span>(root.data, end=" ")
+    <span class="variable">print</span>_in_order(root.right)
+
+<span class="keyword">def </span>find_largest_bst(root):
+    <span class="variable">return </span>largest_bst_subtree(root).max_size
+
+<span class="keyword">def </span>largest_bst_subtree(root):
+    <span class="keyword">if </span>root <span class="variable">is </span>None:
+        <span class="variable">return </span>NodeValue(float('inf'), float('-inf'), 0)
+    
+    left = largest_bst_subtree(root.left)
+    right = largest_bst_subtree(root.right)
+    
+    <span class="keyword">if </span>left.max_node &lt; root.data &lt; right.min_node:
+        <span class="variable">return </span>NodeValue(
+            min(root.data, left.min_node),
+            max(root.data, right.max_node),
+            left.max_size + right.max_size + 1
+        )
+    
+    <span class="variable">return </span>NodeValue(float('-inf'), float('inf'), max(left.max_size, right.max_size))
+
+root = Node(20)
+root.left = Node(15)
+root.right = Node(40)
+root.left.left = Node(14)
+root.left.right = Node(18)
+root.left.left.right = Node(17)
+root.left.right.left = Node(16)
+root.left.right.right = Node(19)
+root.right.left = Node(30)
+root.right.right = Node(60)
+root.right.right.left = Node(50)
+
+<span class="variable">print</span>("InOrder Traversal of Given Binary Tree:")
+<span class="variable">print</span>_in_order(root)
+<span class="variable">print</span>("\nLength of the Largest BST:", find_largest_bst(root))
+
+
+<span class="output">Output: </span>
+InOrder Traversal of Given Binary Tree is: 
+14 17 15 16 18 19 20 30 40 50 60 
+Length of the Largest BST is: 4
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Each node is processed once, with constant-time operations at each step.</li>
+                    <li>let N is the No.of Nodes in the Binary Tree</li>
+                    <li>The Overall Time Complexity is: <b>O(N)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Recursive Stack Space takes O(H) , where H is the height of the Binary Tree</li>
+                    <li>The Overall Space Complexity is: <b>O(H)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach2-->
+        </div><!--closing of card-->
+      </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+                    <span class="keyword">class </span>Node
+                    &lbrace;
+                        <span class="keyword">int </span>data;
+                        Node left,right;
+                        
+                        <span class="keyword">public Node</span>(<span class="keyword">int </span>data) &lbrace;
+                            this.data = data;
+                            this.left = this.right = <span class="keyword1">null</span>;
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">class </span>NodeValue
+                    &lbrace;
+                        <span class="keyword">int </span>minNode , maxNode , maxSize;
+                        
+                        <span class="keyword">public NodeValue</span>(<span class="keyword">int </span>minNode , <span class="keyword">int </span>maxNode , <span class="keyword">int </span>maxSize) &lbrace;
+                            this.minNode = minNode;
+                            this.maxNode = maxNode;
+                            this.maxSize = maxSize;
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">public <span class="keyword">class </span></span>LargestBSTOptimal 
+                    &lbrace;
+                        <span class="keyword">private static void </span>printInOrder(Node root)
+                        &lbrace;
+                            <span class="keyword">if</span>(root == <span class="keyword1">null</span>) return;
+                            
+                            printInOrder(root.left);
+                            System<span class="keyword1">.out.</span>print(root.data+" ");
+                            printInOrder(root.right);
+                        &rbrace;
+                        
+                        <span class="keyword">private static <span class="keyword">int </span></span>findLargestBST(Node root) &lbrace;
+                            <span class="keyword">return </span>LargestBSTSubTree(root).maxSize;
+                        &rbrace;
+                        
+                        private static NodeValue LargestBSTSubTree(Node root)
+                        &lbrace;
+                            <span class="keyword">if</span>(root == <span class="keyword1">null</span>) &lbrace;
+                                <span class="keyword">return </span>new NodeValue(Integer.MAX_VALUE,Integer.MIN_VALUE,0);
+                            &rbrace;
+                            
+                            NodeValue left = LargestBSTSubTree(root.left);
+                            NodeValue right = LargestBSTSubTree(root.right);
+                            
+                            <span class="keyword">if</span>(left.maxNode &lt; root.data && right.minNode &gt; root.data)
+                            &lbrace;
+                                <span class="keyword">return </span>new NodeValue(
+                                        Math.min(root.data, left.minNode),
+                                        Math.max(root.data, right.maxNode),
+                                        left.maxSize + right.maxSize + 1
+                                );
+                            &rbrace;
+                            
+                            <span class="keyword">return </span>new NodeValue(Integer.MIN_VALUE,Integer.MAX_VALUE,Math.max(left.maxSize,right.maxSize));
+                        &rbrace;
+                        
+                        <span class="keyword">public static void </span>main(String[] args) 
+                        &lbrace;
+                            Node root = new Node(20);
+                            root.left = new Node(15);
+                            root.right = new Node(40);
+                            root.left.left = new Node(14);
+                            root.left.right = new Node(18);
+                            root.left.left.right = new Node(17);
+                            root.left.right.left = new Node(16);
+                            root.left.right.right = new Node(19);
+                            root.right.left = new Node(30);
+                            root.right.right = new Node(60);
+                            root.right.right.left = new Node(50);
+                            
+                            System<span class="keyword1">.out.</span>println("InOrder Traversal of Given Binary Tree is: ");
+                            printInOrder(root);
+                            
+                            System<span class="keyword1">.out.</span>println("\nLength of the Largest BST is: " + findLargestBST(root));
+                        &rbrace;
+                    &rbrace;
+                    
+                    
+                    <span class="output">Output: </span>
+                    InOrder Traversal of Given Binary Tree is: 
+                    14 17 15 16 18 19 20 30 40 50 60 
+                    Length of the Largest BST is: 4
+                </code>
+            </pre>
+        </div>
+    </div>
+
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

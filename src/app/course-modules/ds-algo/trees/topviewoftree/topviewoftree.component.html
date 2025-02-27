@@ -1,25 +1,25 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Top View Of Binary Tree</h3>
+    <h3 class="global-component-heading">Top View of BinaryTree</h3>
     <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
     </div>
 
     <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Top View Of Binary Tree</h1>
-                        <div>
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Top View Of BinaryTree</h1>
+            <div>
                             <span class="company-tag">Google</span>
                             <span class="company-tag">Facebook</span>
                             <span class="company-tag">Amazon</span>
@@ -27,107 +27,377 @@
                             <span class="company-tag">Adobe</span>
                             <span class="company-tag">Walmart Labs</span>
                             <span class="company-tag">Snapchat</span>
-                        </div>
-                        <br>
-                        <p>You are given the root of a binary search tree (BST) and an integer k. Your task is to find
-                            the k-th smallest element in the BST. A BST is a tree where for every node, the left subtree
-                            contains values smaller than the node's value, and the right subtree contains values greater
-                            than the node's value.
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 1
-                                / \
-                               2   3
-                                \   \
-                                 4   5
-                            </pre>
-                            <p>
-                                root = [1, 2, 3, null, 4, null, 5]<br>
-                                <strong>Output : </strong>[2, 1, 3, 5]<br>
-                                <strong>Explanation : </strong>From the top, you can only see nodes 2, 1, 3, and 5. The node 4 gets hidden by 2 so we can not see it from the top view.
-                            </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 1
-                                / \
-                               2   3
-                              / \   \
-                             4   5   6
-                            </pre>
-                            <p>
-                                root = [1, 2, 3, 4, 5, null, 6]<br>
-                                <strong>Output : </strong>[4, 2, 1, 3, 6]<br>
-                                <strong>Explanation : </strong>From the top, you can see nodes 4, 2, 1, 3, and 6. The node 5 is hidden by 1.
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The number of nodes in a tree can range from 1 to 10^5</li>
-                            <li>Each node can have value ranging from -10^5 <= Node.val <= 10^5</li>
-                            <li>Should aim for the time complexity O(n) and space complexity O(n)</li>
-                        </ul>
-
-                    </div>
-                </div>
-
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [8, 3, 10, 1, 6, 9]
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">[1, 3, 8, 10]</p>
-                        </div>
-                    </div>
-
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [20, 9, 25, 5, 12]
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">[5, 9, 20, 25]</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            </div><!--close of company-tags-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>Given the root of a Binary Search Tree (BST), determine the top view of the tree, which includes all nodes visible when viewed from above. The top view contains the first node at each horizontal distance from the root when traversed in level order. Return a list of node values in the order of their horizontal distances.</p>
+            </section><!--problem statement section-->
+    
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                <li>The number of nodes in a tree can range from 1 to 10^5</li>
+                <li>Each node can have value ranging from -10^5 <= Node.val <= 10^5</li>
+                <li>Should aim for the time complexity O(n) and space complexity O(n)</li>
+              </ul>                                          
+            </section><!--constraints section-->
+    
+            <section class="content-section">
+              <div class="example">
+                <pre>
+                    1
+                   / \
+                  2   3
+                   \   \
+                    4   5
+               </pre>
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input : </strong>root = [1, 2, 3, null, 4, null, 5]<br>
+                  <strong>Output: </strong>[2, 1, 3, 5]<br>
+                  <strong>Explanation : </strong>From the top, you can only see nodes 2, 1, 3, and 5. The node 4 gets hidden by 2 so we can not see it from the top view.
+              </div>
+    
+              <div class="example">
+                <pre>
+                    1
+                   / \
+                  2   3
+                 / \   \
+                4   5   6
+               </pre>
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input : </strong>root = [1, 2, 3, 4, 5, null, 6]<br>
+                  <strong>Output: </strong>[4, 2, 1, 3, 6]<br>
+                  <strong>Output Explanation : </strong>From the top, you can see nodes 4, 2, 1, 3, and 6. The node 5 is hidden by 1.
+              </div>
+            </section><!--examples-->
+    
+            <div class="card-group">
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
                     <div class="card-header text-center"><b>Example - 3</b></div>
                     <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text">Tree nodes element :<br>
+                            root = [8, 3, 10, 1, 6, 9]
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">[1, 3, 8, 10]</p>
                     </div>
-                  </div> -->
+                </div>
+
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                    <div class="card-header text-center "><b>Example - 4</b></div>
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text">Tree nodes element :<br>
+                            root = [20, 9, 25, 5, 12]
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">[5, 9, 20, 25]</p>
+                    </div>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+          </div>
         </div>
     </div>
+
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Top View Of BinaryTree(Using Horizontal Distance)</h4>
+              <h5>Intuition:</h5>
+              <p> Each node is associated with a horizontal distance from the root. Using level-order traversal, the algorithm ensures that only the first node encountered at each horizontal distance is included in the top view. A TreeMap maintains the nodes in sorted order of horizontal distance, ensuring correct left-to-right ordering in the output.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize an empty `TreeMap&lt;Integer, Integer&gt;` to store nodes at unique horizontal distances.</li>
+                <li>Use a queue (`ArrayDeque`) to perform level-order traversal, storing pairs of (Node, horizontal distance).</li>
+                <li>Insert the root node into the queue with a horizontal distance of `0`.</li>
+                <li>While the queue is not empty:</li>
+                <ul>
+                  <li>Dequeue a node and retrieve its horizontal distance.</li>
+                  <li>If the horizontal distance is not already in the map, add the node’s value.</li>
+                  <li>Enqueue the left child with a horizontal distance of `dist - 1`.</li>
+                  <li>Enqueue the right child with a horizontal distance of `dist + 1`.</li>
+                </ul>
+                <li>Extract the values from the `TreeMap` and return them as the top view.</li>
+              </ul>                                                    
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.*;
+
+<span class="keyword">class </span><span class="keyword1">Node</span> &lbrace;
+    <span class="keyword">int </span>data;
+    <span class="keyword1">Node</span> left, right;
+
+    <span class="keyword">public <span class="keyword1">Node</span></span>(<span class="keyword">int </span>data) &lbrace;
+        this.data = data;
+        this.left = this.right = <span class="keyword1">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">class </span>Pair&lt;U, V&gt; &lbrace;
+    U node;
+    V dist;
+
+    <span class="keyword">public Pair</span>(U node, V dist) &lbrace;
+        this.node = node;
+        this.dist = dist;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public <span class="keyword">class </span></span>TopViewOfBST &lbrace;
+
+    <span class="keyword"><span class="keyword">private static </span>void </span>inOrder(<span class="keyword1">Node</span> node) &lbrace;
+        <span class="keyword">if </span>(node == <span class="keyword1">null</span>) return;
+
+        inOrder(node.left);
+        System<span class="keyword1">.out.</span>print(node.data + " ");
+        inOrder(node.right);
+    &rbrace;
+
+    <span class="keyword">private static </span>List&lt;Integer&gt; topView(<span class="keyword1">Node</span> root) &lbrace;
+        <span class="keyword">if </span>(root == <span class="keyword1">null</span>) return Collections.emptyList();
+
+        Map&lt;Integer, Integer&gt; map = <span class="keyword">new </span>TreeMap&lt;&gt;();
+        Queue&lt;Pair&lt;<span class="keyword1">Node</span>, Integer&gt;&gt; queue = <span class="keyword">new </span>ArrayDeque&lt;&gt;();
+        queue.add(<span class="keyword">new </span>Pair&lt;&gt;(root, 0));
+
+        <span class="keyword">while </span>(!queue.isEmpty()) &lbrace;
+            Pair&lt;<span class="keyword1">Node</span>, Integer&gt; pair = queue.poll();
+            <span class="keyword1">Node</span> node = pair.node;
+            <span class="keyword">int </span>dist = pair.dist;
+
+            map.putIfAbsent(dist, node.data);
+
+            <span class="keyword">if </span>(node.left != <span class="keyword1">null</span>) &lbrace;
+                queue.add(<span class="keyword">new </span>Pair&lt;&gt;(node.left, dist - 1));
+            &rbrace;
+            <span class="keyword">if </span>(node.right != <span class="keyword1">null</span>) &lbrace;
+                queue.add(<span class="keyword">new </span>Pair&lt;&gt;(node.right, dist + 1));
+            &rbrace;
+        &rbrace;
+        return <span class="keyword">new </span>ArrayList&lt;&gt;(map.values());
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword1">Node</span> root = <span class="keyword">new </span><span class="keyword1">Node</span>(1);
+        root.left = <span class="keyword">new </span><span class="keyword1">Node</span>(2);
+        root.right = <span class="keyword">new </span><span class="keyword1">Node</span>(3);
+        root.left.right = <span class="keyword">new </span><span class="keyword1">Node</span>(4);
+        root.right.right = <span class="keyword">new </span><span class="keyword1">Node</span>(5);
+
+        System<span class="keyword1">.out.</span>println("InOrder View of BST is: ");
+        inOrder(root);
+
+        System<span class="keyword1">.out.</span>println("\nTop View of BST is: ");
+        topView(root).forEach(ele -&gt; System<span class="keyword1">.out.</span>print(ele + " "));
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder View of BST is: 
+2 4 1 3 5 
+Top View of BST is: 
+2 1 3 5 
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">from </span><span class="keyword1">collections</span> <span class="keyword">import </span><span class="keyword1">deque</span>
+
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>inorder(node):
+    <span class="keyword">if </span>node:
+        inorder(node.left)
+        <span class="variable">print</span>(node.data, end=" ")
+        inorder(node.right)
+
+<span class="keyword">def </span>top_view(root):
+    <span class="keyword"><span class="keyword">if </span>not </span>root:
+        <span class="variable">return </span>[]
+
+    queue = <span class="keyword1">deque</span>([(root, 0)])
+    top_nodes = &lbrace;&rbrace;
+
+    <span class="keyword">while </span>queue:
+        node, dist = queue.popleft()
+
+        <span class="keyword">if </span>dist <span class="keyword">not in </span>top_nodes:
+            top_nodes[dist] = node.data
+
+        <span class="keyword">if </span>node.left:
+            queue.append((node.left, dist - 1))
+        <span class="keyword">if </span>node.right:
+            queue.append((node.right, dist + 1))
+
+    <span class="variable">return </span>[top_nodes[key] for key in sorted(top_nodes)]
+
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+root.left.right = Node(4)
+root.right.right = Node(5)
+
+
+<span class="variable">print</span>("InOrder View of BST is:", inorder(root))
+
+<span class="variable">print</span>("Top View of BST is:", top_view(root))
+
+
+<span class="output">Output: </span>
+InOrder View of BST is: 
+2 4 1 3 5 
+Top View of BST is: 
+2 1 3 5 
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Each Node is processed Once takes O(N)</li>
+                    <li>Insertion in TreeMap takes O(log N)</li>
+                    <li>The Overall Time Complexity is: <b>O(N)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>The Queue and TreeMap stores atmost N elements in the worst case</li>
+                    <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+        </div><!--closing of card-->
+      </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+                    <span class="keyword">import </span>java.util.*;
+                    
+                    <span class="keyword">class </span><span class="keyword1">Node</span> &lbrace;
+                        <span class="keyword">int </span>data;
+                        <span class="keyword1">Node</span> left, right;
+                    
+                        <span class="keyword">public <span class="keyword1">Node</span></span>(<span class="keyword">int </span>data) &lbrace;
+                            this.data = data;
+                            this.left = this.right = <span class="keyword1">null</span>;
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">class </span>Pair&lt;U, V&gt; &lbrace;
+                        U node;
+                        V dist;
+                    
+                        <span class="keyword">public Pair</span>(U node, V dist) &lbrace;
+                            this.node = node;
+                            this.dist = dist;
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">public <span class="keyword">class </span></span>TopViewOfBST &lbrace;
+                    
+                        <span class="keyword"><span class="keyword">private static </span>void </span>inOrder(<span class="keyword1">Node</span> node) &lbrace;
+                            <span class="keyword">if </span>(node == <span class="keyword1">null</span>) return;
+                    
+                            inOrder(node.left);
+                            System<span class="keyword1">.out.</span>print(node.data + " ");
+                            inOrder(node.right);
+                        &rbrace;
+                    
+                        <span class="keyword">private static </span>List&lt;Integer&gt; topView(<span class="keyword1">Node</span> root) &lbrace;
+                            <span class="keyword">if </span>(root == <span class="keyword1">null</span>) return Collections.emptyList();
+                    
+                            Map&lt;Integer, Integer&gt; map = <span class="keyword">new </span>TreeMap&lt;&gt;();
+                            Queue&lt;Pair&lt;<span class="keyword1">Node</span>, Integer&gt;&gt; queue = <span class="keyword">new </span>ArrayDeque&lt;&gt;();
+                            queue.add(<span class="keyword">new </span>Pair&lt;&gt;(root, 0));
+                    
+                            <span class="keyword">while </span>(!queue.isEmpty()) &lbrace;
+                                Pair&lt;<span class="keyword1">Node</span>, Integer&gt; pair = queue.poll();
+                                <span class="keyword1">Node</span> node = pair.node;
+                                <span class="keyword">int </span>dist = pair.dist;
+                    
+                                map.putIfAbsent(dist, node.data);
+                    
+                                <span class="keyword">if </span>(node.left != <span class="keyword1">null</span>) &lbrace;
+                                    queue.add(<span class="keyword">new </span>Pair&lt;&gt;(node.left, dist - 1));
+                                &rbrace;
+                                <span class="keyword">if </span>(node.right != <span class="keyword1">null</span>) &lbrace;
+                                    queue.add(<span class="keyword">new </span>Pair&lt;&gt;(node.right, dist + 1));
+                                &rbrace;
+                            &rbrace;
+                            return <span class="keyword">new </span>ArrayList&lt;&gt;(map.values());
+                        &rbrace;
+                    
+                        <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                            <span class="keyword1">Node</span> root = <span class="keyword">new </span><span class="keyword1">Node</span>(1);
+                            root.left = <span class="keyword">new </span><span class="keyword1">Node</span>(2);
+                            root.right = <span class="keyword">new </span><span class="keyword1">Node</span>(3);
+                            root.left.right = <span class="keyword">new </span><span class="keyword1">Node</span>(4);
+                            root.right.right = <span class="keyword">new </span><span class="keyword1">Node</span>(5);
+                    
+                            System<span class="keyword1">.out.</span>println("InOrder View of BST is: ");
+                            inOrder(root);
+                    
+                            System<span class="keyword1">.out.</span>println("\nTop View of BST is: ");
+                            topView(root).forEach(ele -&gt; System<span class="keyword1">.out.</span>print(ele + " "));
+                        &rbrace;
+                    &rbrace;
+                    
+                    
+                    <span class="output">Output: </span>
+                    InOrder View of BST is: 
+                    2 4 1 3 5 
+                    Top View of BST is: 
+                    2 1 3 5 
+                </code>
+            </pre>
+        </div>
+    </div>
+    
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
