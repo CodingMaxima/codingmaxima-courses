@@ -1,25 +1,25 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Lowest Common Ancestor In A BST</h3>
+    <h3 class="global-component-heading">Lowest Common Ancestor</h3>
     <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
     </div>
 
     <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Lowest Common Ancestor In A BST</h1>
-                        <div>
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Lowest Common Ancestor</h1>
+            <div>
                             <span class="company-tag">Microsoft</span>
                             <span class="company-tag">Apple</span>
                             <span class="company-tag">PayPal</span>
@@ -27,108 +27,496 @@
                             <span class="company-tag">Capital One</span>
                             <span class="company-tag">Walmart Labs</span>
                             <span class="company-tag">Facebook</span>
-                        </div>
-                        <br>
-                        <p>You are given a binary search tree (BST) and two nodes. Your task is to find the lowest
-                            common ancestor (LCA) of these two nodes. The LCA of two nodes p and q in a BST is the
-                            lowest node that is an ancestor of both p and q means both p and q are descendants of the
-                            node.
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 6
-                                / \
-                               2   8
-                              / \   
-                             0   4   
-
-                            </pre>
-                            <p>
-                                root = [6, 2, 8, 0, 4], p=2, q=8<br>
-                                <strong>Output : </strong>6<br>
-                                <strong>Explanation : </strong>The LCA of nodes 2 and 8 is 6, as it is the lowest node that is an ancestor of both. </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong></p>
-                            <pre>
-                                 3
-                                / \
-                               1   5
-                              / \ / \
-                             0  2 4  8
-                            </pre>
-                            <p>
-                                root = [3, 1, 5, 0, 2, 4, 8], p=4, q=8<br>
-                                <strong>Output : </strong>5<br>
-                                <strong>Explanation : </strong>The LCA of nodes 4 and 8 is 5, as it is the lowest node that is an ancestor of both. 
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The number of nodes in a tree can range from 1 to 10^4</li>
-                            <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
-                            <li>It is guaranteed that both p and q exist in the BST.</li>
-                            <li>Should aim for the time complexity O(height of tree) and space complexity O(1)</li>
-                        </ul>
-
-                    </div>
-                </div>
-
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [15, 10, 20, 5, 12, null, 25, null, null, 11], p=10, q=11
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">10</p>
-                        </div>
-                    </div>
-
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [30, 20, 40, 10, 25, null, 50], p=10, q=25
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">20</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            </div><!--close of company-tags-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>Given a Binary Search Tree (BST) and two nodes, p and q, determine their Lowest Common Ancestor (LCA). The LCA is the lowest node in the tree that has both p and q as descendants (where a node can be a descendant of itself).</p>
+            </section><!--problem statement section-->
+    
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>The number of nodes in a tree can range from 1 to 10^4</li>
+                <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
+                <li>It is guaranteed that both p and q exist in the BST.</li>
+                <li>Should aim for the time complexity O(height of tree) and space complexity O(1)</li>
+            </ul>                                         
+            </section><!--constraints section-->
+    
+            <section class="content-section">
+              <div class="example">
+                <strong>Input: </strong>root = [6, 2, 8, 0, 4], p=2, q=8<br>
+                <pre>
+                    6
+                   / \
+                  2   8
+                 / \   
+                0   4   
+               </pre>
+                <h5><strong>Example 1</strong></h5>
+                <p>
+                  <strong>Output: </strong>6<br>
+                  <strong>Explanation : </strong>The LCA of nodes 2 and 8 is 6, as it is the lowest node that is an ancestor of both.
+              </div>
+    
+              <div class="example">
+                <strong>Input : </strong>root = [3, 1, 5, 0, 2, 4, 8], p=4, q=8<br>
+                <pre>
+                     3
+                    / \
+                   1   5
+                  / \ / \
+                 0  2 4  8
+                </pre>
+                <h5><strong>Example 2</strong></h5>
+                <p>
+                  <strong>Output: </strong>5<br>
+                  <strong>Output Explanation : </strong>The LCA of nodes 4 and 8 is 5, as it is the lowest node that is an ancestor of both. 
+              </div>
+            </section><!--examples-->
+    
+            <div class="card-group">
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
                     <div class="card-header text-center"><b>Example - 3</b></div>
                     <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text">Tree nodes element :<br>
+                            root = [15, 10, 20, 5, 12, null, 25, null, null, 11], p=10, q=11
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">10</p>
                     </div>
-                  </div> -->
+                </div>
+
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                    <div class="card-header text-center "><b>Example - 4</b></div>
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text">Tree nodes element :<br>
+                            root = [30, 20, 40, 10, 25, null, 50], p=10, q=25
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">20</p>
+                    </div>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+
+          </div>
         </div>
     </div>
+
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+          <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find Lowest Common Ancestor of given Nodes(Recursive Approach)</h4>
+              <h5>Intuition:</h5>
+              <p>The idea is to traverse the BST recursively, comparing node values with the given nodes p and q. If both nodes are smaller, we move left; if both are larger, we move right. When we find a node where p and q split into different subtrees (or one matches the root), that node is the LCA.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+            <ul> 
+                <li> If the root is null, return null. </li> 
+                <li> If both `p` and `q` are smaller than `root`, recurse on the left subtree. </li> 
+                <li> If both `p` and `q` are greater than `root`, recurse on the right subtree. </li> 
+                <li> Otherwise, return `root` as the lowest common ancestor. </li> 
+            </ul>                                                                            
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">class</span> <span class="keyword1">Node</span>
+&lbrace;
+	<span class="keyword">int </span>data;
+	<span class="keyword1">Node </span>left , right;
+	<span class="keyword">public</span> <span class="keyword1">Node</span>(<span class="keyword">int </span>data) &lbrace;
+		this.data = data;
+		this.left = this.right = <span class="keyword1">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LCARecursion 
+&lbrace;
+	<span class="keyword">private static void </span>printInOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return</span>;
+		
+		printInOrder(root.left);
+		System<span class="keyword1">.out.</span>print(root.data+" ");
+		printInOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword1">Node </span></span>findLCARecursive(<span class="keyword1">Node </span>root, <span class="keyword1">Node </span>p,<span class="keyword1">Node </span>q)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return</span> <span class="keyword1">null</span>;
+		
+		<span class="keyword">if</span>(root.data &gt; p.data && root.data &gt; q.data) &lbrace;
+			<span class="keyword">return</span> findLCARecursive(root.left , p, q);
+		&rbrace;
+		
+		<span class="keyword">if</span>(root.data &lt; p.data && root.data &lt; q.data) &lbrace;
+			<span class="keyword">return</span> findLCARecursive(root.right, p, q);
+		&rbrace;
+		
+		<span class="keyword">return</span> root;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword1">Node </span>root = new Node(3);
+		root.left = new Node(1);
+		root.right = new Node(5);
+		root.left.left = new Node(0);
+		root.left.right = new Node(2);
+		root.right.left = new Node(4);
+		root.right.right = new Node(8);
+		
+		System<span class="keyword1">.out.</span>println("InOrder Traversal of Given BST is: ");
+		printInOrder(root);
+		
+		<span class="keyword1">Node </span>node1 = root.right.left, node2 = root.right.right;
+		<span class="keyword1">Node </span>LCA = findLCARecursive(root,node1,node2);
+		System<span class="keyword1">.out.</span>println("\nLowest Common Ancestor of nodes " + node1.data +" and "+ node2.data + " is: "+LCA.data);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal of Given BST is: 
+0 1 2 3 4 5 8 
+Lowest Common Ancestor of nodes 4 and 8 is: 5
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>print_in_order(root):
+    <span class="keyword"><span class="keyword">if </span>not </span>root:
+        <span class="variable">return</span>
+    print_in_order(root.left)
+    print(root.data, end=" ")
+    print_in_order(root.right)
+
+<span class="keyword">def </span>find_lca_recursive(root, p, q):
+    <span class="keyword"><span class="keyword">if </span>not </span>root:
+        <span class="variable">return</span> None
+    <span class="keyword">if </span>root.data &gt; p.data <span class="keyword">and </span>root.data &gt; q.data:
+        <span class="variable">return</span> find_lca_recursive(root.left, p, q)
+    <span class="keyword">if </span>root.data &lt; p.data <span class="keyword">and </span>root.data &lt; q.data:
+        <span class="variable">return</span> find_lca_recursive(root.right, p, q)
+    <span class="variable">return</span> root
+
+root = Node(3)
+root.left = Node(1)
+root.right = Node(5)
+root.left.left = Node(0)
+root.left.right = Node(2)
+root.right.left = Node(4)
+root.right.right = Node(8)
+
+print("InOrder Traversal of Given BST:")
+print_in_order(root)
+
+node1, node2 = root.right.left, root.right.right
+LCA = find_lca_recursive(root, node1, node2)
+print(f"\nLowest Common Ancestor of nodes &lbrace;node1.data&rbrace; <span class="keyword">and </span>&lbrace;node2.data&rbrace; is: &lbrace;LCA.data&rbrace;")
+
+
+<span class="output">Output: </span>
+InOrder Traversal of Given BST is: 
+0 1 2 3 4 5 8 
+Lowest Common Ancestor of nodes 4 and 8 is: 5
+            </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Traverse through the height of the Tree 'H'</li>
+                    <li>The Overall Time Complexity is: <b>O(H)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Recursive Stack Space</li>
+                    <li>The Overall Space Complexity is: <b>O(H)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+
+        <div *ngIf="elementId2=='approach2'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find Lowest Common Ancestor of given Nodes(Iterative Approach)</h4>
+              <h5>Intuition:</h5>
+              <p>we use an iterative traversal with a loop. Starting from the root, we repeatedly update the root reference based on comparisons. The first node where the paths to p and q diverge (or where one of them matches the current node) is the LCA.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+            <ul> 
+                <li> Start from the root node. </li> 
+                <li> While the root is not null, check the values of `p` and `q`. </li> 
+                <li> If both are smaller than `root`, move to the left subtree. </li> 
+                <li> If both are larger than `root`, move to the right subtree. </li> 
+                <li> Otherwise, return `root` as the lowest common ancestor. </li> 
+            </ul>                                                                                        
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">class</span> <span class="keyword1">Node</span>
+&lbrace;
+	<span class="keyword">int </span>data;
+	<span class="keyword1">Node </span>left , right;
+	<span class="keyword">public</span> <span class="keyword1">Node</span>(<span class="keyword">int </span>data) &lbrace;
+		this.data = data;
+		this.left = this.right = <span class="keyword1">null</span>;
+	&rbrace;
+&rbrace;
+
+<span class="keyword">public class </span>LCAIterative 
+&lbrace;
+	<span class="keyword">private static void </span>printInOrder(<span class="keyword1">Node </span>root)
+	&lbrace;
+		<span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return</span>;
+		
+		printInOrder(root.left);
+		System<span class="keyword1">.out.</span>print(root.data+" ");
+		printInOrder(root.right);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword1">Node </span></span>findLCAIterative(<span class="keyword1">Node </span>root , <span class="keyword1">Node </span>p , <span class="keyword1">Node </span>q)
+	&lbrace;
+		<span class="keyword">while</span>(root != <span class="keyword1">null</span>)
+		&lbrace;
+			<span class="keyword">if</span>(root.data &gt; p.data && root.data &gt; q.data) &lbrace;
+				root = root.left;
+			&rbrace;<span class="keyword">else</span> <span class="keyword">if</span>(root.data &lt; p.data && root.data &lt; q.data) &lbrace;
+				root = root.right;
+			&rbrace;<span class="keyword">else</span> &lbrace;
+				<span class="keyword">break</span>;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return</span> root;
+	&rbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword1">Node </span>root = new Node(3);
+		root.left = new Node(1);
+		root.right = new Node(5);
+		root.left.left = new Node(0);
+		root.left.right = new Node(2);
+		root.right.left = new Node(4);
+		root.right.right = new Node(8);
+		
+		System<span class="keyword1">.out.</span>println("InOrder Traversal of Given BST is: ");
+		printInOrder(root);
+		
+		<span class="keyword1">Node </span>node1 = root.right.left, node2 = root.right.right;
+		<span class="keyword1">Node </span>LCA = findLCAIterative(root,node1,node2);
+		System<span class="keyword1">.out.</span>println("\nLowest Common Ancestor of nodes " + node1.data +" and "+ node2.data + " is: "+LCA.data);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+InOrder Traversal of Given BST is: 
+0 1 2 3 4 5 8 
+Lowest Common Ancestor of nodes 4 and 8 is: 5
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+            <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, data):
+        self.data = data
+        self.left = self.right = None
+
+<span class="keyword">def </span>print_in_order(root):
+    <span class="keyword"><span class="keyword">if </span>not </span>root:
+        <span class="variable">return</span>
+    print_in_order(root.left)
+    print(root.data, end=" ")
+    print_in_order(root.right)
+
+<span class="keyword">def </span>find_lca_iterative(root, p, q):
+    <span class="keyword">while </span>root:
+        <span class="keyword">if </span>root.data &gt; p.data <span class="keyword">and </span>root.data &gt; q.data:
+            root = root.left
+        <span class="keyword">elif </span>root.data &lt; p.data <span class="keyword">and </span>root.data &lt; q.data:
+            root = root.right
+        <span class="keyword">else</span>:
+            <span class="keyword">break</span>
+    <span class="variable">return</span> root
+
+root = Node(3)
+root.left = Node(1)
+root.right = Node(5)
+root.left.left = Node(0)
+root.left.right = Node(2)
+root.right.left = Node(4)
+root.right.right = Node(8)
+
+print("InOrder Traversal of Given BST:")
+print_in_order(root)
+
+node1, node2 = root.right.left, root.right.right
+LCA = find_lca_iterative(root, node1, node2)
+print(f"\nLowest Common Ancestor of nodes &lbrace;node1.data&rbrace; <span class="keyword">and </span>&lbrace;node2.data&rbrace; is: &lbrace;LCA.data&rbrace;")
+
+
+<span class="output">Output: </span>
+InOrder Traversal of Given BST is: 
+0 1 2 3 4 5 8 
+Lowest Common Ancestor of nodes 4 and 8 is: 5
+            </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Traverses through Height of the Tree which is H</li>
+                    <li>The Overall Time Complexity is: <b>O(H)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Doesnt require any extra Space</li>
+                    <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach2-->
+        </div><!--closing of card-->
+      </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+                    <span class="keyword">class</span> <span class="keyword1">Node</span>
+                    &lbrace;
+                        <span class="keyword">int </span>data;
+                        <span class="keyword1">Node </span>left , right;
+                        <span class="keyword">public</span> <span class="keyword1">Node</span>(<span class="keyword">int </span>data) &lbrace;
+                            this.data = data;
+                            this.left = this.right = <span class="keyword1">null</span>;
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">public class </span>LCAIterative 
+                    &lbrace;
+                        <span class="keyword">private static void </span>printInOrder(<span class="keyword1">Node </span>root)
+                        &lbrace;
+                            <span class="keyword">if</span>(root == <span class="keyword1">null</span>) <span class="keyword">return</span>;
+                            
+                            printInOrder(root.left);
+                            System<span class="keyword1">.out.</span>print(root.data+" ");
+                            printInOrder(root.right);
+                        &rbrace;
+                        
+                        <span class="keyword">private static <span class="keyword1">Node </span></span>findLCAIterative(<span class="keyword1">Node </span>root , <span class="keyword1">Node </span>p , <span class="keyword1">Node </span>q)
+                        &lbrace;
+                            <span class="keyword">while</span>(root != <span class="keyword1">null</span>)
+                            &lbrace;
+                                <span class="keyword">if</span>(root.data &gt; p.data && root.data &gt; q.data) &lbrace;
+                                    root = root.left;
+                                &rbrace;<span class="keyword">else</span> <span class="keyword">if</span>(root.data &lt; p.data && root.data &lt; q.data) &lbrace;
+                                    root = root.right;
+                                &rbrace;<span class="keyword">else</span> &lbrace;
+                                    <span class="keyword">break</span>;
+                                &rbrace;
+                            &rbrace;
+                            <span class="keyword">return</span> root;
+                        &rbrace;
+                        
+                        <span class="keyword">public static void </span>main(String[] args) 
+                        &lbrace;
+                            <span class="keyword1">Node </span>root = new Node(3);
+                            root.left = new Node(1);
+                            root.right = new Node(5);
+                            root.left.left = new Node(0);
+                            root.left.right = new Node(2);
+                            root.right.left = new Node(4);
+                            root.right.right = new Node(8);
+                            
+                            System<span class="keyword1">.out.</span>println("InOrder Traversal of Given BST is: ");
+                            printInOrder(root);
+                            
+                            <span class="keyword1">Node </span>node1 = root.right.left, node2 = root.right.right;
+                            <span class="keyword1">Node </span>LCA = findLCAIterative(root,node1,node2);
+                            System<span class="keyword1">.out.</span>println("\nLowest Common Ancestor of nodes " + node1.data +" and "+ node2.data + " is: "+LCA.data);
+                        &rbrace;
+                    &rbrace;
+                    
+                    
+                    <span class="output">Output: </span>
+                    InOrder Traversal of Given BST is: 
+                    0 1 2 3 4 5 8 
+                    Lowest Common Ancestor of nodes 4 and 8 is: 5
+                </code>
+            </pre>
+        </div>
+    </div>
+    
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
