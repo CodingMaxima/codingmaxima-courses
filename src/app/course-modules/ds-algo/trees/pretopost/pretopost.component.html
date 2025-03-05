@@ -1,116 +1,536 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Preorder To Postorder</h3>
+    <h3 class="global-component-heading">PreOrder To PostOrder</h3>
     <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
     </div>
 
     <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Preorder To Postorder</h1>
-                        <div>
-                            <span class="company-tag">Accenture</span>
-                            <span class="company-tag">Wipro</span>
-                            <span class="company-tag">TCS</span>
-                            <span class="company-tag">Facebook</span>
-                            <span class="company-tag">Capital One</span>
-                            <span class="company-tag">Walmart Labs</span>
-                            <span class="company-tag">Nagarro</span>
-                        </div>
-                        <br>
-                        <p>Given the preorder traversal of a binary tree, your task is to reconstruct the binary tree
-                            and then return its postorder traversal.
-                            <li>Preorder Traversal: Root → Left → Right</li>
-                            <li>Postorder Traversal: Left → Right → Root</li>
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong>
-                                root = [15, 10, 20, 5, 12]<br>
-                                <strong>Output : </strong>[5, 12, 10, 20, 15]<br>
-                                <strong>Explanation : </strong>First we reconstruct the binary tree on the basis of preorder traversal then we agan traverse the tree on the basis of postorder traversal [5, 12, 10, 20, 15].</p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong>
-                                root = [3, 9, 20, 15, 7]<br>
-                                <strong>Output : </strong>[15, 7, 9, 20, 3]<br>
-                                <strong>Explanation : </strong>First we reconstruct the binary tree on the basis of preorder traversal then we agan traverse the tree on the basis of postorder traversal [15, 7, 9, 20, 3].
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The number of nodes in a tree can range from 1 to 10^4</li>
-                            <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
-                            <li>Should aim for the time complexity O(n) and space complexity O(n)</li>
-                        </ul>
-
-                    </div>
-                </div>
-
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [15, 10, 20, 5, null, null,  12, 40]
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">[40, 5, 10, 12, 20, 15]</p>
-                        </div>
-                    </div>
-
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text">Tree nodes element :<br>
-                                root = [2, 5, 3, 7, 3]
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">[7, 3, 5, 3, 2]</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">PreOrder To PostOrder</h1>
+            <div>
+                <span class="company-tag">Accenture</span>
+                <span class="company-tag">Wipro</span>
+                <span class="company-tag">TCS</span>
+                <span class="company-tag">Facebook</span>
+                <span class="company-tag">Capital One</span>
+                <span class="company-tag">Walmart Labs</span>
+                <span class="company-tag">Nagarro</span>
+            </div><!--close of company-tags-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>Given the preorder traversal of a binary tree, your task is to reconstruct the binary tree
+                and then return its postorder traversal.
+                <li>Preorder Traversal: Root → Left → Right</li>
+                <li>Postorder Traversal: Left → Right → Root</li></p>
+            </section><!--problem statement section-->
+    
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                <li>The number of nodes in a tree can range from 1 to 10^4</li>
+                <li>Each node can have value ranging from -10^4 <= Node.val <=10^4</li>
+                <li>Should aim for the time complexity O(n) and space complexity O(n)</li>
+            </ul>                                        
+            </section><!--constraints section-->
+    
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p>
+                  <strong>Input: </strong>root = [15, 10, 20, 5, 12]<br>
+                  <strong>Output: </strong>[5, 12, 10, 20, 15]<br><br>
+                  <strong>Explanation : </strong>First we reconstruct the binary tree on the basis of preorder traversal then we agan traverse the tree on the basis of postorder traversal [5, 12, 10, 20, 15].
+              </div>
+    
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p>
+                  <strong>Input: </strong>root = [3, 9, 20, 15, 7]<br>
+                  <strong>Output: </strong>[15, 7, 9, 20, 3]<br><br>
+                  <strong>Output Explanation : </strong>First we reconstruct the binary tree on the basis of preorder traversal then we agan traverse the tree on the basis of postorder traversal [15, 7, 9, 20, 3].
+              </div>
+            </section><!--examples-->
+    
+            <div class="card-group">
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
                     <div class="card-header text-center"><b>Example - 3</b></div>
                     <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text">Tree nodes element :<br>
+                            root = [15, 10, 20, 5, null, null,  12, 40]
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">[40, 5, 10, 12, 20, 15]</p>
                     </div>
-                  </div> -->
+                </div>
+
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                    <div class="card-header text-center "><b>Example - 4</b></div>
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text">Tree nodes element :<br>
+                            root = [2, 5, 3, 7, 3]
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">[7, 3, 5, 3, 2]</p>
+                    </div>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+          </div>
         </div>
     </div>
+
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+          <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find PostOrder From a PreOrder of Binary Tree(Recursive Approach)</h4>
+              <h5>Intuition:</h5>
+              <p>This approach recursively constructs a BST from the preorder array using upper and lower bounds to determine valid placements. It starts with the first element as the root and recursively assigns left and right children based on preorder constraints, ensuring BST properties are maintained.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize an index variable to track the current element in preorder.</li>
+                <li>Define a recursive function that constructs the BST:</li>
+                <ul>
+                    <li>Base condition: If the index exceeds the array size, return null.</li>
+                    <li>Create a new node with the current index value and increment the index.</li>
+                    <li>If the next element is smaller, recursively set it as the left child.</li>
+                    <li>If the next element is greater, recursively set it as the right child.</li>
+                </ul>
+                <li>Perform a postorder traversal to get the final output.</li>
+            </ul>                                                                                         
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.*;
+
+<span class="keyword">class </span>TreeNode &lbrace;
+    <span class="keyword">int </span>val;
+    TreeNode left, right;
+    
+    TreeNode(<span class="keyword">int </span>val) &lbrace;
+        this.val = val;
+        left = right = <span class="keyword1">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public <span class="keyword">class </span></span>PreorderToPostorderRecursive &lbrace;
+    <span class="keyword">private static </span><span class="keyword">int </span>index = 0;
+
+    <span class="keyword">public static </span>TreeNode constructTree(int[] preorder, <span class="keyword">int </span>left, <span class="keyword">int </span>right) &lbrace;
+        <span class="keyword">if </span>(index &gt;= preorder.length) <span class="keyword">return </span><span class="keyword1">null</span>;
+        TreeNode root = new TreeNode(preorder[index++]);
+        
+        <span class="keyword">if </span>(index &lt; preorder.length && preorder[index] &lt; root.val) &lbrace;
+            root.left = constructTree(preorder, left, root.val);
+        &rbrace;
+        
+        <span class="keyword">if </span>(index &lt; preorder.length && preorder[index] &gt; root.val) &lbrace;
+            root.right = constructTree(preorder, root.val, right);
+        &rbrace;
+        
+        <span class="keyword">return </span>root;
+    &rbrace;
+    
+    <span class="keyword">public static </span>List&lt;Integer&gt; getPostorder(TreeNode root) &lbrace;
+        List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+        postorderHelper(root, result);
+        <span class="keyword">return </span>result;
+    &rbrace;
+    
+    <span class="keyword">private static </span>void postorderHelper(TreeNode node, List&lt;Integer&gt; result) &lbrace;
+        <span class="keyword">if </span>(node == <span class="keyword1">null</span>) return;
+        postorderHelper(node.left, result);
+        postorderHelper(node.right, result);
+        result.add(node.val);
+    &rbrace;
+    
+    <span class="keyword">public static </span>List&lt;Integer&gt; preorderToPostorder(int[] preorder) &lbrace;
+        index = 0;
+        TreeNode root = constructTree(preorder, Integer.MIN_VALUE, Integer.MAX_VALUE);
+        <span class="keyword">return </span>getPostorder(root);
+    &rbrace;
+    
+    <span class="keyword"><span class="keyword">public static </span>void </span>main(String[] args) &lbrace;
+        int[] preorder = &lbrace;15, 10, 20, 5, 12&rbrace;;
+        System<span class="keyword1">.out.</span>println(preorderToPostorder(preorder));
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>[5, 12, 10, 20, 15]
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>TreeNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, val):
+        self.val = val
+        self.left = self.right = None
+
+index = 0
+
+<span class="keyword">def </span>construct_tree(preorder, left, right):
+    global index
+    <span class="keyword">if </span>index &gt;= len(preorder):
+        <span class="variable">return </span>None
+
+    root = TreeNode(preorder[index])
+    index += 1
+
+    <span class="keyword">if </span>index &lt; len(preorder) <span class="keyword">and</span> preorder[index] &lt; root.val:
+        root.left = construct_tree(preorder, left, root.val)
+
+    <span class="keyword">if </span>index &lt; len(preorder) <span class="keyword">and</span> preorder[index] &gt; root.val:
+        root.right = construct_tree(preorder, root.val, right)
+
+    <span class="variable">return </span>root
+
+<span class="keyword">def </span>postorder_helper(node, result):
+    <span class="keyword"><span class="keyword">if </span>not </span>node:
+        <span class="variable">return</span>
+    postorder_helper(node.left, result)
+    postorder_helper(node.right, result)
+    result.append(node.val)
+
+<span class="keyword">def </span>preorder_to_postorder(preorder):
+    global index
+    index = 0
+    root = construct_tree(preorder, float('-inf'), float('inf'))
+    result = []
+    postorder_helper(root, result)
+    <span class="variable">return </span>result
+
+preorder = [15, 10, 20, 5, 12]
+<span class="variable">print</span>(preorder_to_postorder(preorder))
+
+
+<span class="output">Output: </span>[5, 12, 10, 20, 15]
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Each Node is Processed Once</li>
+                    <li>The Overall Time Complexity is: <b>O(N)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Recursive Stack Space</li>
+                    <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+
+        <div *ngIf="elementId2=='approach2'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find PostOrder From a PreOrder of Binary Tree(Iterative Approach)</h4>
+              <h5>Intuition:</h5>
+              <p>This approach constructs a Binary Search Tree (BST) from the given preorder traversal using a stack. It processes elements one by one, maintaining a stack to keep track of ancestors. If a new node is smaller than the stack’s top, it becomes the left child; otherwise, the stack is popped until a suitable parent is found, and the node is set as the right child.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize an empty stack and create the root node from the first element.</li>
+                <li>Iterate through the preorder array from the second element:</li>
+                <ul>
+                    <li>Create a new node for the current element.</li>
+                    <li>While the stack is not empty and the stack’s top value is smaller than the current element:</li>
+                    <ul>
+                        <li>Pop from the stack and store the last popped node as the potential parent.</li>
+                    </ul>
+                    <li>If a node was popped, set its right child to the new node.</li>
+                    <li>Otherwise, set the new node as the left child of the stack’s top.</li>
+                    <li>Push the new node onto the stack.</li>
+                </ul>
+                <li>Perform a postorder traversal to get the final output.</li>
+            </ul>                                                                                                      
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.*;
+
+<span class="keyword">class </span>TreeNode &lbrace;
+    <span class="keyword">int </span>val;
+    TreeNode left, right;
+    
+    TreeNode(<span class="keyword">int </span>val) &lbrace;
+        this.val = val;
+        left = right = <span class="keyword1">null</span>;
+    &rbrace;
+&rbrace;
+
+<span class="keyword">public <span class="keyword">class </span></span>PreorderToPostorderGeneral &lbrace;
+    <span class="keyword">public static </span>TreeNode constructTree(int[] preorder) &lbrace;
+        <span class="keyword">if </span>(preorder.length == 0) <span class="keyword">return </span><span class="keyword1">null</span>;
+        Stack&lt;TreeNode&gt; stack = new Stack&lt;&gt;();
+        TreeNode root = new TreeNode(preorder[0]);
+        stack.push(root);
+        
+        <span class="keyword">for</span>(<span class="keyword">int </span>i = 1; i &lt; preorder.length; i++) &lbrace;
+            TreeNode node = new TreeNode(preorder[i]);
+            TreeNode temp = <span class="keyword1">null</span>;
+            
+            <span class="keyword">while</span>(!stack.isEmpty() && stack.peek().val &lt; node.val) &lbrace;
+                temp = stack.pop();
+            &rbrace;
+            
+            <span class="keyword">if </span>(temp != <span class="keyword1">null</span>) &lbrace;
+                temp.right = node;
+            &rbrace; else &lbrace;
+                stack.peek().left = node;
+            &rbrace;
+            
+            stack.push(node);
+        &rbrace;
+        
+        <span class="keyword">return </span>root;
+    &rbrace;
+    
+    <span class="keyword">public static </span>List&lt;Integer&gt; getPostorder(TreeNode root) &lbrace;
+        List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+        postorderHelper(root, result);
+        <span class="keyword">return </span>result;
+    &rbrace;
+    
+    <span class="keyword">private static </span>void postorderHelper(TreeNode node, List&lt;Integer&gt; result) &lbrace;
+        <span class="keyword">if </span>(node == <span class="keyword1">null</span>) return;
+        postorderHelper(node.left, result);
+        postorderHelper(node.right, result);
+        result.add(node.val);
+    &rbrace;
+    
+    <span class="keyword">public static </span>List&lt;Integer&gt; preorderToPostorder(int[] preorder) &lbrace;
+        TreeNode root = constructTree(preorder);
+        <span class="keyword">return </span>getPostorder(root);
+    &rbrace;
+    
+    <span class="keyword"><span class="keyword">public static </span>void </span>main(String[] args) &lbrace;
+        int[] preorder = &lbrace;3, 9, 20, 15, 7&rbrace;;
+        System<span class="keyword1">.out.</span>println(preorderToPostorder(preorder)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>[15, 7, 9, 20, 3]
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>TreeNode:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(self, val):
+        self.val = val
+        self.left = self.right = None
+
+<span class="keyword">def </span>construct_tree(preorder):
+    <span class="keyword"><span class="keyword">if </span>not </span>preorder:
+        <span class="variable">return </span>None
+    stack = []
+    root = TreeNode(preorder[0])
+    stack.append(root)
+
+    <span class="keyword">for </span>val in preorder[1:]:
+        node = TreeNode(val)
+        temp = None
+
+        <span class="keyword">while </span>stack <span class="keyword">and</span> stack[-1].val &lt; val:
+            temp = stack.pop()
+
+        <span class="keyword">if </span>temp:
+            temp.right = node
+        <span class="keyword">else</span>:
+            stack[-1].left = node
+
+        stack.append(node)
+
+    <span class="variable">return </span>root
+
+<span class="keyword">def </span>postorder_helper(node, result):
+    <span class="keyword"><span class="keyword">if </span>not </span>node:
+        return
+    postorder_helper(node.left, result)
+    postorder_helper(node.right, result)
+    result.append(node.val)
+
+<span class="keyword">def </span>preorder_to_postorder(preorder):
+    root = construct_tree(preorder)
+    result = []
+    postorder_helper(root, result)
+    <span class="variable">return </span>result
+
+preorder = [3, 9, 20, 15, 7]
+<span class="variable">print</span>(preorder_to_postorder(preorder))
+
+
+<span class="output">Output: </span>[15, 7, 9, 20, 3]
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Each Element is pushed and popped once.</li>
+                    <li>The Overall Time Complexity is: <b>O(N)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Stack storage for unprocessed nodes</li>
+                    <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach2-->
+        </div><!--closing of card-->
+      </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+                    <span class="keyword">import </span>java.util.*;
+                    
+                    <span class="keyword">class </span>TreeNode &lbrace;
+                        <span class="keyword">int </span>val;
+                        TreeNode left, right;
+                        
+                        TreeNode(<span class="keyword">int </span>val) &lbrace;
+                            this.val = val;
+                            left = right = <span class="keyword1">null</span>;
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">public <span class="keyword">class </span></span>PreorderToPostorderGeneral &lbrace;
+                        <span class="keyword">public static </span>TreeNode constructTree(int[] preorder) &lbrace;
+                            <span class="keyword">if </span>(preorder.length == 0) <span class="keyword">return </span><span class="keyword1">null</span>;
+                            Stack&lt;TreeNode&gt; stack = new Stack&lt;&gt;();
+                            TreeNode root = new TreeNode(preorder[0]);
+                            stack.push(root);
+                            
+                            <span class="keyword">for</span>(<span class="keyword">int </span>i = 1; i &lt; preorder.length; i++) &lbrace;
+                                TreeNode node = new TreeNode(preorder[i]);
+                                TreeNode temp = <span class="keyword1">null</span>;
+                                
+                                <span class="keyword">while</span>(!stack.isEmpty() && stack.peek().val &lt; node.val) &lbrace;
+                                    temp = stack.pop();
+                                &rbrace;
+                                
+                                <span class="keyword">if </span>(temp != <span class="keyword1">null</span>) &lbrace;
+                                    temp.right = node;
+                                &rbrace; else &lbrace;
+                                    stack.peek().left = node;
+                                &rbrace;
+                                
+                                stack.push(node);
+                            &rbrace;
+                            
+                            <span class="keyword">return </span>root;
+                        &rbrace;
+                        
+                        <span class="keyword">public static </span>List&lt;Integer&gt; getPostorder(TreeNode root) &lbrace;
+                            List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+                            postorderHelper(root, result);
+                            <span class="keyword">return </span>result;
+                        &rbrace;
+                        
+                        <span class="keyword">private static </span>void postorderHelper(TreeNode node, List&lt;Integer&gt; result) &lbrace;
+                            <span class="keyword">if </span>(node == <span class="keyword1">null</span>) return;
+                            postorderHelper(node.left, result);
+                            postorderHelper(node.right, result);
+                            result.add(node.val);
+                        &rbrace;
+                        
+                        <span class="keyword">public static </span>List&lt;Integer&gt; preorderToPostorder(int[] preorder) &lbrace;
+                            TreeNode root = constructTree(preorder);
+                            <span class="keyword">return </span>getPostorder(root);
+                        &rbrace;
+                        
+                        <span class="keyword"><span class="keyword">public static </span>void </span>main(String[] args) &lbrace;
+                            int[] preorder = &lbrace;3, 9, 20, 15, 7&rbrace;;
+                            System<span class="keyword1">.out.</span>println(preorderToPostorder(preorder)); 
+                        &rbrace;
+                    &rbrace;
+                    
+                    
+                    <span class="output">Output: </span>[15, 7, 9, 20, 3]
+                </code>
+            </pre>
+        </div>
+    </div>
+
+
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
             <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

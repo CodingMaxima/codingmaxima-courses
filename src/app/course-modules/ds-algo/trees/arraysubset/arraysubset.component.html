@@ -1,112 +1,270 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Array Subset Of Another Array</h3>
+    <h3 class="global-component-heading">Array Subset of Another Array</h3>
     <div class="global-tab-title global-tab-slide-effect">
-        <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-            data-hover="Problem Statement">Problem Statement</span>
-        <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-            data-hover="Program">Program</span>
-        <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''"
-            (click)="tabChange($event)" data-hover="Animation Video">Animation Video</span>
-        <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-            data-hover="Test Cases">Test Cases</span>
-        <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-            data-hover="Practice">Practice</span>
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
     </div>
 
     <div *ngIf="elementId=='one'">
-        <div class="card-body">
-            <div class="card border-warning" style="border: 2px solid;">
-                <div class="card" style="margin: 5px;">
-                    <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-                        <h1>Array Subset Of Another Array</h1>
-                        <div>
-                            <span class="company-tag">Square</span>
-                            <span class="company-tag">Salesforce</span>
-                            <span class="company-tag">Capital One</span>
-                            <span class="company-tag">Citadel</span>
-                            <span class="company-tag">Two Sigma</span>
-                            <span class="company-tag">Jane Street</span>
-                            <span class="company-tag">Oracle</span>
-                            <span class="company-tag">Intel</span>
-                        </div>
-                        <br>
-                        <p>Given two arrays arr1 and arr2 of size n and m respectively, your task is to determine if
-                            arr2 is a subset of arr1. An array arr2 is a subset of arr1 if every element in arr2 can be
-                            found in arr1, considering the multiplicity of elements.
-                        </p>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 1 :-</h4>
-                            <p><strong>Input : </strong>arr1 = [1, 2, 3, 4, 5, 6], arr2 = [1, 2, 4, 6, 7]<br>
-                                <strong>Output : </strong>false<br>
-                                <strong>Explanation : </strong>Element 7 in arr2 is not present in arr1.
-                            </p>
-                        </div>
-                        <hr />
-                        <div class="example">
-                            <h4>Example 2 :-</h4>
-                            <p><strong>Input : </strong>arr1 = [11, 1, 13, 21, 3, 7], arr2 = [11, 3, 7, 1]<br>
-                                <strong>Output : </strong>true<br>
-                                <strong>Explanation : </strong>All elements of arr2 are present in arr1.
-                            </p>
-                        </div>
-                        <hr>
-                        <h4>Constraints :-</h4>
-                        <ul>
-                            <li>The size of arrays can range from 1 <= m, n <= 10^5</li>
-                            <li>Elements of arrays can vary from -10^9 <= arr1[i], arr2[j] <= 10^9 </li>
-                            <li>Should aim for the time complexity O(n+m) and space complexity O(n)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Starting of examples-->
-                <div class="card-group">
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center"><b>Example - 3</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text"><br>
-                                arr1 = [10, 5, 2, 23, 19], arr2 = [19, 5, 3]
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">false</p>
-                        </div>
-                    </div>
-
-                    <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                        <div class="card-header text-center "><b>Example - 4</b></div>
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
-                            <p class="card-text"><br>
-                                arr1 = [1, 2, 2, 3, 4, 5], arr2 = [2, 2, 3]
-                            </p>
-
-                            <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                            <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
-                            <p class="card-text">true</p>
-                        </div>
-                    </div>
-
-                    <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+          <div class="card-body" style="font-family: 'Inter', sans-serif;">
+            <h1 id="questionheading">Array Subset of Another Array</h1>
+            <div>
+                <span class="company-tag">Square</span>
+                <span class="company-tag">Salesforce</span>
+                <span class="company-tag">Capital One</span>
+                <span class="company-tag">Citadel</span>
+                <span class="company-tag">Two Sigma</span>
+                <span class="company-tag">Jane Street</span>
+                <span class="company-tag">Oracle</span>
+                <span class="company-tag">Intel</span>
+            </div><!--close of company-tags-->
+            <br>
+            <section class="content-section">
+              <h5><strong>Problem Statement</strong></h5>
+              <p>Given two integer arrays arr1 of size n and arr2 of size m, determine whether arr2 is a subset of arr1 while considering the multiplicity of elements. An array arr2 is a subset of arr1 if every element in arr2 appears in arr1 at least as many times as it does in arr2. Your task is to implement an efficient solution to check this condition.</p>
+            </section><!--problem statement section-->
+    
+            <section class="content-section">
+              <h5><strong>Constraints</strong></h5>
+              <ul>
+                <li>The size of arrays can range from 1 <= m, n <= 10^5</li>
+                <li>Elements of arrays can vary from -10^9 <= arr1[i], arr2[j] <= 10^9 </li>
+                <li>Should aim for the time complexity O(n+m) and space complexity O(n)</li>
+            </ul>                                         
+            </section><!--constraints section-->
+    
+            <section class="content-section">
+              <div class="example">
+                <h5><strong>Example 1</strong></h5>
+                <p>
+                  <strong>Input: </strong>arr1 = [1, 2, 3, 4, 5, 6], arr2 = [1, 2, 4, 6, 7]<br>
+                  <strong>Output: </strong>false<br>
+                  <strong>Explanation : </strong>Element 7 in arr2 is not present in arr1.
+              </div>
+    
+              <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p>
+                  <strong>Input: </strong>arr1 = [11, 1, 13, 21, 3, 7], arr2 = [11, 3, 7, 1]<br>
+                  <strong>Output: </strong>true<br>
+                  <strong>Output Explanation : </strong>All elements of arr2 are present in arr1.
+              </div>
+            </section><!--examples-->
+    
+            <div class="card-group">
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
                     <div class="card-header text-center"><b>Example - 3</b></div>
                     <div class="card-body">
-                      <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                      <p class="card-text">Enter a number</p>
-                      <p style="margin-top: -20px;" class="card-text">85</p>
-                      <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                      <p class="card-text">85 is odd number.</p>
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text"><br>
+                            arr1 = [10, 5, 2, 23, 19], arr2 = [19, 5, 3]
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">false</p>
                     </div>
-                  </div> -->
+                </div>
+
+                <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+                    <div class="card-header text-center "><b>Example - 4</b></div>
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                        <p class="card-text"><br>
+                            arr1 = [1, 2, 2, 3, 4, 5], arr2 = [2, 2, 3]
+                        </p>
+
+                        <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                        <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                        <p class="card-text">true</p>
+                    </div>
                 </div>
             </div>
-        </div><!-- Ending of problem statement card body-->
+
+          </div>
+        </div>
     </div>
+
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Find If one Array is subset of another Array(Efficient Approach)</h4>
+              <h5>Intuition:</h5>
+              <p>This approach leverages a frequency map (HashMap) to store occurrences of elements in arr1. While iterating over arr2, it checks whether the required elements exist in arr1 with the necessary count. If any element is missing or insufficient, it returns false, ensuring multiplicity constraints are satisfied.</p> 
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize a HashMap to store the frequency of each element in arr1.</li>
+                <li>Iterate over arr1 and update the frequency count for each element.</li>
+                <li>For each element in arr2:</li>
+                <ul>
+                  <li>Check if it exists in the HashMap and has a non-zero frequency.</li>
+                  <li>If not found or count is zero, return false.</li>
+                  <li>Otherwise, decrement its count in the HashMap.</li>
+                </ul>
+                <li>If all elements in arr2 pass the check, return true.</li>
+              </ul>                                                                                                       
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.HashMap;
+<span class="keyword">import </span>java.util.Map;
+
+<span class="keyword">public class </span>SubsetCheck 
+&lbrace;
+	<span class="keyword">private static boolean </span>isSubset(int[] arr1,int[] arr2)
+	&lbrace;
+		Map&lt;Integer,Integer&gt; freqMap = new HashMap&lt;&gt;();
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>num : arr1) &lbrace;
+			freqMap.put(num,freqMap.getOrDefault(num, 0)+1);
+		&rbrace;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>num : arr2) &lbrace;
+			<span class="keyword">if</span>(!freqMap.containsKey(num) || freqMap.get(num) == 0) &lbrace;
+				<span class="keyword">return </span>false;
+			&rbrace;
+			freqMap.put(num,freqMap.get(num)-1);
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword1">true</span>;
+	&rbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr1 = &lbrace;1, 2, 2, 3, 4, 5&rbrace;;
+		int[] arr2 = &lbrace;2, 2, 3, 4&rbrace;;
+		
+		System<span class="keyword1">.out.</span>println(isSubset(arr1,arr2));
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>true
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">def </span>is_subset(arr1, arr2):
+    freq_map = &lbrace;&rbrace;
+    
+    <span class="keyword">for </span>num <span class="variable">in </span>arr1:
+        freq_map[num] = freq_map.get(num, 0) + 1
+    
+    <span class="keyword">for </span>num <span class="variable">in </span>arr2:
+        <span class="keyword">if </span>num not <span class="variable">in </span>freq_map <span class="variable">or</span> freq_map[num] == 0:
+            <span class="variable">return </span>False
+        freq_map[num] -= 1
+    
+    <span class="variable">return </span><span class="output">True</span>
+
+arr1 = [1, 2, 2, 3, 4, 5]
+arr2 = [2, 2, 3, 4]
+
+<span class="variable">print</span>(is_subset(arr1, arr2))
+
+
+<span class="output">Output: </span>true
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>Building frequency Map takes O(N), where N is the no of elements in arr1</li>
+                    <li>Checking for elements of arr2 in arr1 takes O(M), where M is no of elements in arr2</li>
+                    <li>The Overall Time Complexity is: <b>O(N + M)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>Stored Elements of arra1 into HashMap takes O(N)</li>
+                    <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+            </div><!--closing of code-->
+        </div><!--closing of apporach2-->
+        </div><!--closing of card-->
+      </div><!--closing of six-->
+
     <div *ngIf="elementId=='two'">
-        <div class="card-body border border-warning">
-            <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+            <pre>
+                <code>
+                    <span class="keyword">import </span>java.util.HashMap;
+                    <span class="keyword">import </span>java.util.Map;
+                    
+                    <span class="keyword">public class </span>SubsetCheck 
+                    &lbrace;
+                        <span class="keyword">private static boolean </span>isSubset(int[] arr1,int[] arr2)
+                        &lbrace;
+                            Map&lt;Integer,Integer&gt; freqMap = new HashMap&lt;&gt;();
+                            
+                            <span class="keyword">for</span>(<span class="keyword">int </span>num : arr1) &lbrace;
+                                freqMap.put(num,freqMap.getOrDefault(num, 0)+1);
+                            &rbrace;
+                            
+                            <span class="keyword">for</span>(<span class="keyword">int </span>num : arr2) &lbrace;
+                                <span class="keyword">if</span>(!freqMap.containsKey(num) || freqMap.get(num) == 0) &lbrace;
+                                    <span class="keyword">return </span>false;
+                                &rbrace;
+                                freqMap.put(num,freqMap.get(num)-1);
+                            &rbrace;
+                            
+                            <span class="keyword">return </span><span class="keyword1">true</span>;
+                        &rbrace;
+                        <span class="keyword">public static void </span>main(String[] args) 
+                        &lbrace;
+                            int[] arr1 = &lbrace;1, 2, 2, 3, 4, 5&rbrace;;
+                            int[] arr2 = &lbrace;2, 2, 3, 4&rbrace;;
+                            
+                            System<span class="keyword1">.out.</span>println(isSubset(arr1,arr2));
+                        &rbrace;
+                    &rbrace;
+                    
+                    
+                    <span class="output">Output: </span>true
+                </code>
+            </pre>
         </div>
     </div>
     <div *ngIf="elementId=='three'">
