@@ -1,118 +1,603 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Subset Sum Problem</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">Subset Sum Problem</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Subset Sum Problem</h1>
-              <p>Company Tags
-                Amazon Microsoft <br><br>
-                Medium
+  <div *ngIf="elementId=='one'">
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Subset Sum Problem</h1>
+        <div>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">Medium</span>
+            <span class="company-tag">SAP Labs</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p> Given an array of non-negative integers, and a value sum,
+            determine if there is a subset of the given set with sum equal to given sum
+            through the array again to count the occurrences of the candidate element. 
+            If the count is greater than N/2,
+            then the candidate is indeed the Subset Sum Problem.</p>
+        </section><!--problem statement section-->
 
-              Given an array of non-negative integers, and a value sum,
-              determine if there is a subset of the given set with sum equal to given sum
-              through the array again to count the occurrences of the candidate element. 
-              If the count is greater than N/2,
-              then the candidate is indeed the Subset Sum Problem.
-                
-                </p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> N = 6, Arr[] = {{ '{' }}3, 34, 4, 12, 5, 2{{ '}' }}<br>
-                  sum=9
-                </p>
-                <p><strong>Output:</strong> 1</p>
-                <p>
-                  Explanation: Here there exists a subset with
-                  sum = 9, 4+3+2 = 9.
-                  
-                    </p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> N = 6, Arr[] = {{ '{' }}3, 34, 4, 12, 5, 2{{ '}' }}<br>
-                sum=30
+        <section class="content-section">
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>1 ≤ n ≤ 100</li>
+            <li>1 ≤ arr[i] ≤ 10⁴</li>
+            <li>1 ≤ sum ≤ 10⁵</li>
+            <li>Array elements are positive integers.</li>
+            <li>Multiple subsets may exist for the given sum.</li>
+          </ul>
+                                                   
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p>
+              <strong>Input: </strong> N = 6, Arr[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;3, 34, 4, 12, 5, 2&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace; , sum = 9<br>
+              <strong>Output: </strong>True<br>
+              <strong>Explanation : </strong>Here there exists a subset with
+              sum = 9, 4+3+2 = 9.
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p>
+              <strong>Input: </strong> N = 6, Arr[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;3, 34, 4, 12, 5, 2&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace; , sum = 30<br>
+              <strong>Output: </strong>False<br>
+              <strong>Output Explanation : </strong>There is no subset with sum 30.
+          </div>
+        </section><!--examples-->
+
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 3</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text"> Enter number of element<br>
+                        n=6
+                        Arr[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;1,2,33, 34, 4, 12, 5, 2&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;<br>
+                        sum=0
               </p>
-                <p><strong>Output:</strong> 0</p>
-                <p>Explanation: There is no subset with sum 30.
-
-
-                    
-                </p>
-              </div>
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">True</p>
             </div>
           </div>
 
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter  number of element<br>
-                          n=6
-                          Arr[] = {{ '{' }}1,2,33, 34, 4, 12, 5, 2{{ '}' }}<br>
-                          sum=0
-                </p>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 4</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">Enter  number of element<br>
+                Enter array element <br>
+                N = 6 <br>
+                Arr[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;3, 34, 4, 12, 5, 2&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;<br>
+                sum=30
 
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">1</p>
-              </div>
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">False</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter  number of element<br>
-                  Enter array element <br>
-                  N = 6 <br>
-                  Arr[] = {{ '{' }}3, 34, 4, 12, 5, 2{{ '}' }}<br>
-                  sum=30
-
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">0</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
-          </div> 
-        </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+          </div>
+        </div> 
       </div>
     </div>
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+      <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find For Existence of Subset with given Sum(Recursive Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>This method explores all possible subsets recursively. If the last element is greater than the sum, it is ignored; otherwise, the function checks both possibilities—excluding or including the element. The function returns true if any path yields the target sum.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+            <ul> 
+              <li>Base Case: If the sum is 0, return true. If no elements left (`n == 0`), return false.</li> 
+              <li>If the last element is greater than the sum, recurse with `n-1` elements.</li> 
+              <li>Otherwise, check recursively by either including or excluding the last element.</li> 
+              <li>Return true if any of the recursive calls return true.</li> 
+            </ul>
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>SubsetSumRecursive &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;3, 34, 4, 12, 5, 2&rbrace;;
+        <span class="keyword">int </span>sum = 9;
+
+        System<span class="keyword1">.out.</span>println(isSubSetSum(arr, sum) ? "True" : "False");
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword"><span class="keyword">boolean</span></span> </span>isSubSetSum(int[] arr, <span class="keyword">int </span>sum) &lbrace;
+        <span class="keyword">return </span>isSubSetSumRec(arr, arr.length, sum);
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword"><span class="keyword">boolean</span></span> </span>isSubSetSumRec(int[] arr, <span class="keyword">int </span>n, <span class="keyword">int </span>sum) &lbrace;
+        <span class="keyword"><span class="keyword">if</span> </span>(sum == 0) <span class="keyword">return </span><span class="keyword1">true</span>;
+        <span class="keyword"><span class="keyword">if</span> </span>(n == 0) <span class="keyword">return </span><span class="keyword1">false</span>;
+
+        <span class="keyword"><span class="keyword">if</span> </span>(arr[n - 1] &gt; sum) 
+            <span class="keyword">return </span>isSubSetSumRec(arr, n - 1, sum);
+
+        <span class="keyword">return </span>isSubSetSumRec(arr, n - 1, sum) || isSubSetSumRec(arr, n - 1, sum - arr[n - 1]);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>True
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>is_subset_sum(arr, sum):
+    <span class="variable">return </span>is_subset_sum_rec(arr, len(arr), sum)
+
+<span class="keyword">def </span>is_subset_sum_rec(arr, n, sum):
+    <span class="keyword">if </span>sum == 0:
+        <span class="variable">return </span><span class="keyword1">True</span>
+    <span class="keyword">if </span>n == 0:
+        <span class="variable">return </span><span class="keyword1">False</span>
+    <span class="keyword">if </span>arr[n - 1] &gt; sum:
+        <span class="variable">return </span>is_subset_sum_rec(arr, n - 1, sum)
+    <span class="variable">return </span>is_subset_sum_rec(arr, n - 1, sum) or is_subset_sum_rec(arr, n - 1, sum - arr[n - 1])
+
+arr = [3, 34, 4, 12, 5, 2]
+sum = 9
+<span class="variable">print</span>("<span class="keyword1">True</span>" <span class="keyword">if </span>is_subset_sum(arr, sum) <span class="keyword">else</span> "<span class="keyword1">False</span>")
+
+
+<span class="output">Output: </span>True
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Every element has two choices: include or exclude. This results in a binary tree of recursive calls, leading to 2<sup>n</sup>complexity.(Exponential)</li>
+                <li>The Overall Time Complexity is: <b>O(2<sup>n</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Recursive Stack Space - The maximum depth of recursion is n</li>
+                <li>The Overall Space Complexity is: <b>O(n)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Find For Existence of Subset with given Sum(Memoization-TopDown DP)</h4>
+          <h5>Intuition:</h5>
+          <p>This is an optimized recursive approach that stores already computed results in a memo table to avoid redundant calculations. It significantly reduces time complexity by preventing repeated work.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul> 
+            <li>Initialize a 2D memoization table with `null` values.</li> 
+            <li>Base Case: If the sum is 0, return true. If `n == 0`, return false.</li> 
+            <li>Check if the value is already computed in the memo table; if yes, return it.</li> 
+            <li>If the last element is greater than the sum, store and return the result for `n-1` elements.</li> 
+            <li>Otherwise, compute the result by either including or excluding the last element, store it in the memo table, and return.</li>
+          </ul>                                                                                                     
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>SubSetSumMemoization &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] arr = &lbrace;3, 34, 4, 12, 5, 2&rbrace;;
+        <span class="keyword">int </span>sum = 9;
+
+        System<span class="keyword1">.out.</span>println(isSubSetSum(arr, sum) ? "True" : "False");
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword"><span class="keyword">boolean</span></span> </span>isSubSetSum(int[] arr, <span class="keyword">int </span>sum) &lbrace;
+        <span class="keyword">Boolean</span>[][] memo = new <span class="keyword">Boolean</span>[arr.length + 1][sum + 1]; // Use <span class="keyword">Boolean</span> <span class="keyword"><span class="keyword">for</span> </span>memoization
+        <span class="keyword">return </span>isSubSetSumRec(arr, arr.length, sum, memo);
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword"><span class="keyword">boolean</span></span> </span>isSubSetSumRec(int[] arr, <span class="keyword">int </span>n, <span class="keyword">int </span>sum, <span class="keyword">Boolean</span>[][] memo) &lbrace;
+        <span class="keyword"><span class="keyword">if</span> </span>(sum == 0) <span class="keyword">return </span><span class="keyword1">true</span>;
+        <span class="keyword"><span class="keyword">if</span> </span>(n == 0) <span class="keyword">return </span><span class="keyword1">false</span>;
+
+        <span class="keyword"><span class="keyword">if</span> </span>(memo[n][sum] != null) <span class="keyword">return </span>memo[n][sum]; // Direct <span class="keyword">Boolean</span> check
+
+        <span class="keyword"><span class="keyword">if</span> </span>(arr[n - 1] &gt; sum) 
+            <span class="keyword">return </span>memo[n][sum] = isSubSetSumRec(arr, n - 1, sum, memo);
+
+        <span class="keyword">return </span>memo[n][sum] = isSubSetSumRec(arr, n - 1, sum, memo) ||
+                              isSubSetSumRec(arr, n - 1, sum - arr[n - 1], memo);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>True
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>is_subset_sum(arr, sum):
+    memo = [[None] * (sum + 1) <span class="keyword">for </span>_ <span class="variable">in range</span>(len(arr) + 1)]
+    <span class="variable">return </span>is_subset_sum_rec(arr, len(arr), sum, memo)
+
+<span class="keyword">def </span>is_subset_sum_rec(arr, n, sum, memo):
+    <span class="keyword">if </span>sum == 0:
+        <span class="variable">return </span><span class="keyword1">True</span>
+    <span class="keyword">if </span>n == 0:
+        <span class="variable">return </span><span class="keyword1">False</span>
+    <span class="keyword">if </span>memo[n][sum] is not None:
+        <span class="variable">return </span>memo[n][sum]
+    <span class="keyword">if </span>arr[n - 1] &gt; sum:
+        memo[n][sum] = is_subset_sum_rec(arr, n - 1, sum, memo)
+    <span class="keyword">else</span>:
+        memo[n][sum] = is_subset_sum_rec(arr, n - 1, sum, memo) or is_subset_sum_rec(arr, n - 1, sum - arr[n - 1], memo)
+    <span class="variable">return </span>memo[n][sum]
+
+arr = [3, 34, 4, 12, 5, 2]
+sum = 9
+<span class="variable">print</span>("<span class="keyword1">True</span>" <span class="keyword">if </span>is_subset_sum(arr, sum) <span class="keyword">else</span> "<span class="keyword1">False</span>")
+
+
+<span class="output">Output: </span>True
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Each unique state (n, sum) is computed once and stored in a memoization table.</li>
+                <li>The Overall Time Complexity is: <b>O(n * sum)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>The memo table stores results for all states, and the recursion stack depth is O(n)
+                </li>
+                <li>The Overall Space Complexity is: <b>O(n * sum)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    <div *ngIf="elementId2=='approach3'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Find For Existence of Subset with given Sum(Tabulation - BottomUp DP)</h4>
+        <h5>Intuition:</h5>
+        <p>A 2D boolean table (dp[i][j]) is created, where each cell represents whether a subset with sum j is possible using the first i elements. The table is filled iteratively based on the subset sum condition.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul> 
+          <li>Create a boolean 2D table `dp[n+1][sum+1]`.</li> 
+          <li>Initialize the first column as true (sum = 0 can be achieved with an empty subset).</li> 
+          <li>Iterate through all elements and all possible sums, filling `dp[i][j]` using previous computed values.</li> 
+          <li>If `arr[i-1] > j`, inherit the value from `dp[i-1][j]`.</li> 
+          <li>Otherwise, update `dp[i][j]` by checking inclusion or exclusion of `arr[i-1]`.</li> 
+          <li>Return `dp[n][sum]` as the final answer.</li> 
+        </ul>                                                                                                   
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>SubSetSumTabulation &lbrace;
+    <span class="keyword">static <span class="keyword"><span class="keyword">boolean</span></span> </span>isSubsetSum(<span class="keyword">int </span>arr[], <span class="keyword">int </span>n, <span class="keyword">int </span>sum) &lbrace;
+        <span class="keyword"><span class="keyword">boolean</span></span> dp[][] = new <span class="keyword"><span class="keyword">boolean</span></span>[n + 1][sum + 1];
+
+        <span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 0; i &lt;= n; i++) dp[i][0] = <span class="keyword1">true</span>;
+        
+        <span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>i = 1; i &lt;= n; i++) &lbrace;
+            <span class="keyword"><span class="keyword">for</span> </span>(<span class="keyword">int </span>j = 1; j &lt;= sum; j++) &lbrace;
+                <span class="keyword"><span class="keyword">if</span> </span>(arr[i - 1] &gt; j)
+                    dp[i][j] = dp[i - 1][j];
+                <span class="keyword">else</span>
+                    dp[i][j] = dp[i - 1][j] || dp[i - 1][j - arr[i - 1]];
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>dp[n][sum];
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String args[]) &lbrace;
+        <span class="keyword">int </span>arr[] = &lbrace;3, 34, 4, 12, 5, 2&rbrace;;
+        <span class="keyword">int </span>sum = 9;
+        System<span class="keyword1">.out.</span>println(isSubsetSum(arr, arr.length, sum) ? "True" : "False");
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>True
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>is_subset_sum(arr, n, sum):
+    dp = [[<span class="keyword1">False</span>] * (sum + 1) <span class="keyword">for </span>_ <span class="variable">in range</span>(n + 1)]
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n + 1):
+        dp[i][0] = <span class="keyword1">True</span>
+    <span class="keyword">for </span>i <span class="variable">in range</span>(1, n + 1):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(1, sum + 1):
+            <span class="keyword">if </span>arr[i - 1] &gt; j:
+                dp[i][j] = dp[i - 1][j]
+            <span class="keyword">else</span>:
+                dp[i][j] = dp[i - 1][j] or dp[i - 1][j - arr[i - 1]]
+    <span class="variable">return </span>dp[n][sum]
+
+arr = [3, 34, 4, 12, 5, 2]
+sum = 9
+<span class="variable">print</span>("<span class="keyword1">True</span>" <span class="keyword">if </span>is_subset_sum(arr, len(arr), sum) <span class="keyword">else</span> "<span class="keyword1">False</span>")
+
+
+<span class="output">Output: </span>True
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Each cell dp[i][j] is filled once in a nested loop.</li>
+              <li>The Overall Time Complexity is: <b>O(n * sum)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>A full dp table of size (n+1) * (sum+1) is used.
+              </li>
+              <li>The Overall Space Complexity is: <b>O(n * sum)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach3-->
+
+    <div *ngIf="elementId2=='approach4'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Find For Existence of Subset with given Sum(Space Optimized)</h4>
+        <h5>Intuition:</h5>
+        <p>Instead of using a 2D table, this method optimizes space by using a 1D array (dp[j]), where the current row's values are derived directly from the previous row, reducing memory usage.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul> 
+          <li>Create a 1D boolean array `dp[sum+1]` initialized as `false`, except `dp[0] = true`.</li> 
+          <li>Iterate through each element of the array.</li> 
+          <li>Traverse the `dp` array from `sum` to `arr[i]` in reverse.</li> 
+          <li>Update `dp[j]` as `dp[j] || dp[j - arr[i]]`.</li> 
+          <li>Return `dp[sum]` as the final answer.</li> 
+        </ul>                                                                                                   
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>SubSetSumSpaceOptimized 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr = &lbrace;3, 34, 4, 12, 5, 2&rbrace;;
+		<span class="keyword">int </span>sum = 9;
+		
+		<span class="keyword">if</span>(isSubSetSum(arr,arr.length,sum)) &lbrace;
+			System<span class="keyword1">.out.</span>println("True");
+		&rbrace;<span class="keyword">else</span> &lbrace;
+			System<span class="keyword1">.out.</span>println("False");
+		&rbrace;
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword"><span class="keyword">boolean</span></span> </span>isSubSetSum(int[] arr,<span class="keyword">int </span>n,<span class="keyword">int </span>sum)
+	&lbrace;
+		<span class="keyword"><span class="keyword">boolean</span></span> dp[] = new <span class="keyword"><span class="keyword">boolean</span></span>[sum+1];
+		dp[0] = <span class="keyword1">true</span>;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i = 0;i &lt; n;i++) &lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j = sum;j &gt;= arr[i];j--) &lbrace;
+				dp[j] = dp[j] || dp[j - arr[i]];
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>dp[sum];
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>True
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>is_subset_sum(arr, n, sum):
+    dp = [<span class="keyword1">False</span>] * (sum + 1)
+    dp[0] = <span class="keyword1">True</span>
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(sum, arr[i] - 1, -1):
+            dp[j] = dp[j] or dp[j - arr[i]]
+    <span class="variable">return </span>dp[sum]
+
+arr = [3, 34, 4, 12, 5, 2]
+sum = 9
+<span class="variable">print</span>("<span class="keyword1">True</span>" <span class="keyword">if </span>is_subset_sum(arr, len(arr), sum) <span class="keyword">else</span> "<span class="keyword1">False</span>")
+
+
+<span class="output">Output: </span>True
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Similar to tabulation, as all sum values are processed for each element.
+              </li>
+              <li>The Overall Time Complexity is: <b>O(n * sum)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>Instead of storing all previous states, only a 1D array of size sum+1 is maintained.
+              </li>
+              <li>The Overall Space Complexity is: <b>O(sum)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach4-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+
+  <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">public class </span>SubSetSumSpaceOptimized 
+            &lbrace;
+              <span class="keyword">public static void </span>main(String[] args) 
+              &lbrace;
+                int[] arr = &lbrace;3, 34, 4, 12, 5, 2&rbrace;;
+                <span class="keyword">int </span>sum = 9;
+                
+                <span class="keyword">if</span>(isSubSetSum(arr,arr.length,sum)) &lbrace;
+                  System<span class="keyword1">.out.</span>println("True");
+                &rbrace;<span class="keyword">else</span> &lbrace;
+                  System<span class="keyword1">.out.</span>println("False");
+                &rbrace;
+              &rbrace;
+              
+              <span class="keyword">static <span class="keyword"><span class="keyword">boolean</span></span> </span>isSubSetSum(int[] arr,<span class="keyword">int </span>n,<span class="keyword">int </span>sum)
+              &lbrace;
+                <span class="keyword"><span class="keyword">boolean</span></span> dp[] = new <span class="keyword"><span class="keyword">boolean</span></span>[sum+1];
+                dp[0] = <span class="keyword1">true</span>;
+                
+                <span class="keyword">for</span>(<span class="keyword">int </span>i = 0;i &lt; n;i++) &lbrace;
+                  <span class="keyword">for</span>(<span class="keyword">int </span>j = sum;j &gt;= arr[i];j--) &lbrace;
+                    dp[j] = dp[j] || dp[j - arr[i]];
+                  &rbrace;
+                &rbrace;
+                
+                <span class="keyword">return </span>dp[sum];
+              &rbrace;
+            &rbrace;
+            
+            
+            <span class="output">Output: </span>True
+          </code>
+        </pre>
+      </div>
+  </div>
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>

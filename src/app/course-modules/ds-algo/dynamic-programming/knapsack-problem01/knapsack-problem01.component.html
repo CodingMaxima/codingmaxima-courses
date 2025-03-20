@@ -1,132 +1,638 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">0 - 1 Knapsack Problem</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">0 - 1 Knapsack Problem</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>0 - 1 Knapsack Problem</h1>
-                <b>Comapany Tag</b>
-                Flipkart Morgan Stanley Amazon Microsoft Snapdeal Oracle Payu Visa Directi GreyOrange Mobicip
-                <b>Topic Tags</b>
-                Dynamic  Programming Algorithms
+    <div *ngIf="elementId=='one'">  
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">0 - 1 Knapsack Problem</h1>
+        <div>
+            <span class="company-tag">Flipkart</span>
+            <span class="company-tag">Morgan Stanley</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Snapdeal</span>
+            <span class="company-tag">Oracle</span>
+            <span class="company-tag">Visa</span>
+            <span class="company-tag">Directi</span>
+            <span class="company-tag">Mobicip</span>
+            <span class="company-tag">Payu</span>
+            <span class="company-tag">GreyOrange</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given a set of n items, each with a weight and value, determine the maximum total value that can be obtained by selecting a subset of these items such that the total weight does not exceed a given capacity W. The selection must be done optimally to maximize the total value.<br>
+          In other words, given two integer arrays val[0..N-1] and wt[0..N-1] which represent values and weights associated with N items respectively.
+            Also given an integer W which represents knapsack capacity,
+            find out the maximum value subset of val[] such that sum of the weights of this subset is smaller than or equal to W. You cannot break an item, 
+            either pick the complete item or dont pick it (0-1 property).</p>
+        </section><!--problem statement section-->
 
-              <p>You are given weights and values of N items, 
-                put these items in a knapsack of capacity W to get the maximum total value in the knapsack.
-                 Note that we have only one quantity of each item.
-                In other words, given two integer arrays val[0..N-1] and wt[0..N-1] which represent values and weights associated with N items respectively.
-                 Also given an integer W which represents knapsack capacity,
-                 find out the maximum value subset of val[] such that sum of the weights of this subset is smaller than or equal to W. You cannot break an item, 
-                 either pick the complete item or dont pick it (0-1 property).
-                .
-                
-                </p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> 
-                  N = 3 <br>
-                  W = 4<br>
-                  values[] = {{"{"}}1,2,3{{"}"}}<br>
-                  weight[] = {{"{"}}4,5,1{{"}"}}
-                </p>
-                <p><strong>Output:</strong> 3</p>
-                <p>Explanation:
-                    Since, each element in 
-                    1,2,3 appears only once so there 
-                    is no majority element.
-                    
-                </p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> 
-                  N = 3 <br>
-                  W = 4<br>
-                  values[] = {{"{"}}1,2,3{{"}"}}<br>
-                  weight[] = {{"{"}}4,5,1{{"}"}}
-                </p>
-                <p><strong>Output:</strong> 3</p>
-                <p>Explanation:
-                    Since, each element in 
-                    1,2,3 appears only once so there 
-                    is no majority element.
-                    
-                   
-                </p>
-              </div>
+        <section class="content-section"> 
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>1 ≤ n ≤ 1000</li>
+            <li>1 ≤ W ≤ 10⁵</li>
+            <li>1 ≤ wt[i] ≤ W</li>
+            <li>1 ≤ val[i] ≤ 10⁴</li>
+            <li>All weights and values are positive integers.</li>
+          </ul>                      
+                                                   
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p>
+              <strong>Input: </strong> N = 4, W = 5, val[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;10, 40, 30, 50&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace; , wt[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;5, 4, 2, 3&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;
+              <br>
+              <strong>Output: </strong>80<br>
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p>
+              <strong>Input: </strong>N = 3, W = 4, val[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;1, 2, 3&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;,wt[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;4, 5, 1&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;
+              <br>
+              <strong>Output: </strong>3<br>
+          </div>
+        </section><!--examples-->
+
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text"> Enter  number of element<br>
+                        N = 3 , W = 3
+                        val[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;1, 2, 3&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;<br>
+                        wt[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;4, 5, 6&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">0</p>
             </div>
           </div>
 
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter  number of element<br>
-                  N = 3 <br>
-                  W = 4<br>
-                  values[] = {{"{"}}1,2,3{{"}"}}<br>
-                  weight[] = {{"{"}}4,5,1{{"}"}}
-                </p>
-
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">3</p>
-              </div>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">Enter  number of element<br>
+                N = 5 , W = 5
+                        val[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;1, 2, 3, 4, 5&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;<br>
+                        wt[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;4, 5, 1, 2, 6&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace;
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">7</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter  number of element<br>
-                  N = 3 <br>
-                  W = 4<br>
-                  values[] = {{"{"}}1,2,3{{"}"}}<br>
-                  weight[] = {{"{"}}4,5,1{{"}"}}
-
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">3</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
-          </div> 
-        </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+          </div>
+        </div> 
       </div>
     </div>
+    </div>
+
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+        <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+        <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+        <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+  
+      <div *ngIf="elementId2=='approach1'">      
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>0 - 1 Knapsack Problem(Recursive Approach)</h4>
+            <h5>Intuition:</h5>
+            <p> This approach explores all possibilities by either including or excluding an item. It finds the maximum value by making recursive calls but suffers from overlapping subproblems.</p> 
+            <br>
+            <h5>Algorithm:</h5>
+            <ul>
+              <li>Define a recursive function taking weights, values, capacity, and item count.</li>
+              <li>Base case: If no items or capacity is zero, return 0.</li>
+              <li>If the item's weight exceeds capacity, skip it.</li>
+              <li>Otherwise, compute two values: including and excluding the item.</li>
+              <li>Return the maximum of the two.</li>
+            </ul>            
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">public class </span>KnapsackRecursion &lbrace;
+    
+    <span class="keyword">public <span class="keyword">static </span>void </span>main(String[] args) &lbrace;
+        int[] val = &lbrace;10, 40, 30, 50&rbrace;;  // Values of items
+        int[] wt = &lbrace;5, 4, 2, 3&rbrace;;      // Weights of items
+        <span class="keyword">int </span>W = 5;    // Maximum capacity of the knapsack
+
+        <span class="keyword">int </span><span class="keyword1">max</span>Profit = knapsack(wt, val, W);
+        System<span class="keyword1">.out.</span>println("Maximum Profit/Value Obtained is: " + <span class="keyword1">max</span>Profit);
+    &rbrace;
+
+    <span class="keyword">static </span><span class="keyword">int </span>knapsack(int[] wt, int[] val, <span class="keyword">int </span>W) &lbrace;
+        <span class="keyword">return </span>knapsackRec(wt, val, W, val.length);
+    &rbrace;
+    <span class="keyword">static </span><span class="keyword">int </span>knapsackRec(int[] wt, int[] val, <span class="keyword">int </span>W, <span class="keyword">int </span>n) &lbrace;
+        // Base Case: No items left or capacity is zero
+        <span class="keyword"><span class="keyword">if</span></span>(n == 0 || W == 0) &lbrace;
+            <span class="keyword">return </span>0;
+        &rbrace;
+
+        // If the current item's weight is more than the capacity, skip it
+        <span class="keyword"><span class="keyword">if</span></span>(wt[n - 1] &gt; W) &lbrace;
+            <span class="keyword">return </span>knapsackRec(wt, val, W, n - 1);
+        &rbrace;
+
+        // Choice: Include the current item or skip it
+        <span class="keyword">int </span>includeItem = val[n - 1] + knapsackRec(wt, val, W - wt[n - 1], n - 1);
+        <span class="keyword">int </span>excludeItem = knapsackRec(wt, val, W, n - 1);
+
+        // Return the <span class="keyword1">max</span>imum value obtained
+        <span class="keyword">return </span>Math.<span class="keyword1">max</span>(includeItem, excludeItem);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Maximum Profit/Value Obtained is: 80
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>knapsack_rec(wt, val, W, n):
+    <span class="keyword">if </span>n == 0 <span class="variable">or </span>W == 0:
+        <span class="variable">return </span>0
+    <span class="keyword">if </span>wt[n-1] &gt; W:
+        <span class="variable">return </span>knapsack_rec(wt, val, W, n-1)
+    include = val[n-1] + knapsack_rec(wt, val, W - wt[n-1], n-1)
+    exclude = knapsack_rec(wt, val, W, n-1)
+    <span class="variable">return </span><span class="keyword1">max</span>(include, exclude)
+
+val = [10, 40, 30, 50]
+wt = [5, 4, 2, 3]
+W = 5
+<span class="variable">print</span>("Maximum Profit:", knapsack_rec(wt, val, W, len(val)))
+
+
+<span class="output">Output: </span>
+Maximum Profit/Value Obtained is: 80
+          </code>
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                  <li>At each step, we make two recursive calls (include or exclude the element).</li>
+                  <li>This results in an exponential growth in the number of subproblems</li>
+                  <li>The Overall Time Complexity is: <b>O(2<sup>N</sup>)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                  <li>Recursive Stack Space - The maximum depth of recursion is N</li>
+                  <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+              </ul>
+          </div>
+      </div>
+    </div>
+          </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+  
+      <div *ngIf="elementId2=='approach2'">      
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>0 - 1 Knapsack Problem(Memoization-TopDown)</h4>
+            <h5>Intuition:</h5>
+            <p>It optimizes the recursive approach using a 2D array to store previously computed results, reducing redundant calculations.</p> 
+            <br>
+            <h5>Algorithm:</h5>
+            <ul>
+              <li>Initialize a memoization table with -1.</li>
+              <li>Modify the recursive function to check the memo table before computation.</li>
+              <li>Store computed values in the table to avoid redundant calculations.</li>
+              <li>Use stored values if already computed, otherwise proceed with recursion.</li>
+              <li>Return the maximum profit.</li>
+            </ul>                                                                                                       
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>KnapsackMemoization &lbrace;
+    
+    <span class="keyword">public <span class="keyword">static </span>void </span>main(String[] args) &lbrace;
+        int[] val = &lbrace;10, 40, 30, 50&rbrace;;  // Values of items
+        int[] wt = &lbrace;5, 4, 2, 3&rbrace;;      // Weights of items
+        <span class="keyword">int </span>W = 5;    // Maximum capacity of the knapsack
+
+        <span class="keyword">int </span><span class="keyword1">max</span>Profit = knapsack(wt, val, W, val.length);
+        System<span class="keyword1">.out.</span>println("Maximum Profit/Value Obtained is: " + <span class="keyword1">max</span>Profit);
+    &rbrace;
+
+    <span class="keyword">static </span><span class="keyword">int </span>knapsack(int[] wt, int[] val, <span class="keyword">int </span>W, <span class="keyword">int </span>n) &lbrace;
+    	int[][] memo = new int[n+1][W+1];
+    	
+    	<span class="keyword">for</span>(int[] row : memo)
+    		Arrays.fill(row, -1);
+        <span class="keyword">return </span>knapsackMemo(wt, val, W, n, memo);
+    &rbrace;
+
+    <span class="keyword">static </span><span class="keyword">int </span>knapsackMemo(int[] wt, int[] val, <span class="keyword">int </span>W, <span class="keyword">int </span>n, int[][] memo) 
+    &lbrace;
+       //base case
+       <span class="keyword">if</span>(n == 0|| W == 0) <span class="keyword">return </span>0;
+       
+       <span class="keyword">if</span>(memo[n][W] != -1) &lbrace;
+    	   <span class="keyword">return </span>memo[n][W];
+       &rbrace;
+       
+       <span class="keyword">if</span>(wt[n-1] &gt; W) &lbrace;
+    	   <span class="keyword">return </span>knapsackMemo(wt, val, W, n-1, memo);
+       &rbrace;
+       
+       <span class="keyword">int </span>include = val[n-1] + knapsackMemo(wt,val,W-wt[n-1],n-1,memo);
+       <span class="keyword">int </span>exclude = knapsackMemo(wt,val,W,n-1,memo);
+       
+       <span class="keyword">return </span>Math.<span class="keyword1">max</span>(include, exclude);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Maximum Profit/Value Obtained is: 80
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+           <code>
+<span class="keyword">def </span>knapsack_memo(wt, val, W, n, memo):
+    <span class="keyword">if </span>n == 0 <span class="variable">or </span>W == 0:
+        <span class="variable">return </span>0
+    <span class="keyword">if </span>memo[n][W] != -1:
+        <span class="variable">return </span>memo[n][W]
+    <span class="keyword">if </span>wt[n-1] &gt; W:
+        memo[n][W] = knapsack_memo(wt, val, W, n-1, memo)
+    <span class="keyword">else</span>:
+        include = val[n-1] + knapsack_memo(wt, val, W - wt[n-1], n-1, memo)
+        exclude = knapsack_memo(wt, val, W, n-1, memo)
+        memo[n][W] = <span class="keyword1">max</span>(include, exclude)
+    <span class="variable">return </span>memo[n][W]
+
+val = [10, 40, 30, 50]
+wt = [5, 4, 2, 3]
+W = 5
+memo = [[-1] * (W + 1) <span class="keyword">for</span>_ <span class="variable">in range</span>(len(val) + 1)]
+<span class="variable">print</span>("Maximum Profit:", knapsack_memo(wt, val, W, len(val), memo))
+
+
+<span class="output">Output: </span>
+Maximum Profit/Value Obtained is: 80
+           </code>
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                  <li>Each subproblem is solved once and stored in the memoization table, avoiding redundant calculations.</li>
+                  <li>The Overall Time Complexity is: <b>O(N * W)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                  <li>A 2D Memoization Table is used.</li>
+                  <li>The recursion depth reaches O(N), consuming additional stack space.</li>
+                  <li>The Overall Space Complexity is: <b>O(N * W) + O(N)</b>.</li>
+              </ul>
+          </div>
+      </div>
+    </div>
+          </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+  
+      <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>0 - 1 Knapsack Problem(Tabulation - BottomUp DP)</h4>
+          <h5>Intuition:</h5>
+          <p>This approach uses an iterative DP table to build solutions incrementally, ensuring optimal substructure.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Create a 2D DP table where rows represent items and columns represent capacities.</li>
+            <li>Initialize the first row and column with 0.</li>
+            <li>Iterate through items and capacities, computing max value using previous computations.</li>
+            <li>Fill the table using the formula: max(include, exclude).</li>
+            <li>Return the value at the last cell.</li>
+          </ul>                                                                                                             
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+  
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>KnapsackTabulation &lbrace;
+    
+    <span class="keyword">public <span class="keyword">static </span>void </span>main(String[] args) &lbrace;
+        int[] val = &lbrace;10, 40, 30, 50&rbrace;;  // Values of items
+        int[] wt = &lbrace;5, 4, 2, 3&rbrace;;      // Weights of items
+        <span class="keyword">int </span>W = 5;    // Maximum capacity of the knapsack
+
+        <span class="keyword">int </span><span class="keyword1">max</span>Profit = knapsack(wt, val, W);
+        System<span class="keyword1">.out.</span>println("Maximum Profit/Value Obtained is: " + <span class="keyword1">max</span>Profit);
+    &rbrace;
+
+    <span class="keyword">static </span><span class="keyword">int </span>knapsack(int[] wt, int[] val, <span class="keyword">int </span>W) &lbrace;
+        <span class="keyword">int </span>n = val.length;
+        int[][] dp = new int[n + 1][W + 1];
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt;= n; i++) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>j = 0; j &lt;= W; j++) &lbrace;
+                <span class="keyword"><span class="keyword">if</span></span>(i == 0 || j == 0) &lbrace;
+                    dp[i][j] = 0; 
+                &rbrace; <span class="keyword">else</span> &lbrace;
+                    <span class="keyword"><span class="keyword">if</span></span>(wt[i - 1] &gt; j) &lbrace;  
+                        dp[i][j] = dp[i - 1][j];  
+                    &rbrace; <span class="keyword">else</span> &lbrace;
+                        <span class="keyword">int </span>include = val[i - 1] + dp[i - 1][j - wt[i - 1]];
+                        <span class="keyword">int </span>exclude = dp[i - 1][j];
+                        dp[i][j] = Math.<span class="keyword1">max</span>(include, exclude);  
+                    &rbrace;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return </span>dp[n][W]; 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Maximum Profit/Value Obtained is: 80
+        </code>
+    </pre>
+  </div><!--closing of java-->
+  
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>knapsack_tab(wt, val, W):
+    n = len(val)
+    dp = [[0] * (W + 1) <span class="keyword">for</span>_ <span class="variable">in range</span>(n + 1)]
+    <span class="keyword">for</span>i <span class="variable">in range</span>(1, n + 1):
+        <span class="keyword">for</span>j <span class="variable">in range</span>(W + 1):
+            <span class="keyword">if </span>wt[i-1] &gt; j:
+                dp[i][j] = dp[i-1][j]
+            <span class="keyword">else</span>:
+                dp[i][j] = <span class="keyword1">max</span>(val[i-1] + dp[i-1][j - wt[i-1]], dp[i-1][j])
+    <span class="variable">return </span>dp[n][W]
+
+val = [10, 40, 30, 50]
+wt = [5, 4, 2, 3]
+W = 5
+<span class="variable">print</span>("Maximum Profit:", knapsack_tab(wt, val, W))
+
+
+<span class="output">Output: </span>
+Maximum Profit/Value Obtained is: 80
+         </code>
+      </pre>
+  </div><!--closing of python-->
+  
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Each cell is computed once, and iterating through dp</li>
+                <li>The Overall Time Complexity is: <b>O(N * W)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A 2D DP table of size N * W is used to store results.
+                </li>
+                <li>No additional recursive stack space is needed.</li>
+                <li>The Overall Space Complexity is: <b>O(N * W)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+      </div><!--closing of apporach3-->
+  
+      <div *ngIf="elementId2=='approach4'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>0 - 1 Knapsack Problem(Space Optimized Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Instead of using a full 2D DP table, it optimizes space by maintaining only a 1D array, updating values in reverse order to avoid overwriting.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Create a 1D DP array initialized with 0.</li>
+            <li>Iterate through each item.</li>
+            <li>Update the array from right to left to prevent overwriting.</li>
+            <li>Use the formula: dp[j] = max(dp[j], dp[j-wt[i-1]] + val[i-1]).</li>
+            <li>Return the last element as the answer.</li>
+          </ul>                                                                                                             
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+  
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>KnapsackSpaceOptimized &lbrace;
+    
+    <span class="keyword">public <span class="keyword">static </span>void </span>main(String[] args) &lbrace;
+        int[] val = &lbrace;10, 40, 30, 50&rbrace;;  // Values of items
+        int[] wt = &lbrace;5, 4, 2, 3&rbrace;;      // Weights of items
+        <span class="keyword">int </span>W = 5;    // Maximum capacity of the knapsack
+
+        <span class="keyword">int </span><span class="keyword1">max</span>Profit = knapsack(wt, val, W);
+        System<span class="keyword1">.out.</span>println("Maximum Profit/Value Obtained is: " + <span class="keyword1">max</span>Profit);
+    &rbrace;
+
+    <span class="keyword">static </span><span class="keyword">int </span>knapsack(int[] wt, int[] val, <span class="keyword">int </span>W) 
+    &lbrace;
+        int[] dp = new int[W + 1];
+        
+        <span class="keyword">for</span>(<span class="keyword">int </span>i=1;i&lt;=wt.length;i++) &lbrace;
+        	<span class="keyword">for</span>(<span class="keyword">int </span>j=W;j&gt;=wt[i-1];j--) &lbrace;
+        		dp[j] = Math.<span class="keyword1">max</span>(dp[j], dp[j-wt[i-1]]+val[i-1]);
+        	&rbrace;
+        &rbrace;
+        <span class="keyword">return </span>dp[W];
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Maximum Profit/Value Obtained is: 80
+        </code>
+    </pre>
+  </div><!--closing of java-->
+  
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>knapsack_space_optimized(wt, val, W):
+    dp = [0] * (W + 1)
+    <span class="keyword">for</span>i <span class="variable">in range</span>(len(wt)):
+        <span class="keyword">for</span>j <span class="variable">in range</span>(W, wt[i] - 1, -1):
+            dp[j] = <span class="keyword1">max</span>(dp[j], dp[j - wt[i]] + val[i])
+    <span class="variable">return </span>dp[W]
+
+val = [10, 40, 30, 50]
+wt = [5, 4, 2, 3]
+W = 5
+<span class="variable">print</span>("Maximum Profit:", knapsack_space_optimized(wt, val, W))
+
+
+<span class="output">Output: </span>
+Maximum Profit/Value Obtained is: 80
+         </code>
+      </pre>
+  </div><!--closing of python-->
+  
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Similar to the tabulation approach, it processes each cell iteratively but in a 1D array.
+                </li>
+                <li>The Overall Time Complexity is: <b>O(N * W)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Instead of a 2D table, only a 1D DP array of size W is maintained.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(W)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+      </div><!--closing of apporach4-->
+  
+      </div><!--closing of card-->
+    </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">public class </span>KnapsackSpaceOptimized &lbrace;
+                
+                <span class="keyword">public <span class="keyword">static </span>void </span>main(String[] args) &lbrace;
+                    int[] val = &lbrace;10, 40, 30, 50&rbrace;;  // Values of items
+                    int[] wt = &lbrace;5, 4, 2, 3&rbrace;;      // Weights of items
+                    <span class="keyword">int </span>W = 5;    // Maximum capacity of the knapsack
+            
+                    <span class="keyword">int </span><span class="keyword1">max</span>Profit = knapsack(wt, val, W);
+                    System<span class="keyword1">.out.</span>println("Maximum Profit/Value Obtained is: " + <span class="keyword1">max</span>Profit);
+                &rbrace;
+            
+                <span class="keyword">static </span><span class="keyword">int </span>knapsack(int[] wt, int[] val, <span class="keyword">int </span>W) 
+                &lbrace;
+                    int[] dp = new int[W + 1];
+                    
+                    <span class="keyword">for</span>(<span class="keyword">int </span>i=1;i&lt;=wt.length;i++) &lbrace;
+                      <span class="keyword">for</span>(<span class="keyword">int </span>j=W;j&gt;=wt[i-1];j--) &lbrace;
+                        dp[j] = Math.<span class="keyword1">max</span>(dp[j], dp[j-wt[i-1]]+val[i-1]);
+                      &rbrace;
+                    &rbrace;
+                    <span class="keyword">return </span>dp[W];
+                &rbrace;
+            &rbrace;
+            
+            
+            <span class="output">Output: </span>
+            Maximum Profit/Value Obtained is: 80
+          </code>
+        </pre>
+      </div>
+    </div>
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
