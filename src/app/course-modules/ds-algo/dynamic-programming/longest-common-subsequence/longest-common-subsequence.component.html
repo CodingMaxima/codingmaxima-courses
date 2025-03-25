@@ -1,106 +1,643 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Longest Common Subsequence</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">Longest Common SubSequence</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Longest Common Subsequence</h1>
-              <b>Company Tags
-                Paytm VMWare Amazon Microsoft Citrix MakeMyTrip
-                Topic Tags
-                Dynamic  Programming Algorithms
-                </b>
-              <p>Given two strings, find the length of longest subsequence present in both of them.
-                 Both the strings are in uppercase latin alphabets
-                </p>
-  
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> A = 6, B = 6<br>
-                    str1 = ABCDGH
-                    str2 = AEDFHR
-                    </p>
-                <p><strong>Output:</strong> 3</p>
-                <p>Explanation: LCS for input strings “ABCDGH” and “AEDFHR” is “ADH” of length 3</p>
-              </div>
-  
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> A = 3, B = 2<br>
-                    str1 = ABC
-                    str2 = AC
-                    </p>
-                <p><strong>Output:</strong> 2</p>
-                <p>Explanation: LCS of "ABC" and "AC" is "AC" of length 2.</p>
-              </div>
+  <div *ngIf="elementId=='one'">  
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Longest Common SubSequence</h1>
+        <div>
+            <span class="company-tag">PayTm</span>
+            <span class="company-tag">VMWare</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Citrix</span>
+            <span class="company-tag">MakeMyTrip</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given two strings, determine the length of the longest common subsequence (LCS). The LCS is the longest sequence that appears in both strings in the same relative order but not necessarily contiguously. Implement different approaches to compute the LCS efficiently</p>
+        </section><!--problem statement section-->
+
+        <section class="content-section"> 
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>1 ≤ Length of s1, s2 ≤ 10⁴</li>
+            <li>s1 and s2 consist only of uppercase English letters (A-Z).</li>
+            <li>Expected time complexity for optimal solution: O(m×n)</li>
+            <li>Expected space complexity for space-optimized solution: O(n)</li>
+          </ul>                                                                          
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p>
+              <strong>Input: </strong>String s1 = "ABCDGH" , String s2 = "AEDFHR".
+              <br>
+              <strong>Output: </strong>3<br>
+              <strong>Explanation : </strong> The longest common subsequence of "ABCDGH" and "AEDFHR" is "ADH", which has a length of 3
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p>
+              <strong>Input: </strong>String s1 = "ABC" , String s2 = "AC".
+              <br>
+              <strong>Output: </strong>2<br>
+              <strong>Output Explanation : </strong>The longest common subsequence of "ABC" and "AC" is "AC", which has a length of 2
+          </div>
+        </section><!--examples-->
+
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text"> String s1 = "XYZW" , String s2 = "XYWZ"
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">3</p>
             </div>
           </div>
-  
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter input <br>
-                  N = 4, Sum = 10
-                  Arr[] = {{ '{' }}2,5,3,6{{ '}' }}
-                </p>
-  
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">5</p>
-              </div>
+
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">String s1 = "MNOP" , String s2 = "NPST"
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">2</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter input<br>
-                  N = 3, sum = 4 <br>
-                  Arr[] = {{ '{' }}1,2,3{{ '}' }}
-  
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">4</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                <div class="card-header text-center"><b>Example - 3</b></div>
-                <div class="card-body">
-                  <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                  <p class="card-text">Enter a number</p>
-                  <p style="margin-top: -20px;" class="card-text">85</p>
-                  <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                  <p class="card-text">85 is odd number.</p>
-                </div>
-              </div> -->
           </div>
-        </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+        </div> 
       </div>
     </div>
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+      <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Longest Common SubSequence(Recursive Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The simplest approach explores all possible subsequences by including or excluding characters at each step, leading to an exponential time complexity</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Base Case: If either string is empty, return 0.</li>
+            <li>If the last characters of both strings match:
+              <ul>
+                <li>Return 1 + LCS of remaining substrings (excluding last character of both).</li>
+              </ul>
+            </li>
+            <li>Otherwise:
+              <ul>
+                <li>Compute LCS by excluding the last character of one string at a time.</li>
+                <li>Return the maximum of the two results.</li>
+              </ul>
+            </li>
+          </ul>                
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>LCSRecursion 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		String s1 = "ABC";
+		String s2 = "ACD";
+		
+		<span class="keyword">int </span>res = findLCS(s1,s2);
+		System<span class="keyword1">.out.</span>println("Length of Longest Common SubSequence is: " + res);
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span>findLCS(String s1,String s2) &lbrace;
+		<span class="keyword">return </span>LCSRec(s1,s2,s1.length(),s2.length());
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span>LCSRec(String s1,String s2,<span class="keyword">int </span>m,<span class="keyword">int </span>n)
+	&lbrace;
+		//Base Case
+		<span class="keyword">if</span>(m == 0 || n == 0) <span class="keyword">return </span>0;
+		
+		//Include
+		<span class="keyword">if</span>(s1.charAt(m-1) == s2.charAt(n-1)) &lbrace;
+			<span class="keyword">return </span>1 + LCSRec(s1,s2,m-1,n-1);
+		&rbrace;
+		<span class="keyword">else</span> &lbrace;//Exclude last character of s1 once and s2 once and <span class="keyword">return </span>max of it.
+			<span class="keyword">return </span>Math.max(LCSRec(s1, s2, m-1, n), LCSRec(s1, s2, m, n-1));
+		&rbrace;	
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Length of Longest Common SubSequence is: 2
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>lcs_recursive(s1, s2, m, n):
+    <span class="keyword">if </span>m == 0 or n == 0:
+        <span class="variable">return </span>0
+    <span class="keyword">if </span>s1[m-1] == s2[n-1]:
+        <span class="variable">return </span>1 + lcs_recursive(s1, s2, m-1, n-1)
+    <span class="variable">return </span>max(lcs_recursive(s1, s2, m-1, n), lcs_recursive(s1, s2, m, n-1))
+
+s1 = "ABC"
+s2 = "ACD"
+<span class="variable">print</span>("Length of LCS:", lcs_recursive(s1, s2, len(s1), len(s2)))
+
+
+<span class="output">Output: </span>
+Length of LCS: 2
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li> Exponential time due to overlapping subproblems, making it highly inefficient.</li>
+                <li>This results in an exponential growth in the number of subproblems</li>
+                <li>The Overall Time Complexity is: <b>O(2<sup>M+N</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Recursive Stack Space - The maximum depth of recursion is M+N</li>
+                <li>The Overall Space Complexity is: <b>O(M+N)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Longest Common subSequence(Memoization-TopDown)</h4>
+          <h5>Intuition:</h5>
+          <p>Uses recursion but stores computed results in a 2D array (memoization table) to avoid redundant calculations, significantly improving efficiency</p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a memoization table of size (m+1)×(n+1) with -1.</li>
+            <li>Follow the recursive approach but store computed values in the table.</li>
+            <li>Before solving a subproblem, check if it's already computed (memoized).</li>
+            <li>Return memoized values when available to avoid recomputation.</li>
+          </ul>                                                                                                                       
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>LCSMemoization 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		String s1 = "ABC";
+		String s2 = "ACD";
+		
+		<span class="keyword">int </span>res = findLCS(s1,s2);
+		System<span class="keyword1">.out.</span>println("Length of Longest Common SubSequence is: " + res);
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span>findLCS(String s1,String s2) &lbrace;
+		<span class="keyword">int </span>m = s1.length();
+		<span class="keyword">int </span>n = s2.length();
+		int[][] memo = new int[m+1][n+1];
+		
+		<span class="keyword">for</span>(int[] row : memo) &lbrace;
+			Arrays.fill(row, -1);
+		&rbrace;
+		
+		<span class="keyword">return </span>LCSRec(s1,s2,m,n,memo);
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span>LCSRec(String s1,String s2,<span class="keyword">int </span>m,<span class="keyword">int </span>n,int[][] memo)
+	&lbrace;
+		//Base Case
+		<span class="keyword">if</span>(m == 0 || n == 0) <span class="keyword">return </span>0;
+		
+		<span class="keyword">if</span>(memo[m][n] != -1) &lbrace;
+			<span class="keyword">return </span>memo[m][n];
+		&rbrace;
+		
+		//Include
+		<span class="keyword">if</span>(s1.charAt(m-1) == s2.charAt(n-1)) &lbrace;
+			<span class="keyword">return </span>memo[m][n] = 1 + LCSRec(s1,s2,m-1,n-1,memo);
+		&rbrace;<span class="keyword">else</span> &lbrace;
+			<span class="keyword">return </span>memo[m][n] = Math.max(LCSRec(s1,s2,m-1,n,memo), LCSRec(s1,s2,m,n-1,memo));
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Length of Longest Common SubSequence is: 2
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>lcs_memoization(s1, s2, m, n, memo):
+    <span class="keyword">if </span>m == 0 or n == 0:
+        <span class="variable">return </span>0
+    <span class="keyword">if </span>memo[m][n] != -1:
+        <span class="variable">return </span>memo[m][n]
+    <span class="keyword">if </span>s1[m-1] == s2[n-1]:
+        memo[m][n] = 1 + lcs_memoization(s1, s2, m-1, n-1, memo)
+    <span class="keyword">else</span>:
+        memo[m][n] = max(lcs_memoization(s1, s2, m-1, n, memo), lcs_memoization(s1, s2, m, n-1, memo))
+    <span class="variable">return </span>memo[m][n]
+
+s1 = "ABC"
+s2 = "ACD"
+m, n = len(s1), len(s2)
+memo = [[-1] * (n+1) <span class="keyword">for</span> _ <span class="variable">in range</span>(m+1)]
+<span class="variable">print</span>("Length of LCS:", lcs_memoization(s1, s2, m, n, memo))
+
+
+
+<span class="output">Output: </span>
+Length of LCS: 2
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Each subproblem is solved once and stored in the memoization table, avoiding redundant calculations.</li>
+                <li>The Overall Time Complexity is: <b>O(M * N)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A 2D memoization table of size N * M is used.
+                </li>
+                <li>The recursion depth reaches O(M + N), consuming additional stack space.</li>
+                <li>The Overall Space Complexity is: <b>O(M * N) + O(M + N)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    <div *ngIf="elementId2=='approach3'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Longest Common SubSequence(Tabulation - BottomUp DP)</h4>
+        <h5>Intuition:</h5>
+        <p>Constructs an LCS length table iteratively, avoiding recursion and improving performance.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Initialize a DP table of size (m+1)×(n+1) with zero.</li>
+          <li>Iterate over both strings using two nested loops.</li>
+          <li>For each pair of characters:
+            <ul>
+              <li>If they match, take 1 + value from the diagonal (previous row, previous column).</li>
+              <li>Otherwise, take the maximum value from the left or top cell.</li>
+            </ul>
+          </li>
+          <li>Return the bottom-right value of the table as the LCS length.</li>
+        </ul>                                                                                                                       
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>LCSTabulation 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		String s1 = "ABC";
+		String s2 = "ACD";
+		
+		<span class="keyword">int </span>res = findLCS(s1,s2);
+		System<span class="keyword1">.out.</span>println("Length of Longest Common SubSequence is: " + res);
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span>findLCS(String s1,String s2)
+	&lbrace;
+		<span class="keyword">int </span>m = s1.length();
+		<span class="keyword">int </span>n = s2.length();
+		
+		int[][] dp = new int[m+1][n+1];
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=1;i&lt;=m;i++) &lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j=1;j&lt;=n;j++) &lbrace;
+				<span class="keyword">if</span>(s1.charAt(i-1) == s2.charAt(j-1)) &lbrace;
+					dp[i][j] = 1 + dp[i-1][j-1];
+				&rbrace;<span class="keyword">else</span> &lbrace;
+					dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]);
+				&rbrace;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span>dp[m][n];
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Length of Longest Common SubSequence is: 2
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>lcs_tabulation(s1, s2):
+    m, n = len(s1), len(s2)
+    dp = [[0] * (n+1) <span class="keyword">for</span> _ <span class="variable">in range</span>(m+1)]
+    <span class="keyword">for</span> i <span class="variable">in range</span>(1, m+1):
+        <span class="keyword">for</span> j <span class="variable">in range</span>(1, n+1):
+            <span class="keyword">if </span>s1[i-1] == s2[j-1]:
+                dp[i][j] = 1 + dp[i-1][j-1]
+            <span class="keyword">else</span>:
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+    <span class="variable">return </span>dp[m][n]
+
+<span class="variable">print</span>("Length of LCS:", lcs_tabulation("ABC", "ACD"))
+
+
+<span class="output">Output: </span>
+Length of LCS: 2
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Eliminates recursion overhead, achieving optimal time complexity</li>
+              <li>Each cell is computed once,leading to O(N * M)</li>
+              <li>The Overall Time Complexity is: <b>O(M * N)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>A 2D DP table of size N * M is used to store results.
+              </li>
+              <li>No additional recursive stack space is needed.</li>
+              <li>The Overall Space Complexity is: <b>O(M * N)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach3-->
+
+    <div *ngIf="elementId2=='approach4'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Longest Common SubSequence(Space Optimized)</h4>
+        <h5>Intuition:</h5>
+        <p>Instead of storing the entire DP table, it only maintains two rows (previous and current), reducing space complexity from O(m×n) to O(n)</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Use two 1D arrays (prev and curr) instead of a full DP table.</li>
+          <li>Iterate over the characters of both strings using nested loops.</li>
+          <li>Compute LCS values similarly to the tabulation approach.</li>
+          <li>Swap the arrays after each outer loop iteration.</li>
+          <li>Return the last computed row’s last element as the LCS length.</li>
+        </ul>
+                                                                                                                        
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>LCSSpaceOptimized 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		String s1 = "ABC";
+		String s2 = "ACD";
+		
+		<span class="keyword">int </span>res = findLCS(s1,s2);
+		System<span class="keyword1">.out.</span>println("Length of Longest Common SubSequence is: " + res);
+	&rbrace;
+    
+    public <span class="keyword">static <span class="keyword">int </span></span>findLCS(String text1, String text2) &lbrace;
+        <span class="keyword">int </span>m = text1.length(), n = text2.length();
+
+        int[] prev = new int[n + 1];
+        int[] curr = new int[n + 1];
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 1; i &lt;= m; i++) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>j = 1; j &lt;= n; j++) &lbrace;
+                <span class="keyword">if</span> (text1.charAt(i - 1) == text2.charAt(j - 1)) &lbrace;
+                    curr[j] = 1 + prev[j - 1];
+                &rbrace; <span class="keyword">else</span> &lbrace;
+                    curr[j] = Math.max(prev[j], curr[j - 1]); // Max from previous row or previous column
+                &rbrace;
+            &rbrace;
+            // Swap prev and curr <span class="keyword">for</span> next iteration
+            int[] temp = prev;
+            prev = curr;
+            curr = temp;
+        &rbrace;
+
+        <span class="keyword">return </span>prev[n];
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Length of Longest Common SubSequence is: 2
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>lcs_space_optimized(s1, s2):
+    m, n = len(s1), len(s2)
+    prev = [0] * (n+1)
+    curr = [0] * (n+1)
+    <span class="keyword">for</span> i <span class="variable">in range</span>(1, m+1):
+        <span class="keyword">for</span> j <span class="variable">in range</span>(1, n+1):
+            <span class="keyword">if </span>s1[i-1] == s2[j-1]:
+                curr[j] = 1 + prev[j-1]
+            <span class="keyword">else</span>:
+                curr[j] = max(prev[j], curr[j-1])
+        prev, curr = curr, prev
+    <span class="variable">return </span>prev[n]
+
+<span class="variable">print</span>("Length of LCS:", lcs_space_optimized("ABC", "ACD"))
+
+
+<span class="output">Output: </span>
+Length of LCS: 2
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Similar to the tabulation approach, it processes each cell iteratively but in a 1D array.
+              </li>
+              <li>The Overall Time Complexity is: <b>O(M * N)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>Instead of a 2D table, only two 1D DP array of size N + 1 is maintained.
+              </li>
+              <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach4-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">public class </span>LCSSpaceOptimized 
+            &lbrace;
+              <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                String s1 = "ABC";
+                String s2 = "ACD";
+                
+                <span class="keyword">int </span>res = findLCS(s1,s2);
+                System<span class="keyword1">.out.</span>println("Length of Longest Common SubSequence is: " + res);
+              &rbrace;
+                
+                public <span class="keyword">static <span class="keyword">int </span></span>findLCS(String text1, String text2) &lbrace;
+                    <span class="keyword">int </span>m = text1.length(), n = text2.length();
+            
+                    int[] prev = new int[n + 1];
+                    int[] curr = new int[n + 1];
+            
+                    <span class="keyword">for</span> (<span class="keyword">int </span>i = 1; i &lt;= m; i++) &lbrace;
+                        <span class="keyword">for</span> (<span class="keyword">int </span>j = 1; j &lt;= n; j++) &lbrace;
+                            <span class="keyword">if</span> (text1.charAt(i - 1) == text2.charAt(j - 1)) &lbrace;
+                                curr[j] = 1 + prev[j - 1];
+                            &rbrace; <span class="keyword">else</span> &lbrace;
+                                curr[j] = Math.max(prev[j], curr[j - 1]); // Max from previous row or previous column
+                            &rbrace;
+                        &rbrace;
+                        // Swap prev and curr <span class="keyword">for</span> next iteration
+                        int[] temp = prev;
+                        prev = curr;
+                        curr = temp;
+                    &rbrace;
+            
+                    <span class="keyword">return </span>prev[n];
+                &rbrace;
+            &rbrace;
+            
+            
+            <span class="output">Output: </span>
+            Length of Longest Common SubSequence is: 2
+          </code>
+        </pre>
+      </div>
+    </div>
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
@@ -145,6 +682,7 @@
   
       </div>
     </div>
+
     <!-- <div *ngIf="elementId=='five'">
         <div class="card-body">
           <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>

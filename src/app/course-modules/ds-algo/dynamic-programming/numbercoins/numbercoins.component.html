@@ -1,107 +1,720 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Number of Coins</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">Minimum Number of Coins</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Number of Coins</h1>
-              <p>Company Tags
-                Paytm Morgan Stanley Accolite Amazon Microsoft Samsung Snapdeal Oracle Visa  Google Synopsys<br><br>
-                Given a value V and array coins[] of size M, the task is to make the change for V cents,
-                 given that you have an infinite supply of each of coins {{ '{' }}coins1, coins2, ..., coinsm{{ '}' }} valued coins. Find the minimum number of coins to make the change. If not possible to make change then return -1.
+  <div *ngIf="elementId=='one'">  
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Minimum Number of Coins</h1>
+        <div>
+            <span class="company-tag">PayTm</span>
+            <span class="company-tag">Morgan Stanley</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Accolite</span>
+            <span class="company-tag">Samsung</span>
+            <span class="company-tag">Snapdeal</span>
+            <span class="company-tag">Oracle</span>
+            <span class="company-tag">Visa</span>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">Synopsys</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given an array of distinct coin denominations and a target sum, determine the minimum number of coins required to make up the sum. If it is not possible to form the exact sum, return -1. Each coin can be used multiple times</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section"> 
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>1 ≤ Number of coin types (n) ≤ 100</li>
+            <li>1 ≤ sum ≤ 10⁴</li>
+            <li>1 ≤ Coin denominations ≤ 10⁴</li>
+            <li>All denominations are distinct positive integers.</li>
+        </ul>                   
+                                                   
+        </section><!--constraints section-->
 
-                </p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> V = 11, M = 4,coins[] = {{ '{' }}9, 6, 5, 1{{ '}' }} </p>
-                <p><strong>Output:</strong> 2</p>
-                <p>Explanation: Use one 6 cent coin
-                  and one 5 cent coin
-                  
-                  
-                    </p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> V = 30, M = 3, coins[] = {{ '{' }}25, 10, 5{{ '}' }}</p>
-                <p><strong>Output:</strong> 2</p>
-                <p>Explanation: Use one 25 cent coin
-                  and one 5 cent coin
-                  
-                    
-                </p>
-              </div>
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p>
+              <strong>Input: </strong> Coins[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;25, 10, 5&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace; , Sum = 30
+              <br>
+              <strong>Output: </strong>2<br>
+              <strong>Explanation : </strong>Minimum 2 coins needed, 25 and 5
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p>
+              <strong>Input: </strong> Coins[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;9, 6, 5, 1&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace; , Sum = 19
+              <br>
+              <strong>Output: </strong>3<br>
+              <strong>Output Explanation : </strong>Minimum 3 coins needed, 9 + 9 + 1
+          </div>
+        </section><!--examples-->
+
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text"> Coins[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;5, 1&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace; , Sum = 0
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">0</p>
             </div>
           </div>
 
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter  number of element<br>
-                  V = 11, M = 4,coins[] = {{ '{' }}9, 6, 5, 1{{ '}' }}
-                          
-                </p>
-
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">2</p>
-              </div>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text"> Coins[] = &lbrace;&lbrace; '&lbrace;' &rbrace;&rbrace;4, 6, 2&lbrace;&lbrace; '&rbrace;' &rbrace;&rbrace; , Sum = 5
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">-1</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter  number of element<br>
-                  Enter array element <br>
-                  V = 30, M = 3, coins[] = {{ '{' }}25, 10, 5{{ '}' }}
-
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">2</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
-          </div> 
-        </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+          </div>
+        </div> 
       </div>
     </div>
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+      <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Minimum Number of Coins(Recursive Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>This approach explores all possible ways to form the given sum using available coins by recursively choosing to include or exclude a coin. It finds the minimum number of coins required but is highly inefficient due to overlapping subproblems.</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Define a recursive function that takes the array of coins, the number of coins, and the required sum.</li>
+            <li>Base case: If the sum is zero, return 0. If no coins are left, return a large value (infinity).</li>
+            <li>For each coin, decide whether to include it or not.</li>
+            <li>Compute the result for both cases (taking and not taking the coin).</li>
+            <li>Return the minimum of both choices.</li>
+        </ul>        
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MinimumCoinsRecursion 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] coins = &lbrace;9, 6, 5, 1&rbrace;;
+		<span class="keyword">int </span>sum = 11;
+		System<span class="keyword1">.out.</span>println("Minimum Number of Coins: " + <span class="keyword1">min</span>Coins(coins,sum));
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span><span class="keyword1">min</span>Coins(int[] coins,<span class="keyword">int </span>sum) &lbrace;
+		//<span class="keyword">return </span><span class="keyword1">min</span>CoinsRec(coins,coins.length,sum);
+		<span class="keyword">int </span>ans = <span class="keyword1">min</span>CoinsRec(coins, coins.length, sum);
+        <span class="keyword">return </span>ans != Integer.<span class="keyword1">MAX_VALUE</span> ? ans : -1;
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span><span class="keyword1">min</span>CoinsRec(int[] coins,<span class="keyword">int </span>n,<span class="keyword">int </span>sum)
+	&lbrace;
+		//Base Condition
+		<span class="keyword">if</span>(sum == 0) <span class="keyword">return </span>0;
+		<span class="keyword">if</span> (n == 0) &lbrace;
+		    <span class="keyword">return </span>sum % coins[0] == 0 ? sum / coins[0] : Integer.<span class="keyword1">MAX_VALUE</span>;
+		&rbrace;
+		
+		<span class="keyword">if</span>(coins[n-1] &gt; sum) &lbrace;
+			<span class="keyword">return </span><span class="keyword1">min</span>CoinsRec(coins,n-1,sum);
+		&rbrace;
+		
+		<span class="keyword">int </span>take = Integer.<span class="keyword1">MAX_VALUE</span>;
+		<span class="keyword">if</span>(coins[n-1] &lt;= sum) &lbrace;
+		    <span class="keyword">int </span>subRes = <span class="keyword1">min</span>CoinsRec(coins, n, sum - coins[n-1]);
+		    <span class="keyword">if</span> (subRes != Integer.<span class="keyword1">MAX_VALUE</span>) &lbrace;
+		        take = 1 + subRes;
+		    &rbrace;
+		&rbrace;
+		
+		<span class="keyword">int </span>notTake = 0 + <span class="keyword1">min</span>CoinsRec(coins,n-1,sum);
+		
+		<span class="keyword">return </span>Math.<span class="keyword1">min</span>(take, notTake);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Minimum Number of Coins: 2
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>min_coins_rec(coins, n, total):
+    <span class="keyword">if </span>total == 0:
+        <span class="variable">return </span>0
+    <span class="keyword">if </span>n == 0:
+        <span class="variable">return </span>total // coins[0] <span class="keyword">if </span>total % coins[0] == 0 <span class="keyword">else</span> <span class="keyword1">float('inf')</span>
+    
+    <span class="keyword">if </span>coins[n-1] > total:
+        <span class="variable">return </span>min_coins_rec(coins, n-1, total)
+    
+    take = <span class="keyword1">float('inf')</span>
+    <span class="keyword">if </span>coins[n-1] <= total:
+        sub_res = min_coins_rec(coins, n, total - coins[n-1])
+        <span class="keyword">if </span>sub_res != <span class="keyword1">float('inf')</span>:
+            take = 1 + sub_res
+
+    not_take = min_coins_rec(coins, n-1, total)
+    
+    <span class="variable">return </span>min(take, not_take)
+
+<span class="keyword">def </span>min_coins(coins, total):
+    ans = min_coins_rec(coins, len(coins), total)
+    <span class="variable">return </span>ans <span class="keyword">if </span>ans != <span class="keyword1">float('inf')</span> <span class="keyword">else</span> -1
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    coins = [9, 6, 5, 1]
+    total = 11
+    <span class="variable">print</span>("Minimum Number of Coins:", min_coins(coins, total))
+
+
+<span class="output">Output: </span>
+Minimum Number of Coins: 2
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>At each step, we make two recursive calls (include or exclude the element).</li>
+                <li>This results in an exponential growth in the number of subproblems</li>
+                <li>The Overall Time Complexity is: <b>O(2<sup>sum</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Recursive Stack Space - The maximum depth of recursion is sum</li>
+                <li>The Overall Space Complexity is: <b>O(sum)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Minimum Number of Coins(Memoization-TopDown)</h4>
+          <h5>Intuition:</h5>
+          <p>This improves the recursive approach by storing already computed results in a table to avoid redundant calculations, thus optimizing time complexity.</p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a memoization table with -1 values to store previously computed results.</li>
+            <li>Modify the recursive function to check if the result for a given sum is already computed.</li>
+            <li>If available, return the stored result; otherwise, compute recursively using the same logic as recursion.</li>
+            <li>Store the computed result in the table and return it.</li>
+        </ul>                                                                                                   
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>MinimumCoinsMemoization 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] coins = &lbrace;9,6,5,1&rbrace;; //combinations are : &lbrace;9,1,1&rbrace; , &lbrace;6,5&rbrace; , &lbrace;...&rbrace; =&gt; <span class="keyword1">min</span> = 2 coins
+		<span class="keyword">int </span>sum = 11;
+		System<span class="keyword1">.out.</span>println("Minimum Number of Coins: " + <span class="keyword1">min</span>Coins(coins,sum));
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span><span class="keyword1">min</span>Coins(int[] coins,<span class="keyword">int </span>sum) &lbrace;
+		<span class="keyword">int </span>n = coins.length;
+		int[][] memo = new int[n+1][sum+1];
+		
+		<span class="keyword">for</span>(int[] row : memo)
+			Arrays.fill(row, -1);
+		
+		<span class="keyword">int </span>ans = <span class="keyword1">min</span>CoinsMemo(coins,n,sum,memo);
+		<span class="keyword">return </span>ans != Integer.<span class="keyword1">MAX_VALUE</span> ? ans : -1;
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span><span class="keyword1">min</span>CoinsMemo(int[] coins,<span class="keyword">int </span>n,<span class="keyword">int </span>sum,int[][] memo)
+	&lbrace;
+		//Base Condition
+		<span class="keyword">if</span>(sum == 0) <span class="keyword">return </span>0;
+		<span class="keyword">if</span>(n == 0) &lbrace;
+			<span class="keyword">return </span>sum % coins[0] == 0 ? sum / coins[0] : Integer.<span class="keyword1">MAX_VALUE</span>;
+		&rbrace;
+		
+		<span class="keyword">if</span>(memo[n][sum] != -1) &lbrace;
+			<span class="keyword">return </span>memo[n][sum];
+		&rbrace;
+		
+		<span class="keyword">if</span>(coins[n-1] &gt; sum) &lbrace;
+			<span class="keyword">return </span>memo[n][sum] = <span class="keyword1">min</span>CoinsMemo(coins,n-1,sum,memo);
+		&rbrace;
+		
+		<span class="keyword">int </span>take = Integer.<span class="keyword1">MAX_VALUE</span>;
+		
+		<span class="keyword">if</span>(coins[n-1] &lt;= sum) &lbrace;
+			<span class="keyword">int </span>subRec = <span class="keyword1">min</span>CoinsMemo(coins,n,sum-coins[n-1],memo);
+			<span class="keyword">if</span>(subRec != Integer.<span class="keyword1">MAX_VALUE</span>) &lbrace;
+				take = subRec + 1;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">int </span>notTake = 0 + <span class="keyword1">min</span>CoinsMemo(coins,n-1,sum,memo);
+		
+		<span class="keyword">return </span>memo[n][sum] = Math.<span class="keyword1">min</span>(take, notTake);
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>
+Minimum Number of Coins: 2
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>min_coins_memo(coins, n, total, memo):
+    <span class="keyword">if </span>total == 0:
+        <span class="variable">return </span>0
+    <span class="keyword">if </span>n == 0:
+        <span class="variable">return </span>total // coins[0] <span class="keyword">if </span>total % coins[0] == 0 <span class="keyword">else</span> <span class="keyword1">float('inf')</span>
+
+    <span class="keyword">if </span>memo[n][total] != -1:
+        <span class="variable">return </span>memo[n][total]
+
+    <span class="keyword">if </span>coins[n-1] > total:
+        memo[n][total] = min_coins_memo(coins, n-1, total, memo)
+    <span class="keyword">else</span>:
+        take = <span class="keyword1">float('inf')</span>
+        sub_res = min_coins_memo(coins, n, total - coins[n-1], memo)
+        <span class="keyword">if </span>sub_res != <span class="keyword1">float('inf')</span>:
+            take = 1 + sub_res
+
+        not_take = min_coins_memo(coins, n-1, total, memo)
+        memo[n][total] = min(take, not_take)
+
+    <span class="variable">return </span>memo[n][total]
+
+<span class="keyword">def </span>min_coins(coins, total):
+    n = len(coins)
+    memo = [[-1] * (total + 1) <span class="keyword">for </span>_ <span class="variable">in range</span>(n + 1)]
+    ans = min_coins_memo(coins, n, total, memo)
+    <span class="variable">return </span>ans <span class="keyword">if </span>ans != <span class="keyword1">float('inf')</span> <span class="keyword">else</span> -1
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    coins = [9, 6, 5, 1]
+    total = 11
+    <span class="variable">print</span>("Minimum Number of Coins:", min_coins(coins, total))
+
+
+
+<span class="output">Output: </span>
+Minimum Number of Coins: 2
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Each subproblem is solved once and stored in the memoization table, avoiding redundant calculations.</li>
+                <li>The Overall Time Complexity is: <b>O(N * sum)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A 2D memoization table of size N * sum is used.
+                </li>
+                <li>The recursion depth reaches O(N), consuming additional stack space.</li>
+                <li>The Overall Space Complexity is: <b>O(N * sum) + O(N)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    <div *ngIf="elementId2=='approach3'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Minimum Number of Coins(Tabulation - BottomUp DP)</h4>
+        <h5>Intuition:</h5>
+        <p> This uses a bottom-up approach by iteratively filling a DP table, ensuring optimal substructure properties and avoiding recursion overhead</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Create a 2D DP table where rows represent available coins and columns represent the target sum.</li>
+          <li>Initialize the table: If sum = 0, 0 coins are needed. If no coins are available, mark as infinity.</li>
+          <li>Iterate over each coin and sum value, deciding whether to include the current coin or not.</li>
+          <li>Update the table with the minimum number of coins required for each sum.</li>
+          <li>Return the final value stored for the given sum.</li>
+      </ul>                                                                                                         
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>MinimumCoinsTabulation &lbrace;
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] coins = &lbrace;9,6,5,1&rbrace;;
+        <span class="keyword">int </span>sum = 11;
+        System<span class="keyword1">.out.</span>println("Minimum Number of Coins: " + <span class="keyword1">min</span>Coins(coins, sum));
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword">int </span></span><span class="keyword1">min</span>Coins(int[] coins, <span class="keyword">int </span>sum) &lbrace;
+        <span class="keyword">int </span>ans = <span class="keyword1">min</span>CoinsTab(coins, coins.length, sum);
+        <span class="keyword">return </span>ans != Integer.<span class="keyword1">MAX_VALUE</span> ? ans : -1;
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword">int </span></span><span class="keyword1">min</span>CoinsTab(int[] coins, <span class="keyword">int </span>n, <span class="keyword">int </span>sum) &lbrace;
+        int[][] dp = new int[n + 1][sum + 1];
+
+        // Base case initialization
+        <span class="keyword">for</span> (<span class="keyword">int </span>j = 0; j &lt;= sum; j++) &lbrace;
+            dp[0][j] = Integer.<span class="keyword1">MAX_VALUE</span>;  // No coins available, cannot <span class="keyword">for</span>m the sum
+        &rbrace;
+        dp[0][0] = 0;  // To make sum 0, we need 0 coins
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 1; i &lt;= n; i++) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>j = 0; j &lt;= sum; j++) &lbrace;
+                <span class="keyword">if</span> (coins[i - 1] &gt; j) &lbrace;
+                    dp[i][j] = dp[i - 1][j];  // Exclude the coin
+                &rbrace; <span class="keyword">else</span> &lbrace;
+                    <span class="keyword">int </span>notTake = dp[i - 1][j];
+
+                    <span class="keyword">int </span>take = Integer.<span class="keyword1">MAX_VALUE</span>;
+                    <span class="keyword">if</span> (dp[i][j - coins[i - 1]] != Integer.<span class="keyword1">MAX_VALUE</span>) &lbrace;
+                        take = 1 + dp[i][j - coins[i - 1]];
+                    &rbrace;
+
+                    dp[i][j] = Math.<span class="keyword1">min</span>(notTake, take);
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return </span>dp[n][sum];
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Minimum Number of Coins: 2
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>min_coins_tab(coins, n, total):
+    dp = [[<span class="keyword1">float('inf')</span>] * (total + 1) <span class="keyword">for </span>_ <span class="variable">in range</span>(n + 1)]
+    
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n + 1):
+        dp[i][0] = 0
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(1, n + 1):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(total + 1):
+            <span class="keyword">if </span>coins[i - 1] > j:
+                dp[i][j] = dp[i - 1][j]
+            <span class="keyword">else</span>:
+                take = <span class="keyword1">float('inf')</span>
+                <span class="keyword">if </span>dp[i][j - coins[i - 1]] != <span class="keyword1">float('inf')</span>:
+                    take = 1 + dp[i][j - coins[i - 1]]
+                
+                dp[i][j] = min(dp[i - 1][j], take)
+
+    <span class="variable">return </span>dp[n][total]
+
+<span class="keyword">def </span>min_coins(coins, total):
+    ans = min_coins_tab(coins, len(coins), total)
+    <span class="variable">return </span>ans <span class="keyword">if </span>ans != <span class="keyword1">float('inf')</span> <span class="keyword">else</span> -1
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    coins = [9, 6, 5, 1]
+    total = 11
+    <span class="variable">print</span>("Minimum Number of Coins:", min_coins(coins, total))
+
+
+
+<span class="output">Output: </span>
+Minimum Number of Coins: 2
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Iterating through coins and sum Values</li>
+              <li>Each cell is computed once,leading to O(N * sum)</li>
+              <li>The Overall Time Complexity is: <b>O(N * sum)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>A 2D DP table of size N * sum is used to store results.
+              </li>
+              <li>No additional recursive stack space is needed.</li>
+              <li>The Overall Space Complexity is: <b>O(N * sum)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach3-->
+
+    <div *ngIf="elementId2=='approach4'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Minimum Number of Coins(Space Optimized)</h4>
+        <h5>Intuition:</h5>
+        <p>Instead of using a 2D table, this approach maintains a single 1D array to store results, reducing space complexity while maintaining efficiency</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Instead of using a 2D table, use a 1D array to store the minimum coins required for each sum.</li>
+          <li>Initialize the array: `dp[0] = 0`, and all other values as infinity.</li>
+          <li>Iterate through each coin, updating the minimum number of coins needed for sums greater than or equal to the coin value.</li>
+          <li>Return the final computed value from the array.</li>
+      </ul>                                                                                                         
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>MinimumCoinsSpaceOptimized 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[] coins = &lbrace;9,6,5,1&rbrace;;
+        <span class="keyword">int </span>sum = 11;
+        <span class="keyword">int </span>res = <span class="keyword1">min</span>Coins(coins, sum);
+        res = res != Integer.<span class="keyword1">MAX_VALUE</span> ? res : -1;
+        System<span class="keyword1">.out.</span>println("Minimum Number of Coins: " + res);
+    &rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span><span class="keyword1">min</span>Coins(int[] coins,<span class="keyword">int </span>sum) 
+	&lbrace;
+		int[] dp = new int[sum+1];
+		
+		 // Initialize the array
+        Arrays.fill(dp, Integer.<span class="keyword1">MAX_VALUE</span>);
+        dp[0] = 0; // To make sum 0, we need 0 coins
+        
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; coins.length; i++) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>j = coins[i]; j &lt;= sum; j++) &lbrace;
+                <span class="keyword">if</span> (dp[j - coins[i]] != Integer.<span class="keyword1">MAX_VALUE</span>) &lbrace;
+                    dp[j] = Math.<span class="keyword1">min</span>(dp[j], 1 + dp[j - coins[i]]);
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        
+        <span class="keyword">return </span>dp[sum];
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+Minimum Number of Coins: 2
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>min_coins(coins, total):
+    dp = [<span class="keyword1">float('inf')</span>] * (total + 1)
+    dp[0] = 0
+
+    <span class="keyword">for </span>coin in coins:
+        <span class="keyword">for </span>j <span class="variable">in range</span>(coin, total + 1):
+            <span class="keyword">if </span>dp[j - coin] != <span class="keyword1">float('inf')</span>:
+                dp[j] = min(dp[j], 1 + dp[j - coin])
+
+    <span class="variable">return </span>dp[total] <span class="keyword">if </span>dp[total] != <span class="keyword1">float('inf')</span> <span class="keyword">else</span> -1
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    coins = [9, 6, 5, 1]
+    total = 11
+    <span class="variable">print</span>("Minimum Number of Coins:", min_coins(coins, total))
+
+
+
+<span class="output">Output: </span>
+Minimum Number of Coins: 2
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Similar to the tabulation approach, it processes each cell iteratively but in a 1D array.
+              </li>
+              <li>The Overall Time Complexity is: <b>O(N * sum)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>Instead of a 2D table, only a 1D DP array of size sum + 1 is maintained.
+              </li>
+              <li>The Overall Space Complexity is: <b>O(sum + 1)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach4-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+  <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">import </span>java.util.Arrays;
+            
+            <span class="keyword">public class </span>MinimumCoinsSpaceOptimized 
+            &lbrace;
+              <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                    int[] coins = &lbrace;9,6,5,1&rbrace;;
+                    <span class="keyword">int </span>sum = 11;
+                    <span class="keyword">int </span>res = <span class="keyword1">min</span>Coins(coins, sum);
+                    res = res != Integer.<span class="keyword1">MAX_VALUE</span> ? res : -1;
+                    System<span class="keyword1">.out.</span>println("Minimum Number of Coins: " + res);
+                &rbrace;
+              
+              <span class="keyword">static <span class="keyword">int </span></span><span class="keyword1">min</span>Coins(int[] coins,<span class="keyword">int </span>sum) 
+              &lbrace;
+                int[] dp = new int[sum+1];
+                
+                 // Initialize the array
+                    Arrays.fill(dp, Integer.<span class="keyword1">MAX_VALUE</span>);
+                    dp[0] = 0; // To make sum 0, we need 0 coins
+                    
+                    <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; coins.length; i++) &lbrace;
+                        <span class="keyword">for</span> (<span class="keyword">int </span>j = coins[i]; j &lt;= sum; j++) &lbrace;
+                            <span class="keyword">if</span> (dp[j - coins[i]] != Integer.<span class="keyword1">MAX_VALUE</span>) &lbrace;
+                                dp[j] = Math.<span class="keyword1">min</span>(dp[j], 1 + dp[j - coins[i]]);
+                            &rbrace;
+                        &rbrace;
+                    &rbrace;
+                    
+                    <span class="keyword">return </span>dp[sum];
+              &rbrace;
+            &rbrace;
+            
+            
+            <span class="output">Output: </span>
+            Minimum Number of Coins: 2
+          </code>
+        </pre>
+      </div>
+  </div>
+
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
