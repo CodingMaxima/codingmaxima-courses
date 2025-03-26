@@ -1,107 +1,557 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Nth Fibonacci Number</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">Nth Fibonacci Number</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Nth Fibonacci Number</h1>
-              <p>Company Tags
-                Flipkart  Accolite  Amezone Microsoft  D-E-Shaw Google Nagarro Atlassian <br><br>
-                Given a positive integer n, find the nth fibonacci number. Since the answer can be very large,
-                 return the answer modulo 1000000007.
+  <div *ngIf="elementId=='one'">  
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Nth Fibonacci Number</h1>
+        <div>
+            <span class="company-tag">Flipkart</span>
+            <span class="company-tag">Accolite</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">D-E-Shaw</span>
+            <span class="company-tag">Nagarro</span>
+            <span class="company-tag">Atlassian</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given a non-negative integer n, write a function to compute the nth Fibonacci number. The Fibonacci sequence is defined as F(0) = 0, F(1) = 1, and F(n) = F(n-1) + F(n-2) for n ≥ 2. Implement multiple approaches to solve this problem efficiently.</p>
+        </section><!--problem statement section-->
 
+        <section class="content-section"> 
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>0 ≤ n ≤ 10<sup>6</sup></li>
+            <li>Output must fit within a 64-bit signed integer.</li>
+            <li>Optimize time and space complexity for large values of n.</li>
+          </ul>                                                                                    
+        </section><!--constraints section-->
 
-                </p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> N = 2, </p>
-                <p><strong>Output:</strong> -1</p>
-                <p>Explanation: 
-                  1 is the 2nd number of fibonacci series.
-                  
-                    </p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> N = 5, </p>
-                <p><strong>Output:</strong> 5</p>
-                <p>Explanation: 
-                  5 is the 5nd number of fibonacci series.
-                  
-                </p>
-              </div>
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p>
+              <strong>Input: </strong>n = 5
+              <br>
+              <strong>Output: </strong>5<br>
+              <strong>Explanation : </strong>5 is the 5th Fibonacci Number.
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p>
+              <strong>Input: </strong>n = 7
+              <br>
+              <strong>Output: </strong>13<br>
+              <strong>Output Explanation : </strong>13 is the 7th Fibonacci Number
+          </div>
+        </section><!--examples-->
+
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">n = 1
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">1</p>
             </div>
           </div>
 
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter  number of element<br>
-                          Enter array element <br>
-                          n=7
-                          
-                </p>
-
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">13</p>
-              </div>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">10
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">55</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter  number of element<br>
-                  Enter array element <br>
-                  N = 6 <br>
-                 
-
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">8</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
-          </div> 
-        </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+          </div>
+        </div> 
       </div>
     </div>
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+      <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Nth Fibonacci Number(Recursive Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Uses the mathematical definition of Fibonacci by breaking the problem into smaller subproblems recursively</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Base Case: If n ≤ 1, return n.</li>
+            <li>Recursive Case: Compute Fibonacci(n-1) and Fibonacci(n-2).</li>
+            <li>Return the sum of the two recursive calls.</li>
+          </ul>                         
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>NthFibonacciRecursion &lbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>n = 7;
+        System<span class="keyword1">.out.</span>println(n + "th Fibonacci Number is: " + nthFibonacci(n));
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword">int </span></span>nthFibonacci(<span class="keyword">int </span>n) &lbrace;
+        <span class="keyword">return </span>(n &lt;= 1) ? n : nthFibonacci(n - 1) + nthFibonacci(n - 2);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+7th Fibonacci Number is: 13
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>nth_fibonacci(n):
+    <span class="keyword">if </span>n &lt;= 1:
+        <span class="variable">return </span>n
+    <span class="variable">return </span>nth_fibonacci(n - 1) + nth_fibonacci(n - 2)
+
+n = 7
+<span class="variable">print</span>(f"&lbrace;n&rbrace;th Fibonacci Number is: &lbrace;nth_fibonacci(n)&rbrace;")
+
+
+<span class="output">Output: </span>
+7th Fibonacci Number is: 13
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li> Exponential time due to overlapping subproblems, making it highly inefficient.</li>
+                <li>This results in an exponential growth in the number of subproblems</li>
+                <li>The Overall Time Complexity is: <b>O(2<sup>N</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Recursive Stack Space - The maximum depth of recursion is N</li>
+                <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Nth Fibonacci Number(Memoization-TopDown)</h4>
+          <h5>Intuition:</h5>
+          <p>Stores previously computed values in an array to avoid redundant recursive calls.</p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Create a memoization array initialized with -1.</li>
+            <li>Base Case: If n ≤ 1, return n.</li>
+            <li>If value is already computed, return it from the memo array.</li>
+            <li>Otherwise, recursively compute Fibonacci(n-1) and Fibonacci(n-2).</li>
+            <li>Store the result in the memo array and return it.</li>
+          </ul>                                                                                                                                
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>NthFibonacciMemoization &lbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>n = 7;
+        System<span class="keyword1">.out.</span>println(n + "th Fibonacci Number is: " + nthFibonacci(n));
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword">int </span></span>nthFibonacci(<span class="keyword">int </span>n) &lbrace;
+        int[] memo = new int[n + 1];
+        <span class="keyword">return </span>fibonacci(n, memo);
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword">int </span></span>fibonacci(<span class="keyword">int </span>n, int[] memo) &lbrace;
+        <span class="keyword">if</span> (n &lt;= 1) <span class="keyword">return </span>n;
+        <span class="keyword">if</span> (memo[n] != 0) <span class="keyword">return </span>memo[n]; // Avoids unnecessary -1 initialization
+
+        <span class="keyword">return </span>memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo);
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+7th Fibonacci Number is: 13
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>nth_fibonacci(n, memo=None):
+    <span class="keyword">if </span>memo is None:
+        memo = [-1] * (n + 1)
+    <span class="keyword">if </span>n &lt;= 1:
+        <span class="variable">return </span>n
+    <span class="keyword">if </span>memo[n] != -1:
+        <span class="variable">return </span>memo[n]
+    memo[n] = nth_fibonacci(n - 1, memo) + nth_fibonacci(n - 2, memo)
+    <span class="variable">return </span>memo[n]
+
+n = 7
+<span class="variable">print</span>(f"&lbrace;n&rbrace;th Fibonacci Number is: &lbrace;nth_fibonacci(n)&rbrace;")
+
+
+
+<span class="output">Output: </span>
+7th Fibonacci Number is: 13
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Each subproblem(fibonacci value) is solved once and stored in the memoization table, avoiding redundant calculations.</li>
+                <li>The Overall Time Complexity is: <b>O(N)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A Memoization table of size N + 1 is used.
+                </li>
+                <li>The recursion depth reaches O(N), consuming additional stack space.</li>
+                <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    <div *ngIf="elementId2=='approach3'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Nth Fibonacci Number(Tabulation - BottomUp DP)</h4>
+        <h5>Intuition:</h5>
+        <p>Iteratively calculates Fibonacci numbers, storing them in an array to avoid recursion.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Create an array `dp` of size n+1.</li>
+          <li>Initialize dp[0] = 0 and dp[1] = 1.</li>
+          <li>Iterate from i=2 to n:</li>
+          <ul>
+            <li>Compute dp[i] as dp[i-1] + dp[i-2].</li>
+          </ul>
+          <li>Return dp[n] as the final answer.</li>
+        </ul>
+                                                                                                                              
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>NthFibonacciTabulation &lbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>n = 7;
+        System<span class="keyword1">.out.</span>println(n + "th Fibonacci Number is: " + nthFibonacci(n));
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword">int </span></span>nthFibonacci(<span class="keyword">int </span>n) &lbrace;
+        <span class="keyword">if</span> (n &lt;= 1) <span class="keyword">return </span>n;
+        
+        int[] dp = new int[n + 1];
+        dp[0] = 0;
+        dp[1] = 1;
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 2; i &lt;= n; i++) &lbrace;
+            dp[i] = dp[i - 1] + dp[i - 2];
+        &rbrace;
+
+        <span class="keyword">return </span>dp[n];
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+7th Fibonacci Number is: 13
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>nth_fibonacci(n):
+    <span class="keyword">if </span>n &lt;= 1:
+        <span class="variable">return </span>n
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    <span class="keyword">for </span> i <span class="variable">in range</span>(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    <span class="variable">return </span>dp[n]
+
+n = 7
+<span class="variable">print</span>(f"&lbrace;n&rbrace;th Fibonacci Number is: &lbrace;nth_fibonacci(n)&rbrace;")
+
+
+
+<span class="output">Output: </span>
+7th Fibonacci Number is: 13
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Eliminates recursion overhead, achieving optimal time complexity</li>
+              <li>Each fibonacci value is computed once iterately,leading to O(N)</li>
+              <li>The Overall Time Complexity is: <b>O(N)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>A DP table of size N + 1 is used to store results.
+              </li>
+              <li>No additional recursive stack space is needed.</li>
+              <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach3-->
+
+    <div *ngIf="elementId2=='approach4'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Nth Fibonacci Number(Space Optimized)</h4>
+        <h5>Intuition:</h5>
+        <p>Uses only two variables instead of an array to store the last two Fibonacci numbers, reducing space complexity</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Initialize two variables prev1 = 1 and prev2 = 0.</li>
+          <li>Iterate from i=2 to n:</li>
+          <ul>
+            <li>Compute the current Fibonacci number as the sum of the previous two.</li>
+            <li>Update prev2 = prev1 and prev1 = current.</li>
+          </ul>
+          <li>Return the last computed Fibonacci number.</li>
+        </ul>        
+                                                                                                                        
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>NthFibonacciSpaceOptimized &lbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>n = 7;
+        System<span class="keyword1">.out.</span>println(n + "th Fibonacci Number is: " + nthFibonacci(n));
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword">int </span></span>nthFibonacci(<span class="keyword">int </span>n) &lbrace;
+        <span class="keyword">if</span> (n &lt;= 1) <span class="keyword">return </span>n;
+
+        <span class="keyword">int </span>prev2 = 0, prev1 = 1, fib = 0;
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 2; i &lt;= n; i++) &lbrace;
+            fib = prev1 + prev2;
+            prev2 = prev1;
+            prev1 = fib;
+        &rbrace;
+
+        <span class="keyword">return </span>fib;
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>
+7th Fibonacci Number is: 13
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>nth_fibonacci(n):
+    <span class="keyword">if </span>n &lt;= 1:
+        <span class="variable">return </span>n
+    prev1, prev2 = 1, 0
+    <span class="keyword">for </span> _ <span class="variable">in range</span>(2, n + 1):
+        fib = prev1 + prev2
+        prev2 = prev1
+        prev1 = fib
+    <span class="variable">return </span>fib
+
+n = 7
+<span class="variable">print</span>(f"&lbrace;n&rbrace;th Fibonacci Number is: &lbrace;nth_fibonacci(n)&rbrace;")
+
+
+
+<span class="output">Output: </span>
+7th Fibonacci Number is: 13
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Similar to the tabulation approach, it processes each fibonacci value iteratively from 2 to N.
+              </li>
+              <li>The Overall Time Complexity is: <b>O(N)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>Only two variables are used.
+              </li>
+              <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach4-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">public class </span>NthFibonacciSpaceOptimized &lbrace;
+            
+                <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                    <span class="keyword">int </span>n = 7;
+                    System<span class="keyword1">.out.</span>println(n + "th Fibonacci Number is: " + nthFibonacci(n));
+                &rbrace;
+            
+                <span class="keyword">static <span class="keyword">int </span></span>nthFibonacci(<span class="keyword">int </span>n) &lbrace;
+                    <span class="keyword">if</span> (n &lt;= 1) <span class="keyword">return </span>n;
+            
+                    <span class="keyword">int </span>prev2 = 0, prev1 = 1, fib = 0;
+                    <span class="keyword">for</span> (<span class="keyword">int </span>i = 2; i &lt;= n; i++) &lbrace;
+                        fib = prev1 + prev2;
+                        prev2 = prev1;
+                        prev1 = fib;
+                    &rbrace;
+            
+                    <span class="keyword">return </span>fib;
+                &rbrace;
+            &rbrace;
+            
+            
+            <span class="output">Output: </span>
+            7th Fibonacci Number is: 13
+          </code>
+        </pre>
+      </div>
+    </div>
+
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
