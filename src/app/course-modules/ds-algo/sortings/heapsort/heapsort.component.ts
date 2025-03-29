@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-heapsort',
@@ -8,10 +9,13 @@ import { Component, OnInit } from '@angular/core';
 export class HeapsortComponent implements OnInit {
   elementId:string;
   elementId2:string;
+  animationResource : any[] = [];
  
-  constructor(){
+  constructor(mediaData: MediaDsAlgoMapData)
+  {
     this.elementId="one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Sorting.Heap_Sort.resources;
   }
 
   mainTab(event:Event){

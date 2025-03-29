@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-stackusingqueue',
@@ -7,7 +8,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class StackusingqueueComponent implements OnInit {
   elementId:string;
-  constructor() { this.elementId = "one"; }
+  animationResource : any[] = [];
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one"; 
+    this.animationResource = mediaData.DsAnimations.Stacks.Stack_using_two_queues.resources;
+  }
   tabChange(event:Event){
     this.elementId = (event.target as Element).id;
   }

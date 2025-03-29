@@ -576,7 +576,9 @@ In-Order Traversal of Given BST is:
 
     <div *ngIf="elementId=='three'">
         <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
-            <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+            <app-video-cmp 
+            [resources]="animationResource"
+            ></app-video-cmp>
         </div>
     </div>
     <div *ngIf="elementId=='four'">

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-kthlargestsum',
@@ -8,8 +9,13 @@ import { Component, OnInit } from '@angular/core';
 export class KthlargestsumComponent implements OnInit {
   elementId:string;
   elementId2:string;
-  constructor() { this.elementId = "one"; 
+  animationResource : any[] = [];
+
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one"; 
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Queue['K-th_Largest_Sum_Contiguous_Subarray'].resources;
   }
 
   mainTab(event:Event){

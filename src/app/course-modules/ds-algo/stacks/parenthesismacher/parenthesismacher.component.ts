@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-parenthesismacher',
@@ -8,8 +9,12 @@ import { Component, OnInit } from '@angular/core';
 export class ParenthesismacherComponent implements OnInit {
   elementId:string;
   elementId2:string;
-  constructor() { this.elementId = "one"; 
+  animationResource : any[] = [];
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one"; 
     this.elementId2="apprach1";
+    this.animationResource = mediaData.DsAnimations.Stacks.Parenthesis_Checker.resources;
   }
   tabChange(event:Event){
     this.elementId2 = (event.target as Element).id;

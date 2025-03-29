@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-firstandlastoccurence',
@@ -8,8 +9,12 @@ import { Component, OnInit } from '@angular/core';
 export class FirstandlastoccurenceComponent implements OnInit{
   elementId:string;
   elementId2:string;
-  constructor() { this.elementId = "one";
+  animationResource : any[] = [];
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Trees.First_and_last_occurrences_of_x.resources;
    }
 
   mainTab(event:Event){

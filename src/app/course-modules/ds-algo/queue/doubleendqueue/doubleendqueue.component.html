@@ -511,6 +511,11 @@ Deque elements: 45 5 15 25 55
     </div><!--closing of three-->
 
     <div *ngIf="elementId=='four'"></div>
+    <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1; border-radius: 10px">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
     <div *ngIf="elementId=='five'"></div>
     <div *ngIf="elementId=='six'"></div>
 </div>
