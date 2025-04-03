@@ -1,63 +1,78 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">nCr  permutation combinations</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">ncr permutation combinations</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>nCr  permutation combinations</h1>
-              <p>Company Tags
-                Flipkart  Accolite  Amezone Microsoft  D-E-Shaw Google Nagarro Atlassian <br><br>
-                Given two integers n and r, find nCr. Since the answer may be very large, calculate the answer modulo 109+7.
-                </p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> N = 3, C=2</p>
-                <p><strong>Output:</strong> 3</p>
-                <p>Explaination: 3C2 = 3. 
-                    
-                    </p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> N = 2, c=4</p>
-                <p><strong>Output:</strong> 0</p>
-                <p>Explaination: r is greater than n.
-                    
-                </p>
-              </div>
+    <div *ngIf="elementId=='one'">  
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">nCr permutation combinations</h1>
+          <div>
+              <span class="company-tag">Accolite</span>
+              <span class="company-tag">Flipkart</span>
+              <span class="company-tag">Microsoft</span>
+              <span class="company-tag">Amazon</span>
+              <span class="company-tag">D-E-Shaw</span>
+              <span class="company-tag">Google</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given two integers n and r, compute the binomial coefficient C(n,r) (n choose r) modulo 10<sup>9</sup> +7. The binomial coefficient represents the number of ways to choose r elements from a set of n elements without regard to order. Implement efficient algorithms for large constraints</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section"> 
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+              <li>1 ≤ n ≤ 10^3</li>
+              <li>0 ≤ r ≤ n</li>
+              <li>All calculations must be performed modulo 10^9 + 7 (1000000007).</li>
+              <li>Efficient implementations are required to handle large values of n.</li>
+            </ul>                                                                                     
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p>
+                <strong>Input: </strong>N = 3 , R = 2
+                <br>
+                <strong>Output: </strong>3<br>
+                <strong>Explanation : </strong>3C2 = 3.
             </div>
-          </div>
-
-          <!-- Starting of examples-->
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p>
+                <strong>Input: </strong>N = 2 , R = 4
+                <br>
+                <strong>Output: </strong>0<br>
+                <strong>Output Explanation : </strong>r is greater than n.
+            </div>
+          </section><!--examples-->
+  
           <div class="card-group">
             <div class="card border-primary" style="border: 2px solid; margin: 10px;">
               <div class="card-header text-center"><b>Example - 1</b></div>
               <div class="card-body">
                 <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter  number of element<br>
-                          n=3, c=2
-                          
+                <p class="card-text"> N = 5 , R = 2
                 </p>
-
                 <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
                 <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">3</p>
+                <p class="card-text">10</p>
               </div>
             </div>
   
@@ -65,41 +80,508 @@
               <div class="card-header text-center "><b>Example - 2</b></div>
               <div class="card-body">
                 <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter  number of element<br>
-                  Enter array element <br>
-                 n=5, c=2
-
+                <p class="card-text"> N = 4 , R = 1
                 </p>
                 <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
                 <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">10</p>
+                <p class="card-text">4</p>
               </div>
             </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
           </div> 
         </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
       </div>
     </div>
+
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+        <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+        <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+        <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+  
+      <div *ngIf="elementId2=='approach1'">      
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>NCR Combinations(Recursive Approach)</h4>
+            <h5>Intuition:</h5>
+            <p>The Binomial coefficient C(n,r) is computed using the recurence relaiton C(n,r) = C(n-1,r-1) + C(n-1,r).This approach directly applies the definition but has exponential time complexity due to redundant calculations</p> 
+            <br>
+            <h5>Algorithm:</h5>
+            <ul>
+              <li>Base case: If r == 0 or r == n, return 1.</li>
+              <li>Recursive case: Compute C(n-1, r-1) and C(n-1, r) recursively.</li>
+              <li>Return the sum of both computed values modulo MOD.</li>
+            </ul>                           
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">class </span>NCRRecursion &lbrace;
+    <span class="keyword">static final <span class="keyword">int </span></span>MOD = 1000000007;
+
+    <span class="keyword">static <span class="keyword">int </span></span>nCr(<span class="keyword">int </span>n, <span class="keyword">int </span>r) &lbrace;
+        <span class="keyword">if </span>(r &gt; n) <span class="keyword">return </span>0;
+        <span class="keyword">if </span>(r == 0 || r == n) <span class="keyword">return </span>1;
+        <span class="keyword">return </span>(nCr(n - 1, r - 1) + nCr(n - 1, r)) % MOD;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println(nCr(3, 2)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>3
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+          <code>
+MOD = 1000000007
+
+<span class="keyword">def </span>nCr(n, r):
+    <span class="keyword">if </span>r &gt; n:
+        <span class="variable">return </span>0
+    <span class="keyword">if </span>r == 0 or r == n:
+        <span class="variable">return </span>1
+    <span class="variable">return </span>(nCr(n - 1, r - 1) + nCr(n - 1, r)) % MOD
+
+<span class="variable">print</span>(nCr(3, 2))
+
+
+<span class="output">Output: </span>3
+          </code>
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                  <li>Exponential time due to overlapping subproblems, making it highly inefficient.</li>
+                  <li> due to repeated calculations</li>
+                  <li>The Overall Time Complexity is: <b>O(2<sup>N</sup>)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                  <li>Recursive Stack Space - The maximum depth of recursion is N</li>
+                  <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+              </ul>
+          </div>
+      </div>
+    </div>
+          </div><!--closing of code-->
+      </div><!--closing of apporach1-->
+  
+      <div *ngIf="elementId2=='approach2'">      
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>NCR Combinations(Memoization-TopDown)</h4>
+            <h5>Intuition:</h5>
+            <p>This approach optimizes recursion by storing previously computed results in a 2D table (top-down DP), reducing redundant computations and improving efficiency</p>
+            <br>
+            <h5>Algorithm:</h5>
+            <ul>
+              <li>Initialize a 2D array dp[n+1][r+1] with -1.</li>
+              <li>Define a helper function that:
+                <ul>
+                  <li>Returns 1 if r == 0 or r == n.</li>
+                  <li>Returns stored dp value if already computed.</li>
+                  <li>Recursively computes C(n-1, r-1) and C(n-1, r), storing in dp.</li>
+                </ul>
+              </li>
+            </ul>                                                                                                                                 
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 2 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+         <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">class </span>NCRMemoization &lbrace;
+    <span class="keyword">static final <span class="keyword">int </span></span>MOD = 1000000007;
+    <span class="keyword">static</span> int[][] dp;
+
+    <span class="keyword">static <span class="keyword">int </span></span>nCr(<span class="keyword">int </span>n, <span class="keyword">int </span>r) &lbrace;
+        <span class="keyword">if </span>(r &gt; n) <span class="keyword">return </span>0;
+        dp = new int[n + 1][r + 1];
+        <span class="keyword">for </span>(int[] row : dp) Arrays.fill(row, -1);
+        <span class="keyword">return </span>helper(n, r);
+    &rbrace;
+
+    <span class="keyword">static <span class="keyword">int </span></span>helper(<span class="keyword">int </span>n, <span class="keyword">int </span>r) &lbrace;
+        <span class="keyword">if </span>(r == 0 || r == n) <span class="keyword">return </span>1;
+        <span class="keyword">if </span>(dp[n][r] != -1) <span class="keyword">return </span>dp[n][r];
+
+        <span class="keyword">return </span>dp[n][r] = (helper(n - 1, r - 1) + helper(n - 1, r)) % MOD;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println(nCr(3, 2)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>3
+         </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+           <code>
+<span class="keyword">import </span>sys
+sys.setrecursionlimit(10**6)
+
+MOD = 1000000007
+dp = []
+
+<span class="keyword">def </span>nCr(n, r):
+    <span class="keyword">if </span>r &gt; n:
+        <span class="variable">return </span>0
+    global dp
+    dp = [[-1] * (r + 1) <span class="keyword">for </span>_ <span class="variable">in range</span>(n + 1)]
+    <span class="variable">return </span>helper(n, r)
+
+<span class="keyword">def </span>helper(n, r):
+    <span class="keyword">if </span>r == 0 or r == n:
+        <span class="variable">return </span>1
+    <span class="keyword">if </span>dp[n][r] != -1:
+        <span class="variable">return </span>dp[n][r]
+    dp[n][r] = (helper(n - 1, r - 1) + helper(n - 1, r)) % MOD
+    <span class="variable">return </span>dp[n][r]
+
+<span class="variable">print</span>(nCr(3, 2))
+
+
+<span class="output">Output: </span>3
+           </code>
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                  <li>Each subproblem is solved once and stored in the memoization table, avoiding redundant calculations.</li>
+                  <li>The Overall Time Complexity is: <b>O(N * R)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                  <li>A 2D memoization table of size N * R is used.
+                  </li>
+                  <li>The Overall Space Complexity is: <b>O(N * R)</b>.</li>
+              </ul>
+          </div>
+      </div>
+    </div>
+          </div><!--closing of code-->
+      </div><!--closing of apporach2-->
+  
+      <div *ngIf="elementId2=='approach3'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>NCR Combinations(Tabulation - BottomUp DP)</h4>
+          <h5>Intuition:</h5>
+          <p>Instead of recursion, this bottom-up DP approach fills up a 2D table iteratively using the same recurrence relation, avoiding function call overhead</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Create a 2D array dp[n+1][r+1] initialized to 0.</li>
+            <li>Set dp[i][0] = dp[i][i] = 1 for all valid i.</li>
+            <li>Iterate through the table and compute dp[i][j] using:
+              <ul>
+                <li>dp[i][j] = (dp[i-1][j-1] + dp[i-1][j]) % MOD.</li>
+              </ul>
+            </li>
+            <li>Return dp[n][r].</li>
+          </ul>
+                                                                                                                                
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+  
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class </span>NCRTabulation &lbrace;
+    <span class="keyword">static final <span class="keyword">int </span></span>MOD = 1000000007;
+
+    <span class="keyword">static <span class="keyword">int </span></span>nCr(<span class="keyword">int </span>n, <span class="keyword">int </span>r) &lbrace;
+        <span class="keyword">if </span>(r &gt; n) <span class="keyword">return </span>0;
+
+        int[][] dp = new int[n + 1][r + 1];
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 0; i &lt;= n; i++) &lbrace;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = 0; j &lt;= Math.min(i, r); j++) &lbrace;
+                <span class="keyword">if </span>(j == 0 || j == i) dp[i][j] = 1;
+                <span class="keyword">else</span> dp[i][j] = (dp[i - 1][j - 1] + dp[i - 1][j]) % MOD;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>dp[n][r];
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println(nCr(3, 2)); 
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output: </span>3
+        </code>
+    </pre>
+  </div><!--closing of java-->
+  
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+MOD = 1000000007
+
+<span class="keyword">def </span>nCr(n, r):
+    <span class="keyword">if </span>r &gt; n:
+        <span class="variable">return </span>0
+
+    dp = [[0] * (r + 1) <span class="keyword">for </span>_ <span class="variable">in range</span>(n + 1)]
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n + 1):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(min(i, r) + 1):
+            <span class="keyword">if </span>j == 0 or j == i:
+                dp[i][j] = 1
+            <span class="keyword">else</span>:
+                dp[i][j] = (dp[i - 1][j - 1] + dp[i - 1][j]) % MOD
+
+    <span class="variable">return </span>dp[n][r]
+
+<span class="variable">print</span>(nCr(3, 2))
+
+
+<span class="output">Output: </span>3
+         </code>
+      </pre>
+  </div><!--closing of python-->
+  
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Eliminates recursion overhead, achieving optimal time complexity</li>
+                <li>Each cell is computed once,leading to O(N * R)</li>
+                <li>The Overall Time Complexity is: <b>O(N * R)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A 2D DP table of size N * R is used to store results.
+                </li>
+                <li>No additional recursive stack space is needed.</li>
+                <li>The Overall Space Complexity is: <b>O(N * R)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+      </div><!--closing of apporach3-->
+  
+      <div *ngIf="elementId2=='approach4'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>NCR Combinations(Space Optimized)</h4>
+          <h5>Intuition:</h5>
+          <p>Since C(n,r) depends only on the previous row in the DP table, we optimize space by maintaining a 1D array instead of a 2D table, iterating from right to left to avoid overwriting values</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a 1D array prev[r+1] with prev[0] = 1.</li>
+            <li>Iterate over i from 1 to n:
+              <ul>
+                <li>Update prev[j] in reverse order (j = min(i, r) to 1).</li>
+                <li>prev[j] = (prev[j] + prev[j-1]) % MOD.</li>
+              </ul>
+            </li>
+            <li>Return prev[r].</li>
+          </ul>          
+                                                                                                                      
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+  
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">class </span>NCRSpaceOptimized &lbrace;
+    <span class="keyword">static final <span class="keyword">int </span></span>MOD = 1000000007;
+
+    <span class="keyword">static <span class="keyword">int </span></span>nCr(<span class="keyword">int </span>n, <span class="keyword">int </span>r) &lbrace;
+        <span class="keyword">if </span>(r &gt; n) <span class="keyword">return </span>0;
+
+        int[] prev = new int[r + 1];
+        prev[0] = 1;
+
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt;= n; i++) &lbrace;
+            <span class="keyword">for </span>(<span class="keyword">int </span>j = Math.min(i, r); j &gt; 0; j--) &lbrace;
+                prev[j] = (prev[j] + prev[j - 1]) % MOD;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>prev[r];
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        System<span class="keyword1">.out.</span>println(nCr(3, 2)); 
+    &rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>3
+        </code>
+    </pre>
+  </div><!--closing of java-->
+  
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+MOD = 1000000007
+
+<span class="keyword">def </span>nCr(n, r):
+    <span class="keyword">if </span>r &gt; n:
+        <span class="variable">return </span>0
+
+    prev = [0] * (r + 1)
+    prev[0] = 1
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(1, n + 1):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(min(i, r), 0, -1):
+            prev[j] = (prev[j] + prev[j - 1]) % MOD
+
+    <span class="variable">return </span>prev[r]
+
+<span class="variable">print</span>(nCr(3, 2))
+
+
+<span class="output">Output: </span>3
+         </code>
+      </pre>
+  </div><!--closing of python-->
+  
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Similar to the tabulation approach, it processes each cell iteratively but in a 1D array.
+                </li>
+                <li>The Overall Time Complexity is: <b>O(N * R)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Instead of a 2D table, only two 1D DP array of size R + 1 is maintained.
+                </li>
+                <li>The Overall Space Complexity is: <b>O(R)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+      </div><!--closing of apporach4-->
+  
+      </div><!--closing of card-->
+    </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">class </span>NCRSpaceOptimized &lbrace;
+                <span class="keyword">static final <span class="keyword">int </span></span>MOD = 1000000007;
+            
+                <span class="keyword">static <span class="keyword">int </span></span>nCr(<span class="keyword">int </span>n, <span class="keyword">int </span>r) &lbrace;
+                    <span class="keyword">if </span>(r &gt; n) <span class="keyword">return </span>0;
+            
+                    int[] prev = new int[r + 1];
+                    prev[0] = 1;
+            
+                    <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt;= n; i++) &lbrace;
+                        <span class="keyword">for </span>(<span class="keyword">int </span>j = Math.min(i, r); j &gt; 0; j--) &lbrace;
+                            prev[j] = (prev[j] + prev[j - 1]) % MOD;
+                        &rbrace;
+                    &rbrace;
+                    <span class="keyword">return </span>prev[r];
+                &rbrace;
+            
+                <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                    System<span class="keyword1">.out.</span>println(nCr(3, 2)); 
+                &rbrace;
+            &rbrace;
+            
+            
+            <span class="output">Output: </span>3
+          </code>
+        </pre>
+      </div>
+    </div>
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
       </div>
     </div>
+
     <div *ngIf="elementId=='four'">
       <div class="card-body">
   
@@ -138,6 +620,7 @@
   
       </div>
     </div>
+
     <div *ngIf="elementId=='five'">
       <div class="card-body">
         <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
