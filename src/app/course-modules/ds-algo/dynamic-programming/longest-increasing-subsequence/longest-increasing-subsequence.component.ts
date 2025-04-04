@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-longest-increasing-subsequence',
@@ -7,7 +8,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class LongestIncreasingSubsequenceComponent implements OnInit {
   elementId:string;
-  constructor() { this.elementId = "one"; }
+  animationResource : any[] = [];
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one";
+    this.animationResource = mediaData.DsAnimations.Dynamic_Programming.Longest_Increasing_Subsequence.resources; 
+  }
   tabChange(event:Event){
     this.elementId = (event.target as Element).id;
   }

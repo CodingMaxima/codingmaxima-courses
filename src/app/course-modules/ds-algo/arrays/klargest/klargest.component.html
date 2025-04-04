@@ -584,7 +584,9 @@ kth_largest = find_kth_largest(arr, k)
 
     <div *ngIf="elementId=='three'">
         <div class="card" style="border:2px solid rgb(151, 151, 238)">
-            <app-video-cmp [url]="'even_odd.m4v'"></app-video-cmp>
+            <app-video-cmp 
+            [resources]="animationResource"
+            ></app-video-cmp>
         </div>
     </div>
     <div *ngIf="elementId=='four'">

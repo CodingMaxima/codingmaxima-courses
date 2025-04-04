@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-knapsack-problem01',
@@ -8,8 +9,12 @@ import { Component, OnInit } from '@angular/core';
 export class KnapsackProblem01Component implements OnInit {
   elementId:string;
   elementId2:string;
-  constructor() { this.elementId = "one";
+  animationResource : any[] = [];
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Dynamic_Programming['0-1_Knapsack_Problem'].resources;
    }
 
   mainTab(event:Event){

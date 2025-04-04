@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-reverselist',
@@ -8,8 +9,12 @@ import { Component, OnInit } from '@angular/core';
 export class ReverselistComponent implements OnInit{
   elementId:string;
   elementId2:string;
-  constructor() { this.elementId = "one";
+  animationResource : any[] = [];
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.LinkedList.Reverse_a_Linked_List_in_groups_of_given_size.resources;
    }
 
   mainTab(event:Event){

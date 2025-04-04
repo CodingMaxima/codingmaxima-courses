@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-distancefromthe-source',
@@ -9,8 +10,13 @@ export class DistancefromtheSourceComponent {
 
   elementId:string;
   elementId2:string;
-  constructor() { this.elementId = "one";
+  animationResource : any[] = [];
+
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Graphs['Distance_from_the_Source_Bellman-Ford_Algorithm'].resources;
    }
 
   mainTab(event:Event){

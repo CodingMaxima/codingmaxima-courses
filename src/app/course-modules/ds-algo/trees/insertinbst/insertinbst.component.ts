@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-insertinbst',
@@ -8,8 +9,12 @@ import { Component, OnInit } from '@angular/core';
 export class InsertinbstComponent implements OnInit{
   elementId:string;
   elementId2:string;
-  constructor() { this.elementId = "one";
+  animationResource : any[] = [];
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Trees.Insert_a_node_in_a_BST.resources;
    }
 
   mainTab(event:Event){

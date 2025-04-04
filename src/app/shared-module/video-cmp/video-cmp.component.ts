@@ -1,76 +1,105 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+//@ts-ignore
+import { SafePipe } from '../../SafePipe';
 
 @Component({
   selector: 'app-video-cmp',
   templateUrl: './video-cmp.component.html',
   styleUrls: ['./video-cmp.component.scss']
 })
-export class VideoCmpComponent implements OnInit,OnChanges {
+export class VideoCmpComponent implements OnInit, OnChanges {
 
-  @Input() public url?:any;
-  @Input() public audioData?:any = [];
-  totalUrl:any;
-  audioUrl:any;
-  audioLanguages: string[] = [];
-  audioAddress: string[] = [];
+  @Input() public resources: any[] = []; // Updated input to match new JSON structure
+  @Input() public url?: any;
+  @Input() public audioData?: any = [];
+
+  videoUrl: string = '';
+  audioUrl: string = '';
+  isYouTube: boolean = false;
+  selectedLanguage: string = '';
+  availableLanguages: string[] = [];
+  actButton: number = 1.0;
+
   constructor() { }
-  
-  audio: any
-  actButton: any = 1.0;
 
   ngOnInit(): void {
-    
-    this.audioLanguages = Object.keys(this.audioData)
-    this.audio = "Mute"
-    this.totalUrl=this.url;
-    this.audioUrl =this.audioData[this.audio];
-    var myvideo = <HTMLMediaElement>document.getElementById("play");
-    var myaudio = <HTMLMediaElement>document.getElementById("myaudio");
-
-    var change_time_state = true;
-
-    myvideo.onplay = function () {
-      myaudio.play();
-      if (change_time_state) {
-        myaudio.currentTime = myvideo.currentTime;
-        change_time_state = false;
-      }
-    }
-
-    myvideo.onkeydown = function (event) {
-
-      if (event.key == 'ArrowRight' || event.key == 'ArrowLeft') {
-        myaudio.currentTime = myvideo.currentTime;
-      }
-    }
-
-    myvideo.onpause = function () {
-      myaudio.pause();
-      change_time_state = true;
+    if (this.resources.length > 0) {
+      this.initializeDefaultLanguage();
     }
   }
+
   ngOnChanges(changes: SimpleChanges): void {
-    this.totalUrl= this.url;
+    if (changes['resources'] && this.resources.length > 0) {
+      this.initializeDefaultLanguage();
+    }
   }
-  setVideoSpeed(speed: number){
-  
+
+  initializeDefaultLanguage(): void {
+    this.availableLanguages = this.resources
+      .filter(resource => resource?.video && typeof resource.video === "string" && resource.video.trim() !== "")
+      .map(resource => resource.language);
+      
+    // Set default video & audio to the first resource
+    if (this.resources.length > 0) {
+      this.changeMedia(this.resources[0].language);
+    }
+  }
+
+  changeMedia(language: string): void {
+    const selectedResource = this.resources.find(res => res.language === language);
+    if (selectedResource) {
+      this.selectedLanguage = language;
+      this.videoUrl = selectedResource.video;
+      this.audioUrl = selectedResource.audio;
+      this.isYouTube = this.videoUrl.includes("youtube.com") || this.videoUrl.includes("youtu.be");
+
+      if (!this.isYouTube) {
+        // Synchronize video & audio only for direct URLs
+        setTimeout(() => this.setupMediaSync(), 100);
+      }
+    }
+  }
+
+  setupMediaSync(): void {
+    const video = document.getElementById('videoPlayer') as HTMLMediaElement;
+    const audio = document.getElementById('audioPlayer') as HTMLMediaElement;
+
+    if (video && audio) {
+      let syncTime = true;
+
+      video.onplay = () => {
+        audio.play();
+        if (syncTime) {
+          audio.currentTime = video.currentTime;
+          syncTime = false;
+        }
+      };
+
+      video.onpause = () => {
+        audio.pause();
+        syncTime = true;
+      };
+
+      video.onseeked = () => {
+        audio.currentTime = video.currentTime;
+      };
+
+      video.onratechange = () => {
+        audio.playbackRate = video.playbackRate;
+      };
+    }
+  }
+
+  setVideoSpeed(speed: number): void {
     this.actButton = speed;
-    var video = <HTMLMediaElement>document.getElementById('play');
-    video.playbackRate = speed;
-    var myaudio = <HTMLMediaElement>document.getElementById("myaudio");
-    myaudio.playbackRate = speed;
-  }
+    const video = document.getElementById('videoPlayer') as HTMLMediaElement;
+    const audio = document.getElementById('audioPlayer') as HTMLMediaElement;
 
-  changeAudio(audioFileName: any){
-    this.audio = audioFileName;
-    this.audioUrl = this.audioData[audioFileName]
-    var myaudio = <HTMLMediaElement>document.getElementById("myaudio");
-    var video = <HTMLMediaElement>document.getElementById('play');
-    video.load();
-    myaudio.load();
-    video.play();
-    myaudio.play();
-    this.actButton = 1.0;
+    if (video) {
+      video.playbackRate = speed;
+    }
+    if (audio && !this.isYouTube) {
+      audio.playbackRate = speed;
+    }
   }
-
 }

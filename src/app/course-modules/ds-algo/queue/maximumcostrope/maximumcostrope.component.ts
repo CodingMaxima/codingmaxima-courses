@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-maximumcostrope',
@@ -8,8 +9,13 @@ import { Component, OnInit } from '@angular/core';
 export class MaximumcostropeComponent implements OnInit {
   elementId:string;
   elementId2:string;
-  constructor() { this.elementId = "one";
+  animationResource : any[] = [];
+
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Queue.Minimum_Cost_of_ropes.resources;
    }
 
   mainTab(event:Event){

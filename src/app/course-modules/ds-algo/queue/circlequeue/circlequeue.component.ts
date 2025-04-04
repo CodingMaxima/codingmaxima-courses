@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-circlequeue',
@@ -9,10 +10,13 @@ export class CirclequeueComponent {
 
   elementId:string;
   elementId2:string;
+  animationResource : any[] = [];
 
-  constructor(){
+  constructor(mediaData: MediaDsAlgoMapData)
+  {
     this.elementId="one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Queue.Circular_Queue.resources;
   }
 
   mainTab(event:Event){

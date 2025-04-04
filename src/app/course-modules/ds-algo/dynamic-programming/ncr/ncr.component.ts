@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-ncr',
@@ -7,17 +8,19 @@ import { Component, OnInit } from '@angular/core';
 })
 export class NcrComponent implements OnInit {
   elementId:string;
+  animationResource : any[] = [];
   elementId2:string;
-  constructor() { this.elementId = "one";
+  
+  constructor(mediaData: MediaDsAlgoMapData) { 
+    this.elementId = "one";
     this.elementId2="approach1";
-   }
+    this.animationResource = mediaData.DsAnimations.Dynamic_Programming.nCr.resources;
+  }
 
   mainTab(event:Event){
     this.elementId=(event.target as Element).id;
     this.elementId2="approach1";
   }
-
-
   tabChange(event:Event){
     this.elementId2 = (event.target as Element).id;
   }

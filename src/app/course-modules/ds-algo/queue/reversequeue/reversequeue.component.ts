@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MediaDsAlgoMapData } from '../../meida-map-data';
 
 @Component({
   selector: 'app-reversequeue',
@@ -9,9 +10,13 @@ export class ReversequeueComponent implements OnInit {
 
   elementId:string;
   elementId2:string;
+  animationResource : any[] = [];
   
-  constructor() { this.elementId = "one";
+  constructor(mediaData: MediaDsAlgoMapData) 
+  { 
+    this.elementId = "one";
     this.elementId2="approach1";
+    this.animationResource = mediaData.DsAnimations.Queue.Reverse_First_K_elements_of_Queue.resources;
    }
    
    mainTab(event:Event){
