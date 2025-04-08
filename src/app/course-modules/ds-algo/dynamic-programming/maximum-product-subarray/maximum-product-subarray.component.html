@@ -1,106 +1,448 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Maximum Product Subarray</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">Maximum Product SubArray</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Maximum Product Subarray</h1>
-              <p>Company Tags
-                Morgan  Stanley Amazon Microsoft OYO Rooms D-E-Shaw Google <br><br>
-                Given an array Arr[] that contains N integers (may be positive, negative or zero).
-                 Find the product of the maximum product subarray.
-                </p>
-              
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> N = 5, Arr[] = {{ '{' }}6, -3, -10, 0, 2{{ '}' }}</p>
-                <p><strong>Output:</strong> 180</p>
-                <p>Subarray with maximum product
-                  is [6, -3, -10] which gives product as 180
-                  
-                    </p>
-              </div>
-              
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> N = 6, Arr[] = {{ '{' }}2, 3, 4, 5, -1, 0{{ '}' }}</p>
-                <p><strong>Output:</strong> 120</p>
-                <p>Explanation: Subarray with maximum product
-                  is [2, 3, 4, 5] which gives product as 120
-                  
-                    
-                </p>
-              </div>
+  <div *ngIf="elementId=='one'">  
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Maximum Product SubArray</h1>
+        <div>
+            <span class="company-tag">Morgan Stanley</span>
+            <span class="company-tag">OYO Rooms</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">D-E Shaw</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given an integer array nums, find the contiguous subarray (containing at least one number) which has the largest product and return its product. The array may include negative numbers and zeros, making the problem non-trivial</p>
+        </section><!--problem statement section-->
+
+        <section class="content-section"> 
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>1 ≤ nums.length ≤ 10<sup>4</sup></li>
+            <li>−10 ≤ nums[i] ≤ 10</li>
+            <li>The input array can contain negative numbers and zeros.</li>
+            <li>At least one number exists in the input array.</li>
+          </ul>
+                                                                                   
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p>
+              <strong>Input: </strong>nums = [2, 3, 4, 5, -1, 0] , N = 6
+              <br>
+              <strong>Output: </strong>120<br>
+              <strong>Explanation : </strong>Subarray with maximum product
+                is [2, 3, 4, 5] which gives product as 120
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p>
+              <strong>Input: </strong>nums = [6, -3, -10, 0, 2] , N = 5
+              <br>
+              <strong>Output: </strong>180<br>
+              <strong>Output Explanation : </strong>Subarray with maximum product
+              is [6, -3, -10] which gives product as 180
+          </div>
+        </section><!--examples-->
+
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">N = 4 , nums = [2, 3, -2, 4]
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">6</p>
             </div>
           </div>
 
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter  number of element<br>
-                          Enter array element <br>
-                          n=5
-                          Arr[] = {{ '{' }}6, -3, -10, 0, 2{{ '}' }}
-                </p>
-
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">180</p>
-              </div>
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">N = 9 , nums = [2, 3, 0, -1, 0, 8, 6, -2, -3]
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">288</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter  number of element<br>
-                  Enter array element <br>
-                  N = 6 <br>
-                  Arr[] = {{ '{' }}2, 3, 4, 5, -1, 0{{ '}' }}
-
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">120</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 3</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter a number</p>
-                <p style="margin-top: -20px;" class="card-text">85</p>
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">85 is odd number.</p>
-              </div>
-            </div> -->
-          </div> 
-        </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+          </div>
+        </div> 
       </div>
     </div>
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Maximum Product Subarray(BruteForce Approach - 1)</h4>
+          <h5>Intuition:</h5>
+          <p>This approach checks all possible subarrays and calculates the product for each using three nested loops. It's a straightforward and exhaustive method to find the maximum product</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize maxProduct to Integer.MIN_VALUE.</li>
+            <li>Iterate i from 0 to n-1.</li>
+            <li>For each i, iterate j from i to n-1.</li>
+            <li>For each subarray from i to j-1, compute the product using a third loop.</li>
+            <li>Update maxProduct with the maximum of itself and the current product.</li>
+          </ul>                          
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MaximumProductSubArray 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] nums = &lbrace;2, 3, -2, 4&rbrace;;
+		System.out.println("Maximum Product Subarray is: " + maxProductBruteForce(nums));
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span>maxProductBruteForce(int[] nums) &lbrace;
+		<span class="keyword">int </span>maxProduct = <span class="keyword1">Integer.MIN_VALUE</span>;
+		<span class="keyword">int </span>n = nums.length;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++) &lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j=i;j&lt;n;j++) &lbrace;
+				<span class="keyword">int </span>product = 1;
+				<span class="keyword">for</span>(<span class="keyword">int </span>k=i;k&lt;j;k++) &lbrace;
+					product *= nums[k];
+				&rbrace;
+				maxProduct = <span class="keyword1">Math.max</span>(maxProduct, product);
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span>maxProduct;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Maximum Product Subarray is: 6
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>max_product_brute_force(nums):
+    max_product = <span class="keyword1">float('-inf')</span>
+    n = len(nums)
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(i, n):
+            product = 1
+            <span class="keyword">for </span>k <span class="variable">in range</span>(i, j):
+                product *= nums[k]
+            max_product = max(max_product, product)
+    <span class="variable">return </span>max_product
+
+nums = [2, 3, -2, 4]
+<span class="variable">print</span>("Maximum Product Subarray is: ",max_product_brute_force(nums))
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>There are three nested loops: two for defining subarrays and one for computing the product</li>
+                <li>Good for understanding or validating smaller inputs but not suitable for large datasets</li>
+                <li>The Overall Time Complexity is: <b>O(N<sup>3</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>No extra space is used aside from scalar variables</li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Maximum Product Subarrau(BruteForce Approach - 2)</h4>
+          <h5>Intuition:</h5>
+          <p>This improves the brute-force method by computing the running product dynamically in the inner loop instead of recomputing it from scratch, reducing one loop and improving efficiency</p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize maxProduct to Integer.MIN_VALUE.</li>
+            <li>Iterate i from 0 to n-1.</li>
+            <li>Initialize product to 1 for each new subarray starting at i.</li>
+            <li>Iterate j from i to n-1, multiply product by nums[j] in each iteration.</li>
+            <li>Update maxProduct with the maximum of itself and the current product.</li>
+          </ul>                                                                                                                                
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>MaximumProductSubArray 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] nums = &lbrace;2, 3, -2, 4&rbrace;;
+		System.out.println("Maximum Product Subarray is: " + maxProductBruteForce2(nums));
+	&rbrace;
+
+	<span class="keyword">static <span class="keyword">int </span></span>maxProductBruteForce2(int[] nums) &lbrace;
+		<span class="keyword">int </span>maxProduct = <span class="keyword1">Integer.MIN_VALUE</span>;
+		<span class="keyword">int </span>n = nums.length;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++) &lbrace;
+			<span class="keyword">int </span>product = 1;
+			<span class="keyword">for</span>(<span class="keyword">int </span>j=i;j&lt;n;j++) &lbrace;
+				product *= nums[j];
+				maxProduct = <span class="keyword1">Math.max</span>(maxProduct, product);
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span>maxProduct;
+	&rbrace;	
+&rbrace;
+
+
+<span class="output">Output: </span>Maximum Product Subarray is: 6
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>max_product_brute_force2(nums):
+    max_product = <span class="keyword1">float('-inf')</span>
+    n = len(nums)
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n):
+        product = 1
+        <span class="keyword">for </span>j <span class="variable">in range</span>(i, n):
+            product *= nums[j]
+            max_product = max(max_product, product)
+    <span class="variable">return </span>max_product
+
+nums = [2, 3, -2, 4]
+<span class="variable">print</span>("Maximum Product Subarray is: ",max_product_brute_force2(nums))
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Two nested loops iterate over all subarrays, but the product is calculated in constant time</li>
+                <li>Offers a better trade-off between simplicity and performance over the naive O(n³)</li>
+                <li>The Overall Time Complexity is: <b>O(N<sup>2</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li> Only scalar variables are used
+                </li>
+                <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    <div *ngIf="elementId2=='approach3'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Maximum Product Subarray(Optimal - Prefix&Suffix)</h4>
+        <h5>Intuition:</h5>
+        <p>This leverages two pointers—prefix (left to right) and suffix (right to left)—to handle the presence of negative numbers and zeros. Resetting the product when zero is encountered ensures valid subarray tracking</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Initialize maxProduct to Integer.MIN_VALUE, prefix = 1, suffix = 1.</li>
+          <li>Traverse the array from both ends simultaneously using index i.</li>
+          <li>Update prefix by multiplying with nums[i]; if prefix is zero, reset to 1.</li>
+          <li>Update suffix by multiplying with nums[n - i - 1]; if suffix is zero, reset to 1.</li>
+          <li>Update maxProduct with the maximum of maxProduct, prefix, and suffix.</li>
+        </ul>                                                                                                                              
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 3 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>MaximumProductSubArray 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] nums = &lbrace;2, 3, -2, 4&rbrace;;
+        	System.out.println("Maximum Product Subarray is: " + maxProductPrefixSuffix(nums));
+	&rbrace;
+	
+	<span class="keyword">static <span class="keyword">int </span></span>maxProductPrefixSuffix(int[] nums) &lbrace;
+		<span class="keyword">int </span>maxProduct = <span class="keyword1">Integer.MIN_VALUE</span>;
+		<span class="keyword">int </span>n = nums.length;
+		<span class="keyword">int </span>prefix = 1 , suffix = 1;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++) &lbrace;
+			prefix = (prefix == 0 ? 1 : prefix) * nums[i];
+			suffix = (suffix == 0 ? 1 : suffix) * nums[n-i-1];
+			maxProduct = <span class="keyword1">Math.max</span>(maxProduct, <span class="keyword1">Math.max</span>(prefix, suffix));
+		&rbrace;
+		<span class="keyword">return </span>maxProduct;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output: </span>Maximum Product Subarray is: 6
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>max_product_prefix_suffix(nums):
+    max_product = <span class="keyword1">float('-inf')</span>
+    prefix = suffix = 1
+    n = len(nums)
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n):
+        prefix = (1 <span class="keyword">if </span>prefix == 0 <span class="keyword">else </span>prefix) * nums[i]
+        suffix = (1 <span class="keyword">if </span>suffix == 0 <span class="keyword">else </span>suffix) * nums[n - i - 1]
+        max_product = max(max_product, prefix, suffix)
+    <span class="variable">return </span>max_product
+
+
+nums = [2, 3, -2, 4]
+<span class="variable">print</span>("Maximum Product Subarray is: ",max_product_prefix_suffix(nums))
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>A single pass from both ends ensures only one full traversal of the array</li>
+              <li>Ideal for efficient maximum product subarray detection, even with zeros and negatives involved</li>
+              <li>The Overall Time Complexity is: <b>O(N)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>No additional space used beyond a few scalar variables
+              </li>
+              <li>The Overall Space Complexity is: <b>O(1)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach3-->
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">public class </span>MaximumProductSubArray 
+            &lbrace;
+              <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                int[] nums = &lbrace;2, 3, -2, 4&rbrace;;
+                      System.out.println("Maximum Product Subarray is: " + maxProductPrefixSuffix(nums));
+              &rbrace;
+              
+              <span class="keyword">static <span class="keyword">int </span></span>maxProductPrefixSuffix(int[] nums) &lbrace;
+                <span class="keyword">int </span>maxProduct = <span class="keyword1">Integer.MIN_VALUE</span>;
+                <span class="keyword">int </span>n = nums.length;
+                <span class="keyword">int </span>prefix = 1 , suffix = 1;
+                
+                <span class="keyword">for</span>(<span class="keyword">int </span>i=0;i&lt;n;i++) &lbrace;
+                  prefix = (prefix == 0 ? 1 : prefix) * nums[i];
+                  suffix = (suffix == 0 ? 1 : suffix) * nums[n-i-1];
+                  maxProduct = <span class="keyword1">Math.max</span>(maxProduct, <span class="keyword1">Math.max</span>(prefix, suffix));
+                &rbrace;
+                <span class="keyword">return </span>maxProduct;
+              &rbrace;
+            &rbrace;
+            
+            
+            <span class="output">Output: </span>Maximum Product Subarray is: 6
+          </code>
+        </pre>
+      </div>
+    </div>
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp 
