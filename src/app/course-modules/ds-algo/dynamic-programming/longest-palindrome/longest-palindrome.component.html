@@ -1,110 +1,528 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Longest Palindrome in a String</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">Longest Palindromic SubSequence</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Longest Palindrome in a String</h1>
-              <b>Company Tags</b>
-              Zoho Accolite Amazon Microsoft Samsung MakeMyTrip VisaWalmart Google Qualcomm Groupon<br>
-              <b>Topic Tags</b><br>
-              Strings Dynamic  Programming palindrome Data Structures Algorithms
-              <p>Given a string S, find the longest palindromic substring in S. Substring of string S: S[ i . . . . j ] where 0 ≤ i ≤ j less len(S). 
-                Palindrome string: A string that reads the same backward. More formally,
-                 S is a palindrome if reverse(S) = S. In case of conflict,
-                  return the substring which occurs first ( with the least starting index).
-                </p>
-  
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> S = "aaaabbaa" 
-        
-                </p>
-                <p><strong>Output:</strong> aabbaa</p>
-                <p>Explanation: The longest Palindromic
-                    substring is "aabbaa".
-                    
-                    </p>
-              </div>
-  
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> S = "abc"
-                </p>
-                <p><strong>Output:</strong> a</p>
-                <p>Explanation: "a", "b" and "c" are the 
-                    longest palindromes with same length.
-                    The result is the one with the least
-                    starting index.
-                    
-                    </p>
-              </div>
+  <div *ngIf="elementId=='one'">  
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Longest Palindromic SubSequence</h1>
+        <div>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">Zoho</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Accolite</span>
+            <span class="company-tag">MakeMyTrip</span>
+            <span class="company-tag">Samsung</span>
+            <span class="company-tag">Visa</span>
+            <span class="company-tag">Walmart</span>
+            <span class="company-tag">Qualcomm</span>
+            <span class="company-tag">Groupon</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Given a string s, determine the longest subsequence within it that is a palindrome. The subsequence need not be contiguous, but must maintain the original order of characters. Return both the length and the string of this Longest Palindromic Subsequence (LPS)</p>
+        </section><!--problem statement section-->
+
+        <section class="content-section"> 
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>1 ≤ length of string ≤ 1000</li>
+            <li>The string consists of only lowercase English letters ('a' to 'z').</li>
+            <li>Output should include both the length and the actual subsequence string.</li>
+            <li>Subsequence characters must maintain the original order of the string.</li>
+          </ul>                                                                                    
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p>
+              <strong>Input: </strong>String S = "aaaabbaa"
+              <br>
+              <strong>Output: </strong>Length = 6 , LPS = "aabbaa"<br>
+              <strong>Explanation : </strong>The longest Palindromic
+              substring is "aabbaa" with Length 6.
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p>
+              <strong>Input: </strong>String s = "abc"
+              <br>
+              <strong>Output: </strong>Length = 1 , LPS = "a"<br>
+              <strong>Output Explanation : </strong>"a", "b" and "c" are the 
+              longest palindromes with same length.
+              The result is the one with the least
+              starting index.
+          </div>
+        </section><!--examples-->
+
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text"> String s1 = "babad"
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">Length = 3 , LPS = "bab"</p>
             </div>
           </div>
-  
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> S = "aaaabbaa"
-                  
-                </p>
-  
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">aabbaa</p>
-              </div>
+
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">String s1 = "cbbd"
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">Length = 2 , LPS = "bb"</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter input<br>
-                    S = "abc"
-  
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">a</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                <div class="card-header text-center"><b>Example - 3</b></div>
-                <div class="card-body">
-                  <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                  <p class="card-text">Enter a number</p>
-                  <p style="margin-top: -20px;" class="card-text">85</p>
-                  <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                  <p class="card-text">85 is odd number.</p>
-                </div>
-              </div> -->
           </div>
-        </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+        </div> 
       </div>
     </div>
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Longest Palindromic SubSequence(Memoization Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>The key idea is to compute the Longest Palindromic Subsequence (LPS) by finding the Longest Common Subsequence (LCS) between the original string and its reverse. Memoization is used to avoid redundant calculations by storing intermediate results</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Reverse the given string to form the second string.</li>
+            <li>Create a 2D memoization table of size (m+1) x (n+1) initialized with -1.</li>
+            <li>Use a recursive function with memoization to compute LCS between the original and reversed strings.</li>
+            <li>Backtrack through the memo table to construct the longest palindromic subsequence string.</li>
+          </ul>                         
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>LPSMemoization 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		<span class="keyword1">String </span>s = "aaaabbaa";
+		<span class="keyword">int </span>result = findLPS(s);
+		System<span class="keyword1">.out.</span>println("Length of Longest Palindromic Subsequence is: " + result);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findLPS(<span class="keyword1">String </span>s) &lbrace;
+		StringBuilder s1 = new StringBuilder(s);
+		<span class="keyword1">String </span>s2 = s1.reverse().toString(); // reversed version of s
+		s1.reverse(); // reverse it back to get the original
+
+		<span class="keyword">int </span>m = s.length(), n = s2.length();
+		int[][] memo = new int[m+1][n+1];
+		<span class="keyword">for </span>(int[] row : memo) &lbrace;
+			Arrays.fill(row, -1);
+		&rbrace;
+		
+		// Step 1: Fill the memo table using LCS of s and reversed s
+		LPSMemo(s, s2, m, n, memo);
+
+		// Step 2: Build the longest palindromic subsequence string
+		<span class="keyword1">String </span>lps<span class="keyword1">String </span>= buildLPS(s, s2, m, n, memo);
+		
+		System<span class="keyword1">.out.</span>println("Longest Palindromic Subsequence is: " + lpsString);
+		<span class="keyword">return </span>memo[m][n];
+	&rbrace;
+
+	<span class="keyword">private static <span class="keyword">int </span></span>LPSMemo(<span class="keyword1">String </span>s1, <span class="keyword1">String </span>s2, <span class="keyword">int </span>m, <span class="keyword">int </span>n, int[][] memo) &lbrace;
+		<span class="keyword">if </span>(m == 0 || n == 0) <span class="keyword">return </span>0;
+
+		<span class="keyword">if </span>(memo[m][n] != -1) <span class="keyword">return </span>memo[m][n];
+
+		<span class="keyword">if </span>(s1.charAt(m - 1) == s2.charAt(n - 1)) &lbrace;
+			<span class="keyword">return </span>memo[m][n] = 1 + LPSMemo(s1, s2, m - 1, n - 1, memo);
+		&rbrace; <span class="keyword">else</span> &lbrace;
+			<span class="keyword">return </span>memo[m][n] = Math.max(
+				LPSMemo(s1, s2, m - 1, n, memo),
+				LPSMemo(s1, s2, m, n - 1, memo)
+			);
+		&rbrace;
+	&rbrace;
+
+	<span class="keyword">private static <span class="keyword1">String </span></span>buildLPS(<span class="keyword1">String </span>s1, <span class="keyword1">String </span>s2, <span class="keyword">int </span>m, <span class="keyword">int </span>n, int[][] memo) &lbrace;
+		StringBuilder lps = new StringBuilder();
+
+		<span class="keyword">while</span>(m &gt; 0 && n &gt; 0) &lbrace;
+			<span class="keyword">if </span>(s1.charAt(m - 1) == s2.charAt(n - 1)) &lbrace;
+				lps.append(s1.charAt(m - 1));
+				m--;
+				n--;
+			&rbrace; <span class="keyword">else</span> <span class="keyword">if </span>(memo[m - 1][n] &gt; memo[m][n - 1]) &lbrace;
+				m--;
+			&rbrace; <span class="keyword">else</span> &lbrace;
+				n--;
+			&rbrace;
+		&rbrace;
+
+		<span class="keyword">return </span>lps.reverse().toString(); // Since we built it backwards
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Longest Palindromic Subsequence is: aabbaa
+Length of Longest Palindromic Subsequence is: 6
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_lps_memoization(s):
+    s2 = s[::-1]
+    m, n = len(s), len(s2)
+    memo = [[-1 <span class="keyword">for </span>_ <span class="variable">in range</span>(n + 1)] <span class="keyword">for </span>_ <span class="variable">in range</span>(m + 1)]
+
+    <span class="keyword">def </span>lps_memo(i, j):
+        <span class="keyword">if </span>i == 0 or j == 0:
+            <span class="variable">return </span>0
+        <span class="keyword">if </span>memo[i][j] != -1:
+            <span class="variable">return </span>memo[i][j]
+        <span class="keyword">if </span>s[i - 1] == s2[j - 1]:
+            memo[i][j] = 1 + lps_memo(i - 1, j - 1)
+        <span class="keyword">else</span>:
+            memo[i][j] = max(lps_memo(i - 1, j), lps_memo(i, j - 1))
+        <span class="variable">return </span>memo[i][j]
+
+    <span class="keyword">def </span>build_lps():
+        i, j = m, n
+        lps = []
+        <span class="keyword">while </span>i &gt; 0 and j &gt; 0:
+            <span class="keyword">if </span>s[i - 1] == s2[j - 1]:
+                lps.append(s[i - 1])
+                i -= 1
+                j -= 1
+            <span class="keyword">elif </span>memo[i - 1][j] &gt; memo[i][j - 1]:
+                i -= 1
+            <span class="keyword">else</span>:
+                j -= 1
+        <span class="variable">return </span>''.join(reversed(lps))
+
+    lps_memo(m, n)
+    lps_string = build_lps()
+    <span class="variable">print</span>("Longest Palindromic Subsequence is:", lps_string)
+    <span class="variable">print</span>("Length of Longest Palindromic Subsequence is:", len(lps_string))
+
+
+<span class="keyword">def </span>main():
+    s = "aaaabbaa"
+    find_lps_memoization(s)
+
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    main()
+
+
+
+<span class="output">Output </span>
+Longest Palindromic Subsequence is: aabbaa
+Length of Longest Palindromic Subsequence is: 6
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Each SubProblem is solved only Once.</li>
+                <li>The Overall Time Complexity is: <b>O(N<sup>2</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>memoization table, and additional stack space of O(n) due to recursion</li>
+                <li>The Overall Space Complexity is: <b>O(N<sup>2</sup>) + O(N)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Longest Palindromic subSequence(Tabulation Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>Similar to the memoization approach, this version also uses the concept of LCS between the original string and its reverse. However, it uses bottom-up dynamic programming (DP) to fill the solution in a table iteratively instead of using recursion</p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Reverse the original string to get the second string.</li>
+            <li>Create a 2D DP table of size (m+1) x (n+1) initialized with 0.</li>
+            <li>Iteratively fill the table using LCS logic.</li>
+            <li>Backtrack from the bottom-right corner to build the LPS string.</li>
+          </ul>                                                                                                                                
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+       <code>
+<span class="keyword">public class </span>LPSTabulation &lbrace;
+
+<span class="keyword">public static void </span>main(String[] args) &lbrace;
+    <span class="keyword1">String </span>s = "aaaabbaa";
+
+    <span class="keyword1">String </span>lps = findLPS(s);
+    System<span class="keyword1">.out.</span>println("Longest Palindromic Subsequence is: " + lps);
+    System<span class="keyword1">.out.</span>println("Length of Longest Palindromic Subsequence is: " + lps.length());
+&rbrace;
+
+<span class="keyword">private static <span class="keyword1">String </span></span>findLPS(<span class="keyword1">String </span>s1) &lbrace;
+    <span class="keyword1">String </span>s2 = new StringBuilder(s1).reverse().toString();  // Reversed string
+
+    <span class="keyword">int </span>m = s1.length();
+    <span class="keyword">int </span>n = s2.length();
+    int[][] dp = new int[m + 1][n + 1];
+
+    // Step 1: Fill the dp table using LCS logic
+    <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt;= m; i++) &lbrace;
+        <span class="keyword">for </span>(<span class="keyword">int </span>j = 1; j &lt;= n; j++) &lbrace;
+            <span class="keyword">if </span>(s1.charAt(i - 1) == s2.charAt(j - 1)) &lbrace;
+                dp[i][j] = 1 + dp[i - 1][j - 1];
+            &rbrace; <span class="keyword">else</span> &lbrace;
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            &rbrace;
+        &rbrace;
+    &rbrace;
+
+    // Step 2: Build the LPS string using backtracking
+    <span class="keyword">return </span>buildLPSString(s1, s2, dp, m, n);
+&rbrace;
+
+<span class="keyword">private static <span class="keyword1">String </span></span>buildLPSString(<span class="keyword1">String </span>s1, <span class="keyword1">String </span>s2, int[][] dp, <span class="keyword">int </span>i, <span class="keyword">int </span>j) &lbrace;
+    StringBuilder lps = new StringBuilder();
+
+    <span class="keyword">while</span>(i &gt; 0 && j &gt; 0) &lbrace;
+        <span class="keyword">if </span>(s1.charAt(i - 1) == s2.charAt(j - 1)) &lbrace;
+            lps.append(s1.charAt(i - 1));
+            i--;
+            j--;
+        &rbrace; <span class="keyword">else</span> <span class="keyword">if </span>(dp[i - 1][j] &gt; dp[i][j - 1]) &lbrace;
+            i--;
+        &rbrace; <span class="keyword">else</span> &lbrace;
+            j--;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">return </span>lps.reverse().toString(); // Reverse to get the correct order
+&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Longest Palindromic Subsequence is: aabbaa
+Length of Longest Palindromic Subsequence is: 6
+
+       </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_lps_tabulation(s):
+    s2 = s[::-1]
+    m, n = len(s), len(s2)
+    dp = [[0 <span class="keyword">for </span>_ <span class="variable">in range</span>(n + 1)] <span class="keyword">for </span>_ <span class="variable">in range</span>(m + 1)]
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(1, m + 1):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(1, n + 1):
+            <span class="keyword">if </span>s[i - 1] == s2[j - 1]:
+                dp[i][j] = 1 + dp[i - 1][j - 1]
+            <span class="keyword">else</span>:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+
+    i, j = m, n
+    lps = []
+    <span class="keyword">while </span>i &gt; 0 and j &gt; 0:
+        <span class="keyword">if </span>s[i - 1] == s2[j - 1]:
+            lps.append(s[i - 1])
+            i -= 1
+            j -= 1
+        <span class="keyword">elif </span>dp[i - 1][j] &gt; dp[i][j - 1]:
+            i -= 1
+        <span class="keyword">else</span>:
+            j -= 1
+
+    lps_str = ''.join(reversed(lps))
+    <span class="variable">print</span>("Longest Palindromic Subsequence is:", lps_str)
+    <span class="variable">print</span>("Length of Longest Palindromic Subsequence is:", len(lps_str))
+
+
+<span class="keyword">def </span>main():
+    s = "aaaabbaa"
+    find_lps_tabulation(s)
+
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    main()
+
+
+
+<span class="output">Output </span>
+Longest Palindromic Subsequence is: aabbaa
+Length of Longest Palindromic Subsequence is: 6
+
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>each cell in the DP table is filled once</li>
+                <li>The Overall Time Complexity is: <b>O(N<sup>2</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>2D DP table, but no extra recursion stack
+                </li>
+                <li>The Overall Space Complexity is: <b>O(N<sup>2</sup>)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">public class </span>LPSTabulation &lbrace;
+            
+            <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                <span class="keyword1">String </span>s = "aaaabbaa";
+            
+                <span class="keyword1">String </span>lps = findLPS(s);
+                System<span class="keyword1">.out.</span>println("Longest Palindromic Subsequence is: " + lps);
+                System<span class="keyword1">.out.</span>println("Length of Longest Palindromic Subsequence is: " + lps.length());
+            &rbrace;
+            
+            <span class="keyword">private static <span class="keyword1">String </span></span>findLPS(<span class="keyword1">String </span>s1) &lbrace;
+                <span class="keyword1">String </span>s2 = new StringBuilder(s1).reverse().toString();  // Reversed string
+            
+                <span class="keyword">int </span>m = s1.length();
+                <span class="keyword">int </span>n = s2.length();
+                int[][] dp = new int[m + 1][n + 1];
+            
+                // Step 1: Fill the dp table using LCS logic
+                <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt;= m; i++) &lbrace;
+                    <span class="keyword">for </span>(<span class="keyword">int </span>j = 1; j &lt;= n; j++) &lbrace;
+                        <span class="keyword">if </span>(s1.charAt(i - 1) == s2.charAt(j - 1)) &lbrace;
+                            dp[i][j] = 1 + dp[i - 1][j - 1];
+                        &rbrace; <span class="keyword">else</span> &lbrace;
+                            dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                        &rbrace;
+                    &rbrace;
+                &rbrace;
+            
+                // Step 2: Build the LPS string using backtracking
+                <span class="keyword">return </span>buildLPSString(s1, s2, dp, m, n);
+            &rbrace;
+            
+            <span class="keyword">private static <span class="keyword1">String </span></span>buildLPSString(<span class="keyword1">String </span>s1, <span class="keyword1">String </span>s2, int[][] dp, <span class="keyword">int </span>i, <span class="keyword">int </span>j) &lbrace;
+                StringBuilder lps = new StringBuilder();
+            
+                <span class="keyword">while</span>(i &gt; 0 && j &gt; 0) &lbrace;
+                    <span class="keyword">if </span>(s1.charAt(i - 1) == s2.charAt(j - 1)) &lbrace;
+                        lps.append(s1.charAt(i - 1));
+                        i--;
+                        j--;
+                    &rbrace; <span class="keyword">else</span> <span class="keyword">if </span>(dp[i - 1][j] &gt; dp[i][j - 1]) &lbrace;
+                        i--;
+                    &rbrace; <span class="keyword">else</span> &lbrace;
+                        j--;
+                    &rbrace;
+                &rbrace;
+            
+                <span class="keyword">return </span>lps.reverse().toString(); // Reverse to get the correct order
+            &rbrace;
+            &rbrace;
+            
+            
+            
+            <span class="output">Output </span>
+            Longest Palindromic Subsequence is: aabbaa
+            Length of Longest Palindromic Subsequence is: 6
+            
+          </code>
+        </pre>
+      </div>
+    </div>
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp 
