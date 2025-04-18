@@ -1,105 +1,906 @@
 <div class="card card-body">
-    <h3 class="global-component-heading">Longest Increasing Subsequence</h3>
-    <div class="global-tab-title global-tab-slide-effect">
-      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="tabChange($event)"
-        data-hover="Problem Statement">Problem Statement</span>
-      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="tabChange($event)"
-        data-hover="Program">Program</span>
-      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="tabChange($event)"
-        data-hover="Animation Video">Animation Video</span>
-      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="tabChange($event)"
-        data-hover="Test Cases">Test Cases</span>
-      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="tabChange($event)"
-        data-hover="Practice">Practice</span>
-    </div>
+  <h3 class="global-component-heading">Longest Increasing SubSequence</h3>
+  <div class="global-tab-title global-tab-slide-effect">
+    <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+      data-hover="Problem Statement">Problem Statement</span>
+    <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+      data-hover="Solutions">Solutions</span>
+    <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+      data-hover="Program">Program</span>
+    <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+      data-hover="Animation Video">Animation Video</span>
+    <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+      data-hover="Test Cases">Test Cases</span>
+    <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+      data-hover="Practice">Practice</span>
+  </div>
   
-    <div *ngIf="elementId=='one'">
-      <div class="card-body">
-        <div class="card border-warning" style="border: 2px solid;">
-          <div class="card" style="margin: 5px;">
-            <div class="card-body content-box" style="font-family: 'Inter', sans-serif;">
-              <h1>Longest Increasing Subsequence</h1>
-              <b>Company Tags</b>
-                Paytm Amazon Microsoft OYO Rooms Samsung BankBazaar
-              <p>Given an array of integers, find the length of the longest (strictly) increasing subsequence from the given array
-                </p>
-  
-              <div class="example">
-                <h2>Example 1</h2>
-                <p><strong>Input:</strong> N = 16  <br>
-                    A = {{"{"}}0,8,4,12,2,10,6,14,1,9,5,13,3,11,7,15{{"}"}}
-                    </p>
-                <p><strong>Output:</strong> 6</p>
-                <p>Explanation:
-                    There are more than one LIS in this array. One such Longest increasing subsequence is {{"{"}}0,2,6,9,13,15{{"}"}}.
-                    </p>
-              </div>
-  
-              <div class="example">
-                <h2>Example 2</h2>
-                <p><strong>Input:</strong> N = 6<br>
-                    A[] = {{"{"}}5,8,3,7,9,1{{"}"}}
-                    
-                    </p>
-                <p><strong>Output:</strong> 3</p>
-                <p>Explanation:
-                    There are more than one LIS in this array.  One such Longest increasing subsequence is {{"{"}}5,7,9{{"}"}}.
-                    </p>
-              </div>
+  <div *ngIf="elementId=='one'">  
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+      <div class="card-body" style="font-family: 'Inter', sans-serif;">
+        <h1 id="questionheading">Longest Increasing SubSequence</h1>
+        <div>
+            <span class="company-tag">PayTm</span>
+            <span class="company-tag">Samsung</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">OYO Rooms</span>
+            <span class="company-tag">BankBazaar</span>
+            <span class="company-tag">IBM</span>
+            <span class="company-tag">Infosys</span>
+            <span class="company-tag">Cognizant</span>
+            <span class="company-tag">Facebook</span>
+            <span class="company-tag">Adobe</span>
+            <span class="company-tag">American Express</span>
+            <span class="company-tag">TCS</span>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">Disney + Hotstar</span>
+            <span class="company-tag">Ola</span>
+            <span class="company-tag">Uber</span>
+            <span class="company-tag">ShareChat</span>
+        </div><!--close of company-tags-->
+        <br>
+        <section class="content-section">
+          <h5><strong>Problem Statement</strong></h5>
+          <p>Design a program to find the length of the Longest Increasing Subsequence (LIS) in a given array of integers. An increasing subsequence is a sequence of elements such that each element is strictly greater than the previous one, and the sequence elements are picked from the array while maintaining the original order. The goal is to determine the length of the longest such subsequence</p>
+        </section><!--problem statement section-->
+
+        <section class="content-section"> 
+          <h5><strong>Constraints</strong></h5>
+          <ul>
+            <li>1 ≤ arr.length ≤ 2500</li>
+            <li>-10⁴ ≤ arr[i] ≤ 10⁴</li>
+            <li>The input array may contain duplicates and negative values.</li>
+            <li>LIS must be strictly increasing (no equal elements).</li>
+          </ul>                                                                                  
+        </section><!--constraints section-->
+
+        <section class="content-section">
+          <div class="example">
+            <h5><strong>Example 1</strong></h5>
+            <p>
+              <strong>Input: </strong>arr = [0,8,4,12,2,10,6,14,1,9,5,13,3,11,7,15]
+              <br>
+              <strong>Output: </strong>6<br>
+              <strong>Explanation : </strong>There are more than one LIS in this array. One such Longest increasing subsequence is [0,2,6,9,13,15].
+
+          </div>
+
+          <div class="example">
+            <h5><strong>Example 2</strong></h5>
+            <p>
+              <strong>Input: </strong>arr = [5,8,3,7,9,1]
+              <br>
+              <strong>Output: </strong>3<br>
+              <strong>Output Explanation : </strong>There are more than one LIS in this array.  One such Longest increasing subsequence is [5,7,9].
+          </div>
+        </section><!--examples-->
+
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center"><b>Example - 1</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text"> arr = [3, 10, 2, 1, 20]
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">3</p>
             </div>
           </div>
-  
-          <!-- Starting of examples-->
-          <div class="card-group">
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center"><b>Example - 1</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text"> Enter input <br>
-                  N = 6
-                  Arr[] = {{ '{' }}5,8,3,7,9,1{{ '}' }}
-                </p>
-  
-                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">3</p>
-              </div>
+
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center "><b>Example - 2</b></div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input</h6>
+              <p class="card-text">arr = [7,7,7,7,7,7]
+              </p>
+              <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+              <h6 class="card-subtitle mb-2 text-muted">Output</h6>
+              <p class="card-text">1</p>
             </div>
-  
-            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-              <div class="card-header text-center "><b>Example - 2</b></div>
-              <div class="card-body">
-                <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                <p class="card-text">Enter input<br>
-                  N = 16, <br>
-                  Arr[] = {{ '{' }}0,8,4,12,2,10,6,14,1,9,5,13,3,11,7,15{{ '}' }}
-  
-                </p>
-                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
-                <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                <p class="card-text">6</p>
-              </div>
-            </div>
-  
-            <!-- <div class="card border-primary" style="border: 2px solid; margin: 10px;">
-                <div class="card-header text-center"><b>Example - 3</b></div>
-                <div class="card-body">
-                  <h6 class="card-subtitle mb-2 text-muted">Input</h6>
-                  <p class="card-text">Enter a number</p>
-                  <p style="margin-top: -20px;" class="card-text">85</p>
-                  <h6 class="card-subtitle mb-2 text-muted">Output</h6>
-                  <p class="card-text">85 is odd number.</p>
-                </div>
-              </div> -->
           </div>
-        </div>
-      </div><!-- Ending of problem statement card body-->
-    </div>
-    <div *ngIf="elementId=='two'">
-      <div class="card-body border border-warning">
-        <img class="program-img-fit" src="assets/img/corejava/basic/evenodd.JPG" alt="program">
+        </div> 
       </div>
     </div>
+  </div>
+
+  <div *ngIf="elementId=='six'">
+    <div class="tab-title tab-slide-effect">
+      <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+      <span class="tab-pill" id="approach2" [ngClass]="elementId2 == 'approach2' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach2">Approach2</span>
+      <span class="tab-pill" id="approach3" [ngClass]="elementId2 == 'approach3' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach3">Approach3</span>
+      <span class="tab-pill" id="approach4" [ngClass]="elementId2 == 'approach4' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach4">Approach4</span>
+      <span class="tab-pill" id="approach5" [ngClass]="elementId2 == 'approach5' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach5">Approach5</span>
+      <span class="tab-pill" id="approach6" [ngClass]="elementId2 == 'approach6' ? 'active' : ''"
+        (click)="tabChange($event)" data-hover="Approach6">Approach6</span>
+
+    </div><!--closing of approach buttons-->
+    <div class="card" style="border:2px solid rgb(151, 151, 238)">
+
+    <div *ngIf="elementId2=='approach1'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Longest Increasing SubSequence(Recursive Approach)</h4>
+          <h5>Intuition:</h5>
+          <p>This uses brute-force recursion to explore all possible subsequences. At each index, it makes two choices—either include the current element if it's greater than the previous or skip it</p> 
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Define a recursive function taking index and previous index.</li>
+            <li>If index == array length, return 0.</li>
+            <li>Compute "notTake" by skipping current element.</li>
+            <li>Compute "take" only if current element > previous element.</li>
+            <li>Return max of take and notTake.</li>
+          </ul>                         
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">public class </span>LISRecursion 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr = &lbrace;10,9,2,5,3,7,101,18&rbrace;;
+		<span class="keyword">int </span>lis = findLIS(arr);
+		System<span class="keyword1">.out.</span>println("Length of Longest Increasing Subsequence is: " + lis);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findLIS(int[] arr) &lbrace;
+		<span class="keyword">int </span>n = arr.length;
+		<span class="keyword">return </span>LISRec(arr,0,-1,n);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>LISRec(int[] arr,<span class="keyword">int </span>index,<span class="keyword">int </span>prev_index,<span class="keyword">int </span>n)
+	&lbrace;
+		<span class="keyword">if</span>(index == n) <span class="keyword">return </span>0;
+
+		<span class="keyword">int </span>notTake = 0 + LISRec(arr,index+1,prev_index,n);
+
+		<span class="keyword">int </span>take = 0;
+		<span class="keyword">if</span>(prev_index == -1 || arr[index] &gt; arr[prev_index]) &lbrace;
+			take = 1 + LISRec(arr,index+1,index,n);
+		&rbrace;
+		
+		<span class="keyword">return </span>Math.max(notTake, take);
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output </span>
+Length of Longest Increasing Subsequence is: 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+        <code>
+<span class="keyword">def </span>find_lis(arr):
+    <span class="keyword">def </span>lis_rec(index, prev_index):
+        <span class="keyword">if </span>index == len(arr):
+            <span class="variable">return </span>0
+        not_take = lis_rec(index + 1, prev_index)
+        take = 0
+        <span class="keyword">if </span>prev_index == -1 or arr[index] &gt; arr[prev_index]:
+            take = 1 + lis_rec(index + 1, index)
+        <span class="variable">return </span>max(take, not_take)
+    <span class="variable">return </span>lis_rec(0, -1)
+
+<span class="variable">print</span>(find_lis([10, 9, 2, 5, 3, 7, 101, 18]))
+
+
+<span class="output">Output </span> 4
+        </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Exponential time due to overlapping subproblems, making it highly inefficient.</li>
+                <li>This results in an exponential growth in the number of subproblems</li>
+                <li>The Overall Time Complexity is: <b>O(2<sup>N</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>Recursive Stack Space - The maximum depth of recursion is N</li>
+                <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach1-->
+
+    <div *ngIf="elementId2=='approach2'">      
+        <div class="algorithm">
+          <h4><strong>Algorithm: </strong>Longest Increasing subSequence(Memoization-TopDown)</h4>
+          <h5>Intuition:</h5>
+          <p>Builds upon the recursive approach by caching the results of subproblems using a 2D array to avoid redundant calculations and improve efficiency</p>
+          <br>
+          <h5>Algorithm:</h5>
+          <ul>
+            <li>Initialize a memoization 2D array of size n x (n+1) with -1.</li>
+            <li>Use the same recursive approach with memoization lookup.</li>
+            <li>Store and return result from memo table for each subproblem.</li>
+          </ul>                                                                                                                                 
+        </div>
+        <div class="code">
+          <!-- Language Tabs for Approach 1 -->
+          <button (click)="selectLanguage('java')" class="language-button"
+            [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+            Java
+          </button>
+          <button (click)="selectLanguage('python')" class="language-button"
+            [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+            Python
+          </button>
+
+  <div class="code-container">
+    <pre *ngIf="selectedLanguage=='java'">
+        <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>LISMemoization 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr = &lbrace;10,9,2,5,3,7,101,18&rbrace;;
+		<span class="keyword">int </span>lis = findLIS(arr);
+		System<span class="keyword1">.out.</span>println("Length of Longest Increasing Subsequence is: " + lis);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findLIS(int[] arr) &lbrace;
+		<span class="keyword">int </span>n = arr.length;
+		int[][] memo = new int[n][n+1];
+		
+		<span class="keyword">for</span>(int[] row : memo)
+			Arrays.fill(row, -1);
+		
+		<span class="keyword">return </span>LISMemo(arr,0,-1,n,memo);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>LISMemo(int[] arr,<span class="keyword">int </span>index,<span class="keyword">int </span>prev_index,<span class="keyword">int </span>n,int[][] memo)
+	&lbrace;
+		<span class="keyword">if</span>(index == n) <span class="keyword">return </span>0;
+		
+		<span class="keyword">if</span>(memo[index][prev_index+1] != -1)
+			<span class="keyword">return </span>memo[index][prev_index+1];
+
+		<span class="keyword">int </span>notTake = 0 + LISMemo(arr,index+1,prev_index,n,memo);
+
+		<span class="keyword">int </span>take = 0;
+		<span class="keyword">if</span>(prev_index == -1 || arr[index] &gt; arr[prev_index]) &lbrace;
+			take = 1 + LISMemo(arr,index+1,index,n,memo);
+		&rbrace;
+		
+		<span class="keyword">return </span>memo[index][prev_index+1] = Math.max(notTake, take);
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Length of Longest Increasing Subsequence is: 4
+        </code>
+    </pre>
+  </div><!--closing of java-->
+
+  <div class="code-container">
+      <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>find_lis(arr):
+    n = len(arr)
+    memo = [[-1] * (n + 1) <span class="keyword">for </span>_ <span class="variable">in range</span>(n)]
+    <span class="keyword">def </span>lis_memo(index, prev_index):
+        <span class="keyword">if </span>index == n:
+            <span class="variable">return </span>0
+        <span class="keyword">if </span>memo[index][prev_index + 1] != -1:
+            <span class="variable">return </span>memo[index][prev_index + 1]
+        not_take = lis_memo(index + 1, prev_index)
+        take = 0
+        <span class="keyword">if </span>prev_index == -1 or arr[index] &gt; arr[prev_index]:
+            take = 1 + lis_memo(index + 1, index)
+        memo[index][prev_index + 1] = max(take, not_take)
+        <span class="variable">return </span>memo[index][prev_index + 1]
+    <span class="variable">return </span>lis_memo(0, -1)
+
+<span class="variable">print</span>(find_lis([10, 9, 2, 5, 3, 7, 101, 18]))
+
+
+<span class="output">Output </span> 4
+         </code>
+      </pre>
+  </div><!--closing of python-->
+
+  <div class="analysis-container">
+    <h2 class="analysis-heading">Complexity Analysis</h2>
+    <div class="analysis-content">
+        <div class="analysis-section time-analysis">
+            <h3>Time Complexity Analysis</h3>
+            <ul>
+                <li>Each subproblem is solved once and stored in the memoization table, avoiding redundant calculations.</li>
+                <li>At most n × (n+1) states are evaluated</li>
+                <li>The Overall Time Complexity is: <b>O(N<sup>2</sup>)</b></li>
+            </ul>
+        </div>
+        <div class="analysis-section space-analysis">
+            <h3>Space Complexity Analysis</h3>
+            <ul>
+                <li>A 2D memoization table of size N * N+1 is used.
+                </li>
+                <li>The recursion depth reaches O(N), consuming additional stack space.</li>
+                <li>The Overall Space Complexity is: <b>O(N<sup>2</sup>) + O(N)</b>.</li>
+            </ul>
+        </div>
+    </div>
+  </div>
+        </div><!--closing of code-->
+    </div><!--closing of apporach2-->
+
+    <div *ngIf="elementId2=='approach3'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Longest Increasing SubSequence(Tabulation - BottomUp DP)</h4>
+        <h5>Intuition:</h5>
+        <p>Iteratively fills a 2D table in reverse (from end to start), computing results bottom-up to eliminate the recursion stack</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Create a dp[n+1][n+1] table initialized with 0s.</li>
+          <li>Iterate from index = n-1 to 0 and prev_index = index-1 to -1.</li>
+          <li>Calculate take and notTake similarly to recursive version.</li>
+          <li>Fill dp[index][prev_index+1] = max(take, notTake).</li>
+        </ul>                                                                                                                              
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>LISTabulation 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr = &lbrace;10,9,2,5,3,7,101,18&rbrace;;
+		<span class="keyword">int </span>lis = LISTab(arr);
+		System<span class="keyword1">.out.</span>println("Length of Longest Increasing Subsequence is: " + lis);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>LISTab(int[] arr)
+	&lbrace;
+		<span class="keyword">int </span>n = arr.length;
+		int[][] dp = new int[n+1][n+1];
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>index = n-1 ;index &gt;= 0 ;index--) &lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>prev_index = index-1 ;prev_index &gt;= -1;prev_index--) &lbrace;
+				<span class="keyword">int </span>notTake = 0 + dp[index+1][prev_index+1];
+				<span class="keyword">int </span>take = 0;
+				<span class="keyword">if</span>(prev_index == -1 || arr[index] &gt; arr[prev_index]) &lbrace;
+					take = 1 + dp[index+1][index+1];
+				&rbrace;
+				dp[index][prev_index+1] = Math.max(notTake, take);
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span>dp[0][-1+1];
+	&rbrace;
+	
+&rbrace;
+
+
+<span class="output">Output </span>
+Length of Longest Increasing Subsequence is: 4
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>find_lis(arr):
+    n = len(arr)
+    dp = [[0] * (n + 1) <span class="keyword">for </span>_ <span class="variable">in range</span>(n + 1)]
+    <span class="keyword">for </span>index <span class="variable">in range</span>(n - 1, -1, -1):
+        <span class="keyword">for </span>prev_index <span class="variable">in range</span>(index - 1, -2, -1):
+            not_take = dp[index + 1][prev_index + 1]
+            take = 0
+            <span class="keyword">if </span>prev_index == -1 or arr[index] &gt; arr[prev_index]:
+                take = 1 + dp[index + 1][index + 1]
+            dp[index][prev_index + 1] = max(not_take, take)
+    <span class="variable">return </span>dp[0][0]
+
+<span class="variable">print</span>(find_lis([10, 9, 2, 5, 3, 7, 101, 18]))
+
+
+<span class="output">Output </span> 4
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Eliminates recursion overhead, achieving optimal time complexity</li>
+              <li>Each cell is computed once,leading to O(N * N)</li>
+              <li>The Overall Time Complexity is: <b>O(N<sup>2</sup>)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>A 2D DP table of size N * N+1 is used to store results.
+              </li>
+              <li>No additional recursive stack space is needed.</li>
+              <li>The Overall Space Complexity is: <b>O(N<sup>2</sup>)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach3-->
+
+    <div *ngIf="elementId2=='approach4'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Longest Increasing SubSequence(Space Optimized)</h4>
+        <h5>Intuition:</h5>
+        <p>Reduces the space complexity of the tabulation approach by using only two 1D arrays instead of a 2D array, exploiting the fact that only the next row is required</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Use two 1D arrays: curr and next of size n+1.</li>
+          <li>Iterate from index = n-1 to 0 and prev_index = index-1 to -1.</li>
+          <li>Compute take and notTake from the next row.</li>
+          <li>Copy current row to next for the next iteration.</li>
+        </ul>        
+                                                                                                                        
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">public class </span>LISSpaceOptimized &lbrace;
+	
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+    	
+    	int[] arr = &lbrace;10,9,2,5,3,7,101,18&rbrace;;
+        <span class="keyword">int </span>lis = LISOptimized(arr);
+        System<span class="keyword1">.out.</span>println("Length of Longest Increasing Subsequence is: " + lis);
+    &rbrace;
+
+    <span class="keyword">private static <span class="keyword">int </span></span>LISOptimized(int[] arr) &lbrace;
+        <span class="keyword">int </span>n = arr.length;
+        int[] next = new int[n + 1];
+        int[] curr = new int[n + 1];
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>index = n - 1; index &gt;= 0; index--) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>prev_index = index - 1; prev_index &gt;= -1; prev_index--) &lbrace;
+                <span class="keyword">int </span>notTake = next[prev_index + 1];
+                <span class="keyword">int </span>take = 0;
+                <span class="keyword">if</span> (prev_index == -1 || arr[index] &gt; arr[prev_index]) &lbrace;
+                    take = 1 + next[index + 1];
+                &rbrace;
+                curr[prev_index + 1] = Math.max(notTake, take);
+            &rbrace;
+            next = curr.clone(); // Move current row to next row
+        &rbrace;
+
+        <span class="keyword">return </span>next[0];
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Length of Longest Increasing Subsequence is: 4
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>find_lis(arr):
+    n = len(arr)
+    next_dp = [0] * (n + 1)
+    <span class="keyword">for </span>index <span class="variable">in range</span>(n - 1, -1, -1):
+        curr = [0] * (n + 1)
+        <span class="keyword">for </span>prev_index <span class="variable">in range</span>(index - 1, -2, -1):
+            not_take = next_dp[prev_index + 1]
+            take = 0
+            <span class="keyword">if </span>prev_index == -1 or arr[index] &gt; arr[prev_index]:
+                take = 1 + next_dp[index + 1]
+            curr[prev_index + 1] = max(not_take, take)
+        next_dp = curr
+    <span class="variable">return </span>next_dp[0]
+
+<span class="variable">print</span>(find_lis([10, 9, 2, 5, 3, 7, 101, 18]))
+
+
+<span class="output">Output </span> 4
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Similar to the tabulation approach, it processes each cell iteratively but in a 1D array.
+              </li>
+              <li>The Overall Time Complexity is: <b>O(N<sup>2</sup>)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>Instead of a 2D table, only two 1D DP array of size N + 1 is maintained.
+              </li>
+              <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach4-->
+
+    <div *ngIf="elementId2=='approach5'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Print Longest Increasing SubSequence</h4>
+        <h5>Intuition:</h5>
+        <p>Not only finds the length of LIS using 1D DP but also reconstructs the sequence using a backtracking array (hash) that tracks the predecessors.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Initialize dp and hash arrays with default values.</li>
+          <li>Fill dp[i] with LIS ending at i and track previous indices in hash.</li>
+          <li>Track maximum length and ending index.</li>
+          <li>Use hash array to backtrack and reconstruct the LIS.</li>
+        </ul>               
+                                                                                                                        
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import </span>java.util.Arrays;
+<span class="keyword">import </span>java.util.Stack;
+
+<span class="keyword">public class </span>PrintLIS 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+    	int[] arr = &lbrace;10,9,2,5,3,7,101,18&rbrace;;
+        <span class="keyword">int </span>lis = findLIS(arr);
+        System<span class="keyword1">.out.</span>println("\n Length of Longest Increasing Subsequence is: " + lis);
+    &rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findLIS(int[] arr)
+	&lbrace;
+		<span class="keyword">int </span>n = arr.length;
+		int[] dp = new int[n];
+		int[] hash = new int[n];
+		Arrays.fill(dp, 1); 
+
+		<span class="keyword">int </span>max = 1;
+		<span class="keyword">int </span>lastIndex = 0;
+		<span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; n; i++) &lbrace;
+			hash[i] = i;
+			<span class="keyword">for</span> (<span class="keyword">int </span>prev = 0; prev &lt; i; prev++) &lbrace;
+				<span class="keyword">if</span> (arr[prev] &lt; arr[i] && 1 + dp[prev] &gt; dp[i])&lbrace;
+					dp[i] = 1 + dp[prev];
+					hash[i] = prev;
+				&rbrace;
+			&rbrace;
+			<span class="keyword">if</span>(dp[i] &gt; max) &lbrace;
+				max = dp[i];
+				lastIndex = i;
+			&rbrace;
+		&rbrace;
+		
+		Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();
+		stack.push(arr[lastIndex]);
+		<span class="keyword">while</span>(hash[lastIndex] != lastIndex) &lbrace;
+			lastIndex = hash[lastIndex];
+			stack.push(arr[lastIndex]);
+		&rbrace;
+		System<span class="keyword1">.out.</span>print("Longest Increasing Subsequence: ");
+		<span class="keyword">while</span>(!stack.isEmpty()) &lbrace;
+		    System<span class="keyword1">.out.</span>print(stack.pop()+" ");
+		&rbrace;
+		<span class="keyword">return </span>max;
+	&rbrace;
+&rbrace;
+
+
+<span class="output">Output </span>
+Longest Increasing Subsequence: 2 5 7 101 
+Length of Longest Increasing Subsequence is: 4
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">def </span>find_lis(arr):
+    n = len(arr)
+    dp = [1] * n
+    hash_arr = list(range(n))
+    max_len = 1
+    last_index = 0
+    <span class="keyword">for </span>i <span class="variable">in range</span>(n):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(i):
+            <span class="keyword">if </span>arr[j] &lt; arr[i] and dp[j] + 1 &gt; dp[i]:
+                dp[i] = dp[j] + 1
+                hash_arr[i] = j
+        <span class="keyword">if </span>dp[i] &gt; max_len:
+            max_len = dp[i]
+            last_index = i
+    seq = []
+    <span class="keyword">while </span>hash_arr[last_index] != last_index:
+        seq.append(arr[last_index])
+        last_index = hash_arr[last_index]
+    seq.append(arr[last_index])
+    <span class="variable">print</span>("Longest Increasing Subsequence:", seq[::-1])
+    <span class="variable">return </span>max_len
+
+<span class="variable">print</span>(find_lis([10, 9, 2, 5, 3, 7, 101, 18]))
+
+
+<span class="output">Output </span> 4
+Longest Increasing Subsequence: 2 5 7 101
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>Filling the dp table takes Quadratic Time
+              </li>
+              <li>The Overall Time Complexity is: <b>O(N<sup>2</sup>)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>used only two 1D arrays for current and next states
+              </li>
+              <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach5-->
+
+    <div *ngIf="elementId2=='approach6'">      
+      <div class="algorithm">
+        <h4><strong>Algorithm: </strong>Longest Increasing SubSequence Optimal (Binary-Search)</h4>
+        <h5>Intuition:</h5>
+        <p>Maintains a list where each element is the smallest tail of all increasing subsequences of a given length. Uses binary search to optimize placement, achieving best time complexity.</p> 
+        <br>
+        <h5>Algorithm:</h5>
+        <ul>
+          <li>Initialize a list with the first element of the array.</li>
+          <li>For each element in the array:</li>
+          <ul>
+            <li>If it's greater than the last element in the list, append it.</li>
+            <li>Otherwise, find the lower bound using binary search and replace.</li>
+          </ul>
+          <li>Return the size of the list as LIS length.</li>
+        </ul>                       
+                                                                                                                        
+      </div>
+      <div class="code">
+        <!-- Language Tabs for Approach 1 -->
+        <button (click)="selectLanguage('java')" class="language-button"
+          [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+          Java
+        </button>
+        <button (click)="selectLanguage('python')" class="language-button"
+          [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+          Python
+        </button>
+
+<div class="code-container">
+  <pre *ngIf="selectedLanguage=='java'">
+      <code>
+<span class="keyword">import </span>java.util.ArrayList;
+<span class="keyword">import </span>java.util.Collections;
+
+<span class="keyword">public class </span>LISBinarySearch 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		int[] arr = &lbrace;10, 9, 2, 5, 3, 7, 101, 18&rbrace;;
+		<span class="keyword">int </span>LISLength = lengthofLIS(arr);
+		System<span class="keyword1">.out.</span>println("Length of LIS is: " + LISLength);
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>lengthofLIS(int[] arr)
+	&lbrace;
+		ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+		list.add(arr[0]);
+		<span class="keyword">int </span>length = 1;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i = 1;i&lt;arr.length;i++) &lbrace;
+			<span class="keyword">if</span>(arr[i] &gt; list.getLast()) &lbrace;
+				list.add(arr[i]);
+				length++;
+			&rbrace;else &lbrace;
+				<span class="keyword">int </span>index = <span class="keyword1">Collections.binarySearch</span>(list, arr[i]);
+				<span class="keyword">if</span>(index &lt; 0) &lbrace;
+					index = -(index + 1);
+				&rbrace;
+				list.set(index, arr[i]);
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span>length;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Length of LIS is: 4
+      </code>
+  </pre>
+</div><!--closing of java-->
+
+<div class="code-container">
+    <pre *ngIf="selectedLanguage=='python'">
+       <code>
+<span class="keyword">import </span>bisect
+
+<span class="keyword">def </span>find_lis(arr):
+    lis = [arr[0]]
+    <span class="keyword">for </span>num in arr[1:]:
+        <span class="keyword">if </span>num &gt; lis[-1]:
+            lis.append(num)
+        <span class="keyword">else</span>:
+            idx = bisect.bisect_left(lis, num)
+            lis[idx] = num
+    <span class="variable">return </span>len(lis)
+
+<span class="variable">print</span>(find_lis([10, 9, 2, 5, 3, 7, 101, 18]))
+
+
+<span class="output">Output </span> 4
+       </code>
+    </pre>
+</div><!--closing of python-->
+
+<div class="analysis-container">
+  <h2 class="analysis-heading">Complexity Analysis</h2>
+  <div class="analysis-content">
+      <div class="analysis-section time-analysis">
+          <h3>Time Complexity Analysis</h3>
+          <ul>
+              <li>due to binary search in a list of LIS tails
+              </li>
+              <li>The Overall Time Complexity is: <b>O(N logN)</b></li>
+          </ul>
+      </div>
+      <div class="analysis-section space-analysis">
+          <h3>Space Complexity Analysis</h3>
+          <ul>
+              <li>Used a list to store the tails
+              </li>
+              <li>The Overall Space Complexity is: <b>O(N)</b>.</li>
+          </ul>
+      </div>
+  </div>
+</div>
+      </div><!--closing of code-->
+    </div><!--closing of apporach6-->
+
+    </div><!--closing of card-->
+  </div><!--closing of six-->
+    
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">import </span>java.util.ArrayList;
+            <span class="keyword">import </span>java.util.Collections;
+            
+            <span class="keyword">public class </span>LISBinarySearch 
+            &lbrace;
+              <span class="keyword">public static void </span>main(String[] args) 
+              &lbrace;
+                int[] arr = &lbrace;10, 9, 2, 5, 3, 7, 101, 18&rbrace;;
+                <span class="keyword">int </span>LISLength = lengthofLIS(arr);
+                System<span class="keyword1">.out.</span>println("Length of LIS is: " + LISLength);
+              &rbrace;
+              
+              <span class="keyword">private static <span class="keyword">int </span></span>lengthofLIS(int[] arr)
+              &lbrace;
+                ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+                list.add(arr[0]);
+                <span class="keyword">int </span>length = 1;
+                
+                <span class="keyword">for</span>(<span class="keyword">int </span>i = 1;i&lt;arr.length;i++) &lbrace;
+                  <span class="keyword">if</span>(arr[i] &gt; list.getLast()) &lbrace;
+                    list.add(arr[i]);
+                    length++;
+                  &rbrace;else &lbrace;
+                    <span class="keyword">int </span>index = <span class="keyword1">Collections.binarySearch</span>(list, arr[i]);
+                    <span class="keyword">if</span>(index &lt; 0) &lbrace;
+                      index = -(index + 1);
+                    &rbrace;
+                    list.set(index, arr[i]);
+                  &rbrace;
+                &rbrace;
+                <span class="keyword">return </span>length;
+              &rbrace;
+            &rbrace;
+            
+            
+            
+            <span class="output">Output </span>
+            Length of LIS is: 4
+          </code>
+        </pre>
+      </div>
+    </div>
+
     <div *ngIf="elementId=='three'">
       <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
         <app-video-cmp 
@@ -146,6 +947,7 @@
   
       </div>
     </div>
+
     <!-- <div *ngIf="elementId=='five'">
         <div class="card-body">
           <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
