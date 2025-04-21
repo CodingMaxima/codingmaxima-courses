@@ -46,7 +46,12 @@ export class DsAlgoMapData {
     {
       name: "Searching",
       lessons: [
-        { name: "", url: "" },
+        { name: "Classical Linear Search", url: "ds-algo/searching/linear-search" },
+        { name: "Classical Binary Search", url: "ds-algo/searching/binary-search" },
+        { name: "First Occurence of Element", url: "ds-algo/searching/first-occurenceof-element" },
+        { name: "Search in Rotated Sorted Array", url: "ds-algo/searching/search-in-rotated-sorted-array" },
+        { name: "Minimum Element in Rotated Sorted Array", url: "ds-algo/searching/min-ele-in-rotated-sorted-array" },
+        { name: "Find Peak Element", url: "ds-algo/searching/find-peak-element" },
       ],
     },
 

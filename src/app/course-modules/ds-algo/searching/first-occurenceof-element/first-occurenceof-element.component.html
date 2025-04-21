@@ -1,0 +1,323 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">First Occurence of an Element</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">First Occurence of an Element</h1>
+          <div>
+            <span class="company-tag">Wipro</span>
+            <span class="company-tag">Adobe</span>
+            <span class="company-tag">Accenture</span>
+            <span class="company-tag">Verifon</span>
+            <span class="company-tag">Airtel</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>
+                Given a sorted array with possible duplicates, find the index of the first occurrence of a target element.            
+            </p>
+          </section><!--problem statement section-->
+  
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+              <li>The array must be sorted in ascending order.</li>
+              <li>Time complexity should be O(log n)</li>
+              <li>The output should be the index of the target or -1.</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>nums = [1, 2, 2, 2, 3] , target = 2<br>
+                <strong>Output: </strong>2<br>
+                <strong>Output Explanation : </strong>The Value 2's First Occurence is Found at Index 1
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>nums = [5, 13, 18, 21, 45] , target = 0<br>
+                <strong>Output: </strong>-1<br>
+                <strong>Output Explanation : </strong>Target Value is Not Found in the Array
+              </p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  nums = [0, 5, 6, 7, 7, 12] , target = 7
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">3</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  nums = [1, 2, 9, 11, 16] , target = 16
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">4</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+  
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div *ngIf="elementId2=='approach1'">
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Find First Occurence of Element in Sorted Array using Binary Search</h4>
+            <p>Intuition: Modified binary search to continue searching left after a match, ensuring the first index is returned in case of duplicates.</p>
+            <ul>
+                <li>Perform normal binary search.</li>
+                <li>On finding the target, record index and continue searching in the left half (right = mid - 1).</li>
+                <li>Repeat until left > right.</li>
+                <li>Return recorded index or -1.</li>
+            </ul>
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">public class </span>FirstOccurenceofElement 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] nums = &lbrace;3,4,5,6,12,12,12,23,45,67,89,89&rbrace;;
+		<span class="keyword">int </span>target = 12;
+		<span class="keyword">int </span>result = findFirstOccurence(nums,target);
+		<span class="keyword">if</span>(result != -1)
+			System<span class="keyword1">.out.</span>println("First Occurence of Target Element Found at Index : " + result);
+		<span class="keyword">else</span>
+			System<span class="keyword1">.out.</span>println("Target Element is Not Found in Given Array");
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findFirstOccurence(int[] nums,<span class="keyword">int </span>target) &lbrace;
+		<span class="keyword">int </span>left = 0 , right = nums.length - 1 , result = -1;
+		
+		<span class="keyword">while</span>(left &lt;= right) &lbrace;
+			<span class="keyword">int </span>mid = left + (right - left) / 2;
+			
+			<span class="keyword">if</span>(nums[mid] == target) &lbrace;
+				result = mid;
+				right = mid - 1;
+			&rbrace;<span class="keyword">else</span> <span class="keyword">if</span>(nums[mid] &lt; target) &lbrace;
+				left = mid + 1;
+			&rbrace;<span class="keyword">else</span> &lbrace;
+				right = mid - 1;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span>result;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+First Occurence of Target Element Found at Index : 4
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>find_first_occurrence(nums, target):
+    left, right = 0, len(nums) - 1
+    result = -1
+    <span class="keyword">while </span>left &lt;= right:
+        mid = (left + right) // 2
+        <span class="keyword">if </span>nums[mid] == target:
+            result = mid
+            right = mid - 1  # keep searching left
+        <span class="keyword">elif </span>nums[mid] &lt; target:
+            left = mid + 1
+        <span class="keyword">else </span>:
+            right = mid - 1
+    <span class="variable">return </span>result
+
+nums = [5, 10, 10, 10, 20, 30]
+target = 10
+<span class="variable">print</span>("First Occurrence at Index : ", find_first_occurrence(nums, target))
+
+
+<span class="output">Output </span>
+First Occurence at Index : 1
+          </code>      
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                <li>In Each Iteration Array is Divided into two Equal Halves</li>
+                <li>Useful when duplicates exist and we need the first index.
+                </li>
+                <li>Overall Time Complexity : <b>O(log N)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                <li>No Extra Space is Used</li>
+                <li>Overall Space Complexity : <b>O(1)</b></li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+      </div><!--closing of card-->
+    </div><!--closing of two-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+           <code>
+<span class="keyword">public class </span>FirstOccurenceofElement 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[] nums = &lbrace;3,4,5,6,12,12,12,23,45,67,89,89&rbrace;;
+		<span class="keyword">int </span>target = 12;
+		<span class="keyword">int </span>result = findFirstOccurence(nums,target);
+		<span class="keyword">if</span>(result != -1)
+			System<span class="keyword1">.out.</span>println("First Occurence of Target Element Found at Index : " + result);
+		<span class="keyword">else</span>
+			System<span class="keyword1">.out.</span>println("Target Element is Not Found in Given Array");
+	&rbrace;
+	
+	<span class="keyword">private static <span class="keyword">int </span></span>findFirstOccurence(int[] nums,<span class="keyword">int </span>target) &lbrace;
+		<span class="keyword">int </span>left = 0 , right = nums.length - 1 , result = -1;
+		
+		<span class="keyword">while</span>(left &lt;= right) &lbrace;
+			<span class="keyword">int </span>mid = left + (right - left) / 2;
+			
+			<span class="keyword">if</span>(nums[mid] == target) &lbrace;
+				result = mid;
+				right = mid - 1;
+			&rbrace;<span class="keyword">else</span> <span class="keyword">if</span>(nums[mid] &lt; target) &lbrace;
+				left = mid + 1;
+			&rbrace;<span class="keyword">else</span> &lbrace;
+				right = mid - 1;
+			&rbrace;
+		&rbrace;
+		<span class="keyword">return </span>result;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+First Occurence of Target Element Found at Index : 4
+           </code>
+      </pre>
+      </div>
+    </div>
+
+
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 2, 3, 4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [6, 5, 4, 3, 2, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5, 6]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [3, 1, 4, 2, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
