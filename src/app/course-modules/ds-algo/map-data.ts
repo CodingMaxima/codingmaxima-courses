@@ -108,6 +108,7 @@ export class DsAlgoMapData {
     {
       name: "Linked List",
       lessons: [
+        { name: "Implement the Generic LinkedList", url:"ds-algo/graph/linkedlist-impl"  },
         { name: "Add two numbers represented by linked lists", url:"ds-algo/graph/addtwonumber"  },
         { name: "Check if Linked List is Palindrome", url:"ds-algo/graph/ispalidrome"  },
         { name: "Detect Loop in linked list.", url:"ds-algo/graph/detectloop"  },

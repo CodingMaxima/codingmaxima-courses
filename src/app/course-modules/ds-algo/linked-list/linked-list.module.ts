@@ -12,6 +12,7 @@ import { SortedlistComponent } from './sortedlist/sortedlist.component';
 import { RemoveloopComponent } from './removeloop/removeloop.component';
 import { ReverselistComponent } from './reverselist/reverselist.component';
 import { Reverselist2Component } from './reverselist2/reverselist2.component';
+import { LinkedlistImplComponent } from './linkedlist-impl/linkedlist-impl.component';
 
  
 
@@ -26,12 +27,14 @@ import { Reverselist2Component } from './reverselist2/reverselist2.component';
     SortedlistComponent,
     RemoveloopComponent,
     ReverselistComponent,
-    Reverselist2Component
+    Reverselist2Component,
+    LinkedlistImplComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
     RouterModule.forRoot([
+      {path:"ds-algo/graph/linkedlist-impl", component:LinkedlistImplComponent},
       {path:"ds-algo/graph/addtwonumber", component:AddtwonumberComponent},
       {path:"ds-algo/graph/ispalidrome", component:IspalidromeComponent},
       {path:"ds-algo/graph/detectloop", component:DetectloopComponent},

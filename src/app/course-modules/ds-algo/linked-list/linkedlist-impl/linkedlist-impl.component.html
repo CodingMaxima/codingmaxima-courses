@@ -1,0 +1,873 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Implement the Generic LinkedList</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Implement the Custom Generic LinkedList</h1>
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Design and implement a singly linked list data structure using generics that supports dynamic storage and retrieval of elements. The implementation should ensure robustness by handling boundary conditions and invalid operations gracefully.</p>
+          </section><!--problem statement section-->
+
+          <section class="content-section">
+            <h5><strong>Operations</strong></h5>
+            <ul>
+                <li>Insertion At the Beginning</li>
+                <li>Insertion At the End</li>
+                <li>Insertion At the Specified Position</li>
+                <li>Deletion At the Beginning and Last</li>
+                <li>Deletion At the Specified Position</li>
+                <li>Search for an Element , Size of LinkedList</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>The linked list must be implemented using singly linked nodes where each node stores a data element and a reference to the next node.</li>
+                <li>The implementation must support generic types, allowing storage of any object type (e.g., Integer, String, custom classes).</li>
+                <li>Insertion operations should handle invalid positions gracefully, providing meaningful error messages without crashing.</li>
+                <li>Deletion operations must correctly update node references to maintain list integrity after removal.</li>
+                <li>Searching for an element should traverse the list linearly and return a boolean indicating presence or absence.</li>
+                <li>The display operation must print all elements in order from head to tail, followed by a clear end marker (e.g., "null").</li>
+                <li>The size operation must correctly count and return the total number of elements currently present in the list.</li>
+              </ul>
+              
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example"> 
+                <h5><strong>Example 1</strong></h5>
+                <p><strong>Input:</strong> LinkedList&lt;Integer&gt; list = new LinkedList&lt;&gt;();
+                list.add(10); list.add(20); list.add(30); list.display(); list.size(); list.remove(20); list.display(); list.removeLast(); list.display(); list.search(10);
+                </p>
+                <p><strong>Output:</strong> LinkedList: 10 -&gt; 20 -&gt; 30 -&gt; null<br>
+                No of Nodes in LinkedList is: 3<br>
+                LinkedList: 10 -&gt; 30 -&gt; null<br>
+                LinkedList: 10 -&gt; null<br>
+                Is 10 present? true
+                </p>
+            </div>
+            
+            <div class="example">
+                <h5><strong>Example 2</strong></h5>
+                <p><strong>Input:</strong> LinkedList&lt;String&gt; list2 = new LinkedList&lt;&gt;();
+                list2.add("Java"); list2.add("DSA"); list2.add("MySQL");
+                list2.display(); list2.search("SpringBoot"); list2.remove("MySQL"); list2.display();
+                </p>
+                <p><strong>Output:</strong> LinkedList: Java -&gt; DSA -&gt; MySQL -&gt; null<br>
+                false<br>
+                LinkedList: Java -&gt; DSA -&gt; null
+                </p>
+            </div>            
+          </section><!--examples-->
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Implement the Custom Generic LinkedList Class</h4>
+              <!-- Intuition Section -->
+              <div class="intuition-section">
+                <h2 class="section-title">Intuition</h2>
+                <p class="intuition-text">The goal is to design a flexible, dynamic data structure that can efficiently handle additions, deletions, and searches without the fixed size limitations of arrays.</p>
+              </div>
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>By making the list generic (using type parameters), it becomes more reusable — the same code can store any type of data (integers, strings, custom objects, etc.).</li>
+                <li>The operations are intuitively designed:</li>
+                <ul>
+                    <li>Adding at the end involves traversing to the last node and appending the new node.</li>
+                    <li>Adding at the start simply links the new node before the current head.</li>
+                    <li>Adding at a given position traverses up to the position and links the new node properly.</li>
+                    <li>Deleting elements involves carefully updating the next pointers to skip over the deleted node.</li>
+                    <li>Searching involves walking through the list comparing each node’s data.</li>
+                    <li>Displaying just sequentially prints each node’s data starting from the head.</li>
+                </ul>
+                <li>The structure naturally grows or shrinks as elements are added or removed, using memory efficiently without the need to resize any array.</li>
+            </ul>                                                              
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">class </span>Node&lt;T&gt; &lbrace;
+    T data;
+    Node&lt;T&gt; next;
+
+    <span class="keyword"><span class="keyword">public </span>Node</span>(T data) &lbrace;
+        this.data = data;
+        this.next = <span class="keyword1">null</span>;
+    &rbrace;
+&rbrace;
+
+
+<span class="keyword">class </span>LinkedList&lt;T&gt; &lbrace;
+    Node&lt;T&gt; head;
+
+    <span class="comment">// Add new element at the end</span>
+    <span class="keyword"><span class="keyword">public </span>void </span>add(T data) &lbrace;
+        Node&lt;T&gt; newNode = new Node&lt;&gt;(data);
+
+        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+            head = newNode;
+        &rbrace; <span class="keyword">else </span>&lbrace;
+            Node&lt;T&gt; temp = head;
+
+            <span class="keyword">while </span>(temp.next != <span class="keyword1">null</span>) &lbrace;
+                temp = temp.next;
+            &rbrace;
+
+            temp.next = newNode;
+        &rbrace;
+    &rbrace;
+
+    <span class="comment">// Add new element at the start</span>
+    <span class="keyword"><span class="keyword">public </span>void </span>addFirst(T data) &lbrace;
+        Node&lt;T&gt; newNode = new Node&lt;&gt;(data);
+
+        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+            head = newNode;
+        &rbrace; <span class="keyword">else </span>&lbrace;
+            newNode.next = head;
+            head = newNode;
+        &rbrace;
+    &rbrace;
+
+    <span class="comment">// Add element at given position (1-based indexing)</span>
+    <span class="keyword"><span class="keyword">public </span>void </span>addAtPos(T data, <span class="keyword">int </span>pos) &lbrace;
+        Node&lt;T&gt; newNode = new Node&lt;&gt;(data);
+
+        <span class="keyword">if </span>(head == <span class="keyword1">null</span> && pos &gt; 1) &lbrace;
+            System<span class="keyword1">.err.</span>println("No elements in the LinkedList.");
+            <span class="keyword">return</span>;
+        &rbrace; <span class="keyword">else </span><span class="keyword">if </span>(pos &lt;= 0) &lbrace;
+            System<span class="keyword1">.err.</span>println("Cannot add element at this position.");
+            <span class="keyword">return</span>;
+        &rbrace; <span class="keyword">else </span><span class="keyword">if </span>(pos == 1) &lbrace;
+            this.addFirst(data);
+            <span class="keyword">return</span>;
+        &rbrace; <span class="keyword">else </span>&lbrace;
+            Node&lt;T&gt; temp = head;
+            <span class="keyword">int </span>count = 1; 
+
+            <span class="keyword">while </span>(temp != <span class="keyword1">null</span> && count &lt; pos - 1) &lbrace;
+                temp = temp.next;
+                count++;
+            &rbrace;
+
+            <span class="keyword">if </span>(temp == <span class="keyword1">null</span>) &lbrace;
+                System<span class="keyword1">.err.</span>println("Position exceeds the LinkedList size.");
+                <span class="keyword">return</span>;
+            &rbrace;
+
+            newNode.next = temp.next;
+            temp.next = newNode;
+        &rbrace;
+    &rbrace;
+
+    <span class="comment">// Remove first occurrence of given element</span>
+    <span class="keyword"><span class="keyword">public </span>void </span>remove(T data) &lbrace;
+        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+            System<span class="keyword1">.err.</span>println("List is empty. Nothing to remove.");
+            <span class="keyword">return</span>;
+        &rbrace;
+
+        <span class="keyword">if </span>(head.data.equals(data)) &lbrace;
+            head = head.next;
+            <span class="keyword">return</span>;
+        &rbrace;
+
+        Node&lt;T&gt; temp = head;
+        Node&lt;T&gt; prev = <span class="keyword1">null</span>;
+
+        <span class="keyword">while </span>(temp != <span class="keyword1">null</span> && !temp.data.equals(data)) &lbrace;
+            prev = temp;
+            temp = temp.next;
+        &rbrace;
+
+        <span class="keyword">if </span>(temp == <span class="keyword1">null</span>) &lbrace;
+            System<span class="keyword1">.err.</span>println("No such element found.");
+            <span class="keyword">return</span>;
+        &rbrace;
+
+        prev.next = temp.next;
+    &rbrace;
+
+    <span class="comment">// Remove last element</span>
+    <span class="keyword"><span class="keyword">public </span>T </span>removeLast() &lbrace;
+        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+            System<span class="keyword1">.err.</span>println("No elements in the list.");
+            <span class="keyword">return</span> <span class="keyword1">null</span>;
+        &rbrace;
+
+        <span class="keyword">if </span>(head.next == <span class="keyword1">null</span>) &lbrace;
+            T data = head.data;
+            head = <span class="keyword1">null</span>;
+            <span class="keyword">return</span> data;
+        &rbrace;
+
+        Node&lt;T&gt; temp = head;
+        <span class="keyword">while </span>(temp.next.next != <span class="keyword1">null</span>) &lbrace;
+            temp = temp.next;
+        &rbrace;
+
+        T data = temp.next.data;
+        temp.next = <span class="keyword1">null</span>;
+        <span class="keyword">return</span> data;
+    &rbrace;
+
+    <span class="comment">// Display all elements</span>
+    <span class="keyword"><span class="keyword">public </span>void </span>display() &lbrace;
+        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+            System<span class="keyword1">.out.</span>println("List is empty.");
+            <span class="keyword">return</span>;
+        &rbrace;
+
+        Node&lt;T&gt; temp = head;
+        System<span class="keyword1">.out.</span>print("LinkedList: ");
+        <span class="keyword">while </span>(temp != <span class="keyword1">null</span>) &lbrace;
+            System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+            temp = temp.next;
+        &rbrace;
+        System<span class="keyword1">.out.</span>println("<span class="keyword1">null</span>");
+    &rbrace;
+
+    <span class="comment">// Search for an element</span>
+    <span class="keyword">public </span>boolean search(T data) &lbrace;
+        Node&lt;T&gt; temp = head;
+        <span class="keyword">while </span>(temp != <span class="keyword1">null</span>) &lbrace;
+            <span class="keyword">if </span>(temp.data.equals(data)) &lbrace;
+                <span class="keyword">return</span> true;
+            &rbrace;
+            temp = temp.next;
+        &rbrace;
+        <span class="keyword">return</span> false;
+    &rbrace;
+
+    <span class="comment">// Get the size of the list</span>
+    <span class="keyword">public </span><span class="keyword">int </span>size() &lbrace;
+        <span class="keyword">int </span>count = 0;
+        Node&lt;T&gt; temp = head;
+
+        <span class="keyword">while </span>(temp != <span class="keyword1">null</span>) &lbrace;
+            count++;
+            temp = temp.next;
+        &rbrace;
+
+        <span class="keyword">return</span> count;
+    &rbrace;
+&rbrace;
+
+<span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>LinkedListImplementation &lbrace;
+
+    <span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args) &lbrace;
+        LinkedList&lt;Integer&gt; list = new LinkedList&lt;&gt;();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+
+        list.display();
+
+        System<span class="keyword1">.out.</span>println("No of Nodes in LinkedList is: " + list.size());
+
+        list.remove(20);
+        list.display();
+
+        list.removeLast();
+        list.display();
+
+        System<span class="keyword1">.out.</span>println("Is 10 present? " + list.search(10));
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output : </span>
+LinkedList: 10 -&gt; 20 -&gt; 30 -&gt; null
+No of Nodes in LinkedList is: 3
+LinkedList: 10 -&gt; 30 -&gt; null
+LinkedList: 10 -&gt; null
+Is 10 present? true
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">class </span>Node:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(<span class="keyword1">self</span>, data):
+        <span class="keyword1">self</span>.data = data
+        <span class="keyword1">self</span>.next = <span class="keyword">None </span>
+
+
+<span class="keyword">class </span>LinkedList:
+    <span class="keyword">def </span><span class="keyword1">__init__</span>(<span class="keyword1">self</span>):
+        <span class="keyword1">self</span>.head = <span class="keyword">None </span>
+
+    <span class="comment"># Add new element at the end</span>
+    <span class="keyword">def </span>add(<span class="keyword1">self</span>, data):
+        new_node = Node(data)
+
+        <span class="keyword">if</span> <span class="keyword1">self</span>.head <span class="variable">is </span><span class="keyword">None </span>:
+            <span class="keyword1">self</span>.head = new_node
+        <span class="keyword">else</span>:
+            temp = <span class="keyword1">self</span>.head
+
+            <span class="keyword">while </span>temp.next <span class="variable">is </span><span class="keyword">not </span><span class="keyword">None </span>:
+                temp = temp.next
+
+            temp.next = new_node
+
+    <span class="comment"># Add new element at the start</span>
+    <span class="keyword">def </span>addFirst(<span class="keyword1">self</span>, data):
+        new_node = Node(data)
+
+        <span class="keyword">if</span> <span class="keyword1">self</span>.head <span class="variable">is </span><span class="keyword">None </span>:
+            <span class="keyword1">self</span>.head = new_node
+        <span class="keyword">else</span>:
+            new_node.next = <span class="keyword1">self</span>.head
+            <span class="keyword1">self</span>.head = new_node
+
+    <span class="comment"># Add element at given position (1-based indexing)</span>
+    <span class="keyword">def </span>addAtPos(<span class="keyword1">self</span>, data, pos):
+        new_node = Node(data)
+
+        <span class="keyword">if</span> <span class="keyword1">self</span>.head <span class="variable">is </span><span class="keyword">None </span> and pos &gt; 1:
+            <span class="variable">print</span>("No elements in the LinkedList.", file=sys.stderr)
+            <span class="variable">return</span>
+        <span class="keyword">el<span class="keyword">if</span></span> pos &lt;= 0:
+            <span class="variable">print</span>("Cannot add element at this position.", file=sys.stderr)
+            <span class="variable">return</span>
+        <span class="keyword">el<span class="keyword">if</span></span> pos == 1:
+            <span class="keyword1">self</span>.addFirst(data)
+            <span class="variable">return</span>
+        <span class="keyword">else</span>:
+            temp = <span class="keyword1">self</span>.head
+            count = 1  
+
+            <span class="keyword">while </span>temp <span class="variable">is </span><span class="keyword">not </span><span class="keyword">None </span> and count &lt; pos - 1:
+                temp = temp.next
+                count += 1
+
+            <span class="keyword">if</span> temp <span class="variable">is </span><span class="keyword">None </span>:
+                <span class="variable">print</span>("Position exceeds the LinkedList size.", file=sys.stderr)
+                <span class="variable">return</span>
+
+            new_node.next = temp.next
+            temp.next = new_node
+
+    <span class="comment"># Remove first occurrence of given element</span>
+    <span class="keyword">def </span>remove(<span class="keyword1">self</span>, data):
+        <span class="keyword">if</span> <span class="keyword1">self</span>.head <span class="variable">is </span><span class="keyword">None </span>:
+            <span class="variable">print</span>("List <span class="variable">is </span>empty. Nothing to remove.", file=sys.stderr)
+            <span class="variable">return</span>
+
+        <span class="keyword">if</span> <span class="keyword1">self</span>.head.data == data:
+            <span class="keyword1">self</span>.head = <span class="keyword1">self</span>.head.next
+            <span class="variable">return</span>
+
+        temp = <span class="keyword1">self</span>.head
+        prev = <span class="keyword">None </span>
+
+        <span class="keyword">while </span>temp <span class="variable">is </span><span class="keyword">not </span><span class="keyword">None </span> and temp.data != data:
+            prev = temp
+            temp = temp.next
+
+        <span class="keyword">if</span> temp <span class="variable">is </span><span class="keyword">None </span>:
+            <span class="variable">print</span>("No such element found.", file=sys.stderr)
+            <span class="variable">return</span>
+
+        prev.next = temp.next
+
+    <span class="comment"># Remove last element</span>
+    <span class="keyword">def </span>removeLast(<span class="keyword1">self</span>):
+        <span class="keyword">if</span> <span class="keyword1">self</span>.head <span class="variable">is </span><span class="keyword">None </span>:
+            <span class="variable">print</span>("No elements in the list.", file=sys.stderr)
+            <span class="variable">return</span> <span class="keyword">None </span>
+
+        <span class="keyword">if</span> <span class="keyword1">self</span>.head.next <span class="variable">is </span><span class="keyword">None </span>:
+            data = <span class="keyword1">self</span>.head.data
+            <span class="keyword1">self</span>.head = <span class="keyword">None </span>
+            <span class="variable">return</span> data
+
+        temp = <span class="keyword1">self</span>.head
+        <span class="keyword">while </span>temp.next.next <span class="variable">is </span><span class="keyword">not </span><span class="keyword">None </span>:
+            temp = temp.next
+
+        data = temp.next.data
+        temp.next = <span class="keyword">None </span>
+        <span class="variable">return</span> data
+
+    <span class="comment"># Display all elements</span>
+    <span class="keyword">def </span>display(<span class="keyword1">self</span>):
+        <span class="keyword">if</span> <span class="keyword1">self</span>.head <span class="variable">is </span><span class="keyword">None </span>:
+            <span class="variable">print</span>("List <span class="variable">is </span>empty.")
+            <span class="variable">return</span>
+
+        temp = <span class="keyword1">self</span>.head
+        <span class="variable">print</span>("LinkedList:", end=" ")
+        <span class="keyword">while </span>temp <span class="variable">is </span><span class="keyword">not </span><span class="keyword">None </span>:
+            <span class="variable">print</span>(f"&lbrace;temp.data&rbrace; -&gt; ", end="")
+            temp = temp.next
+        <span class="variable">print</span>("null")
+
+    <span class="comment"># Search for an element</span>
+    <span class="keyword">def </span>search(<span class="keyword1">self</span>, data):
+        temp = <span class="keyword1">self</span>.head
+        <span class="keyword">while </span>temp <span class="variable">is </span><span class="keyword">not </span><span class="keyword">None </span>:
+            <span class="keyword">if</span> temp.data == data:
+                <span class="variable">return</span> True
+            temp = temp.next
+        <span class="variable">return</span> False
+
+    <span class="comment"># Get the size of the list</span>
+    <span class="keyword">def </span>size(<span class="keyword1">self</span>):
+        count = 0
+        temp = <span class="keyword1">self</span>.head
+
+        <span class="keyword">while </span>temp <span class="variable">is </span><span class="keyword">not </span><span class="keyword">None </span>:
+            count += 1
+            temp = temp.next
+
+        <span class="variable">return</span> count
+
+
+<span class="keyword">if</span> <span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    <span class="keyword">import </span>sys
+
+    list = LinkedList()
+
+    list.add(10)
+    list.add(20)
+    list.add(30)
+
+    list.display()
+
+    <span class="variable">print</span>("No of Nodes in LinkedList is:", list.size())
+
+    list.remove(20)
+    list.display()
+
+    list.removeLast()
+    list.display()
+
+    <span class="variable">print</span>("Is 10 present?", list.search(10))
+
+
+
+<span class="output">Output : </span>
+LinkedList: 10 -&gt; 20 -&gt; 30 -&gt; null
+No of Nodes in LinkedList is: 3
+LinkedList: 10 -&gt; 30 -&gt null
+LinkedList: 10 -&gt; null
+Is 10 present? true
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li><strong>Add at End (add):</strong> 
+                        <ul>
+                            <li>Time Complexity: O(n) — need to traverse to the end.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Add at Start (addFirst):</strong> 
+                        <ul>
+                            <li>Time Complexity: O(1) — direct insertion at head.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Add at Given Position (addAtPos):</strong> 
+                        <ul>
+                            <li>Time Complexity: O(n) — need to traverse up to the given position.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Remove an Element (remove):</strong> 
+                        <ul>
+                            <li>Time Complexity: O(n) — in worst case, need to search through the list.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Remove Last Element (removeLast):</strong> 
+                        <ul>
+                            <li>Time Complexity: O(n) — must traverse to the second last node.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Display Elements (display):</strong> 
+                        <ul>
+                            <li>Time Complexity: O(n) — visiting each node exactly once.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Search for an Element (search):</strong> 
+                        <ul>
+                            <li>Time Complexity: O(n) — linear search through the list.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Get Size (size):</strong> 
+                        <ul>
+                            <li>Time Complexity: O(n) — must count every node in the list.</li>
+                        </ul>
+                    </li>
+                </ul>                
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li><strong>Add at End (add):</strong> 
+                        <ul>
+                            <li>Space Complexity: O(1) — no extra space needed, only pointers are adjusted.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Add at Start (addFirst):</strong> 
+                        <ul>
+                            <li>Space Complexity: O(1) — no extra space needed.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Add at Given Position (addAtPos):</strong> 
+                        <ul>
+                            <li>Space Complexity: O(1) — no extra space needed.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Remove an Element (remove):</strong> 
+                        <ul>
+                            <li>Space Complexity: O(1) — only pointer adjustments are made.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Remove Last Element (removeLast):</strong> 
+                        <ul>
+                            <li>Space Complexity: O(1) — no extra space needed.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Display Elements (display):</strong> 
+                        <ul>
+                            <li>Space Complexity: O(1) — constant extra space for temporary pointer.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Search for an Element (search):</strong> 
+                        <ul>
+                            <li>Space Complexity: O(1) — constant space for pointer during traversal.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Get Size (size):</strong> 
+                        <ul>
+                            <li>Space Complexity: O(1) — no extra space used except a counter.</li>
+                        </ul>
+                    </li>
+                </ul>                
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+  
+        </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+                <span class="keyword">class </span>Node&lt;T&gt; &lbrace;
+                    T data;
+                    Node&lt;T&gt; next;
+                
+                    <span class="keyword"><span class="keyword">public </span>Node</span>(T data) &lbrace;
+                        this.data = data;
+                        this.next = <span class="keyword1">null</span>;
+                    &rbrace;
+                &rbrace;
+                
+                
+                <span class="keyword">class </span>LinkedList&lt;T&gt; &lbrace;
+                    Node&lt;T&gt; head;
+                
+                    <span class="comment">// Add new element at the end</span>
+                    <span class="keyword"><span class="keyword">public </span>void </span>add(T data) &lbrace;
+                        Node&lt;T&gt; newNode = new Node&lt;&gt;(data);
+                
+                        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+                            head = newNode;
+                        &rbrace; <span class="keyword">else </span>&lbrace;
+                            Node&lt;T&gt; temp = head;
+                
+                            <span class="keyword">while </span>(temp.next != <span class="keyword1">null</span>) &lbrace;
+                                temp = temp.next;
+                            &rbrace;
+                
+                            temp.next = newNode;
+                        &rbrace;
+                    &rbrace;
+                
+                    <span class="comment">// Add new element at the start</span>
+                    <span class="keyword"><span class="keyword">public </span>void </span>addFirst(T data) &lbrace;
+                        Node&lt;T&gt; newNode = new Node&lt;&gt;(data);
+                
+                        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+                            head = newNode;
+                        &rbrace; <span class="keyword">else </span>&lbrace;
+                            newNode.next = head;
+                            head = newNode;
+                        &rbrace;
+                    &rbrace;
+                
+                    <span class="comment">// Add element at given position (1-based indexing)</span>
+                    <span class="keyword"><span class="keyword">public </span>void </span>addAtPos(T data, <span class="keyword">int </span>pos) &lbrace;
+                        Node&lt;T&gt; newNode = new Node&lt;&gt;(data);
+                
+                        <span class="keyword">if </span>(head == <span class="keyword1">null</span> && pos &gt; 1) &lbrace;
+                            System<span class="keyword1">.err.</span>println("No elements in the LinkedList.");
+                            <span class="keyword">return</span>;
+                        &rbrace; <span class="keyword">else </span><span class="keyword">if </span>(pos &lt;= 0) &lbrace;
+                            System<span class="keyword1">.err.</span>println("Cannot add element at this position.");
+                            <span class="keyword">return</span>;
+                        &rbrace; <span class="keyword">else </span><span class="keyword">if </span>(pos == 1) &lbrace;
+                            this.addFirst(data);
+                            <span class="keyword">return</span>;
+                        &rbrace; <span class="keyword">else </span>&lbrace;
+                            Node&lt;T&gt; temp = head;
+                            <span class="keyword">int </span>count = 1; 
+                
+                            <span class="keyword">while </span>(temp != <span class="keyword1">null</span> && count &lt; pos - 1) &lbrace;
+                                temp = temp.next;
+                                count++;
+                            &rbrace;
+                
+                            <span class="keyword">if </span>(temp == <span class="keyword1">null</span>) &lbrace;
+                                System<span class="keyword1">.err.</span>println("Position exceeds the LinkedList size.");
+                                <span class="keyword">return</span>;
+                            &rbrace;
+                
+                            newNode.next = temp.next;
+                            temp.next = newNode;
+                        &rbrace;
+                    &rbrace;
+                
+                    <span class="comment">// Remove first occurrence of given element</span>
+                    <span class="keyword"><span class="keyword">public </span>void </span>remove(T data) &lbrace;
+                        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+                            System<span class="keyword1">.err.</span>println("List is empty. Nothing to remove.");
+                            <span class="keyword">return</span>;
+                        &rbrace;
+                
+                        <span class="keyword">if </span>(head.data.equals(data)) &lbrace;
+                            head = head.next;
+                            <span class="keyword">return</span>;
+                        &rbrace;
+                
+                        Node&lt;T&gt; temp = head;
+                        Node&lt;T&gt; prev = <span class="keyword1">null</span>;
+                
+                        <span class="keyword">while </span>(temp != <span class="keyword1">null</span> && !temp.data.equals(data)) &lbrace;
+                            prev = temp;
+                            temp = temp.next;
+                        &rbrace;
+                
+                        <span class="keyword">if </span>(temp == <span class="keyword1">null</span>) &lbrace;
+                            System<span class="keyword1">.err.</span>println("No such element found.");
+                            <span class="keyword">return</span>;
+                        &rbrace;
+                
+                        prev.next = temp.next;
+                    &rbrace;
+                
+                    <span class="comment">// Remove last element</span>
+                    <span class="keyword"><span class="keyword">public </span>T </span>removeLast() &lbrace;
+                        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+                            System<span class="keyword1">.err.</span>println("No elements in the list.");
+                            <span class="keyword">return</span> <span class="keyword1">null</span>;
+                        &rbrace;
+                
+                        <span class="keyword">if </span>(head.next == <span class="keyword1">null</span>) &lbrace;
+                            T data = head.data;
+                            head = <span class="keyword1">null</span>;
+                            <span class="keyword">return</span> data;
+                        &rbrace;
+                
+                        Node&lt;T&gt; temp = head;
+                        <span class="keyword">while </span>(temp.next.next != <span class="keyword1">null</span>) &lbrace;
+                            temp = temp.next;
+                        &rbrace;
+                
+                        T data = temp.next.data;
+                        temp.next = <span class="keyword1">null</span>;
+                        <span class="keyword">return</span> data;
+                    &rbrace;
+                
+                    <span class="comment">// Display all elements</span>
+                    <span class="keyword"><span class="keyword">public </span>void </span>display() &lbrace;
+                        <span class="keyword">if </span>(head == <span class="keyword1">null</span>) &lbrace;
+                            System<span class="keyword1">.out.</span>println("List is empty.");
+                            <span class="keyword">return</span>;
+                        &rbrace;
+                
+                        Node&lt;T&gt; temp = head;
+                        System<span class="keyword1">.out.</span>print("LinkedList: ");
+                        <span class="keyword">while </span>(temp != <span class="keyword1">null</span>) &lbrace;
+                            System<span class="keyword1">.out.</span>print(temp.data + " -&gt; ");
+                            temp = temp.next;
+                        &rbrace;
+                        System<span class="keyword1">.out.</span>println("<span class="keyword1">null</span>");
+                    &rbrace;
+                
+                    <span class="comment">// Search for an element</span>
+                    <span class="keyword">public </span>boolean search(T data) &lbrace;
+                        Node&lt;T&gt; temp = head;
+                        <span class="keyword">while </span>(temp != <span class="keyword1">null</span>) &lbrace;
+                            <span class="keyword">if </span>(temp.data.equals(data)) &lbrace;
+                                <span class="keyword">return</span> true;
+                            &rbrace;
+                            temp = temp.next;
+                        &rbrace;
+                        <span class="keyword">return</span> false;
+                    &rbrace;
+                
+                    <span class="comment">// Get the size of the list</span>
+                    <span class="keyword">public </span><span class="keyword">int </span>size() &lbrace;
+                        <span class="keyword">int </span>count = 0;
+                        Node&lt;T&gt; temp = head;
+                
+                        <span class="keyword">while </span>(temp != <span class="keyword1">null</span>) &lbrace;
+                            count++;
+                            temp = temp.next;
+                        &rbrace;
+                
+                        <span class="keyword">return</span> count;
+                    &rbrace;
+                &rbrace;
+                
+                <span class="keyword"><span class="keyword">public </span><span class="keyword">class </span></span>LinkedListImplementation &lbrace;
+                
+                    <span class="keyword"><span class="keyword">public </span>static void </span>main(String[] args) &lbrace;
+                        LinkedList&lt;Integer&gt; list = new LinkedList&lt;&gt;();
+                
+                        list.add(10);
+                        list.add(20);
+                        list.add(30);
+                
+                        list.display();
+                
+                        System<span class="keyword1">.out.</span>println("No of Nodes in LinkedList is: " + list.size());
+                
+                        list.remove(20);
+                        list.display();
+                
+                        list.removeLast();
+                        list.display();
+                
+                        System<span class="keyword1">.out.</span>println("Is 10 present? " + list.search(10));
+                    &rbrace;
+                &rbrace;
+                
+                
+                
+                <span class="output">Output : </span>
+                LinkedList: 10 -&gt; 20 -&gt; 30 -&gt; null
+                No of Nodes in LinkedList is: 3
+                LinkedList: 10 -&gt; 30 -&gt; null
+                LinkedList: 10 -&gt; null
+                Is 10 present? true
+                            </code>
+       </pre>
+      </div>
+    </div>
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
+
+
