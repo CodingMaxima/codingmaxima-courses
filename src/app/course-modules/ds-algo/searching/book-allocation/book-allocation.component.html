@@ -1,0 +1,417 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Book Allocation (Minimize Max Pages)</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Book Allocation (Minimize Max Pages)</h1>
+          <div>
+            <span class="company-tag">Infosys</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Codenation</span>
+            <span class="company-tag">Uber</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>
+                Given an array books[] of n elements where each element represents the number of pages in a book, and a number of students m. The books are arranged sequentially. Your task is to assign books to each student such that:
+            </p>
+                
+            <ul>
+                    <li>Each student gets at least one book.</li>
+                    <li>Books are assigned in contiguous order.</li>
+                    <li>The goal is to minimize the maximum number of pages assigned to a student.</li>
+            </ul>
+            
+          </section><!--problem statement section-->
+  
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>1 ≤ books.length ≤ 10⁵</li>
+                <li>1 ≤ students ≤ books.length</li>
+                <li>1 ≤ books[i] ≤ 10⁹</li>
+            </ul>                           
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>books = [10,20,30,40], students = 2<br>
+                <strong>Output: </strong>60<br>
+                <strong>Output Explanation : </strong>Allocations: [10,20,30], [40]
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>books = [10,20,30], students = 1<br>
+                <strong>Output: </strong>60<br>
+                <strong>Output Explanation : </strong>One student takes all books
+              </p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                    books = [5,10,15,20], students = 4
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">20</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                    books = [12,34,67,90], students = 2
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">113</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+  
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div *ngIf="elementId2=='approach1'">
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Book Allocation (Minimize Max Pages)</h4>
+            <p>Intuition: This is an optimization problem where the goal is to minimize the maximum number of pages assigned to any student such that every student gets contiguous books. Binary search is applied on the result space (range of possible max pages).</p>
+            <p><strong>Algorithm: </strong></p>
+            <ul>
+                <li>Check if students > books → return -1.</li>
+                <li>Use binary search on the range [max(books), sum(books)].</li>
+                <li>For each mid, check if allocation is feasible.</li>
+                <li>If yes, try to minimize by shifting high to mid-1.</li>
+                <li>If no, increase lower bound to mid+1.</li>
+                <li>Return the minimum max page allocation found.</li>
+            </ul>              
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>BookAllocation &lbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		
+		int[] books = &lbrace;10,20,30,40&rbrace;;
+		<span class="keyword">int </span>students = 3;
+		
+		<span class="keyword">int </span>minMaxPages = findMinimumPages(books,students);
+		
+		<span class="keyword">if</span> (minMaxPages != -1) &lbrace;
+            System<span class="keyword1">.out.</span>println("Minimum maximum pages allocated: " + minMaxPages);
+        &rbrace; <span class="keyword">else</span> &lbrace;
+            System<span class="keyword1">.out.</span>println("Allocation not possible.");
+        &rbrace;
+	&rbrace;
+	
+	<span class="keyword">public static <span class="keyword">int </span></span>findMinimumPages(int[] books,<span class="keyword">int </span>students) 
+	&lbrace;
+		<span class="keyword">int </span>n = books.length;
+		
+		<span class="keyword">if</span>(students &gt; n) <span class="keyword">return </span>-1;
+		
+		<span class="keyword">int </span>low = Arrays.stream(books).max().getAsInt(); // At least one book (largest one) has to be assigned
+		<span class="keyword">int </span>high = Arrays.stream(books).sum(); // At most, one student takes all books
+		<span class="keyword">int </span>result = -1;
+		
+		<span class="keyword">while</span>(low &lt;= high) &lbrace;
+			<span class="keyword">int </span>mid = low + (high - low) / 2;
+			
+			<span class="keyword">if</span>(isFeasible(books,n,students,mid)) &lbrace;
+				result = mid;  // Found a better (lower) maximum
+				high = mid - 1; // Try to Minimize further
+			&rbrace; <span class="keyword">else</span> &lbrace;
+				low = mid + 1; // Too few students, increase max allowed pages
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>result;
+	&rbrace;
+	
+	
+	// Check if allocation is feasible with given max pages
+	<span class="keyword">public static boolean </span>isFeasible(int[] books,<span class="keyword">int </span>n,<span class="keyword">int </span>students,<span class="keyword">int </span>maxPages) &lbrace;
+		<span class="keyword">int </span>studentCount = 1;
+		<span class="keyword">int </span>currentPages = 0;
+		
+		<span class="keyword">for </span>(<span class="keyword">int </span>i = 0 ; i &lt; n ; i++) &lbrace;
+			<span class="keyword">if</span>(books[i] &gt; maxPages) <span class="keyword">return </span>false;
+			
+			<span class="keyword">if</span>(currentPages + books[i] &gt; maxPages) &lbrace;
+				studentCount++;
+				currentPages = books[i];
+				
+				<span class="keyword">if</span>(studentCount &gt; students) <span class="keyword">return </span>false;
+			&rbrace; <span class="keyword">else</span> &lbrace;
+				currentPages += books[i];
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>true;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Minimum maximum pages allocated: 40
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>is_valid_allocation(books, students, max_pages):
+    allocated_students = 1
+    current_pages = 0
+    <span class="keyword">for</span> pages in books:
+        <span class="keyword">if </span>pages &gt; max_pages:
+            <span class="variable">return</span> <span class="output">False</span>
+        <span class="keyword">if </span>current_pages + pages &gt; max_pages:
+            allocated_students += 1
+            current_pages = pages
+        <span class="keyword">else</span>:
+            current_pages += pages
+    <span class="variable">return</span> allocated_students &lt;= students
+
+<span class="keyword">def </span>allocate_books(books, students):
+    <span class="keyword">if </span>students &gt; len(books):
+        <span class="variable">return</span> -1
+    low, high = max(books), sum(books)
+    result = high
+    <span class="keyword">while </span>low &lt;= high:
+        mid = (low + high) // 2
+        <span class="keyword">if </span>is_valid_allocation(books, students, mid):
+            result = mid
+            high = mid - 1
+        <span class="keyword">else</span>:
+            low = mid + 1
+    <span class="variable">return</span> result
+
+<span class="keyword">def </span>main():
+    books = [10, 20, 30, 40]
+    students = 2
+    result = allocate_books(books, students)
+    <span class="variable">print</span>(f"Minimum possible max pages: &lbrace;result&rbrace;")
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    main()
+
+
+
+<span class="output">Output </span>
+Minimum possible max pages: 40
+          </code>      
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                <li>O(N * log(sum - max)) — N is books, log of range.</li>
+                <li>Overall Time Complexity : <b>O(N * log(sum - max))</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                <li> No extra structures, just math.</li>
+                <li>Overall Space Complexity : <b>O(1)</b></li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+      </div><!--closing of card-->
+    </div><!--closing of two-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>BookAllocation &lbrace;
+
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		
+		int[] books = &lbrace;10,20,30,40&rbrace;;
+		<span class="keyword">int </span>students = 3;
+		
+		<span class="keyword">int </span>minMaxPages = findMinimumPages(books,students);
+		
+		<span class="keyword">if</span> (minMaxPages != -1) &lbrace;
+            System<span class="keyword1">.out.</span>println("Minimum maximum pages allocated: " + minMaxPages);
+        &rbrace; <span class="keyword">else</span> &lbrace;
+            System<span class="keyword1">.out.</span>println("Allocation not possible.");
+        &rbrace;
+	&rbrace;
+	
+	<span class="keyword">public static <span class="keyword">int </span></span>findMinimumPages(int[] books,<span class="keyword">int </span>students) 
+	&lbrace;
+		<span class="keyword">int </span>n = books.length;
+		
+		<span class="keyword">if</span>(students &gt; n) <span class="keyword">return </span>-1;
+		
+		<span class="keyword">int </span>low = Arrays.stream(books).max().getAsInt(); // At least one book (largest one) has to be assigned
+		<span class="keyword">int </span>high = Arrays.stream(books).sum(); // At most, one student takes all books
+		<span class="keyword">int </span>result = -1;
+		
+		<span class="keyword">while</span>(low &lt;= high) &lbrace;
+			<span class="keyword">int </span>mid = low + (high - low) / 2;
+			
+			<span class="keyword">if</span>(isFeasible(books,n,students,mid)) &lbrace;
+				result = mid;  // Found a better (lower) maximum
+				high = mid - 1; // Try to Minimize further
+			&rbrace; <span class="keyword">else</span> &lbrace;
+				low = mid + 1; // Too few students, increase max allowed pages
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>result;
+	&rbrace;
+	
+	
+	// Check if allocation is feasible with given max pages
+	<span class="keyword">public static boolean </span>isFeasible(int[] books,<span class="keyword">int </span>n,<span class="keyword">int </span>students,<span class="keyword">int </span>maxPages) &lbrace;
+		<span class="keyword">int </span>studentCount = 1;
+		<span class="keyword">int </span>currentPages = 0;
+		
+		<span class="keyword">for </span>(<span class="keyword">int </span>i = 0 ; i &lt; n ; i++) &lbrace;
+			<span class="keyword">if</span>(books[i] &gt; maxPages) <span class="keyword">return </span>false;
+			
+			<span class="keyword">if</span>(currentPages + books[i] &gt; maxPages) &lbrace;
+				studentCount++;
+				currentPages = books[i];
+				
+				<span class="keyword">if</span>(studentCount &gt; students) <span class="keyword">return </span>false;
+			&rbrace; <span class="keyword">else</span> &lbrace;
+				currentPages += books[i];
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span>true;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Minimum maximum pages allocated: 40
+            </code>
+      </pre>
+      </div>
+    </div>
+
+
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 2, 3, 4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [6, 5, 4, 3, 2, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5, 6]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [3, 1, 4, 2, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
