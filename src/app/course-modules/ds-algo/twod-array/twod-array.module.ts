@@ -1,12 +1,33 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { SharedModule } from 'src/app/shared-module/shared.module';
+import { MatrixAdditionComponent } from './matrix-addition/matrix-addition.component';
+import { MatrixTransposeComponent } from './matrix-transpose/matrix-transpose.component';
+import { MatrixMultiplicationComponent } from './matrix-multiplication/matrix-multiplication.component';
+import { MatrixDiagonalSumComponent } from './matrix-diagonal-sum/matrix-diagonal-sum.component';
+import { IdentityMatrixComponent } from './identity-matrix/identity-matrix.component';
 
 
 
 @NgModule({
-  declarations: [],
-  imports: [
-    CommonModule
-  ]
+  declarations: [
+    MatrixAdditionComponent,
+    MatrixTransposeComponent,
+    MatrixMultiplicationComponent,
+    MatrixDiagonalSumComponent,
+    IdentityMatrixComponent
+  ],
+    imports: [
+      CommonModule,
+      SharedModule,
+      RouterModule.forRoot([
+        {path:"ds-algo/twod-array/matrix-addition", component:MatrixAdditionComponent},
+        {path:"ds-algo/twod-array/matrix-transpose", component:MatrixTransposeComponent},
+        {path:"ds-algo/twod-array/matrix-multiplication", component:MatrixMultiplicationComponent},
+        {path:"ds-algo/twod-array/matrix-diagonal-sum", component:MatrixDiagonalSumComponent},
+        {path:"ds-algo/twod-array/identity-matrix", component:IdentityMatrixComponent},
+      ])
+    ]
 })
 export class TwodArrayModule { }

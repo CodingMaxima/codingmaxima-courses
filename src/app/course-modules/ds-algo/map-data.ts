@@ -39,7 +39,11 @@ export class DsAlgoMapData {
     {
       name: "2DArrays",
       lessons: [
-          { name: "", url: "" },
+          { name: "Add Two 2D Arrays", url: "ds-algo/twod-array/matrix-addition" },
+          { name: "Tranpose the 2D Matrix", url: "ds-algo/twod-array/matrix-transpose" },
+          { name: "Multiply two Matrices", url: "ds-algo/twod-array/matrix-multiplication" },
+          { name: "Diagonal Sum", url: "ds-algo/twod-array/matrix-diagonal-sum" },
+          { name: "Check for Identity Matrix", url: "ds-algo/twod-array/identity-matrix" },
       ],
     },
 
@@ -52,6 +56,11 @@ export class DsAlgoMapData {
         { name: "Search in Rotated Sorted Array", url: "ds-algo/searching/search-in-rotated-sorted-array" },
         { name: "Minimum Element in Rotated Sorted Array", url: "ds-algo/searching/min-ele-in-rotated-sorted-array" },
         { name: "Find Peak Element", url: "ds-algo/searching/find-peak-element" },
+        { name: "Find Number of Occurences of Target", url: "ds-algo/searching/number-of-occurence" },
+        { name: "Infinite Sorted Array", url: "ds-algo/searching/infinite-sorted-array" },
+        { name: "Single Element in Array", url: "ds-algo/searching/single-element" },
+        { name: "Book Allocation Problem", url: "ds-algo/searching/book-allocation" },
+
       ],
     },
 
