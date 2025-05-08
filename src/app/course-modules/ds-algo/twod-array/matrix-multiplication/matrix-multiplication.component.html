@@ -1,0 +1,358 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Matrix Multiplication</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Matrix Multiplication</h1>
+          <div>
+            <span class="company-tag">Uber</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">Apple</span>
+            <span class="company-tag">Goldman Sachs</span>
+            <span class="company-tag">Accenture</span>
+            <span class="company-tag">TCS</span>
+            <span class="company-tag">Accolite</span>
+            <span class="company-tag">Capgemini</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>
+              Implement a program that performs matrix multiplication between two matrices. The program should verify that the number of columns in the first matrix matches the number of rows in the second matrix, then multiply them to produce a new matrix. If the matrices are incompatible for multiplication, the program must notify the user with an error message.
+            </p>
+          </section><!--problem statement section-->
+  
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+              <li>The number of columns in the first matrix must equal the number of rows in the second matrix.</li>
+              <li>Matrix elements must be integers.</li>
+              <li>Maximum matrix dimensions: 1000 x 1000.</li>
+              <li>Matrices must not contain null or undefined elements.</li>
+            </ul>            
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>A = [[1, 2], [3, 4]],
+                B = [[5, 6], [7, 8]]<br>
+                <strong>Output: </strong> [[19, 22], [43, 50]]<br>
+                <strong>Output Explanation : </strong>Result is the Multiplication of A * B
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>A = [[1, 0, 2]],
+                B = [[3], [1], [2]]<br>
+                <strong>Output: </strong>[[7]]<br>
+                <strong>Output Explanation : </strong>Result is the Multiplication of A * B
+              </p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  A = [[2]],
+                  B = [[3]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">[[6]]</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  A = [[1, 2, 3], [4, 5, 6]],
+                  B = [[7, 8], [9, 10], [11, 12]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">[[58, 64], [139, 154]]</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+  
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div *ngIf="elementId2=='approach1'">
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Implementation the Multiplication of Two Matrices</h4>
+            <p>Intuition: Matrix multiplication involves computing the dot product of rows from the first matrix with columns from the second. This is only possible if the number of columns in the first matrix equals the number of rows in the second.</p>
+            <ul>
+              <li>Check if matrix A columns = matrix B rows.</li>
+              <li>Create a result matrix with dimensions A_rows × B_cols.</li>
+              <li>For each cell in the result matrix:</li>
+              <ul>
+                <li>Initialize it to 0.</li>
+                <li>Sum the product of corresponding elements from the row of A and column of B.</li>
+              </ul>
+            </ul>            
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">public class </span>MatrixMultiplication &lbrace;
+	
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        int[][] matrixA = new int[2][];
+    	  matrixA[0] = new int[] &lbrace;1,2,3&rbrace;;
+    	  matrixA[1] = new int[] &lbrace;4,5,6&rbrace;;
+    	  
+    	  int[][] matrixB = new int[3][];
+    	  matrixB[0] = new int[] &lbrace;7,8&rbrace;;
+    	  matrixB[1] = new int[] &lbrace;9,10&rbrace;;
+    	  matrixB[2] = new int[] &lbrace;11,12&rbrace;;
+
+        <span class="keyword">int</span>[][] result = multiplyMatrices(matrixA, matrixB);
+
+        <span class="keyword">for</span>(<span class="keyword">int</span>[] row : result) &lbrace;
+            <span class="keyword">for</span>(<span class="keyword"><span class="keyword">int</span></span>element : row) &lbrace;
+                System<span class="keyword1">.out.</span>pr<span class="keyword">int</span>(element + " ");
+            &rbrace;
+            System<span class="keyword1">.out.</span>println();
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static <span class="keyword">int</span></span>[][] multiplyMatrices(<span class="keyword">int</span>[][] matrixA, <span class="keyword">int</span>[][] matrixB) &lbrace;
+        <span class="keyword"><span class="keyword">int</span></span>rowsA = matrixA.length;
+        <span class="keyword"><span class="keyword">int</span></span>colsA = matrixA[0].length;
+        <span class="keyword"><span class="keyword">int</span></span>colsB = matrixB[0].length;
+
+        <span class="keyword">if</span> (colsA != matrixB.length) &lbrace;
+            throw new IllegalArgumentException("Matrices cannot be multiplied: incompatible dimensions.");
+        &rbrace;
+
+        <span class="keyword">int</span>[][] resultMatrix = new <span class="keyword">int</span>[rowsA][colsB];
+
+        <span class="keyword">for</span>(<span class="keyword"><span class="keyword">int</span></span>i = 0; i &lt; rowsA; i++) &lbrace;
+            <span class="keyword">for</span>(<span class="keyword"><span class="keyword">int</span></span>j = 0; j &lt; colsB; j++) &lbrace;
+                <span class="keyword">for</span>(<span class="keyword"><span class="keyword">int</span></span>k = 0; k &lt; colsA; k++) &lbrace;
+                    resultMatrix[i][j] += matrixA[i][k] * matrixB[k][j];
+                &rbrace;
+            &rbrace;
+        &rbrace;
+        <span class="keyword">return </span>resultMatrix;
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output :</span>
+58 64 
+139 154
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>multiply_matrices(matrixA, matrixB):
+    rowsA, colsA, colsB = <span class="keyword1">len</span>(matrixA), <span class="keyword1">len</span>(matrixA[0]), <span class="keyword1">len</span>(matrixB[0])
+    <span class="keyword">if </span>colsA != <span class="keyword1">len</span>(matrixB):
+        raise ValueError("Matrices cannot be multiplied: incompatible dimensions.")
+    <span class="variable">return </span>[[sum(matrixA[i][k] * matrixB[k][j] <span class="keyword">for </span>k <span class="variable">in range</span>(colsA)) <span class="keyword">for </span>j <span class="variable">in range</span>(colsB)] <span class="keyword">for </span>i <span class="variable">in range</span>(rowsA)]
+
+<span class="keyword">def </span>main():
+    matrixA = [[1, 2, 3], [4, 5, 6]]
+    matrixB = [[7, 8], [9, 10], [11, 12]]
+    result = multiply_matrices(matrixA, matrixB)
+    <span class="keyword">for </span>row in result:
+        <span class="variable">print</span>(" ".join(map(str, row)))
+
+main()
+
+
+<span class="output">Output :</span>
+58 64 
+139 154
+          </code>      
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                <li>n = rows of A, m = columns of A = rows of B, and p = columns of B</li>
+                <li>Overall Time Complexity : <b>O(n * m * p)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                <li>For the result matrix. No extra space other than that is used</li>
+                <li>Overall Space Complexity : <b>O(n * p)</b></li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+      </div><!--closing of card-->
+    </div><!--closing of two-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+            <span class="keyword">public class </span>MatrixMultiplication &lbrace;
+              
+                <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                    int[][] matrixA = new int[2][];
+                    matrixA[0] = new int[] &lbrace;1,2,3&rbrace;;
+                    matrixA[1] = new int[] &lbrace;4,5,6&rbrace;;
+                    
+                    int[][] matrixB = new int[3][];
+                    matrixB[0] = new int[] &lbrace;7,8&rbrace;;
+                    matrixB[1] = new int[] &lbrace;9,10&rbrace;;
+                    matrixB[2] = new int[] &lbrace;11,12&rbrace;;
+            
+                    <span class="keyword">int</span>[][] result = multiplyMatrices(matrixA, matrixB);
+            
+                    <span class="keyword">for</span>(<span class="keyword">int</span>[] row : result) &lbrace;
+                        <span class="keyword">for</span>(<span class="keyword"><span class="keyword">int</span></span>element : row) &lbrace;
+                            System<span class="keyword1">.out.</span>pr<span class="keyword">int</span>(element + " ");
+                        &rbrace;
+                        System<span class="keyword1">.out.</span>println();
+                    &rbrace;
+                &rbrace;
+            
+                <span class="keyword">public static <span class="keyword">int</span></span>[][] multiplyMatrices(<span class="keyword">int</span>[][] matrixA, <span class="keyword">int</span>[][] matrixB) &lbrace;
+                    <span class="keyword"><span class="keyword">int</span></span>rowsA = matrixA.length;
+                    <span class="keyword"><span class="keyword">int</span></span>colsA = matrixA[0].length;
+                    <span class="keyword"><span class="keyword">int</span></span>colsB = matrixB[0].length;
+            
+                    <span class="keyword">if</span> (colsA != matrixB.length) &lbrace;
+                        throw new IllegalArgumentException("Matrices cannot be multiplied: incompatible dimensions.");
+                    &rbrace;
+            
+                    <span class="keyword">int</span>[][] resultMatrix = new <span class="keyword">int</span>[rowsA][colsB];
+            
+                    <span class="keyword">for</span>(<span class="keyword"><span class="keyword">int</span></span>i = 0; i &lt; rowsA; i++) &lbrace;
+                        <span class="keyword">for</span>(<span class="keyword"><span class="keyword">int</span></span>j = 0; j &lt; colsB; j++) &lbrace;
+                            <span class="keyword">for</span>(<span class="keyword"><span class="keyword">int</span></span>k = 0; k &lt; colsA; k++) &lbrace;
+                                resultMatrix[i][j] += matrixA[i][k] * matrixB[k][j];
+                            &rbrace;
+                        &rbrace;
+                    &rbrace;
+                    <span class="keyword">return </span>resultMatrix;
+                &rbrace;
+            &rbrace;
+            
+            
+            
+            <span class="output">Output :</span>
+            58 64 
+            139 154
+                      </code>
+      </pre>
+      </div>
+    </div>
+
+
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 2, 3, 4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [6, 5, 4, 3, 2, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5, 6]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [3, 1, 4, 2, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
