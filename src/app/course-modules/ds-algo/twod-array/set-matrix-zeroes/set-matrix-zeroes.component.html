@@ -1,0 +1,415 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Set Matrix Zeroes</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Set Matrix Zeroes</h1>
+          <div>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">Dunzo</span>
+            <span class="company-tag">Goldman Sachs</span>
+            <span class="company-tag">Slice</span>
+            <span class="company-tag">Qualcomm</span>
+            <span class="company-tag">S&P Global</span>
+            <span class="company-tag">Cvent</span>
+            <span class="company-tag">Arcesium</span>
+            <span class="company-tag">HCL Technologies</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>
+                Given an m x n matrix, if an element is 0, set its entire row and column to 0 in-place. The algorithm must modify the original matrix without using extra space proportional to its size.
+            </p>
+          </section><!--problem statement section-->
+  
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>1 ≤ m, n ≤ 200</li>
+                <li>-10<sup>9</sup> ≤ matrix[i][j] ≤ 10<sup>9</sup></li>
+            </ul>                          
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>A = [[1,1,1],[1,0,1],[1,1,1]]<br>
+                <strong>Output: </strong>[[1,0,1],[0,0,0],[1,0,1]]<br>
+                <strong>Output Explanation : </strong>(1,1) is 0 , so its row and col is filled with 0's.
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>A = [[0,2,3],[4,5,6],[7,8,9]]<br>
+                <strong>Output: </strong>[[0,0,0],[0,5,6],[0,8,9]]<br>
+                <strong>Output Explanation : </strong>(0,0) is 0 , so its row and col is filled with 0's.
+              </p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  A = [[1,2,3],[4,5,6],[0,8,9]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">[[0,2,3],[0,5,6],[0,0,0]]</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  A = [[0]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">[[0]]</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+  
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div *ngIf="elementId2=='approach1'">
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Set Matrix to Zeros</h4>
+            <p>Intuition: Instead of using separate arrays to track zero rows and columns, we repurpose the first row and column as flags. We first detect whether the first row or column needs zeroing. Then, using the matrix itself as a marker, we mark the rows and columns to zero and apply the changes accordingly.</p>
+            <ul>
+                <li>Determine the dimensions m and n of the matrix.</li>
+                <li>Check if the first row and first column contain zeros and set two boolean flags.</li>
+                <li>Traverse the rest of the matrix:
+                  <ul>
+                    <li>If matrix[i][j] == 0, mark matrix[i][0] and matrix[0][j] as 0.</li>
+                  </ul>
+                </li>
+                <li>Update the matrix based on markers:
+                  <ul>
+                    <li>Set matrix[i][j] = 0 if matrix[i][0] == 0 or matrix[0][j] == 0.</li>
+                  </ul>
+                </li>
+                <li>Finally, update the first row and column based on the earlier flags.</li>
+            </ul>                         
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+          <code>
+<span class="keyword">import </span>java.util.Arrays;
+
+<span class="keyword">public class </span>SetMatrixZeroes &lbrace;
+
+    <span class="keyword">public static void </span>setZeroes(int[][] matrix) &lbrace;
+        <span class="keyword">int </span>m = matrix.length;
+        <span class="keyword">int </span>n = matrix[0].length;
+
+        <span class="keyword">boolean </span>firstRowZero = <span class="keyword1">false</span>;
+        <span class="keyword">boolean </span>firstColZero = <span class="keyword1">false</span>;
+
+        // Step 1: Check <span class="keyword">if</span> first row and column need to be zeroed
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; m; i++)
+            <span class="keyword">if</span> (matrix[i][0] == 0) firstColZero = <span class="keyword1">true</span>;
+
+        <span class="keyword">for</span> (<span class="keyword">int </span>j = 0; j &lt; n; j++)
+            <span class="keyword">if</span> (matrix[0][j] == 0) firstRowZero = <span class="keyword1">true</span>;
+
+        // Step 2: Use first row and column as markers
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 1; i &lt; m; i++) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>j = 1; j &lt; n; j++) &lbrace;
+                <span class="keyword">if</span> (matrix[i][j] == 0) &lbrace;
+                    matrix[i][0] = 0;
+                    matrix[0][j] = 0;
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        // Step 3: Set matrix cells to zero using the markers
+        <span class="keyword">for</span> (<span class="keyword">int </span>i = 1; i &lt; m; i++) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>j = 1; j &lt; n; j++) &lbrace;
+                <span class="keyword">if</span> (matrix[i][0] == 0 || matrix[0][j] == 0)
+                    matrix[i][j] = 0;
+            &rbrace;
+        &rbrace;
+
+        // Step 4: Handle first row and first column
+        <span class="keyword">if</span> (firstRowZero) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>j = 0; j &lt; n; j++)
+                matrix[0][j] = 0;
+        &rbrace;
+
+        <span class="keyword">if</span> (firstColZero) &lbrace;
+            <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; m; i++)
+                matrix[i][0] = 0;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+    	
+        int[][] matrix = new int[3][];
+        matrix[0] = new int[] &lbrace;1, 2, 3&rbrace;;
+        matrix[1] = new int[] &lbrace;4, 0, 6&rbrace;;
+        matrix[2] = new int[] &lbrace;7, 8, 9&rbrace;;
+        
+        setZeroes(matrix);
+        <span class="keyword">for</span> (int[] row : matrix) &lbrace;
+            System<span class="keyword1">.out.</span>println(Arrays.toString(row));
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output :</span>
+[1, 0, 3]
+[0, 0, 0]
+[7, 0, 9]
+          </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>set_zeroes(matrix):
+    m, n = len(matrix), len(matrix[0])
+    first_row_zero = any(matrix[0][j] == 0 <span class="keyword">for </span>j <span class="variable">in range</span>(n))
+    first_col_zero = any(matrix[i][0] == 0 <span class="keyword">for </span>i <span class="variable">in range</span>(m))
+    
+    <span class="keyword">for </span>i <span class="variable">in range</span>(1, m):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(1, n):
+            <span class="keyword">if </span>matrix[i][j] == 0:
+                matrix[i][0] = 0
+                matrix[0][j] = 0
+    
+    <span class="keyword">for </span>i <span class="variable">in range</span>(1, m):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(1, n):
+            <span class="keyword">if </span>matrix[i][0] == 0 or matrix[0][j] == 0:
+                matrix[i][j] = 0
+    
+    <span class="keyword">if </span>first_row_zero:
+        <span class="keyword">for </span>j <span class="variable">in range</span>(n):
+            matrix[0][j] = 0
+    <span class="keyword">if </span>first_col_zero:
+        <span class="keyword">for </span>i <span class="variable">in range</span>(m):
+            matrix[i][0] = 0
+
+matrix = [
+    [1, 2, 3],
+    [4, 0, 6],
+    [7, 8, 9]
+]
+set_zeroes(matrix)
+<span class="keyword">for </span>row in matrix:
+    <span class="variable">print</span>(row)
+
+
+<span class="output">Output :</span>
+[1, 0, 3]
+[0, 0, 0]
+[7, 0, 9]
+          </code>    
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                <li>We scan the entire matrix multiple times but only in constant passes. Each operation is linear to matrix size</li>
+                <li>Overall Time Complexity : <b>O(n * m)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                <li>Only two boolean flags are used</li>
+                <li>Overall Space Complexity : <b>O(1)</b></li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+      </div><!--closing of card-->
+    </div><!--closing of two-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+                <span class="keyword">import </span>java.util.Arrays;
+                
+                <span class="keyword">public class </span>SetMatrixZeroes &lbrace;
+                
+                    <span class="keyword">public static void </span>setZeroes(int[][] matrix) &lbrace;
+                        <span class="keyword">int </span>m = matrix.length;
+                        <span class="keyword">int </span>n = matrix[0].length;
+                
+                        <span class="keyword">boolean </span>firstRowZero = <span class="keyword1">false</span>;
+                        <span class="keyword">boolean </span>firstColZero = <span class="keyword1">false</span>;
+                
+                        // Step 1: Check <span class="keyword">if</span> first row and column need to be zeroed
+                        <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; m; i++)
+                            <span class="keyword">if</span> (matrix[i][0] == 0) firstColZero = <span class="keyword1">true</span>;
+                
+                        <span class="keyword">for</span> (<span class="keyword">int </span>j = 0; j &lt; n; j++)
+                            <span class="keyword">if</span> (matrix[0][j] == 0) firstRowZero = <span class="keyword1">true</span>;
+                
+                        // Step 2: Use first row and column as markers
+                        <span class="keyword">for</span> (<span class="keyword">int </span>i = 1; i &lt; m; i++) &lbrace;
+                            <span class="keyword">for</span> (<span class="keyword">int </span>j = 1; j &lt; n; j++) &lbrace;
+                                <span class="keyword">if</span> (matrix[i][j] == 0) &lbrace;
+                                    matrix[i][0] = 0;
+                                    matrix[0][j] = 0;
+                                &rbrace;
+                            &rbrace;
+                        &rbrace;
+                
+                        // Step 3: Set matrix cells to zero using the markers
+                        <span class="keyword">for</span> (<span class="keyword">int </span>i = 1; i &lt; m; i++) &lbrace;
+                            <span class="keyword">for</span> (<span class="keyword">int </span>j = 1; j &lt; n; j++) &lbrace;
+                                <span class="keyword">if</span> (matrix[i][0] == 0 || matrix[0][j] == 0)
+                                    matrix[i][j] = 0;
+                            &rbrace;
+                        &rbrace;
+                
+                        // Step 4: Handle first row and first column
+                        <span class="keyword">if</span> (firstRowZero) &lbrace;
+                            <span class="keyword">for</span> (<span class="keyword">int </span>j = 0; j &lt; n; j++)
+                                matrix[0][j] = 0;
+                        &rbrace;
+                
+                        <span class="keyword">if</span> (firstColZero) &lbrace;
+                            <span class="keyword">for</span> (<span class="keyword">int </span>i = 0; i &lt; m; i++)
+                                matrix[i][0] = 0;
+                        &rbrace;
+                    &rbrace;
+                
+                    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+                        
+                        int[][] matrix = new int[3][];
+                        matrix[0] = new int[] &lbrace;1, 2, 3&rbrace;;
+                        matrix[1] = new int[] &lbrace;4, 0, 6&rbrace;;
+                        matrix[2] = new int[] &lbrace;7, 8, 9&rbrace;;
+                        
+                        setZeroes(matrix);
+                        <span class="keyword">for</span> (int[] row : matrix) &lbrace;
+                            System<span class="keyword1">.out.</span>println(Arrays.toString(row));
+                        &rbrace;
+                    &rbrace;
+                &rbrace;
+                
+                
+                
+                <span class="output">Output :</span>
+                [1, 0, 3]
+                [0, 0, 0]
+                [7, 0, 9]
+            </code>
+      </pre>
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 2, 3, 4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [6, 5, 4, 3, 2, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5, 6]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [3, 1, 4, 2, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>

@@ -44,6 +44,8 @@ export class DsAlgoMapData {
           { name: "Multiply two Matrices", url: "ds-algo/twod-array/matrix-multiplication" },
           { name: "Diagonal Sum", url: "ds-algo/twod-array/matrix-diagonal-sum" },
           { name: "Check for Identity Matrix", url: "ds-algo/twod-array/identity-matrix" },
+          { name: "Rotate Matrix By 90 degrees", url: "ds-algo/twod-array/rotate-by90deg" },
+          { name: "Set Matrix Zeroes", url: "ds-algo/twod-array/set-matrix-zeroes" },
       ],
     },
 

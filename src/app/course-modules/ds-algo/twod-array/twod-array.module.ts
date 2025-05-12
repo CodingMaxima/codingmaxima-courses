@@ -7,6 +7,8 @@ import { MatrixTransposeComponent } from './matrix-transpose/matrix-transpose.co
 import { MatrixMultiplicationComponent } from './matrix-multiplication/matrix-multiplication.component';
 import { MatrixDiagonalSumComponent } from './matrix-diagonal-sum/matrix-diagonal-sum.component';
 import { IdentityMatrixComponent } from './identity-matrix/identity-matrix.component';
+import { RotateBy90degComponent } from './rotate-by90deg/rotate-by90deg.component';
+import { SetMatrixZeroesComponent } from './set-matrix-zeroes/set-matrix-zeroes.component';
 
 
 
@@ -16,7 +18,9 @@ import { IdentityMatrixComponent } from './identity-matrix/identity-matrix.compo
     MatrixTransposeComponent,
     MatrixMultiplicationComponent,
     MatrixDiagonalSumComponent,
-    IdentityMatrixComponent
+    IdentityMatrixComponent,
+    RotateBy90degComponent,
+    SetMatrixZeroesComponent
   ],
     imports: [
       CommonModule,
@@ -27,6 +31,8 @@ import { IdentityMatrixComponent } from './identity-matrix/identity-matrix.compo
         {path:"ds-algo/twod-array/matrix-multiplication", component:MatrixMultiplicationComponent},
         {path:"ds-algo/twod-array/matrix-diagonal-sum", component:MatrixDiagonalSumComponent},
         {path:"ds-algo/twod-array/identity-matrix", component:IdentityMatrixComponent},
+        {path:"ds-algo/twod-array/rotate-by90deg", component:RotateBy90degComponent},
+        {path:"ds-algo/twod-array/set-matrix-zeroes", component:SetMatrixZeroesComponent},
       ])
     ]
 })
