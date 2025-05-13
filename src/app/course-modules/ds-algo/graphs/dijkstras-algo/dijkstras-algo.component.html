@@ -1,0 +1,556 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Shortest Distance(Dijkstra's Algorithm)</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Shortest Distance(Dijkstra's Algorithm)</h1>
+          <div>
+                <span class="company-tag">Amazon</span>
+                <span class="company-tag">TCS</span>
+                <span class="company-tag">Google</span>
+                <span class="company-tag">PhonePe</span>
+                <span class="company-tag">Mircosoft</span>
+                <span class="company-tag">PayPal</span>
+                <span class="company-tag">Morgan-Stanley</span>
+                <span class="company-tag">Myntra</span>
+                <span class="company-tag">Zepto</span>
+                <span class="company-tag">Airtel</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>Given an undirected weighted graph and a source vertex, compute the shortest distances from the source to all other vertices using Dijkstra’s algorithm. The graph contains only positive edge weights. Return the shortest distance to each vertex or ∞ if it is unreachable.</p>
+          </section><!--problem statement section-->
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>1 ≤ vertices ≤ 10<sup>4</sup></li>
+                <li>0 ≤ edges.length ≤ 10<sup>5</sup></li>
+                <li>1 ≤ edge weight ≤ 10<sup>3</sup></li>
+                <li>Graph is undirected and connected (or may contain unreachable nodes).</li>
+                <li>Source node index: 1 ≤ source ≤ vertices</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>vertices = 5 , source = 1
+                edges = [
+                    [1, 2, 2], [1, 4, 1],
+                    [2, 5, 5], [2, 3, 4],
+                    [3, 5, 1], [4, 3, 3]
+                ]
+                <br>
+                <strong>Output: </strong>[0, 2, 4, 1, 5]<br>
+                <strong>Output Explanation : </strong>The shortest path from source 1 to 1 is 0.<br>
+                From 1 to 2, gives a cost of 2.<br>
+                From 1 to 3, gives a cost of 4.<br>
+                From 1 to 4, gives a cost of 1.<br>
+                From 1 to 5, gives a cost of 5.</p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>vertices = 5 , source = 1
+                edges = [
+                    [1, 2, 3], [1, 3, 1],
+                    [2, 3, 7], [2, 4, 5],
+                    [3, 4, 2], [4, 5, 7]
+                ]
+                <br>
+                <strong>Output: </strong>[0, 3, 1, 3, 10]<br>
+                <strong>Output Explanation : </strong>The shortest path from source 1 to 1 is 0.<br>
+                From 1 to 2, gives a cost of 3.<br>
+                From 1 to 3, gives a cost of 1.<br>
+                From 1 to 4, gives a cost of 3.<br>
+                From 1 to 5, gives a cost of 10.</p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Edges List:<br>
+                    vertices = 4 , source = 1
+edges = [
+    [1, 2, 10], [1, 3, 5],
+    [2, 3, 2], [3, 4, 1],
+    [4, 2, 3]
+]
+
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">[0, 9, 5, 6]</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> EdgesList:<br>
+                    vertices = 7 , source = 1
+edges = [
+    [1, 2, 2], [1, 3, 4],
+    [2, 4, 7], [3, 5, 3],
+    [4, 6, 1], [5, 6, 5], [6, 7, 1]
+]
+
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">[0, 2, 4, 9, 7, 12, 13]
+                </p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+    
+    <div *ngIf="elementId=='six'">
+        <div class="tab-title tab-slide-effect">
+          <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+            (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+    
+        </div><!--closing of approach buttons-->
+        <div class="card" style="border:2px solid rgb(151, 151, 238)">
+    
+        <div *ngIf="elementId2=='approach1'">      
+            <div class="algorithm">
+              <h4><strong>Algorithm: </strong>Shortest Distance (Dijkstra’s Algorithm)</h4>
+              <!-- Intuition Section -->
+              <div>
+                <h5>Intuition</h5>
+                <p >Dijkstra’s Algorithm is a greedy algorithm used to find the shortest path from a source vertex to all other vertices in a weighted graph with non-negative edge weights. This implementation uses a priority queue (min-heap) to always process the next closest vertex, ensuring efficient selection of the minimum distance node at each step. The graph is represented as an adjacency list of edge-weight pairs, and the algorithm continuously relaxes edges to update the shortest known distances</p>
+              </div>
+              <br>
+              <h5>Algorithm:</h5>
+              <ul>
+                <li>Initialize a distance array with all values as infinity except the source vertex, which is set to 0.</li>
+                <li>Create a priority queue and insert the source vertex with distance 0.</li>
+                <li>While the priority queue is not empty:
+                  <ul>
+                    <li>Extract the vertex with the minimum distance.</li>
+                    <li>Iterate over all its neighbors.</li>
+                    <li>If a shorter path to a neighbor is found:
+                      <ul>
+                        <li>Update the distance of that neighbor.</li>
+                        <li>Push the neighbor into the priority queue with the new distance.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>After the loop ends, return the distance array which contains shortest distances from the source to all vertices.</li>
+              </ul>                                                    
+            </div>
+            <div class="code">
+              <!-- Language Tabs for Approach 1 -->
+              <button (click)="selectLanguage('java')" class="language-button"
+                [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+                Java
+              </button>
+              <button (click)="selectLanguage('python')" class="language-button"
+                [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+                Python
+              </button>
+    
+      <div class="code-container">
+        <pre *ngIf="selectedLanguage=='java'">
+            <code>
+<span class="keyword">import </span>java.util.*;
+
+<span class="keyword">public class </span>Dijkstras_PQ &lbrace;
+
+    <span class="keyword">static class </span>Pair &lbrace;
+        <span class="keyword">int </span>node;
+        <span class="keyword">int </span>dist;
+
+        Pair(<span class="keyword">int </span>node, <span class="keyword">int </span>dist) &lbrace;
+            this.node = node;
+            this.dist = dist;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>vertices = 6;
+        int[][] edges = &lbrace;
+            &lbrace;1, 2, 2&rbrace;, &lbrace;1, 4, 1&rbrace;,
+            &lbrace;2, 5, 5&rbrace;, &lbrace;2, 3, 4&rbrace;,
+            &lbrace;3, 5, 1&rbrace;, &lbrace;4, 3, 3&rbrace;
+        &rbrace;;
+
+        ArrayList&lt;ArrayList&lt;ArrayList&lt;Integer&gt;&gt;&gt; list = new ArrayList&lt;&gt;();
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt;= vertices; i++)  // include 0th index <span class="keyword">for </span>alignment
+            list.add(new ArrayList&lt;&gt;());
+
+        <span class="keyword">for </span>(int[] edge : edges)
+            addWeightedEdge(list, edge[0], edge[1], edge[2]);
+
+        printList(list);
+
+        int[] result = dijkstra(vertices, list, 1);
+
+        System<span class="keyword1">.out.</span>println("\nShortest distances from source 1:");
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; vertices; i++) &lbrace;
+            System<span class="keyword1">.out.</span>println("To vertex " + i + ": " + (result[i] == Integer.MAX_VALUE ? "∞" : result[i]));
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">private static int</span>[] dijkstra(<span class="keyword">int </span>vertices, ArrayList&lt;ArrayList&lt;ArrayList&lt;Integer&gt;&gt;&gt; list, <span class="keyword">int </span>source) &lbrace;
+        int[] distance = new int[vertices + 1];
+        Arrays.fill(distance, Integer.MAX_VALUE);
+        distance[source] = 0;
+
+        PriorityQueue&lt;Pair&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingInt(a -&gt; a.dist));
+        pq.offer(new Pair(source, 0));
+
+        <span class="keyword">while </span>(!pq.isEmpty()) &lbrace;
+            Pair current = pq.poll();
+            <span class="keyword">int </span>u = current.node;
+            <span class="keyword">int </span>d = current.dist;
+
+            <span class="keyword">if </span>(d &gt; distance[u]) continue;
+
+            <span class="keyword">for </span>(ArrayList&lt;Integer&gt; neighbor : list.get(u)) &lbrace;
+                <span class="keyword">int </span>v = neighbor.get(0);
+                <span class="keyword">int </span>weight = neighbor.get(1);
+
+                <span class="keyword">if </span>(distance[u] + weight &lt; distance[v]) &lbrace;
+                    distance[v] = distance[u] + weight;
+                    pq.offer(new Pair(v, distance[v]));
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return </span>distance;
+    &rbrace;
+
+    <span class="keyword">private static void </span>addWeightedEdge(ArrayList&lt;ArrayList&lt;ArrayList&lt;Integer&gt;&gt;&gt; list, <span class="keyword">int </span>u, <span class="keyword">int </span>v, <span class="keyword">int </span>w) &lbrace;
+        list.get(u).add(new ArrayList&lt;&gt;(Arrays.asList(v, w)));
+        list.get(v).add(new ArrayList&lt;&gt;(Arrays.asList(u, w))); // Undirected graph
+    &rbrace;
+
+    <span class="keyword">private static void </span>printList(ArrayList&lt;ArrayList&lt;ArrayList&lt;Integer&gt;&gt;&gt; list) &lbrace;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; list.size(); i++) &lbrace;
+            System<span class="keyword1">.out.</span>print("Vertex " + i + " -&gt; ");
+            <span class="keyword">for </span>(ArrayList&lt;Integer&gt; edge : list.get(i)) &lbrace;
+                System<span class="keyword1">.out.</span>print("[" + edge.get(0) + ", " + edge.get(1) + "] ");
+            &rbrace;
+            System<span class="keyword1">.out.</span>println();
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Vertex 1 -&gt; [2, 2] [4, 1] 
+Vertex 2 -&gt; [1, 2] [5, 5] [3, 4] 
+Vertex 3 -&gt; [2, 4] [5, 1] [4, 3] 
+Vertex 4 -&gt; [1, 1] [3, 3] 
+Vertex 5 -&gt; [2, 5] [3, 1] 
+
+Shortest distances from source 1:
+To vertex 1: 0
+To vertex 2: 2
+To vertex 3: 4
+To vertex 4: 1
+To vertex 5: 5
+            </code>
+        </pre>
+      </div><!--closing of java-->
+    
+      <div class="code-container">
+          <pre *ngIf="selectedLanguage=='python'">
+             <code>
+<span class="keyword">import </span>heapq
+
+<span class="keyword">def  </span>add_weighted_edge(graph, u, v, w):
+    graph[u].append((v, w))
+    graph[v].append((u, w))  
+
+<span class="keyword">def  </span>dijkstra(vertices, graph, source):
+    distance = [float('inf')] * (vertices + 1)
+    distance[source] = 0
+    pq = [(0, source)]
+
+    <span class="keyword">while </span>pq:
+        dist_u, u = heapq.heappop(pq)
+        <span class="keyword">if </span>dist_u &gt; distance[u]:
+            <span class="keyword1">continue</span>
+
+        <span class="keyword">for </span>v, weight in graph[u]:
+            <span class="keyword">if </span>distance[u] + weight &lt; distance[v]:
+                distance[v] = distance[u] + weight
+                heapq.heappush(pq, (distance[v], v))
+
+    <span class="variable">return </span>distance
+
+<span class="keyword">def  </span><span class="variable">print</span>_graph(graph):
+    <span class="keyword">for </span>i in range(1, len(graph)):
+        <span class="variable">print</span>(f"Vertex &lbrace;i&rbrace; -&gt; ", end="")
+        <span class="keyword">for </span>edge in graph[i]:
+            <span class="variable">print</span>(f"[&lbrace;edge[0]&rbrace;, &lbrace;edge[1]&rbrace;] ", end="")
+        <span class="variable">print</span>()
+
+
+<span class="keyword">if </span><span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    vertices = 6
+    edges = [
+        [1, 2, 2], [1, 4, 1],
+        [2, 5, 5], [2, 3, 4],
+        [3, 5, 1], [4, 3, 3]
+    ]
+
+    graph = [[] <span class="keyword">for </span>_ in range(vertices + 1)]
+    <span class="keyword">for </span>u, v, w in edges:
+        add_weighted_edge(graph, u, v, w)
+
+    <span class="variable">print</span>("Adjacency List Representation:")
+    <span class="variable">print</span>_graph(graph)
+
+    source = 1
+    result = dijkstra(vertices, graph, source)
+
+    <span class="variable">print</span>(f"\nShortest distances from source &lbrace;source&rbrace;:")
+    <span class="keyword">for </span>i in range(1, vertices + 1):
+        <span class="variable">print</span>(f"To vertex &lbrace;i&rbrace;: &lbrace;'∞' <span class="keyword">if </span>result[i] == float('inf') <span class="keyword">else </span>result[i]&rbrace;")
+
+
+
+<span class="output">Output </span>
+Vertex 1 -&gt; [2, 2] [4, 1] 
+Vertex 2 -&gt; [1, 2] [5, 5] [3, 4] 
+Vertex 3 -&gt; [2, 4] [5, 1] [4, 3] 
+Vertex 4 -&gt; [1, 1] [3, 3] 
+Vertex 5 -&gt; [2, 5] [3, 1] 
+
+Shortest distances from source 1:
+To vertex 1: 0
+To vertex 2: 2
+To vertex 3: 4
+To vertex 4: 1
+To vertex 5: 5
+             </code>
+          </pre>
+      </div><!--closing of python-->
+    
+      <div class="analysis-container">
+        <h2 class="analysis-heading">Complexity Analysis</h2>
+        <div class="analysis-content">
+            <div class="analysis-section time-analysis">
+                <h3>Time Complexity Analysis</h3>
+                <ul>
+                    <li>V is the number of vertices and E is the number of edges.</li>
+                    <li>Each vertex is added to the priority queue at most once, and for each edge, the relaxation takes constant time</li>
+                    <li>The poll and offer operations in the priority queue take logarithmic time based on the number of vertices.</li>
+                    <li>Can Also Use TreeSet Datastructure to store pairs.</li>
+                    <li>The Overall Time Complexity is: <b>O((V + E) log V)</b></li>
+                </ul>
+            </div>
+            <div class="analysis-section space-analysis">
+                <h3>Space Complexity Analysis</h3>
+                <ul>
+                    <li>The graph is stored as an adjacency list, taking O(V + E) space.
+                    </li>
+                    <li>Additional space is used for the distance array and the priority queue, each of which takes O(V) space</li>
+                    <li>The Overall Space Complexity is: <b>O(V + E)</b>.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    
+            </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+  
+        </div><!--closing of card-->
+    </div><!--closing of six-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+            <code>
+<span class="keyword">import </span>java.util.*;
+
+<span class="keyword">public class </span>Dijkstras_PQ &lbrace;
+
+    <span class="keyword">static class </span>Pair &lbrace;
+        <span class="keyword">int </span>node;
+        <span class="keyword">int </span>dist;
+
+        Pair(<span class="keyword">int </span>node, <span class="keyword">int </span>dist) &lbrace;
+            this.node = node;
+            this.dist = dist;
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">public static void </span>main(String[] args) &lbrace;
+        <span class="keyword">int </span>vertices = 6;
+        int[][] edges = &lbrace;
+            &lbrace;1, 2, 2&rbrace;, &lbrace;1, 4, 1&rbrace;,
+            &lbrace;2, 5, 5&rbrace;, &lbrace;2, 3, 4&rbrace;,
+            &lbrace;3, 5, 1&rbrace;, &lbrace;4, 3, 3&rbrace;
+        &rbrace;;
+
+        ArrayList&lt;ArrayList&lt;ArrayList&lt;Integer&gt;&gt;&gt; list = new ArrayList&lt;&gt;();
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt;= vertices; i++)  // include 0th index <span class="keyword">for </span>alignment
+            list.add(new ArrayList&lt;&gt;());
+
+        <span class="keyword">for </span>(int[] edge : edges)
+            addWeightedEdge(list, edge[0], edge[1], edge[2]);
+
+        printList(list);
+
+        int[] result = dijkstra(vertices, list, 1);
+
+        System<span class="keyword1">.out.</span>println("\nShortest distances from source 1:");
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; vertices; i++) &lbrace;
+            System<span class="keyword1">.out.</span>println("To vertex " + i + ": " + (result[i] == Integer.MAX_VALUE ? "∞" : result[i]));
+        &rbrace;
+    &rbrace;
+
+    <span class="keyword">private static int</span>[] dijkstra(<span class="keyword">int </span>vertices, ArrayList&lt;ArrayList&lt;ArrayList&lt;Integer&gt;&gt;&gt; list, <span class="keyword">int </span>source) &lbrace;
+        int[] distance = new int[vertices + 1];
+        Arrays.fill(distance, Integer.MAX_VALUE);
+        distance[source] = 0;
+
+        PriorityQueue&lt;Pair&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingInt(a -&gt; a.dist));
+        pq.offer(new Pair(source, 0));
+
+        <span class="keyword">while </span>(!pq.isEmpty()) &lbrace;
+            Pair current = pq.poll();
+            <span class="keyword">int </span>u = current.node;
+            <span class="keyword">int </span>d = current.dist;
+
+            <span class="keyword">if </span>(d &gt; distance[u]) continue;
+
+            <span class="keyword">for </span>(ArrayList&lt;Integer&gt; neighbor : list.get(u)) &lbrace;
+                <span class="keyword">int </span>v = neighbor.get(0);
+                <span class="keyword">int </span>weight = neighbor.get(1);
+
+                <span class="keyword">if </span>(distance[u] + weight &lt; distance[v]) &lbrace;
+                    distance[v] = distance[u] + weight;
+                    pq.offer(new Pair(v, distance[v]));
+                &rbrace;
+            &rbrace;
+        &rbrace;
+
+        <span class="keyword">return </span>distance;
+    &rbrace;
+
+    <span class="keyword">private static void </span>addWeightedEdge(ArrayList&lt;ArrayList&lt;ArrayList&lt;Integer&gt;&gt;&gt; list, <span class="keyword">int </span>u, <span class="keyword">int </span>v, <span class="keyword">int </span>w) &lbrace;
+        list.get(u).add(new ArrayList&lt;&gt;(Arrays.asList(v, w)));
+        list.get(v).add(new ArrayList&lt;&gt;(Arrays.asList(u, w))); // Undirected graph
+    &rbrace;
+
+    <span class="keyword">private static void </span>printList(ArrayList&lt;ArrayList&lt;ArrayList&lt;Integer&gt;&gt;&gt; list) &lbrace;
+        <span class="keyword">for </span>(<span class="keyword">int </span>i = 1; i &lt; list.size(); i++) &lbrace;
+            System<span class="keyword1">.out.</span>print("Vertex " + i + " -&gt; ");
+            <span class="keyword">for </span>(ArrayList&lt;Integer&gt; edge : list.get(i)) &lbrace;
+                System<span class="keyword1">.out.</span>print("[" + edge.get(0) + ", " + edge.get(1) + "] ");
+            &rbrace;
+            System<span class="keyword1">.out.</span>println();
+        &rbrace;
+    &rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Vertex 1 -&gt; [2, 2] [4, 1] 
+Vertex 2 -&gt; [1, 2] [5, 5] [3, 4] 
+Vertex 3 -&gt; [2, 4] [5, 1] [4, 3] 
+Vertex 4 -&gt; [1, 1] [3, 3] 
+Vertex 5 -&gt; [2, 5] [3, 1] 
+
+Shortest distances from source 1:
+To vertex 1: 0
+To vertex 2: 2
+To vertex 3: 4
+To vertex 4: 1
+To vertex 5: 5
+            </code>
+       </pre>
+      </div>
+    </div>
+  
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 1, 1, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 1, 1, 1]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [2, 0, 3, 4]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[0, 24, 0, 0]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [-2, 3, -4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[60, -40, 30, -24]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
+  
+
+
+
