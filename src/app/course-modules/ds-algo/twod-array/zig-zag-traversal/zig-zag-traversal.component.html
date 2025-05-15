@@ -1,0 +1,317 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">ZigZag Traversal of Matrix</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">ZigZag Traversal of Matrix</h1>
+          <div>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">VMware Inc</span>
+            <span class="company-tag">Goldman Sachs</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>
+              Given a 2D matrix, traverse its elements in a row-wise ZigZag order, alternating directions for each row — left to right for even-indexed rows and right to left for odd-indexed rows
+            </p>
+          </section><!--problem statement section-->
+  
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>1 ≤ rows, cols ≤ 100</li>
+                <li>Each row can have varying traversal direction</li>
+                <li>Matrix values are integers in the range -10<sup>4</sup> to 10<sup>4</sup></li>
+                <li>Output should follow the ZigZag pattern: L→R, then R→L, alternating</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>A = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]<br>
+                <strong>Output: </strong>1 2 3 6 5 4 7 8 9<br>
+                <strong>Output Explanation : </strong>Row 0: →, Row 1: ←, Row 2: →
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>A = [[1, 2], [3, 4]]<br>
+                <strong>Output: </strong>1 2 4 3<br>
+                <strong>Output Explanation : </strong>Row 0: →, Row 1: ←
+              </p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  [[5, 10, 15] [20, 25, 30]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">5 10 15 30 25 20</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  [[11, 22, 33, 44], [55, 66, 77, 88] [99, 100, 111, 112]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">11 22 33 44 88 77 66 55 99 100 111 122</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+  
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div *ngIf="elementId2=='approach1'">
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Print the ZigZag Traversal of a Matrix</h4>
+            <p>Intuition: We iterate each row of the matrix. If the row index is even, we move left to right; if odd, we move right to left. This forms a zigzag or wave-like traversal pattern row-wise.</p>
+            <ul>
+                <li>Iterate through each row of the matrix using a loop.</li>
+                <li>If the row index is even, traverse the row left to right.</li>
+                <li>If the row index is odd, traverse the row right to left.</li>
+                <li>Print each element during the traversal to maintain order.</li>
+            </ul>
+            
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+         <code>
+<span class="keyword">public class </span>ZigZagTraversal &lbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[][] matrix = new int[3][];
+		matrix[0] = new int[] &lbrace;1, 2, 3&rbrace;;
+		matrix[1] = new int[] &lbrace;4, 5, 6&rbrace;;
+		matrix[2] = new int[] &lbrace;7, 8, 9&rbrace;;
+		
+		printZigZag(matrix);
+	&rbrace;
+
+	<span class="keyword">public static void </span>printZigZag(int[][] matrix) &lbrace;
+		<span class="keyword">int </span>rows = matrix.length;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i = 0 ; i &lt; rows ; i++) &lbrace;
+			<span class="keyword">if</span>(i % 2 == 0) &lbrace;
+				<span class="keyword">for</span>(<span class="keyword">int </span>j = 0 ; j &lt; matrix[i].length ; j++) &lbrace;
+					System<span class="keyword1">.out.</span>print(matrix[i][j] + " ");
+				&rbrace;
+			&rbrace;else &lbrace;
+				<span class="keyword">for</span>(<span class="keyword">int </span>j = matrix[i].length - 1; j &gt;= 0 ; j--) &lbrace;
+					System<span class="keyword1">.out.</span>print(matrix[i][j] + " ");
+				&rbrace;
+			&rbrace;
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+1 2 3 6 5 4 7 8 9
+         </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>traverse_zigzag(matrix):
+    rows = len(matrix)
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(rows):
+        <span class="keyword">if </span>i % 2 == 0:
+            <span class="keyword">for </span>val in matrix[i]:
+                <span class="variable">print</span>(val, end=' ')
+        <span class="keyword">else</span>:
+            <span class="keyword">for </span>val in reversed(matrix[i]):
+                <span class="variable">print</span>(val, end=' ')
+
+
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+traverse_zigzag(matrix)
+
+
+
+<span class="output">Output </span>
+1 2 3 6 5 4 7 8 9 
+         </code>      
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                <li>Every element is visited exactly once.</li>
+                <li>Overall Time Complexity : <b>O(m * n)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                <li>Only loop control variables are used; no extra storage is required.</li>
+                <li>Overall Space Complexity : <b>O(1)</b></li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+      </div><!--closing of card-->
+    </div><!--closing of two-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+<span class="keyword">public class </span>ZigZagTraversal &lbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[][] matrix = new int[3][];
+		matrix[0] = new int[] &lbrace;1, 2, 3&rbrace;;
+		matrix[1] = new int[] &lbrace;4, 5, 6&rbrace;;
+		matrix[2] = new int[] &lbrace;7, 8, 9&rbrace;;
+		
+		printZigZag(matrix);
+	&rbrace;
+
+	<span class="keyword">public static void </span>printZigZag(int[][] matrix) &lbrace;
+		<span class="keyword">int </span>rows = matrix.length;
+		
+		<span class="keyword">for</span>(<span class="keyword">int </span>i = 0 ; i &lt; rows ; i++) &lbrace;
+			<span class="keyword">if</span>(i % 2 == 0) &lbrace;
+				<span class="keyword">for</span>(<span class="keyword">int </span>j = 0 ; j &lt; matrix[i].length ; j++) &lbrace;
+					System<span class="keyword1">.out.</span>print(matrix[i][j] + " ");
+				&rbrace;
+			&rbrace;else &lbrace;
+				<span class="keyword">for</span>(<span class="keyword">int </span>j = matrix[i].length - 1; j &gt;= 0 ; j--) &lbrace;
+					System<span class="keyword1">.out.</span>print(matrix[i][j] + " ");
+				&rbrace;
+			&rbrace;
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+1 2 3 6 5 4 7 8 9
+         </code>
+      </pre>
+      </div>
+    </div>
+
+
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 2, 3, 4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [6, 5, 4, 3, 2, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5, 6]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [3, 1, 4, 2, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>

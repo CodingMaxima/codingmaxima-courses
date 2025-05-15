@@ -9,6 +9,8 @@ import { MatrixDiagonalSumComponent } from './matrix-diagonal-sum/matrix-diagona
 import { IdentityMatrixComponent } from './identity-matrix/identity-matrix.component';
 import { RotateBy90degComponent } from './rotate-by90deg/rotate-by90deg.component';
 import { SetMatrixZeroesComponent } from './set-matrix-zeroes/set-matrix-zeroes.component';
+import { BoundaryTraversalComponent } from './boundary-traversal/boundary-traversal.component';
+import { ZigZagTraversalComponent } from './zig-zag-traversal/zig-zag-traversal.component';
 
 
 
@@ -20,7 +22,9 @@ import { SetMatrixZeroesComponent } from './set-matrix-zeroes/set-matrix-zeroes.
     MatrixDiagonalSumComponent,
     IdentityMatrixComponent,
     RotateBy90degComponent,
-    SetMatrixZeroesComponent
+    SetMatrixZeroesComponent,
+    BoundaryTraversalComponent,
+    ZigZagTraversalComponent
   ],
     imports: [
       CommonModule,
@@ -33,6 +37,8 @@ import { SetMatrixZeroesComponent } from './set-matrix-zeroes/set-matrix-zeroes.
         {path:"ds-algo/twod-array/identity-matrix", component:IdentityMatrixComponent},
         {path:"ds-algo/twod-array/rotate-by90deg", component:RotateBy90degComponent},
         {path:"ds-algo/twod-array/set-matrix-zeroes", component:SetMatrixZeroesComponent},
+        {path:"ds-algo/twod-array/boundary-traversal", component:BoundaryTraversalComponent},
+        {path:"ds-algo/twod-array/zig-zag-traversal", component:ZigZagTraversalComponent},
       ])
     ]
 })

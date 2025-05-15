@@ -46,6 +46,8 @@ export class DsAlgoMapData {
           { name: "Check for Identity Matrix", url: "ds-algo/twod-array/identity-matrix" },
           { name: "Rotate Matrix By 90 degrees", url: "ds-algo/twod-array/rotate-by90deg" },
           { name: "Set Matrix Zeroes", url: "ds-algo/twod-array/set-matrix-zeroes" },
+          { name: "Boundary Traversal", url: "ds-algo/twod-array/boundary-traversal" },
+          { name: "ZigZag Traversal", url: "ds-algo/twod-array/zig-zag-traversal" },
       ],
     },
 

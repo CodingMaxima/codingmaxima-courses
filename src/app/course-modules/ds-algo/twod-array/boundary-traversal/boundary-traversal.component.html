@@ -1,0 +1,350 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Boundary Traversal of Matrix</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Boundary Traversal of Matrix</h1>
+          <div>
+            <span class="company-tag">Amazon</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>
+              Given a 2D matrix, perform a boundary traversal of the matrix in a clockwise manner, starting from the top-left corner. The traversal must include the outermost elements only, without revisiting any cell.
+            </p>
+          </section><!--problem statement section-->
+  
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>1 ≤ rows, cols ≤ 100</li>
+                <li>Matrix must be rectangular (all rows of equal length)</li>
+                <li>Matrix values are integers in the range -10<sup>4</sup> to 10<sup>4</sup></li>
+                <li>Output should include only boundary elements without repetition</li>
+            </ul>
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>A = [ [1 2 3 ] [4 5 6]  [7 8 9]]<br>
+                <strong>Output: </strong>1 2 3 6 9 8 7 4<br>
+                <strong>Output Explanation : </strong>Top row → right col → bottom row → left col (excluding middle 5)
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>A = [[10, 20], [30, 40]]<br>
+                <strong>Output: </strong>10 20 40 30<br>
+                <strong>Output Explanation : </strong>Single outer loop of a 2x2 matrix
+              </p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  [[9, 8, 7] [6, 5, 4] [3, 2, 1]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">9 8 7 4 1 2 3 6</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  [[1, 2, 3, 4], [5, 6, 7, 8]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">1 2 3 4 8 7 6 5</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+  
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div *ngIf="elementId2=='approach1'">
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Print the Boundary Traversal of a Matrix</h4>
+            <p>Intuition: The logic captures only the outer layer of a 2D matrix in four directions — top row, right column, bottom row, and left column. We avoid corners or middle values repeating by using conditional checks.</p>
+            <ul>
+                <li>Determine the number of rows and columns of the matrix.</li>
+                <li>Traverse the top row from left to right.</li>
+                <li>Traverse the last column from top to bottom (excluding top element).</li>
+                <li>If more than one row, traverse the bottom row from right to left.</li>
+                <li>If more than one column, traverse the first column from bottom to top (excluding corners).</li>
+            </ul>
+            
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+         <code>
+<span class="keyword">public class </span>BoundaryTraversal &lbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[][] matrix = new int[3][];
+		matrix[0] = new int[] &lbrace;1, 2, 3&rbrace;;
+		matrix[1] = new int[] &lbrace;4, 5, 6&rbrace;;
+		matrix[2] = new int[] &lbrace;7, 8, 9&rbrace;;
+		
+		printBoundary(matrix);
+	&rbrace;
+	
+	<span class="keyword">public static void </span>printBoundary(int[][] matrix) &lbrace;
+		<span class="keyword">int </span>rows = matrix.length;
+		<span class="keyword">int </span>cols = matrix[0].length;
+		
+		//Top-Row
+		<span class="keyword">for</span>(<span class="keyword">int </span>i = 0;i &lt; cols; i++) &lbrace;
+			System<span class="keyword1">.out.</span>print(matrix[0][i] + " ");
+		&rbrace;
+		
+		//Right-Column
+		<span class="keyword">for</span>(<span class="keyword">int </span>j = 1; j &lt; rows; j++) &lbrace;
+			System<span class="keyword1">.out.</span>print(matrix[j][cols - 1] + " ");
+		&rbrace;
+		
+		//Bottom-Row (if there is more than 1 row)
+		<span class="keyword">if</span>(rows &gt; 1) &lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>i = cols - 2 ; i &gt;= 0 ; i--) &lbrace;
+				System<span class="keyword1">.out.</span>print(matrix[rows - 1][i] + " ");
+			&rbrace;
+		&rbrace;
+		
+		//Left-Column (if there is more than one col)
+		<span class="keyword">if</span>(cols &gt; 1) &lbrace;
+			<span class="keyword">for</span> (<span class="keyword">int </span>i = rows - 2; i &gt; 0; i--) &lbrace;
+                System<span class="keyword1">.out.</span>print(matrix[i][0] + " ");
+            &rbrace;
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+1 2 3 6 9 8 7 4
+         </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+         <code>
+<span class="keyword">def </span>traverse_boundary(matrix):
+    rows = len(matrix)
+    cols = len(matrix[0])
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(cols):
+        <span class="variable">print</span>(matrix[0][i], end=' ')
+
+    <span class="keyword">for </span>j <span class="variable">in range</span>(1, rows):
+        <span class="variable">print</span>(matrix[j][cols - 1], end=' ')
+
+    <span class="keyword">if </span>rows &gt; 1:
+        <span class="keyword">for </span>i <span class="variable">in range</span>(cols - 2, -1, -1):
+            <span class="variable">print</span>(matrix[rows - 1][i], end=' ')
+
+    <span class="keyword">if </span>cols &gt; 1:
+        <span class="keyword">for </span>i <span class="variable">in range</span>(rows - 2, 0, -1):
+            <span class="variable">print</span>(matrix[i][0], end=' ')
+
+
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+traverse_boundary(matrix)
+
+
+
+
+<span class="output">Output </span>
+1 2 3 6 9 8 7 4
+         </code>      
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                <li>we are visiting each element on the border exactly once.</li>
+                <li>Overall Time Complexity : <b>O(m + n)</b></li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                <li>No extra space used besides loop variables. Output is printed directly.</li>
+                <li>Overall Space Complexity : <b>O(1)</b></li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+      </div><!--closing of card-->
+    </div><!--closing of two-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+<span class="keyword">public class </span>BoundaryTraversal &lbrace;
+	
+	<span class="keyword">public static void </span>main(String[] args) &lbrace;
+		int[][] matrix = new int[3][];
+		matrix[0] = new int[] &lbrace;1, 2, 3&rbrace;;
+		matrix[1] = new int[] &lbrace;4, 5, 6&rbrace;;
+		matrix[2] = new int[] &lbrace;7, 8, 9&rbrace;;
+		
+		printBoundary(matrix);
+	&rbrace;
+	
+	<span class="keyword">public static void </span>printBoundary(int[][] matrix) &lbrace;
+		<span class="keyword">int </span>rows = matrix.length;
+		<span class="keyword">int </span>cols = matrix[0].length;
+		
+		//Top-Row
+		<span class="keyword">for</span>(<span class="keyword">int </span>i = 0;i &lt; cols; i++) &lbrace;
+			System<span class="keyword1">.out.</span>print(matrix[0][i] + " ");
+		&rbrace;
+		
+		//Right-Column
+		<span class="keyword">for</span>(<span class="keyword">int </span>j = 1; j &lt; rows; j++) &lbrace;
+			System<span class="keyword1">.out.</span>print(matrix[j][cols - 1] + " ");
+		&rbrace;
+		
+		//Bottom-Row (if there is more than 1 row)
+		<span class="keyword">if</span>(rows &gt; 1) &lbrace;
+			<span class="keyword">for</span>(<span class="keyword">int </span>i = cols - 2 ; i &gt;= 0 ; i--) &lbrace;
+				System<span class="keyword1">.out.</span>print(matrix[rows - 1][i] + " ");
+			&rbrace;
+		&rbrace;
+		
+		//Left-Column (if there is more than one col)
+		<span class="keyword">if</span>(cols &gt; 1) &lbrace;
+			<span class="keyword">for</span> (<span class="keyword">int </span>i = rows - 2; i &gt; 0; i--) &lbrace;
+                System<span class="keyword1">.out.</span>print(matrix[i][0] + " ");
+            &rbrace;
+		&rbrace;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+1 2 3 6 9 8 7 4
+         </code>
+      </pre>
+      </div>
+    </div>
+
+
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 2, 3, 4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [6, 5, 4, 3, 2, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5, 6]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [3, 1, 4, 2, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>
