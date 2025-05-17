@@ -48,6 +48,7 @@ export class DsAlgoMapData {
           { name: "Set Matrix Zeroes", url: "ds-algo/twod-array/set-matrix-zeroes" },
           { name: "Boundary Traversal", url: "ds-algo/twod-array/boundary-traversal" },
           { name: "ZigZag Traversal", url: "ds-algo/twod-array/zig-zag-traversal" },
+          { name: "Sudoku Validator", url: "ds-algo/twod-array/sudoku-validator" },
       ],
     },
 

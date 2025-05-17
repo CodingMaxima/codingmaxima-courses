@@ -1,0 +1,418 @@
+<div class="card card-body">
+    <h3 class="global-component-heading">Sudoku Validator</h3>
+    <div class="global-tab-title global-tab-slide-effect">
+      <span class="global-tab-pill" id="one" [ngClass]="(elementId=='one')?'active':''" (click)="mainTab($event)"
+        data-hover="Problem Statement">Problem Statement</span>
+      <span class="global-tab-pill" id="six" [ngClass]="(elementId=='six')?'active':''" (click)="mainTab($event)"
+        data-hover="Solutions">Solutions</span>
+      <span class="global-tab-pill" id="two" [ngClass]="(elementId=='two')?'active':''" (click)="mainTab($event)"
+        data-hover="Program">Program</span>
+      <span class="global-tab-pill" id="three" [ngClass]="(elementId=='three')?'active':''" (click)="mainTab($event)"
+        data-hover="Animation Video">Animation Video</span>
+      <span class="global-tab-pill" id="four" [ngClass]="(elementId=='four')?'active':''" (click)="mainTab($event)"
+        data-hover="Test Cases">Test Cases</span>
+      <span class="global-tab-pill" id="five" [ngClass]="(elementId=='five')?'active':''" (click)="mainTab($event)"
+        data-hover="Practice">Practice</span>
+    </div>
+  
+    <div *ngIf="elementId=='one'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div class="card-body" style="font-family: 'Inter', sans-serif;">
+          <h1 id="questionheading">Sudoku Validator</h1>
+          <div>
+            <span class="company-tag">Google</span>
+            <span class="company-tag">Directi</span>
+            <span class="company-tag">Uber</span>
+            <span class="company-tag">Samsung</span>
+            <span class="company-tag">Cognizant</span>
+            <span class="company-tag">Qualcomm</span>
+            <span class="company-tag">Flipkart</span>
+            <span class="company-tag">Amazon</span>
+            <span class="company-tag">PayPal</span>
+            <span class="company-tag">Ola</span>
+            <span class="company-tag">Microsoft</span>
+            <span class="company-tag">JP Morgan</span>
+            <span class="company-tag">Coinbase</span>
+            <span class="company-tag">Navi Technologies</span>
+            <span class="company-tag">HashedIn</span>
+          </div><!--close of company-tags-->
+          <br>
+          <section class="content-section">
+            <h5><strong>Problem Statement</strong></h5>
+            <p>
+              Design a function to validate a partially filled 9x9 Sudoku board. The function should return true if the board follows the rules of Sudoku: no repeated digits from '1' to '9' in any row, column, or any of the nine 3x3 sub-boxes. Empty cells (represented by '.') are allowed and should be ignored in the validation. This function does not need to solve the Sudoku—only validate the current configuration.
+            </p>
+          </section><!--problem statement section-->
+  
+  
+          <section class="content-section">
+            <h5><strong>Constraints</strong></h5>
+            <ul>
+                <li>The board is a 9 x 9 2D array of characters.</li>
+                <li>Each cell value is either a digit '1' to '9' or the character '.' indicating an empty cell.</li>
+                <li>There can be multiple empty cells represented by '.'.</li>
+                <li>No row, column, or 3x3 sub-box should contain duplicate digits from '1' to '9'.</li>
+            </ul>
+
+          </section><!--constraints section-->
+  
+          <section class="content-section">
+            <div class="example">
+              <h5><strong>Example 1</strong></h5>
+              <p><strong>Input : </strong>[["8","3",".",".","7",".",".",".","."],
+ ["6",".",".","1","9","5",".",".","."],
+ [".","9","8",".",".",".",".","6","."],
+ ["8",".",".",".","6",".",".",".","3"],
+ ["4",".",".","8",".","3",".",".","1"],
+ ["7",".",".",".","2",".",".",".","6"],
+ [".","6",".",".",".",".","2","8","."],
+ [".",".",".","4","1","9",".",".","5"],
+ [".",".",".",".","8",".",".","7","9"]]
+<br>
+                <strong>Output: </strong>false<br>
+                <strong>Output Explanation : </strong>Digit '8' is repeated in the first column and top-left 3x3 box.
+              </p>
+            </div>
+  
+            <div class="example">
+              <h5><strong>Example 2</strong></h5>
+              <p><strong>Input : </strong>[["5","3",".",".","7",".",".",".","."],
+ ["6",".",".","1","9","5",".",".","."],
+ [".","9","8",".",".",".",".","6","."],
+ ["8",".",".",".","6",".",".",".","3"],
+ ["4",".",".","8",".","3",".",".","1"],
+ ["7",".",".",".","2",".",".",".","6"],
+ [".","6",".",".",".",".","2","8","."],
+ [".",".",".","4","1","9",".",".","5"],
+ [".",".",".",".","8",".",".","7","9"]]
+<br>
+                <strong>Output: </strong>true<br>
+                <strong>Output Explanation : </strong>No digit is repeated in any row, column, or 3x3 box.
+              </p>
+            </div>
+          </section><!--examples-->
+  
+          <div class="card-group">
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center"><b>Example - 3</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  [["5","3",".",".","7",".",".",".","."],
+ ["6","5",".","1","9","5",".",".","."],
+ [".","9","8",".",".",".",".","6","."],
+ ["8",".",".",".","6",".",".",".","3"],
+ ["4",".",".","8",".","3",".",".","1"],
+ ["7",".",".",".","2",".",".",".","6"],
+ [".","6",".",".",".",".","2","8","."],
+ [".",".",".","4","1","9",".",".","5"],
+ [".",".",".",".","8",".",".","7","9"]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">22</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">false</p>
+              </div>
+            </div>
+  
+            <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+              <div class="card-header text-center "><b>Example - 4</b></div>
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+                <p class="card-text"> Array element :<br>
+                  [["5",".",".",".",".",".",".",".","."],
+ [".","5",".",".",".",".",".",".","."],
+ [".",".","5",".",".",".",".",".","."],
+ [".",".",".","5",".",".",".",".","."],
+ [".",".",".",".","5",".",".",".","."],
+ [".",".",".",".",".","5",".",".","."],
+ [".",".",".",".",".",".","5",".","."],
+ [".",".",".",".",".",".",".","5","."],
+ [".",".",".",".",".",".",".",".","5"]]
+                </p>
+  
+                <!-- <p style="margin-top: -20px;" class="card-text">11</p> -->
+                <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+                <p class="card-text">false</p>
+              </div>
+            </div>
+          </div>
+  
+        </div><!--closing of card-body-->
+      </div><!--closing of card-->
+    </div>
+  
+    <div *ngIf="elementId=='six'">
+      <div class="tab-title tab-slide-effect">
+        <span class="tab-pill" id="approach1" [ngClass]="elementId2 == 'approach1' ? 'active' : ''"
+          (click)="tabChange($event)" data-hover="Approach1">Approach1</span>
+  
+      </div><!--closing of approach buttons-->
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <div *ngIf="elementId2=='approach1'">
+          <div class="algorithm">
+            <h4><strong>Algorithm: </strong>Check Whether Sudoku is Valid or Not</h4>
+            <p>Intuition: The main approach for validating the Sudoku board is to ensure that each digit (from '1' to '9') appears only once in every row, every column, and every 3x3 sub-box. The solution cleverly encodes the presence of each digit in a specific row, column, and box using unique strings and stores them in a HashSet to track duplicates. If any duplicate entry is detected, the board is deemed invalid. This is an efficient, one-pass solution combining all three validations simultaneously.</p>
+            <ul>
+                <li>Initialize an empty HashSet to track occurrences of digits in rows, columns, and boxes.</li>
+                <li>Loop through each cell in the 9x9 board using two nested loops for rows (i) and columns (j).</li>
+                <li>For each cell, if it contains a digit (i.e., not '.'), do the following:
+                <ul>
+                    <li>Construct a unique identifier string for:
+                    <ul>
+                        <li>The digit in the current row (e.g., "5 in row 0")</li>
+                        <li>The digit in the current column (e.g., "5 in column 3")</li>
+                        <li>The digit in the current 3x3 box (e.g., "5 in box 1-2")</li>
+                    </ul>
+                    </li>
+                    <li>Try to add all three identifiers to the HashSet.</li>
+                    <li>If any addition fails (because it's already present), return false.</li>
+                </ul>
+                </li>
+                <li>After all cells are processed without duplicates, return true.</li>
+            </ul>
+          </div>
+          <div class="code">
+            <!-- Language Tabs for Approach 1 -->
+            <button (click)="selectLanguage('java')" class="language-button"
+              [ngClass]="selectedLanguage === 'java' ? 'active' : ''">
+              Java
+            </button>
+            <button (click)="selectLanguage('python')" class="language-button"
+              [ngClass]="selectedLanguage === 'python' ? 'active' : ''">
+              Python
+            </button>
+  
+    <div class="code-container">
+      <pre *ngIf="selectedLanguage=='java'">
+         <code>
+<span class="keyword">import </span>java.util.HashSet;
+
+<span class="keyword">public class </span>SudokuValidator 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		char[][] board = new char[9][];
+		board[0] = new char[] &lbrace;'5','3','.','.','7','.','.','.','.'&rbrace;;
+		board[1] = new char[] &lbrace;'6','.','.','1','9','5','.','.','.'&rbrace;;
+		board[2] = new char[] &lbrace;'.','9','8','.','.','.','.','6','.'&rbrace;;
+		board[3] = new char[] &lbrace;'8','.','.','.','6','.','.','.','3'&rbrace;;
+		board[4] = new char[] &lbrace;'4','.','.','8','.','3','.','.','1'&rbrace;;
+		board[5] = new char[] &lbrace;'7','.','.','.','2','.','.','.','6'&rbrace;;
+		board[6] = new char[] &lbrace;'.','6','.','.','.','.','2','8','.'&rbrace;;
+		board[7] = new char[] &lbrace;'.','.','.','4','1','9','.','.','5'&rbrace;;
+		board[8] = new char[] &lbrace;'.','.','.','.','8','.','.','7','9'&rbrace;;
+		
+		System.out.println("Is valid Sudoku: " + isValidSudoku(board));
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>isValidSudoku(char[][] board)
+	&lbrace;
+		HashSet&lt;String&gt; seen = new HashSet&lt;&gt;();
+		
+		<span class="keyword">for</span>(int i=0;i&lt;9;i++) &lbrace;
+			<span class="keyword">for</span>(int j=0;j&lt;9;j++) &lbrace;
+				char number = board[i][j];
+				<span class="keyword">if</span>(number != '.') &lbrace;
+					<span class="keyword">if</span>(!seen.add(number + " in row " + i) ||
+					   !seen.add(number + " in column " + j) ||
+					   !seen.add(number + " in box " + i/3 + "-" + j/3)) &lbrace;
+						<span class="keyword">return </span><span class="keyword1">false</span>;
+					&rbrace;
+				&rbrace;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword1">true</span>;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Is valid Sudoku: true
+         </code>
+      </pre>
+    </div><!--closing of java-->
+  
+    <div class="code-container">
+        <pre *ngIf="selectedLanguage=='python'">
+          <code>
+<span class="keyword">def </span>isValidSudoku(board):
+    seen = set()
+
+    <span class="keyword">for </span>i <span class="variable">in range</span>(9):
+        <span class="keyword">for </span>j <span class="variable">in range</span>(9):
+            number = board[i][j]
+            <span class="keyword">if</span> number != '.':
+                <span class="keyword">if</span> (number + " in row " + str(i) in seen or
+                    number + " in column " + str(j) in seen or
+                    number + " in box " + str(i//3) + "-" + str(j//3) in seen):
+                    <span class="variable">return </span><span class="output"><span class="output">False</span></span>
+                seen.add(number + " in row " + str(i))
+                seen.add(number + " in column " + str(j))
+                seen.add(number + " in box " + str(i//3) + "-" + str(j//3))
+    
+    <span class="variable">return </span><span class="output">True</span>
+
+
+<span class="keyword">if</span> <span class="keyword1">__name__</span> == <span class="comment">"__main__"</span>:
+    board = [
+        ["5","3",".",".","7",".",".",".","."],
+        ["6",".",".","1","9","5",".",".","."],
+        [".","9","8",".",".",".",".","6","."],
+        ["8",".",".",".","6",".",".",".","3"],
+        ["4",".",".","8",".","3",".",".","1"],
+        ["7",".",".",".","2",".",".",".","6"],
+        [".","6",".",".",".",".","2","8","."],
+        [".",".",".","4","1","9",".",".","5"],
+        [".",".",".",".","8",".",".","7","9"]
+    ]
+
+    result = isValidSudoku(board)
+    <span class="variable">print</span>("Is valid Sudoku:", result)
+
+
+
+<span class="output">Output </span>
+Is valid Sudoku: true
+          </code>      
+        </pre>
+    </div><!--closing of python-->
+  
+    <div class="analysis-container">
+      <h2 class="analysis-heading">Complexity Analysis</h2>
+      <div class="analysis-content">
+          <div class="analysis-section time-analysis">
+              <h3>Time Complexity Analysis</h3>
+              <ul>
+                <li>The algorithm performs a single pass through the entire board, which consists of 81 cells (9 rows × 9 columns).</li>
+                <li>Each cell is visited once, and each operation (set insertion and lookup) is done in O(1) average time.</li>
+                <li>Overall Time Complexity : <b>O(1)</b> as the size of the board is constant</li>
+              </ul>
+          </div>
+          <div class="analysis-section space-analysis">
+              <h3>Space Complexity Analysis</h3>
+              <ul>
+                <li>In the worst case, the board could have all 81 cells filled with digits</li>
+                <li>For each digit, three strings are stored in the HashSet (one each for row, column, and box). So at most 3 × 81 = 243 strings can be stored, which is still constant</li>
+                <li>Overall Space Complexity : <b>O(1)</b> considering fixed size board.</li>
+              </ul>
+          </div>
+      </div>
+    </div>
+  
+          </div><!--closing of code-->
+        </div><!--closing of apporach1-->
+      </div><!--closing of card-->
+    </div><!--closing of two-->
+  
+    <div *ngIf="elementId=='two'">
+      <div class="card" style="border:2px solid rgb(151, 151, 238)">
+        <pre>
+          <code>
+<span class="keyword">import </span>java.util.HashSet;
+
+<span class="keyword">public class </span>SudokuValidator 
+&lbrace;
+	<span class="keyword">public static void </span>main(String[] args) 
+	&lbrace;
+		char[][] board = new char[9][];
+		board[0] = new char[] &lbrace;'5','3','.','.','7','.','.','.','.'&rbrace;;
+		board[1] = new char[] &lbrace;'6','.','.','1','9','5','.','.','.'&rbrace;;
+		board[2] = new char[] &lbrace;'.','9','8','.','.','.','.','6','.'&rbrace;;
+		board[3] = new char[] &lbrace;'8','.','.','.','6','.','.','.','3'&rbrace;;
+		board[4] = new char[] &lbrace;'4','.','.','8','.','3','.','.','1'&rbrace;;
+		board[5] = new char[] &lbrace;'7','.','.','.','2','.','.','.','6'&rbrace;;
+		board[6] = new char[] &lbrace;'.','6','.','.','.','.','2','8','.'&rbrace;;
+		board[7] = new char[] &lbrace;'.','.','.','4','1','9','.','.','5'&rbrace;;
+		board[8] = new char[] &lbrace;'.','.','.','.','8','.','.','7','9'&rbrace;;
+		
+		System.out.println("Is valid Sudoku: " + isValidSudoku(board));
+	&rbrace;
+	
+	<span class="keyword">private static boolean </span>isValidSudoku(char[][] board)
+	&lbrace;
+		HashSet&lt;String&gt; seen = new HashSet&lt;&gt;();
+		
+		<span class="keyword">for</span>(int i=0;i&lt;9;i++) &lbrace;
+			<span class="keyword">for</span>(int j=0;j&lt;9;j++) &lbrace;
+				char number = board[i][j];
+				<span class="keyword">if</span>(number != '.') &lbrace;
+					<span class="keyword">if</span>(!seen.add(number + " in row " + i) ||
+					   !seen.add(number + " in column " + j) ||
+					   !seen.add(number + " in box " + i/3 + "-" + j/3)) &lbrace;
+						<span class="keyword">return </span><span class="keyword1">false</span>;
+					&rbrace;
+				&rbrace;
+			&rbrace;
+		&rbrace;
+		
+		<span class="keyword">return </span><span class="keyword1">true</span>;
+	&rbrace;
+&rbrace;
+
+
+
+<span class="output">Output </span>
+Is valid Sudoku: true
+         </code>
+      </pre>
+      </div>
+    </div>
+
+
+    <div *ngIf="elementId=='three'">
+      <div class="card-body w-75 mx-auto border" style="background-color: #77a6d1;border-radius: 10px;">
+        <app-video-cmp 
+        [resources]="animationResource"
+        ></app-video-cmp>
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='four'">
+      <div class="card-body">
+  
+        <!-- Starting of test cases -->
+        <div class="card-group">
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 1</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [1, 2, 3, 4, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 2</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [6, 5, 4, 3, 2, 1]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5, 6]</p>
+            </div>
+          </div>
+  
+          <div class="card border-primary" style="border: 2px solid; margin: 10px;">
+            <div class="card-header text-center font-weight-bold">TestCase - 3</div>
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted">Input :</h6>
+              <p class="card-text">nums = [3, 1, 4, 2, 5]</p>
+              <h6 class="card-subtitle mb-2 text-muted">Output :</h6>
+              <p class="card-text">[1, 2, 3, 4, 5]</p>
+            </div>
+          </div>
+        </div> <!-- Ending of test cases -->
+  
+      </div>
+    </div>
+
+    <div *ngIf="elementId=='five'">
+      <div class="card-body">
+        <app-compiler-cmp [problemId]="'addtion'" [languageId]="'JAVA8'"></app-compiler-cmp>
+  
+      </div>
+    </div>
+  </div>

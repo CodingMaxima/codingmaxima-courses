@@ -11,6 +11,7 @@ import { RotateBy90degComponent } from './rotate-by90deg/rotate-by90deg.componen
 import { SetMatrixZeroesComponent } from './set-matrix-zeroes/set-matrix-zeroes.component';
 import { BoundaryTraversalComponent } from './boundary-traversal/boundary-traversal.component';
 import { ZigZagTraversalComponent } from './zig-zag-traversal/zig-zag-traversal.component';
+import { SudokuValidatorComponent } from './sudoku-validator/sudoku-validator.component';
 
 
 
@@ -24,7 +25,8 @@ import { ZigZagTraversalComponent } from './zig-zag-traversal/zig-zag-traversal.
     RotateBy90degComponent,
     SetMatrixZeroesComponent,
     BoundaryTraversalComponent,
-    ZigZagTraversalComponent
+    ZigZagTraversalComponent,
+    SudokuValidatorComponent
   ],
     imports: [
       CommonModule,
@@ -39,6 +41,7 @@ import { ZigZagTraversalComponent } from './zig-zag-traversal/zig-zag-traversal.
         {path:"ds-algo/twod-array/set-matrix-zeroes", component:SetMatrixZeroesComponent},
         {path:"ds-algo/twod-array/boundary-traversal", component:BoundaryTraversalComponent},
         {path:"ds-algo/twod-array/zig-zag-traversal", component:ZigZagTraversalComponent},
+        {path:"ds-algo/twod-array/sudoku-validator", component:SudokuValidatorComponent},
       ])
     ]
 })
