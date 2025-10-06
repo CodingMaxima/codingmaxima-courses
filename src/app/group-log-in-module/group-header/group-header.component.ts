@@ -16,7 +16,8 @@ export class GroupHeaderComponent implements OnInit {
   ngOnInit() {
     this.courseNames = this.getRegisteredCourseNames([
       "free_version",
-      "ds_algo"
+      "ds_algo",
+      "python"
     ]);
   }
   getRegisteredCourseNames(list:string[]):string[]{

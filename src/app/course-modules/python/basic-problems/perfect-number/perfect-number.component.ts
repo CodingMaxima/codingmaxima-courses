@@ -1,0 +1,32 @@
+import { Component, OnInit } from '@angular/core';
+import { MediaPythonMapData } from '../../media-map-data';
+
+@Component({
+  selector: 'app-perfect-number',
+  templateUrl: './perfect-number.component.html',
+  styleUrls: ['./perfect-number.component.scss']
+})
+export class PerfectNumberComponent implements OnInit {
+
+  elementId:string;
+  animationResource : any[] = [];
+  constructor(mediamap:MediaPythonMapData) {
+     this.elementId = "one"; 
+     this.animationResource = mediamap.pythonAnimations.Basic_Problems.Perfect_Number.resources;
+    }
+  tabChange(event:Event){
+    this.elementId = (event.target as Element).id;
+  }
+
+  ngOnInit(): void {
+  }
+
+  setVideoSpeed(speed: number){
+  
+    var video = <HTMLMediaElement>document.getElementById('play');
+    video.playbackRate = speed;
+
+  }
+
+
+}
